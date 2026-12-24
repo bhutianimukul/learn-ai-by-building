@@ -211,12 +211,12 @@ Out of date (pre-2026-07-28) if it: sends `initialize` then `notifications/initi
 | `deepseek-flash` | DeepSeek-V4.1-Flash-1214 | 1M / 384K | 0.006 / 0.30 / 1.20 |
 | `deepseek-v4-pro` | DeepSeek-V4-Pro-0813 | 1M / 384K | 0.044 / 1.32 / 3.96 |
 - Off-peak = half of peak. Legacy `deepseek-v4-flash` retired (served by V4.1-Flash).
-- Open weights, MIT (https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214, created 2026-12-12, 763B params). config.json: MoE 384 routed + 1 shared experts, 6 per token; MLA-style low-rank attention (`q_lora_rank`, `qk_rope_head_dim`, single KV head); **sparse attention with an indexer** (`index_topk=512`, `index_n_heads`, `sliding_window=128`); `engram_vocab_size` (n-gram memory embedding) and `dspark_*` fields; `max_position_embeddings=1048576`; experts stored as FP4. V4-Pro-0813: 61 layers, hidden 7168, `index_topk=1024`. Sources: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json , https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/main/config.json
+- Open weights, MIT (https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214, created 2026-12-12, 763B params). config.json: MoE 384 routed + 1 shared experts, 6 per token; MLA-style low-rank attention (`q_lora_rank`, `qk_rope_head_dim`, single KV head); **sparse attention with an indexer** (`index_topk=512`, `index_n_heads`, `sliding_window=128`); `engram_vocab_size` and `dspark_*` fields (purpose not documented on the model card — do not explain these in a lesson without the paper); `max_position_embeddings=1048576`; experts stored as FP4. V4-Pro-0813: 61 layers, hidden 7168, `index_topk=1024`. Sources: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json , https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/main/config.json
 
 ### 2.6 Qwen (Alibaba)
 - API (https://www.alibabacloud.com/help/en/model-studio/models, last updated Dec 22 2026): `qwen4-max` (complex reasoning/coding), `qwen3.7-plus`, `qwen3.8-flash`. Prices/context not on that page.
 - Open weights: **Qwen4-35B-A3B** (created 2026-12-03, Apache-2.0) — "Gated DeltaNet linear attention with Qwen Sparse Attention", MoE 256 experts (8 routed + 1 shared active), 35B total / 3B active, 40 layers, native context 1,048,576. config.json `layer_types` = 3 × `linear_attention` then 1 × `full_attention` (`full_attention_interval: 4`), plus `indexer_*` fields and a 1-layer MTP (multi-token prediction) head. Sources: https://huggingface.co/Qwen/Qwen4-35B-A3B , …/blob/main/config.json
-- Qwen3.8-27B (2026-08-05; dense, 64 layers, same 3:1 linear:full pattern, context 262,144) and Qwen3.8-2.4T-A95B (2026-08-08; MoE 512 experts / 10 per token, 92 layers, 262,144). Architecture class name `Qwen3_5…` — the Gated-DeltaNet hybrid dates from the Qwen3.5 generation. Sources: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json , https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/config.json
+- Qwen3.8-27B (2026-08-05; dense, 64 layers, same 3:1 linear:full pattern, context 262,144) and Qwen3.8-2.4T-A95B (2026-08-08; MoE 512 experts / 10 per token, 92 layers, 262,144). Architecture class name is `Qwen3_5…`; the Gated-DeltaNet hybrid first shipped in Qwen3-Next 80B-A3B (2025-09-09) and became the main Qwen line with Qwen3.5 (2026-02-16) — see §6.3. Sources: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json , https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/config.json
 
 ### 2.7 Moonshot Kimi — https://platform.kimi.ai/docs/pricing/chat (platform.moonshot.ai redirects here; undated)
 - API IDs: `kimi-k3.2-flash` (pricing "contact sales"), `kimi-k3.1-pro`, `kimi-k3` — all 1,048,576 context; K2 series 262,144. Price cells did not render in the fetched page. Batch = 60% of standard; automatic context caching, 5-min TTL.
@@ -242,7 +242,7 @@ Out of date (pre-2026-07-28) if it: sends `initialize` then `notifications/initi
 - **Agentic loop**: "three phases: **gather context**, **take action**, and **verify results**"; "Claude Code is the layer around the model that provides the tools and manages the context the model sees. This surrounding layer is what the term agentic harness refers to." Sessions are saved as plaintext JSONL under `~/.claude/projects/` (enables rewind/resume/fork) and edited files are snapshotted (checkpoints). Source: https://code.claude.com/docs/en/how-claude-code-works
 - **Compaction**: "Claude Code compacts automatically as you approach the auto-compact window"; `/compact` "replaces the conversation with a structured summary"; "The summary keeps your requests and key code snippets, but detailed instructions from early in the conversation may be lost. Put persistent rules in CLAUDE.md." Steer it with a "Compact Instructions" section in CLAUDE.md or `/compact focus on …`. If context refills immediately, auto-compaction stops with a thrashing error. Docs example: 22,225 tokens before → 10,195 after (incl. a 1,725-token summary). What survives: startup content reloads; root CLAUDE.md and un-scoped `.claude/rules/`; skill bodies are re-added (truncated to a per-skill cap); path-scoped rules and nested CLAUDE.md can be summarised away; `SessionStart` hooks with matcher `compact` re-inject context. Hooks `PreCompact` / `PostCompact` exist. Sources: https://code.claude.com/docs/en/context-window , https://code.claude.com/docs/en/how-claude-code-works
 - **Memory**: two mechanisms — **CLAUDE.md** files (you write; "Claude can also read a repository's `AGENTS.md` files in place of CLAUDE.md"), and **auto memory** ("notes Claude writes itself based on your corrections and preferences"), loaded "up to the first 200 lines or 25KB of `MEMORY.md`". `.claude/rules/` with optional `paths:` frontmatter for path-scoped rules. Subagents can have their own persistent memory. Source: https://code.claude.com/docs/en/memory
-- **Skills**: a folder with `SKILL.md` (YAML frontmatter + markdown); `description` decides auto-loading; invoked by Claude or `/skill-name`. "Claude Code skills follow the Agent Skills open standard (https://agentskills.io), which works across multiple AI tools." Custom commands (`.claude/commands/*.md`) are the same mechanism. Frontmatter controls include `disable-model-invocation: true`, running a skill in a subagent, dynamic context injection (shell). Scopes: enterprise, `~/.claude/skills/`, `.claude/skills/`, plugins. Source: https://code.claude.com/docs/en/skills
+- **Skills**: a folder with `SKILL.md` (YAML frontmatter + markdown); `description` decides auto-loading; invoked by Claude or `/skill-name`. "Claude Code skills follow the Agent Skills open standard (https://agentskills.io), which works across multiple AI tools." Older custom commands (`.claude/commands/*.md`) still exist and the docs show converting one to a skill (`.claude/skills/deploy/SKILL.md`, "the folder name becomes the command"). Frontmatter controls include `disable-model-invocation: true`, running a skill in a subagent, dynamic context injection (shell). Scopes: enterprise, `~/.claude/skills/`, `.claude/skills/`, plugins. Source: https://code.claude.com/docs/en/skills
 - **Hooks**: 35 lifecycle events documented, including `SessionStart`, `UserPromptSubmit`, `PreToolUse` ("Can block it"), `PermissionRequest`, `PermissionDenied`, `PostToolUse`, `PostToolUseFailure`, `PostToolBatch`, `SubagentStart`/`SubagentStop`, `Stop`, `PreCompact`/`PostCompact`, `InstructionsLoaded`, `ConfigChange`, `FileChanged`, `WorktreeCreate`, `Elicitation`, `SessionEnd`. Matchers by tool name (`Bash`, `Edit|Write`, `mcp__.*`). Hooks also run inside subagents. Source: https://code.claude.com/docs/en/hooks
 - **Subagents**: "Each subagent runs in its own context window with a custom system prompt, specific tool access, and your permission rules." Built-ins include `Explore`, `Plan`, `general-purpose`; Explore/Plan "start without your CLAUDE.md files and the git status snapshot". Parallel options compared at https://code.claude.com/docs/en/agents : subagents, agent view (background agents), agent teams, dynamic workflows, projects; worktree isolation. Source: https://code.claude.com/docs/en/sub-agents
 - **Sandboxing**: "Bash sandboxing runs on macOS, Linux, and WSL2"; enable with `/sandbox`; Linux needs `bubblewrap` and `socat`; two modes — sandbox with regular permissions (default) or with **auto-allow**. Separate from **auto mode**, "a permission mode in which a classifier reviews Claude's actions". Sources: https://code.claude.com/docs/en/sandboxing , https://code.claude.com/docs/en/sandbox-setup
@@ -424,3 +424,126 @@ vllm serve <target-model> \
 - METR's recent output has shifted to assessments and tooling: "Five Basic Questions About Reward Hacking on METR Tasks" (Dec 19, 2026), "Open-Source Agent Evaluation Platform" (Hawk, Dec 17, 2026), "Measuring AI Abilities to Conceal and Detect Off Task Actions" (Dec 15, 2026). https://metr.org/
 - Gallery side-note: Raschka's gallery now tracks "Artificial Analysis Intelligence Index v5.1" (v4.3.2 and v5.0.2 archived) — indices are being re-versioned as they saturate. https://sebastianraschka.com/llm-architecture-gallery/aa-intelligence-index/
 
+---
+
+## 9. Security and regulation
+
+### 9.1 OWASP Top 10 for Agentic Applications (2026 edition) — published **December 9, 2025**
+Sources: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ and the announcement https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/
+- ASI01 Agent Goal Hijack
+- ASI02 Tool Misuse
+- ASI03 Identity & Privilege Abuse
+- ASI04 Agentic Supply Chain Vulnerabilities
+- ASI05 Unexpected Code Execution
+- ASI06 Memory & Context Poisoning
+- ASI07 Insecure Inter-Agent Communication
+- ASI08 Cascading Failures
+- ASI09 Human-Agent Trust Exploitation
+- ASI10 Rogue Agents
+
+### 9.2 OWASP Top 10 for LLM Applications
+- **2025 edition** (https://genai.owasp.org/llm-top-10/): LLM01 Prompt Injection · LLM02 Sensitive Information Disclosure · LLM03 Supply Chain · LLM04 Data and Model Poisoning · LLM05 Improper Output Handling · LLM06 Excessive Agency · LLM07 System Prompt Leakage · LLM08 Vector and Embedding Weaknesses · LLM09 Misinformation · LLM10 Unbounded Consumption.
+- A **2026 list is now on the site** (https://genai.owasp.org/top-10-for-llm-applications-2026/, undated; its "Download Guide" buttons still point at the 2025 PDF, so treat as newly posted / status unconfirmed): LLM01:2026 Prompt Injection · LLM02 Sensitive Information Disclosure · LLM03 Excessive Agency · LLM04 Supply Chain · LLM05 Data and Model Poisoning · LLM06 Unbounded Consumption · LLM07 Misinformation · LLM08 **Hidden Context Exposure** · LLM09 Vector and Embedding Weaknesses · LLM10 Improper Output Handling. Visible differences vs 2025: Excessive Agency rises 6 → 3; "System Prompt Leakage" is replaced by "Hidden Context Exposure"; Improper Output Handling drops 5 → 10.
+
+### 9.3 EU AI Act — status Dec 2026
+Sources: European Commission page (last updated 27 November 2026) https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai ; timeline (last updated 31 August 2026) https://artificialintelligenceact.eu/implementation-timeline/
+- In force 1 Aug 2024. Prohibitions + AI literacy apply since 2 Feb 2025. GPAI model obligations + governance apply since 2 Aug 2025 (GPAI Code of Practice published July 2025, voluntary). 
+- **2 Aug 2026**: "the remainder of the Act starts to apply" — AI Office and national authorities enforce; transparency duties (chatbot disclosure, AI-generated content, deepfakes) take effect.
+- **The AI Omnibus is law**: proposed 19 Nov 2025, political agreement 7 May 2026, "entered into force on 27 July 2026". It **delays high-risk obligations**: Annex III high-risk systems (biometrics, education, employment…) from **2 December 2027**; Annex I (AI in regulated products) from **2 August 2028**.
+- New prohibition (nudification / non-consensual intimate imagery and CSAM) applies from **2 December 2026**.
+- GPAI models placed on the market before 2 Aug 2025 must comply by 2 Aug 2027.
+
+### 9.4 India
+- **India AI Governance Guidelines** — released by MeitY under the IndiaAI Mission on **5 November 2025**; principle-based ("a combination of institutional design, voluntary governance measures and techno-legal instruments"); status "Guidance / Advisory", i.e. **not binding law**. Source: AZB & Partners "India AI Regulatory Tracker, 2nd Ed." (September 2026) https://www.azbpartners.com/wp-content/uploads/2026/09/India-AI-Regulatory-Tracker-2nd-Ed-Correct-Final.pdf (the MeitY/digitalindia.gov.in press release returned 403).
+- **Binding AI-content rules exist**: IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules — draft 10 Feb 2026, **in force 20 February 2026**: defines "synthetically generated information" (SGI); platforms must label SGI via metadata/identifiers; significant social media intermediaries must get user declarations and verify them; takedown within **3 hours** on government/court direction and **2 hours** for certain sensitive content incl. deepfakes and non-consensual intimate imagery; non-compliance risks safe harbour. A Draft Second Amendment (30 Mar / 21 Apr 2026; comments to 7 May 2026) would require a continuous visible label for the whole duration of the content — still draft per the Sept 2026 tracker. Same AZB source.
+- Sector: RBI FREE-AI report (13 Aug 2025, guidance); SEBI AI advisory (5 May 2026) and RE-responsibility amendments (Feb 2025, in force). Same AZB source.
+- **DPDP Rules 2025** — notified 13/14 November 2025 (G.S.R. 777(E)); three phases: (1) **14 Nov 2025** definitions + Data Protection Board establishment; (2) **November 2026** consent-manager registration and related Board powers; (3) **May 2027 (18 months)** all substantive duties — notices, consent, data-principal rights, children's data, breach intimation, security safeguards, cross-border transfer. Source: Chambers / S&R Associates article dated 24 Nov 2025 https://chambers.com/articles/s-r-data-india-s-digital-personal-data-protection-regime-takes-effect . A 22 Nov 2026 trade article says consent-manager registration is "among the first requirements to become operative" but does not confirm the commencement (https://egov.eletsonline.com/2026/11/india-s-dpdp-rules-set-registration-regime-for-consent-managers/). **I could not open an official MeitY/Gazette page confirming Phase 2 actually commenced in Nov 2026 — say "scheduled".** So as of Dec 2026 the core DPDP duties are *not yet* enforceable; the date to teach is May 2027.
+
+### 9.5 United States
+- **Federal**: no federal AI statute and no enacted preemption. Executive Order 14365, "Ensuring a National Policy Framework for Artificial Intelligence", **December 11, 2025** — creates a DOJ AI Litigation Task Force to challenge state AI laws, tells Commerce to list "onerous" state laws, conditions some BEAD funds, asks FCC/FTC to act, and calls for preemptive federal legislation (carve-outs: child safety, data-centre infrastructure, state procurement). https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/
+- FTC issued a **Proposed** Policy Statement on 1 July 2026 (comment period to 31 July) arguing state laws like Colorado's may be preempted by FTC Act §5; DOJ intervened (24 Apr 2026) in xAI's suit against Colorado's original Act, whose enforcement was stayed. Source: Arnold & Porter advisory, 23 July 2026 https://www.arnoldporter.com/en/perspectives/advisories/2026/07/colorado-narrows-its-ai-law-but-the-ftc-says-thats-not-enough
+- **Colorado**: the 2024 Colorado AI Act (SB 24-205) was **repealed and replaced**; signed 14 May 2026; **effective 1 January 2027**; narrower — automated decision-making technology that materially influences consequential decisions (employment, lending, insurance, healthcare); notice, adverse-outcome explanation within 30 days, correction and human review rights; AG enforcement, no private right of action. Source: Greenberg Traurig alert, 28 May 2026 https://www.gtlaw.com/en/insights/2026/5/colorado-repeals-and-replaces-the-colorado-ai-act
+- **California**: AI Transparency Act (SB 942 / AB 853) effective date moved to **2 August 2026**; large-platform duties from 1 Jan 2027; capture-device duties from 1 Jan 2028. California's Transparency in Frontier AI Act (frontier-model developer framework) is in place and New York aligned to it. **New York RAISE Act**: signed Dec 2025, amended 27 Mar 2026 into a transparency/reporting law (72-hour incident reporting; penalties up to $1M first / $3M subsequent). **Utah** SB 149 in effect since 1 May 2024, narrowed in 2025. Source: Cooley, 24 April 2026 https://www.cooley.com/news/insight/2026/2026-04-24-state-ai-laws-where-are-they-now
+- Not verified from an opened page: Texas TRAIGA status, exact SB 53 effective date, and any Congressional action after July 2026 (a search snippet reports Democrats in late Nov 2026 resisting preemption — unopened).
+
+---
+
+## 10. RAG / search 2026
+
+### 10.1 Contextual Retrieval (Anthropic) — **September 19, 2024**, https://www.anthropic.com/news/contextual-retrieval
+- Prepend a short, document-aware context to every chunk before embedding **and** before building the BM25 index ("Contextual Embeddings" + "Contextual BM25"). Core instruction: "Please give a short succinct context to situate this chunk within the overall document"… "Answer only with the succinct context and nothing else."
+- Top-20 retrieval failure rate (baseline 5.7%): contextual embeddings −35% (3.7%); + contextual BM25 −49% (2.9%); + reranking −67% (1.9%). One-time cost ≈ $1.02 per million document tokens with prompt caching.
+- "If your knowledge base is under 200,000 tokens (about 500 pages), you can include the entire knowledge base in the prompt" — written in 2024; with 1M-token context standard on current models (§2) that threshold is now ~5× higher in principle, though cost/latency still argue for retrieval. (The second half is my inference, not on the page.)
+
+### 10.2 Agentic search vs RAG — primary source from Anthropic
+- "Effective context engineering for AI agents", Anthropic Engineering, **September 29, 2025**, https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents : Claude Code uses a hybrid model — "CLAUDE.md files are naively dropped into context up front," while "primitives like glob and grep allow it to navigate its environment and retrieve files just-in-time," "effectively bypassing the issues of stale indexing and complex syntax trees." Same post defines compaction, structured note-taking (memory outside the context window) and sub-agent architectures ("Specialized sub-agents can handle focused tasks with clean context windows").
+- Current Claude Code docs are consistent: no embedding index is described; search is the built-in Grep and Glob tools, optionally augmented by **code-intelligence (LSP) plugins** "so it can jump to definitions, find references, and surface type errors directly instead of scanning the tree" — https://code.claude.com/docs/en/large-codebases . Subagents (Explore) keep search output out of the main context — https://code.claude.com/docs/en/sub-agents
+- OpenAI's Codex loop post (§3.3) likewise lists shell + plan tools, not a vector index.
+
+### 10.3 Vector / search engines (versions read 2026-12-25)
+- **pgvector 1.0.0** — released **2026-12-08** (first 1.0). "Enabled iterative index scans by default for HNSW", default IVFFlat probes = `sqrt(lists)`, asynchronous I/O for indexes, vacuum progress, `sparsevec` improvements. Previous line 0.8.7. Source: https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md
+- **Qdrant v1.21.0** — 2026-12-21. "Enable PiPNN by default, build HNSW indices several times faster"; approximate sparse search (`max_sparse_dims`); per-prefetch scores and weighted DBSF fusion for hybrid queries; strict mode `require_tenant_filter`. Source: https://github.com/qdrant/qdrant/releases/tag/v1.21.0
+- **Chroma 1.5.9** — 2026-05-05 (latest on PyPI and GitHub; no newer server release since May). "Chroma Cloud powers serverless vector, hybrid, and full-text search". Repo tagline "Search infrastructure for AI". Sources: https://pypi.org/project/chromadb/ , https://github.com/chroma-core/chroma
+- **turbopuffer** — "fast, object-storage native search engine" (object storage as source of truth, NVMe + memory cache); vector (dense + sparse), BM25 full-text, filters, **regex search with trigram indexes**; copy-on-write namespace branching. Docs figures: 768-dim vector query on 10M docs warm p50 14 ms / cold p50 874 ms; claimed scale 1T+ documents. Python client `turbopuffer` 3.5.1 (2026-12-21). Sources: https://turbopuffer.com/docs , https://pypi.org/project/turbopuffer/
+- Direction of travel: every engine now sells **hybrid** (dense + sparse/BM25 + filters, even regex) rather than pure vector similarity.
+
+### 10.4 Tree-based / vectorless retrieval — PageIndex
+- `VectifyAI/PageIndex` v0.8.13 (2026-12-15), ~41k stars. "Vectorless, Reasoning-based RAG … No Vector DB, No Chunking". Two steps: "**Index**: generate a tree-structure index for each document; **Retrieve**: agentically search that tree with LLM reasoning." Pitch: "similarity ≠ relevance". Nov 2026: "PageIndex Agent" (OCR-free multimodal, line-level citations). Source: https://github.com/VectifyAI/PageIndex
+
+### 10.5 GraphRAG
+- `microsoft/graphrag` v3.3.0 (2026-10-08). Paper: "From Local to Global: A Graph RAG Approach to Query-Focused Summarization", arXiv 2404.16130 (2024-04-24). README now opens with a WARNING: "GraphRAG is a research project… Since our first release in July 2024 the capabilities of frontier models have changed dramatically, and our portfolio of research projects has diversifie[d]…" — i.e. Microsoft itself positions it as research, not a product. Source: https://github.com/microsoft/graphrag
+
+---
+
+## 11. Frontier ideas
+
+### 11.1 Diffusion language models — what actually shipped
+- **Mercury / Mercury 2 (Inception Labs)** — paper "Mercury: Ultra-Fast Language Models Based on Diffusion", arXiv 2506.17298 (2025-06-17). Mercury 2: "the world's fastest reasoning language model", 1,009 tokens/s on NVIDIA Blackwell (vendor claim), $0.25 / $0.75 per 1M tokens in/out, 128K context, OpenAI-compatible API, tool calling + schema-constrained JSON; generation described as "parallel refinement" (several tokens at once, converging over a few steps). Source: https://www.inceptionlabs.ai/blog/introducing-mercury-2 (page shows November 18, 2026; press coverage and a Business Wire URL date the launch to 24 Feb 2026 — Business Wire returned 403, so the launch date is unconfirmed).
+- **DiffusionGemma (Google, open weights)** — `google/diffusiongemma-26B-A4B-it`, repo created 2026-06-09, ~287k downloads; community MLX / NVFP4 / LoRA derivatives exist. Source: https://huggingface.co/api/models?search=diffusiongemma&author=google (model card not opened).
+- Research line: LLaDA — "Large Language Diffusion Models", arXiv 2502.09992 (2025-02-14); "Improved Large Language Diffusion Models", arXiv 2606.25331 (2026-06-24).
+- Gemini Diffusion status: not verified (no Gemini API model with "diffusion" in the name appeared in the model list read in §2.3).
+
+### 11.2 Latent reasoning
+- Coconut — "Training Large Language Models to Reason in a Continuous Latent Space", arXiv 2412.06769 (2024-12-09).
+- Recurrent-depth — arXiv 2502.05171 (2025-02-07). Ouro — "Scaling Latent Reasoning via Looped Language Models", arXiv 2510.25741 (2025-10-29).
+- Shipped form in 2026 is the **looped transformer** (§6.5): GLM-5.4 runs 28 middle layers twice; Ouro-Thinking 2.6B, Nanbeige 4.2, NVIDIA Dory.
+
+### 11.3 Test-time training
+- "The Surprising Effectiveness of Test-Time Training for Few-Shot Learning", Akyürek et al., arXiv 2411.07279 (2024-11-11). (No 2026 production deployment was found/opened; DeepSeek's speculative-decoding draft heads are named `…_ttt7`, meaning unverified.)
+
+### 11.4 Continual learning
+- "Nested Learning: The Illusion of Deep Learning Architectures", Behrouz et al., arXiv 2512.24695 (2025-12-31).
+- Practical 2026 answer is *not* online weight updates but (a) file-based agent memory (Claude Code auto memory `MEMORY.md`, §3.1), and (b) on-policy distillation from an earlier checkpoint to recover lost behaviour (Thinking Machines, §7.2: "suggesting a route to continual learning").
+
+### 11.5 Karpathy's repos
+- **autoresearch** — https://github.com/karpathy/autoresearch — created 2026-03-06, last push 2026-03-26, ~103k stars. "AI agents running research on single-GPU nanochat training automatically." Three files: `prepare.py` (fixed), `train.py` ("the single file the agent edits… full GPT model, optimizer (Muon + AdamW), and training loop"), `program.md` (human-edited instructions — "essentially a super lightweight 'skill'"). Fixed **5-minute** wall-clock training budget; metric **val_bpb** (validation bits per byte). Loop: modify code → train 5 min → keep or discard → repeat overnight.
+- **nanochat** — https://github.com/karpathy/nanochat — created 2025-10-13, last push 2026-09-07 (last commits 2026-07-03), ~61.5k stars. "The best ChatGPT that $100 can buy." / "the simplest experimental harness for training LLMs… single GPU node… tokenization, pretraining, finetuning, evaluation, and inference". Maintains a **"Time-to-GPT-2" leaderboard** on 8×H100: original GPT-2 = 168 h (2019, ~$43,000); 3.04 h (Jan 29 2026) → 2.02 h (Mar 4 2026, ClimbMix dataset) → **1.80 h via autoresearch round 1 (Mar 9 2026)** → **1.65 h autoresearch round 2 (Mar 14 2026)**.
+- **microgpt** — a gist, not a repo: https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95 — created 2026-02-11, file `microgpt.py`, 199 lines. Docstring: "The most atomic way to train and run inference for a GPT in pure, dependency-free Python. This file is the complete algorithm. Everything else is just efficiency." Imports only `os`, `math`, `random`.
+- Also: gist `llm-wiki.md` (created 2026-04-04) https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f (not opened).
+
+---
+
+## Version cross-check (PyPI JSON API, read 2026-12-25)
+`mcp` 2.4.1 (2026-12-23) · `claude-agent-sdk` 0.2.205 (2026-12-24) · `openai-agents` 0.30.0 (2026-12-24) · `langchain` 1.7.1 (2026-12-21) · `langgraph` 1.3.6 (2026-12-22) · `llama-index` 0.14.26 (2026-11-13) · `vllm` 0.35.0 (2026-12-08) · `trl` 1.20.0 (2026-12-09) · `chromadb` 1.5.9 (2026-05-05) · `qdrant-client` 1.21.0 (2026-12-21) · `turbopuffer` 3.5.1 (2026-12-21) · `graphrag` 3.3.0 (2026-10-08) · `pageindex` 0.8.13 (2026-12-15). Source pattern: https://pypi.org/pypi/<package>/json
+
+## Could not open (do not cite as verified)
+- https://www.oreilly.com/library/view/evals-for-ai/9798341660717/ — HTTP 403 (official ToC for "Evals for AI Engineers"; chapter list above is from a book-club page).
+- https://shroffpublishers.com/index.php?attachment_id=4226&dispatch=attachments.getfile — 403 (publisher ToC PDF).
+- https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/ — DNS failure (llama.com/docs → developer.meta.com → dev.meta.ai). Meta's own model cards for Muse Spark Open / Muse Glimmer not opened.
+- https://modelcontextprotocol.io/sdk.md — 404 (SDK list taken from GitHub instead).
+- https://www.digitalindia.gov.in/press_release/meity-unveils-india-ai-governance-guidelines-… — 403 (India AI Governance Guidelines press release; used AZB tracker PDF).
+- Official MeitY / Gazette page for DPDP Rules commencement — not found/opened; phase dates are from a law-firm article.
+- https://ai-law-center.orrick.com/colorado/ — 403.
+- https://www.businesswire.com/news/home/20260224034496/en — 403 (Mercury 2 launch release).
+- https://www.swebench.com/ leaderboards — page loads but scores are rendered client-side; no current numbers captured.
+- https://platform.kimi.ai/docs/pricing/chat — opened, but price cells were empty in the fetched content (Kimi API prices unknown).
+- https://www.alibabacloud.com/help/en/model-studio/models — opened, but no prices/context windows for Qwen API models.
+- Mistral API prices — not on the models overview page; pricing page not opened.
+- `mistralai/NemoChonk-*-Preview` config.json — not readable (gated).
+- Not attempted / not verified: Gemini Diffusion status; Texas TRAIGA; California SB 53 exact effective date; US Congressional action after July 2026; OpenAI Codex CLI docs on sandboxing/AGENTS.md beyond the README and the agent-loop post; LangSmith OpenTelemetry support; SGLang; Ollama/MLX feature details; ARC-AGI, Terminal-Bench, HLE and other benchmark leaderboards.
+
+## Caveats on method
+- Hugging Face `createdAt` = repo creation, not public release. Raschka's gallery dates are release dates.
+- Several pages are undated living docs (Anthropic, OpenAI, Google model/pricing pages); they are cited as "live on 2026-12-25". Prices change — re-read before quoting in a lesson.
+- Google's Gemini docs moved: ai.google.dev/gemini-api/docs/* → aistudio.google.com/docs/*. OpenAI Codex docs partly moved to learn.chatgpt.com/docs. Claude Agent SDK docs moved to code.claude.com/docs/en/agent-sdk/. Moonshot platform → platform.kimi.ai. LangSmith SDK repos renamed. Old links in lessons will redirect or break.
+- Summaries of non-markdown pages were produced by the fetch tool's summariser; quoted strings were returned as quotes but long tables (pricing) should be re-verified against the live page before publishing exact numbers.
