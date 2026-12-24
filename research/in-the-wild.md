@@ -270,12 +270,12 @@ Card fields: company · industry · country · tags · source (URL, date, type) 
 - **Company / industry / country:** Airbnb · travel marketplace · USA — and Slack (Salesforce) · collaboration software · USA
 - **Tags:** coding agents, migrations, retry loops, context size
 - **Source 1 (Slack):** https://slack.engineering/balancing-old-tricks-with-new-feats-ai-powered-conversion-from-enzyme-to-react-testing-library-at-slack/ · 22 May 2024 · eng blog (Sergii Gorbachov)
-- **Source 2 (Airbnb):** https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b · eng blog (Charles Covey-Brandt) — opened in a browser; the publication date was not captured, the post describes work done in 2024
+- **Source 2 (Airbnb):** https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b · 13 Mar 2025 · eng blog (Charles Covey-Brandt) — opened in a browser
 - **The problem:** Both had thousands of Enzyme test files to move to RTL (Slack: "more than 15,000" tests; Airbnb: "3.5K original Enzyme files").
 - **What they built:** Slack: an AST codemod plus an LLM (Claude 2.1) given the rendered DOM, the partial codemod output and test logs. Airbnb: a step-based pipeline (refactor → fix Jest → fix lint/tsc), brute-force retry loops, and very large prompts ("anywhere between 40,000 to 100,000 tokens, pulling in as many as 50 related files").
 - **What happened (they report):** Slack: AST alone "45%", LLM alone "between 40-60%", combined "80% conversion success rate", "saving of 22% of developer time". Airbnb: "we successfully migrated 75% of our target files in just four hours", then "97%" after four days of tuning; estimated "1.5 years of engineering time" by hand, finished "in just 6 weeks".
 - **The surprise / cost:** Same task, different recipe: Slack leaned on deterministic code plus the model; Airbnb leaned on retries and context. Airbnb retried some files "between 50 to 100 times" and the last 3% were finished by hand.
-- **Still current?** Used in 2024.
+- **Still current?** Slack: used in 2024. Airbnb: used in 2024 (written up in 2025).
 
 #### B19. Razorpay — Slash
 - **Company / industry / country:** Razorpay · payments · India
@@ -380,5 +380,346 @@ Card fields: company · industry · country · tags · source (URL, date, type) 
 - **The surprise / cost:** On prompt injection: "It's kinda like SQL injection, except worse and with no solution today." Their mitigations were about limiting blast radius: per-user rate limits, non-destructive outputs, no direct connection from the LLM to databases.
 - **Still current?** Used in 2024 at the latest (page updated Aug 2024; the original year is not shown on the page).
 
-<!-- APPEND-HERE -->
+### Vector DB choice, embeddings and retrieval (compare with A1 Notion, A2 Yelp, A3 Spotify)
+
+#### B29. Instacart — search on Postgres with pgvector
+- **Company / industry / country:** Instacart · grocery delivery · USA
+- **Tags:** vector DB choice (pgvector), hybrid search, embeddings
+- **Source:** https://company.instacart.com/tech-innovation/how-instacart-built-a-modern-search-infrastructure-on-postgres · 29 May 2025 · eng blog (Ankit Mittal, Vinesh Gudla, Guanghua Shu, Akshay Nair, Tejaswi Tenneti, Andrew Tanner)
+- **The problem:** Keyword search had already moved from Elasticsearch to Postgres, with semantic search in a separate FAISS service; merging the two in the application caused overfetching, weak filtering and sync problems. The catalogue has "billions of items across thousands of retailers".
+- **What they built:** Elasticsearch → sharded Postgres full-text search → standalone FAISS service for embeddings → pgvector inside the same Postgres, so keyword and vector retrieval run in one engine with live availability as a pre-filter.
+- **What happened (they report):** The normalised Postgres model gave "a 10x reduction in write workload"; in the pgvector A/B test, "We saw a 6% drop in the number of searches with zero results."
+- **The surprise / cost:** "pgvector was marginally slower than FAISS for larger retailers" but recalled more relevant items. They admit Postgres for search "might seem somewhat unconventional". Opposite direction to Notion (A1), which moved to a dedicated vector store.
+- **Still current?** Used in 2025.
+
+#### B30. Figma — AI search on the OpenSearch they already ran
+- **Company / industry / country:** Figma · design software · USA
+- **Tags:** vector DB choice, embeddings (multimodal), ingestion cost, hybrid search
+- **Source:** https://www.figma.com/blog/the-infrastructure-behind-ai-search-in-figma/ · 15 Oct 2024 · eng blog (Isaac Goldberg, Maggie Zhou)
+- **The problem:** Search designs by text or screenshot across "billions of entries"; one user needs their whole team indexed, so onboarding a few users means indexing almost everything.
+- **What they built:** Image embeddings from "the open source CLIP model"; vectors in OpenSearch because "OpenSearch is already deployed widely across Figma"; DynamoDB for metadata and embeddings; lexical and semantic queries run in parallel and merged.
+- **What happened (they report):** Cost cuts: "if we debounced indexing to be at most every four hours, we would only have to process 12% of the data"; removing drafts, duplicates and unchanged copies "cut the index in half"; vector quantization to shrink embeddings.
+- **The surprise / cost:** The main compute cost was finding and thumbnailing designs, not generating embeddings. They hit two OpenSearch bugs: replicas returning different results (a segment-replication bug AWS fixed), and updates wiping embeddings after they removed vectors from `_source`.
+- **Still current?** Used in 2024.
+
+#### B31. Dropbox — Dash: keyword retrieval plus re-ranking, not a vector index
+- **Company / industry / country:** Dropbox · file storage / productivity · USA
+- **Tags:** RAG, hybrid retrieval, rerank, latency, agents, evals
+- **Source:** https://dropbox.tech/machine-learning/building-dash-rag-multi-step-ai-agents-business-users · 24 Apr 2025 · eng blog (Ranjitha Gurunath Kulkarni, James Johnson)
+- **The problem:** Answer questions over a company's files and third-party apps fast enough to feel like search.
+- **What they built:** "we landed on a traditional information retrieval (IR) approach combined with on-the-fly chunking and reranking" — documents are chunked at query time and a larger embedding model re-ranks. Agents write plans in a Python-like domain-specific language run by an interpreter "developed from scratch here at Dropbox". Evals use LLM judges for correctness and completeness plus source precision/recall/F1.
+- **What happened (they report):** "we stayed under 1–2 seconds for over 95% of our queries."
+- **The surprise / cost:** They chose latency and freshness over a pre-built semantic index, and note that to stay under 1–2 seconds "you might have to use smaller embedding models". Different LLMs needed differently tuned prompts.
+- **Still current?** Used in 2025.
+
+#### B32. Anthropic — Contextual Retrieval
+- **Company / industry / country:** Anthropic · AI lab · USA
+- **Tags:** advanced RAG, hybrid search, rerank, prompt caching, cost
+- **Source:** https://www.anthropic.com/news/contextual-retrieval · 19 Sep 2024 · eng blog / research write-up (a method with benchmark numbers, not a customer deployment)
+- **The problem:** A chunk cut out of its document loses the context needed to retrieve it.
+- **What they built:** Before embedding and BM25 indexing, an LLM writes a short context line for each chunk; then embeddings + BM25 + a reranker (retrieve 150, keep 20).
+- **What happened (they report):** Top-20-chunk retrieval failure rate: 5.7% baseline → 3.7% with contextual embeddings ("by 35%") → 2.9% adding contextual BM25 ("by 49%") → 1.9% with reranking ("by 67%"). With prompt caching, "the one-time cost to generate contextualized chunks is $1.02 per million document tokens".
+- **The surprise / cost:** Their first advice is not to build RAG at all for small corpora: "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material)" just put it in the prompt.
+- **Still current?** Published 2024.
+
+#### B33. Intercom (Fin) — replaced a vendor reranker and a generic embedding model with their own
+- **Company / industry / country:** Intercom (Fin) · customer-service software · USA / Ireland
+- **Tags:** rerank, embeddings, fine-tuning, cost, online A/B
+- **Source 1:** https://fin.ai/research/how-we-built-a-world-class-reranker-for-fin/ · 11 Sep 2025 · eng/research blog (Ramil Yarullin)
+- **Source 2:** https://fin.ai/research/finetuning-retrieval-for-fin/ · 11 Sep 2025 · eng/research blog (Dhruv Patel)
+- **The problem:** Fin's RAG pipeline relied on Cohere Rerank-v3.5 (good but costly) and general-purpose embedding models (bge-large-en-v1.5, multilingual-e5-base).
+- **What they built:** A reranker on ModernBERT-large trained with RankNet loss "on 400,000 real Fin queries", with an LLM reranker as teacher. A retrieval model fine-tuned from Snowflake Arctic 2 on "~2 million real user queries" with mined hard negatives.
+- **What happened (they report):** Reranker: "reduced reranking costs by 80%" with "no change in latency (P50 ≈150 ms)"; offline NDCG@10 0.570 → 0.665; a 1.5M-conversation A/B test showed "a statistically significant improvement in Resolution Rate over Cohere Rerank-v3.5". Retrieval: "Recall@5 increased by 10 points".
+- **The surprise / cost:** "We are not sharing the exact effect sizes for competitive reasons." Swapping the embedding model means "recomputing embeddings for over 300 million documents".
+- **Still current?** Used in 2025.
+
+#### B34. Intercom (Fin) — a small encoder for language detection, not another LLM call
+- **Company / industry / country:** Intercom (Fin) · customer-service software · USA / Ireland
+- **Tags:** classification at scale, small model vs LLM, offline vs online evals
+- **Source:** https://fin.ai/research/building-a-better-language-detection-model-for-fin · 11 Sep 2025 · eng/research blog (Dhruv Patel)
+- **The problem:** fastText language detection was fragile on short support messages; an extra LLM call per message would slow Fin down.
+- **What they built:** Fine-tuned multilingual encoders (DistilBERT Multilingual, 135M parameters; XLM-RoBERTa, 280M) on about 800K general and 100K Fin-specific labelled examples for 45 languages. LLMs were used to label data, not to serve.
+- **What happened (they report):** Offline macro F1: fastText 80.15, DistilBERT 88.45, XLM-RoBERTa 89.81. In the production A/B test, "The new model made 6pp more predictions than FastText" and "Both models achieved over 99% accuracy overall".
+- **The surprise / cost:** A 10-point offline gap almost disappeared online — the balanced offline test set did not look like real traffic, where about half the messages are English.
+- **Still current?** Used in 2025.
+
+#### B35. Intercom (Fin) — Apex 3, their own post-trained support model
+- **Company / industry / country:** Intercom (Fin) · customer-service software · USA / Ireland
+- **Tags:** fine-tuning, model choice, voice, online A/B, reward hacking
+- **Source:** https://fin.ai/research/how-we-post-trained-apex-3 · 17 Dec 2026 · eng/research blog (Andrei Chernov, Ramil Yarullin)
+- **The problem:** Improve resolution of informational support queries without raising hallucinations.
+- **What they built:** For Apex 3 "we pretrained our own base model from scratch" (Apex 2 started from an open-weight model), then post-trained it: "we scaled up supervised fine-tuning by roughly 6× and preference tuning by 4× compared with Apex 2". Apex Flash 3 is the voice variant.
+- **What happened (they report, A/B, English):** "Apex 3 raised the overall resolution rate by 2.8% over Apex 2"; hard resolution "rose by 12.3%"; malformed replies fell "from 0.19% to almost zero"; "Apex Flash 3 increased the overall resolution rate by 8.4% compared with Apex Flash 2."
+- **The surprise / cost:** On-policy reinforcement learning was more prone to reward hacking, so they used offline preference tuning for this task. No cost figures and no comparison with frontier models are given.
+- **Still current?** Used in 2026.
+
+#### B36. Swiggy — small language models for food search
+- **Company / industry / country:** Swiggy · food delivery · India
+- **Tags:** embeddings, semantic search, fine-tuning, latency, small models
+- **Source:** https://bytes.swiggy.com/improving-search-relevance-in-hyperlocal-food-delivery-using-small-language-models-ecda2acc24e6 · 13 Mar 2024 · eng blog (Adityakiran, Jose Mathew, Srinivas N, Jairaj Sathyanarayana; also a CODS COMAD 2024 paper, DOI 10.1145/3632410.3632428) — opened in a browser at medium.com/swiggy-bytes/…
+- **The problem:** Mixed-intent food queries, in a "hyperlocal" catalogue (restaurants within about a "5 kilometer radius"), under "a latency constraint for real time query embedding generation of up to 100 milliseconds".
+- **What they built:** Two-stage fine-tuning of small open-source sentence models ("all-mpnet-base-v2", "all-MiniLM-L6-v2"): stage one unsupervised on "996,000 historical text documents" built from orders; stage two supervised on "more than 300,000 Query-Item relevant pairs". Compared against BM25.
+- **What happened (they report):** "'all-mpnet-base-v2' fine-tuned in two stages outperformed all the other variants in overall MAP and Precision@5" on a test set of "5000+ samples". (The metric tables are images and were not read.)
+- **The surprise / cost:** Skipping stage one improved Precision@1 but lowered overall MAP — domain adaptation mattered. The 100 ms budget is why they started from small sentence models ("seeking a balance of quality and latency requirements").
+- **Still current?** Used in 2024.
+
+### Fine-tuning vs prompting, small models, classic ML
+
+#### B37. Mercari — a fine-tuned 2B model beat GPT-3.5 on attribute extraction
+- **Company / industry / country:** Mercari · C2C marketplace · Japan
+- **Tags:** fine-tuning, structured output / extraction, cost, small models
+- **Source:** https://engineering.mercari.com/en/blog/entry/20240913-fine-tuning-an-llm-to-extract-dynamically-specified-attributes · 13 Sep 2024 · eng blog (Andre R.)
+- **The problem:** Extract attributes whose keys change often from listings (mostly Japanese); commercial APIs were too expensive at their volume and hard to stop hallucinating by prompt alone.
+- **What they built:** QLoRA fine-tune of "gemma-2b-it", then 4-bit quantization with llama.cpp ("q4_k_m").
+- **What happened (they report):** The quantized model "is approximately 95% smaller than the gemma-2b-it base model", "achieved a BLEU score slightly more than five percentage points higher than gpt-3.5-turbo-0125", and "could reduce the cost by more than 14 times".
+- **The surprise / cost:** The cost figure is a rough estimate and the baseline is GPT-3.5 only (GPT-4o was not out yet). You now own datasets, GPUs and retraining.
+- **Still current?** Used in 2024 (an experiment write-up).
+
+#### B38. Thumbtack — prompting failed, fine-tuning worked, and a cheap filter runs first
+- **Company / industry / country:** Thumbtack · home-services marketplace · USA
+- **Tags:** fine-tuning vs prompting, classification, guardrails, cost control
+- **Source:** https://medium.com/thumbtack-engineering/using-genai-to-enhance-trust-and-safety-at-thumbtack-2b8355556f1f · 2 Jan 2025 · eng blog (Xiuming Zhu) — opened in a browser
+- **The problem:** Review messages between customers and professionals for policy violations.
+- **What they built:** First, prompt engineering on off-the-shelf models, tested on "1,000 sample messages, where 90% were legitimate, and 10% were suspicious". Then a fine-tuned LLM. In production, a filter screens out most good messages so "the LLM only processes around 20% of the total messages".
+- **What happened (they report):** Prompting: "the Area Under the Curve (AUC) for the best prompts in this experiment was only 0.56". Fine-tuned: "AUC increasing to 0.93". In production, "precision has improved by a factor of 3.7 compared to the old system" and "recall ratio is 1.5 times better".
+- **The surprise / cost:** 0.56 AUC is barely better than a coin flip — prompting alone did not work for this task. Cost forced the pre-filter.
+- **Still current?** Used in 2025.
+
+#### B39. Thumbtack — embeddings plus a classifier beat LLM prompting
+- **Company / industry / country:** Thumbtack · home-services marketplace · USA
+- **Tags:** classification at scale, classic ML baseline beating LLM, cost, latency, online A/B
+- **Source:** https://arxiv.org/abs/2504.04277 · v1 5 Apr 2025, v3 11 Nov 2025 · paper ("Beyond the Hype: Embeddings vs. Prompting for Multiclass Classification Tasks", Kokkodis, Demsyn-Jones, Raghavan; data from Thumbtack customers)
+- **The problem:** Classify home-service project descriptions (text and images) into many categories.
+- **What they built:** Two approaches side by side: prompting LLMs, and embeddings fed to a conventional classifier.
+- **What happened (they report):** "the embeddings approach has 49.5% higher accuracy than the prompting approach"; it is "14 and 81 times faster than prompting in processing images and text respectively"; and "can be up to 10 times cheaper". A deployed variant showed A/B "performance consistent with our offline analysis".
+- **The surprise / cost:** Embedding models "yield well-calibrated probabilities" while prompting scores are "overly uninformative" — so you cannot set a sensible confidence threshold on the prompted LLM.
+- **Still current?** Used in 2025.
+
+#### B40. Flipkart — Product Analyser, an LLM that labels search relevance
+- **Company / industry / country:** Flipkart · e-commerce · India
+- **Tags:** fine-tuning, evals, LLM-as-judge, cost, classification
+- **Source:** https://blog.flipkart.tech/llms-for-relevance-automating-high-quality-product-relevance-labeling-in-flipkart-search-ddd5ca50b584 · page date 31 Jul 2026 (byline reads "Amey Patil, Shreya Malani · November 2025") · eng blog — opened in a browser
+- **The problem:** Manual labelling of query–product relevance was a bottleneck for measuring search quality.
+- **What they built:** An ~8-billion-parameter model trained in two stages: supervised fine-tuning on gold human labels (with self-generated reasoning that is kept only when it reaches the gold label), then GRPO alignment with a three-part reward, including a separate "Reasoning Reward Model". A ~32B open-source teacher judged which explanations were better.
+- **What happened (they report):** "+2.3% on 3-level accuracy (Relevant / Partially Relevant / Irrelevant) and +2.9% on binary accuracy over the human annotator benchmark"; "+12% better than best general-purpose proprietary LLMs used off the shelf at only ~30% cost"; over "22 weeks of data", the automated NDCG report and the manual one "differed by less than 1%".
+- **The surprise / cost:** It is "great for offline labeling but too slow for real-time use (>100 ms)"; they plan to distil it to 0.5–1 billion parameters.
+- **Still current?** Used in 2026.
+
+### Ingestion, document parsing, classification
+
+#### B41. Grab — a custom ~1B vision LLM for documents
+- **Company / industry / country:** Grab · super-app · Singapore
+- **Tags:** ingestion / document parsing, fine-tuning, small models, latency
+- **Source:** https://engineering.grab.com/custom-vision-llm-at-grab · 4 Nov 2025 · eng blog (Jia Chen, Manish Sahu, Sing Kwan Ng, Yang Yang)
+- **The problem:** Reading user-submitted documents in Southeast Asian languages: traditional OCR broke on template variety, proprietary LLMs were weak on these languages and slow, open-source vision LLMs were not accurate enough.
+- **What they built:** LoRA on Qwen2-VL 2B (fine for Latin script, not for Thai/Vietnamese) → full fine-tuning after continued pre-training on synthetic OCR data → a new "~1B parameters" model made of the Qwen2-VL 2B vision encoder and a Qwen2.5 0.5B language decoder, trained in four stages.
+- **What happened (they report):** Full fine-tuning: "Thai document accuracy increased +70pp from baseline", "Vietnamese document accuracy rose +40pp from baseline". The 1B model stays "within a 3pp accuracy gap across most document types" at lower latency (the latency table is an image and was not read).
+- **The surprise / cost:** LoRA was not enough for non-Latin scripts — full fine-tuning "dramatically outperforms LoRA". External APIs' P99 latency "can easily be 3 to 4x the P50 latency".
+- **Still current?** Used in 2025.
+
+#### B42. Alan — OCR text plus the image beats either alone
+- **Company / industry / country:** Alan · health insurance startup · France
+- **Tags:** ingestion / document parsing, structured output, evals, human-in-the-loop
+- **Source:** https://medium.com/alan/lessons-from-running-an-llm-document-processing-pipeline-in-production-33d87f99cdb1 · 23 Mar 2026 · eng blog (Othman Moumni Abdou) — opened in a browser
+- **The problem:** Extract structured data from messy French healthcare documents (invoices, prescriptions).
+- **What they built:** OCR to Markdown → classification → LLM extraction, validated against a Pydantic schema; failures go to human review with the validation errors and the best-effort extraction. Few-shot examples retrieved by nearest-neighbour search (HNSW for large pools). "Backtests" re-run the full pipeline on verified production documents and diff every field, with criticality weights, before any model or prompt change ships.
+- **What happened (they report):** The earlier post in the series reported "70% automation on French insurance documents". No new headline number here.
+- **The surprise / cost:** Sending only the image gave "lower accuracy than text-based extraction" and "produced hallucinations — the LLM would 'read' information that wasn't actually on the document". The combination of OCR text and image "outperforms either input alone, at least with current multimodal LLM models as of early 2025". Handwriting and bad scans remain unsolved.
+- **Still current?** Used in 2026.
+
+#### B43. Grab — LLM-powered data classification
+- **Company / industry / country:** Grab · super-app · Singapore
+- **Tags:** classification at scale, structured output, rate limits, human verification
+- **Source:** https://engineering.grab.com/llm-powered-data-classification · page date 15 Jul 2024 ("originally published October 2023") · eng blog (Hualin Liu and others)
+- **The problem:** Tag columns in data tables for sensitivity. Regex classifiers "produced too many false positives".
+- **What they built:** An orchestration service ("Gemini" — their internal name) that batches requests to GPT-3.5 with a fixed JSON output format, behind a rate limiter and queue; data owners verify predictions weekly.
+- **What happened (they report):** "Within a month since its rollout, we have scanned more than 20,000 data entities"; "For acknowledged tables, users on average change less than one tag"; an estimated 360 man-days saved per year; 80% of surveyed data owners said the new process helped.
+- **The surprise / cost:** Limits shaped the design: a 4,000-token context at the time and a shared quota of 240K tokens per minute.
+- **Still current?** Used in 2023–2024.
+
+### Self-hosting and inference
+
+#### B44. LinkedIn — vLLM for 50+ use cases
+- **Company / industry / country:** LinkedIn · professional network · USA
+- **Tags:** self-hosting, vLLM, latency, throughput, prompt (prefix) caching
+- **Source:** https://www.linkedin.com/blog/engineering/ai/how-we-leveraged-vllm-to-power-our-genai-applications · 26 Aug 2025 · eng blog (Yingjiao (Shirley) Zhai and co-authors)
+- **The problem:** Serve their own models for high-fan-out products such as Hiring Assistant (outputs "nearly 1000 on average" tokens per candidate) and AI Job Search ("<600ms p95 under thousands of QPS").
+- **What they built:** vLLM from "late 2023": offline mode → async engine → tuned v0.7.0 → the v1 engine → a custom gRPC server in front of an OpenAI-compatible vLLM. They expose vLLM parameters to internal teams and contributed optimisations upstream.
+- **What happened (they report):** "Today, vLLM supports more than 50 different GenAI use cases at LinkedIn" and "runs on thousands of hosts". One tuning step "yielded a ~10% TPS improvement at 1.5 QPS"; the newer engines reached "~1245 tokens/sec under saturation … saving over 60 GPUs for this workload".
+- **The surprise / cost:** "over 50% of requests share prefix tokens", so prefix caching pays off on self-hosted models too.
+- **Still current?** Used in 2025.
+
+#### B45. Sarvam AI with NVIDIA — latency targets for voice (vendor story)
+- **Company / industry / country:** Sarvam AI · AI lab / startup · India
+- **Tags:** self-hosting, inference optimisation, voice assistants, latency
+- **Source:** https://developer.nvidia.com/blog/how-nvidia-extreme-hardware-software-co-design-delivered-a-large-inference-boost-for-sarvam-ais-sovereign-models/ · 18 Feb 2026 · **vendor story** (NVIDIA Technical Blog; co-written by NVIDIA and Sarvam engineers; promotes NVIDIA hardware)
+- **The problem:** Serve Sarvam's own 30B and 100B models (which "support 22 Indian languages, English, math, and code") fast enough for voice agents.
+- **What they built:** Service targets of "P95 … time to first token (TTFT): < 1000 ms" and "P95 … inter-token latency (ITL): < 15 ms"; kernel optimisations; prefill and decode served separately through the SGLang router; FP8 and FP4 quantization.
+- **What happened (they report):** "a 4x speedup in inference performance on NVIDIA Blackwell over baseline NVIDIA H100 GPUs"; kernel work alone gave "a 1.26x improvement in overall token throughput per GPU".
+- **The surprise / cost:** The 4x compares newer hardware plus tuned software against the H100 baseline, so it is not a like-for-like software gain. Numbers come from the hardware vendor's own blog.
+- **Still current?** Used in 2026.
+
+### Voice and customer support
+
+#### B46. Airbnb — voice support without a generative model in the loop
+- **Company / industry / country:** Airbnb · travel marketplace · USA
+- **Tags:** voice assistants, classification, embeddings, rerank, latency
+- **Source:** https://airbnb.tech/ai-ml/listening-learning-and-helping-at-scale-how-machine-learning-transforms-airbnbs-voice-support-experience/ · 3 Jun 2025 · eng blog (Yuanpei Cao, Heng Ji, Elaine Liu, Peng Wang, Tiantian Zhang and one more)
+- **The problem:** Replace press-1-press-2 phone menus with a caller describing the issue in their own words, on noisy phone audio.
+- **What they built:** Domain-tuned speech recognition → intent detection against a contact-reason taxonomy → help-article retrieval (embeddings) with an LLM-based re-ranker → the article sent by SMS/app, or hand-off to an agent. The spoken confirmation uses a "lightweight paraphrasing approach": summaries written in advance by UX writers, matched by nearest-neighbour search — a "finite-state solution".
+- **What happened (they report):** Word error rate "from 33% to approximately 10%" ("Based on a sample of hundreds of clips"); "intent detection latency remains under 50ms on average"; retrieval "typically within 60ms"; paraphrase precision "exceeding 90%".
+- **The surprise / cost:** The only LLM in the flow is the article re-ranker; what the caller hears is pre-written text. No self-resolution number is given.
+- **Still current?** Used in 2025.
+
+#### B47. PhonePe — customer-support automation
+- **Company / industry / country:** PhonePe · payments / fintech · India
+- **Tags:** customer support, voice assistants, summarisation, agent assist
+- **Source:** https://tech.phonepe.com/how-ai-driven-automation-is-scaling-phonepes-customer-support-framework/ · 13 Jul 2026 · company tech blog (PhonePe Team) — reads as an overview, with no method detail
+- **The problem:** Support at the scale of "400 million transactions a day".
+- **What they built:** In-app self-service, voicebots and chatbots in several Indian languages, an "AI-Assist" that summarises a user's history for the human agent and suggests steps during the call, and support flows generated from natural-language operating procedures.
+- **What happened (they report):** The system "independently resolves over 92% of customer queries"; "a customer satisfaction (CSAT) rate of 70%"; agent interactions shorter "by 30 to 50 seconds per conversation"; new-flow setup from "up to 30 days" to "just 5 days".
+- **The surprise / cost:** 92% automated resolution sits beside a 70% CSAT, and the post does not say how either was measured or whether "resolved" means the customer was satisfied.
+- **Still current?** Used in 2026.
+
+#### B48. Zomato — support bot moved from GPT-4 to hosted Llama (vendor story)
+- **Company / industry / country:** Zomato · food delivery · India
+- **Tags:** customer support, model choice, cost, latency, guardrails
+- **Source:** https://www.together.ai/blog/how-zomato-built-an-ai-customer-support-bot-that-doubled-customer-satisfaction · no date on the page · **vendor story** (Together AI customer story, adapted from a talk by Yuvraj Gagneja, Zomato AI, at The Fifth Elephant 2024)
+- **The problem:** A support bot on closed models where "challenges with scaling costs and latency of larger models like GPT-4 pushed them to explore alternatives".
+- **What they built:** Llama models served by the vendor, a "sub-10-second response times" target, and "a policy layer that validates LLM decisions against system data": "When the LLM suggests an escalation, it must tag it with a predefined reason", which is checked against order data.
+- **What happened (the vendor reports):** "2x improvement in customer satisfaction and 75% reduction in response times".
+- **The surprise / cost:** The LLM is not trusted to decide refunds or escalations alone — code checks its claim. No Zomato-authored engineering post on this was found.
+- **Still current?** Used in 2024.
+
+#### B49. Klarna — AI assistant, first-month press release
+- **Company / industry / country:** Klarna · payments / buy-now-pay-later · Sweden
+- **Tags:** customer support, cost, deployment at scale
+- **Source:** https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/ · 27 Feb 2024 · company press release (not an engineering post)
+- **The problem:** Customer-service chat volume across its markets.
+- **What they built:** An AI assistant handling service chats, "available in 23 markets, 24/7" and communicating "in more than 35 languages".
+- **What happened (they report):** "2.3 million conversations, two-thirds of Klarna's customer service chats"; "the equivalent work of 700 full-time agents"; "a 25% drop in repeat inquiries"; errands resolved "in less than 2 mins compared to 11 mins previously"; "estimated to drive a $40 million USD in profit improvement to Klarna in 2024".
+- **The surprise / cost:** These are first-month, self-reported numbers from a press release. Later news reports say Klarna brought human agents back for quality reasons; no Klarna-published source for that was opened, so it is not recorded here as a fact.
+- **Still current?** Reported in 2024; later status not verified from a primary source.
+
+### Evals and structured output
+
+#### B50. GitHub — how Copilot models are evaluated
+- **Company / industry / country:** GitHub (Microsoft) · developer tools · USA
+- **Tags:** evals, CI gates, LLM-as-judge, model choice
+- **Source:** https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/ (opened via its redirect to blog.github.com) · 17 Jan 2025 · eng blog (Connor Adams, Klint Finley)
+- **The problem:** Decide whether a new model is good enough to ship in Copilot.
+- **What they built:** "We run more than 4,000 offline tests, most of them as part of our automated CI pipeline." Code tests: "around 100 containerized repositories that have passed a battery of CI tests" are deliberately broken and the model must fix them. Chat tests: "more than 1,000 technical questions", graded by a second LLM whose output humans audit. A proxy server lets them swap models without client changes.
+- **What happened (they report):** "We also run these tests against our production models every day."
+- **The surprise / cost:** Metrics conflict — higher latency can raise acceptance rate because users see fewer suggestions — so no single number decides.
+- **Still current?** Used in 2025.
+
+#### B51. Microsoft (ISE) — "100% of our outputs were valid JSON. 0% met the data contract."
+- **Company / industry / country:** Microsoft (ISE / Frontier Company Engineering blog) · software · USA
+- **Tags:** structured output, summarisation, evals, failure
+- **Source:** https://devblogs.microsoft.com/ise/?p=16680 ("Separating Deterministic Extraction from AI Inference in Industrial Summarization") · 19 Jun 2026 · eng blog (Viktor Ciroski)
+- **The problem:** Turn operational shift logs into structured summaries for dashboards and compliance.
+- **What they built:** After a single big prompt failed, they marked every output field as either deterministic (copied from the source by code) or LLM-required, and built a four-pass pipeline: deterministic extraction, bounded model judgment, guarded merge, evidence mapping.
+- **What happened (they report):** "The modular pipeline brought schema compliance from 0% to 47%." "These fixes brought compliance from 47% to 73%, then to 100%."
+- **The surprise / cost:** Valid JSON is not the same as correct content; "over half the fields" never needed the LLM. Caveat they state: "all evaluation ran against synthetic logs" — 15 of them — "not real operational data".
+- **Still current?** Used in 2026.
+
+### Prompt injection incidents
+
+#### B52. Supabase — MCP server and stored prompt injection
+- **Company / industry / country:** Supabase · developer platform (database) · USA
+- **Tags:** prompt injection, MCP, guardrails
+- **Source:** https://supabase.com/blog/defense-in-depth-mcp · 16 Sep 2025 · eng blog (response to a researcher report)
+- **The problem:** A security firm (General Analysis) published "Supabase MCP can leak your entire SQL database": an attacker stores instructions in a data field; when a developer's AI agent in Cursor reads that field through the MCP server, it follows them, reads private tables and writes them somewhere the attacker can see.
+- **What they built:** "Read-only mode — preventing write queries entirely", "Project-scoped mode — limiting queries to a single project", and wrapping query results with warnings telling the model not to follow embedded instructions.
+- **What happened (they report):** They say they know of no reported customer data leak via MCP.
+- **The surprise / cost:** Their own verdict on the prompt-level warning: "guardrails alone aren't enough". The reported scenario worked on a database with Row Level Security enabled. They also recommend keeping manual approval of each tool call switched on, and warn about approval fatigue.
+- **Still current?** Incident and response in 2025.
+
+#### B53. Slack — Slack AI data-exfiltration report
+- **Company / industry / country:** Slack (Salesforce) · collaboration software · USA
+- **Tags:** prompt injection, RAG, incident response
+- **Source:** https://slack.com/blog/news/slack-security-update-082124 · 21 Aug 2024 · company security notice
+- **The problem:** A researcher's post of 20 August 2024 showed that, under some conditions, "a malicious actor with an existing account in the same Slack workspace could phish users for certain data" through Slack AI.
+- **What they built:** Slack "deployed a patch to address the reported issue on August 20, 2024".
+- **What happened (they report):** "no evidence at this time of unauthorized access to customer data".
+- **The surprise / cost:** Slack's notice does not use the words "prompt injection" or name the researcher, and gives no technical detail. The mechanism is in the researcher's own write-up, which was not opened here.
+- **Still current?** Incident in 2024.
+
+#### B54. Microsoft — CVE-2025-32711 in Microsoft 365 Copilot ("EchoLeak")
+- **Company / industry / country:** Microsoft · software · USA
+- **Tags:** prompt injection, incident, RAG over email
+- **Source:** https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711 · released 11 Jun 2025, last updated 20 Feb 2026 · vendor security advisory — opened in a browser
+- **The problem (they report):** "Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network."
+- **What happened (they report):** Max severity Critical, CVSS 3.1 base score 9.3; User Interaction: None; Privileges Required: None. Exploited: No. "This vulnerability has already been fully mitigated by Microsoft. There is no action for users of this service to take." Credited to Aim Labs (part of Aim Security).
+- **The surprise / cost:** A Critical-rated injection flaw that needed no user interaction and no privileges. The advisory gives no mechanism; the name "EchoLeak" and the attack chain come from the researchers' write-up, which was not opened here.
+- **Still current?** Fixed in 2025.
+
+---
+
+## Part C — Pairs that chose differently for the same problem
+
+| Problem | Choice 1 | Choice 2 | Cards |
+|---|---|---|---|
+| Where to keep vectors | Notion: dedicated store, ended on turbopuffer | Instacart: pgvector inside Postgres; Figma: the OpenSearch they already ran; Yelp: no database, 8 MB in memory | A1, B29, B30, A2 |
+| Code search for agents | Cursor: custom embedding model + index | Claude Code: glob/grep at run time | A4 |
+| RAG retrieval | Anthropic: contextual embeddings + BM25 + rerank | Dropbox Dash: keyword IR + query-time chunking + rerank; LinkedIn: knowledge graph | B32, B31, A5 |
+| One agent or many | Anthropic Research: lead + parallel subagents (+90.2%, 15× tokens) | Cognition: single-threaded agent, "Don't Build Multi-Agents" | B6, B7 |
+| How many tools | Vercel d0: bash + files; Block: 30+ tools → 2; GitHub: 40 → 13; Vanta: load by domain | Stripe: 400+ MCP tools in one server, curated subsets per run | B3, B9, B5, B15, B16 |
+| Text-to-SQL | Swiggy / Uber / Pinterest: RAG pipelines with curated metadata | Vercel: let the model read the semantic layer as files | A7, B1, B2, B3 |
+| Prompt caching | ProjectDiscovery: restructure the prompt to maximise cache hits (7% → 84%) | Vanta: accept cache misses to load fewer tools (cost −48%) | B14, B15 |
+| Enzyme → RTL migration | Slack: AST codemod + LLM (80%) | Airbnb: retry loops + huge context (97%) | B18 |
+| LLM gateway | Uber: OpenAI-compatible Go service with PII redaction | Grab: reverse proxies with key types, cost showback | B25 |
+| MCP inside a company | Pinterest: many small hosted servers + registry + review | Stripe: one central Toolshed; PhonePe: air-gapped servers from an internal store | A6, B16, B12 |
+| Prompting or fine-tuning | Thumbtack moderation: prompting AUC 0.56 → fine-tuned 0.93; Mercari: 2B model beat GPT-3.5; Intercom: own reranker beat Cohere | Honeycomb, Uber, Swiggy: stayed on prompted commercial models | B38, B37, B33, B28, B1, A7 |
+| LLM or smaller model | Thumbtack: embeddings + classifier beat prompting; Intercom: encoder for language detection; Airbnb voice: pre-written paraphrases | Grab: GPT-3.5 for data classification replaced regex | B39, B34, B46, B43 |
+| Document parsing | Grab: train your own 1B vision model | Alan: OCR + off-the-shelf multimodal LLM + schema validation | B41, B42 |
+| Support bots | Klarna / PhonePe: headline automation rates | DoorDash / Zomato: every answer or escalation checked by a second system | B49, B47, B26, B48 |
+
+## Part D — Topic coverage
+
+- **Tokens & cost control:** B6, B10, B13, B14, B15, B24, B12
+- **Prompt caching:** B14, B15, B32, B23 (cache-miss bug), B44 (prefix caching on vLLM)
+- **Structured output / extraction:** B27, B51, B37, B42, B43
+- **Classification at scale:** B43, B39, B38, B34, B40
+- **Text-to-SQL:** A7, B1, B2, B3, B4
+- **Summarisation:** B51, B47 (agent-assist summaries) — thin; no strong primary summarisation case with numbers was found
+- **Voice assistants:** B46, B45, B47, B35 (Apex Flash)
+- **Model choice & routing:** B27, B12, B48, B50 — no primary post with a measured cheap-vs-strong router result was found
+- **Embeddings & semantic search:** A3, A4, B36, B33, B30
+- **Vector DB choice:** A1, A2, B29, B30
+- **Ingestion / PDF parsing:** B41, B42, B30 (indexing cost)
+- **RAG and advanced RAG:** A2, A5, B26, B31, B32, B33
+- **Agents and tool design:** B3, B4, B5, B6, B7, B8, B9, B15
+- **MCP adoption:** A6, B9, B10, B11, B12, B16, B19, B52
+- **Context engineering & compaction:** A4, B7, B13, B10
+- **Coding agents in engineering orgs:** B16, B17, B18, B19, B20
+- **Evals:** B8, B50, B26, B22, B23, B34, B42, A7
+- **Production (gateways, fallbacks, outages, latency, guardrails, incidents, cost spikes):** B21, B22, B23, B24, B25, B26, B27, B28, B52, B53, B54
+- **Fine-tuning vs prompting:** B37, B38, B33, B35, B40, B41, B8
+- **Self-hosting with vLLM:** B44 (vLLM), B45 (SGLang), B12 (self-hosted open-source models; engine not named)
+- **Classic ML / small model beating an LLM:** B39, B34, B46, B36
+- **Indian companies:** Swiggy (A7, B36), Razorpay (B19), PhonePe (B12, B47), Zerodha (B11), Flipkart (B40), Zomato (B48, vendor story), Sarvam (B45, vendor story)
+- **Failures / rollbacks / incidents:** B20, B21, B22, B23, B24, B51, B52, B53, B54, plus the V1 failures inside A7 and B1
+
+## Part E — Could not open (not used for any card)
+
+- **Manus — "Context Engineering for AI Agents: Lessons from Building Manus"** (manus.im/blog/…): the domain did not resolve from this network (DNS error in both the fetch tool and the browser). Not used.
+- **Razorpay — "Project Viveka: from 30-minute investigations to 90-second AI analysis"** (engineering.razorpay.com/project-viveka-…-e49ec9db2638): Medium returns "410 — The author deleted this Medium story." Not used.
+- **Meesho — Gen AI voice bot post** (meesho.io/blog/leading-the-ai-revolution-in-e-commerce-…): the fetch tool got HTTP 403; in the browser the URL redirected to an unrelated landing page (meeshoaiservices.ai). The widely quoted figures (60,000 calls a day, 75% cost cut) were therefore not verified and are not used.
+- **Freshworks — AWS Partner Network post on "CloudVerse"**: the page opened but the article body was cut off, so nothing could be verified. No Freshworks-authored engineering post on Freddy's LLM stack was found.
+- **bytes.swiggy.com**: the custom domain timed out. The three Swiggy posts were read at the same Medium post IDs under medium.com/swiggy-bytes/… (same article, same author page).
+- **Lease End — fine-tuning replaced by agentic RAG**: the only source is a YouTube talk (youtube.com/watch?v=4loPnxvWWhg); the video was not watched, so it is not used. This was the one "fine-tuning abandoned" lead found.
+- **Aim Labs' EchoLeak write-up and PromptArmor's Slack AI write-up**: not located / not opened; cards B53 and B54 use only the vendors' own notices.
+- **Claude Code "we tried a vector index and dropped it"**: the claim traces to a podcast interview with Boris Cherny, not opened. Card A4 uses only Anthropic's written post.
+- **Klarna's later return to human agents**: only press coverage was seen; no Klarna-published source opened.
+- **Honeycomb's original publication date**: the page shows only "Updated: August 26, 2024".
+- **Not found at all (no primary source located):** a CRED engineering post on LLMs; a Zomato-authored engineering post on its support bot; a company post with measured results for routing between cheap and strong models; a company post about a provider outage seen from the customer side (fallback in action).
+
+## Part F — Caveats on method
+
+- Pages opened with the fetch tool are read by a small model that returns an extract; quotes were requested verbatim and are short. Before a card goes on the site, re-open the source and check the quoted number in place. Cards read directly in a browser: A6, A7, B2, B18 (Airbnb), B26, B36, B38, B40, B42, B54.
+- Some numbers sit in images or tables that could not be read (Grab latency table, Swiggy metric tables); those cards say so.
+- Pinterest's post says "As of January 2025" in a March 2026 article; it is copied as written.
+- Vendor stories are marked in the source line: B45 (NVIDIA), B48 (Together AI). B3 (Vercel) and B10/B32 (Anthropic) are companies writing about their own products. B49 is a press release.
+
 

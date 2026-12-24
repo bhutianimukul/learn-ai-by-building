@@ -23,6 +23,8 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 - 2026-12-25: Course-outline gap check done (`research/course-outlines.md`). Plan reviewed as beginner, AI engineer and hiring manager (`PLAN-REVIEW.md`); plan now has 374 lessons.
 - 2026-12-25: Progress tracker page (`#/progress`) requested by the owner mid-build; passed to the core-shell agent.
 - 2026-12-25: One-time resume tasks scheduled on this thread for 08:32 and 13:32 IST (usage-limit refills). From 08:30 IST run at most 3 subagents at a time until the other session says its reset is done. Never press a usage reset button.
+- 2026-12-25: `research/in-the-wild.md` holds 61 company cards (7 re-verified starters, 54 new), with pairs that chose differently in Part C and a topic map in Part D. **Rule for using one:** most were read through a fetch tool that returns a model-written extract, so open the source in the browser and re-check every quoted number before the card goes into `content/wild.json`. Thin spots: summarisation, cheap/strong routing with a measured result, an abandoned fine-tune, a customer-side outage story. Meesho, CRED and Freshworks have no usable primary source yet.
+- 2026-12-25: `research/tech-and-viewinter.md` holds pinned library versions (all URLs checked) and the review of the reference site.
 - 2026-12-25: GitHub CLI is signed in to the personal account and it is the active account.
 
 ## Verified
