@@ -1,0 +1,16 @@
+# Decisions
+
+One line each: what was chosen, and why. Newest at the bottom.
+
+## 2026-12-25
+
+- **Single page with a hash router** (`#/l/<lesson-id>`). GitHub Pages has no rewrites; hash routes deep-link without a build step or a 404 trick.
+- **Lessons are Markdown fetched and rendered in the browser** with a pinned Markdown library. A new lesson is one `.md`, one `.py` and at most one widget file.
+- **Shared data lives in JSON files** (`content/*.json`) that lessons reference by id, so the In the wild, Resources, Glossary, Notes and Coverage pages need no aggregation build.
+- **`tools/index.py` copies lesson front matter into `content/curriculum.json`.** It is a stdlib script, not a site build: the site still deploys as plain files. It exists because "Where this is used" needs a reverse index.
+- **Lesson page direction.** Sketched three: (A) one reading column with widgets breaking out wider and a sticky part rail; (B) split screen with prose left and a persistent code pane right; (C) one activity per screen, like cards. Chose **A**: it is the only one that stays readable on a phone, keeps code next to the sentence that explains it, and lets Go deeper run long. Took the part rail from C so the reader always sees the nine parts and what is done.
+- **One accent colour: warm gold `#e6c36a`** on near-black. It marks only the thing to act on. Hand notes use a cream ink so they read as a second voice without adding a second accent.
+- **Stop button terminates the Pyodide worker.** GitHub Pages cannot send the cross-origin isolation headers that Pyodide's interrupt buffer needs, so killing and recreating the worker is the only stop that always works.
+- **Checks run in GitHub Actions, not locally.** `tools/check_lessons.py` proves each solution passes its check and each unfilled starter fails it, and runs every full script.
+- **Catch-up cards are keyed by concept id, not lesson id**, and each points at one exact section of one lesson. A lesson's `needs` lists catch-up ids, which gives "Before you start", "Where this is used" and the skipped list from one field.
+- **Model tiers for the build agents:** research and the hardest writing on the strongest model, code on the next, verification and mechanical checks on smaller ones.

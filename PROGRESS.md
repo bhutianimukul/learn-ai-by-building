@@ -1,0 +1,35 @@
+# Progress
+
+A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not committed), `AUTHORING.md`, `PLAN.md` and `DECISIONS.md` first.
+
+## Next step
+
+1. Collect the results of the seven background agents started on 2026-12-25 (four research files in `research/`, three shell builds). If a session restarted and they are gone, check which output files exist and re-run only what is missing.
+2. Integrate the shell in the browser (`python3 -m http.server 8800`, T3 preview browser), fix what is broken, commit.
+3. Step 1 wrap-up: fold `research/course-outlines.md` gaps into `PLAN.md`; verify plan sources (`research/plan-sources.md`); write `PLAN-REVIEW.md` (beginner, AI engineer, hiring manager) and apply fixes; fill `content/curriculum.json` and `content/coverage.json` from the plan.
+4. Step 3: finish the tokenization lesson `2-language-models/tokenization-bpe` (lesson, widget, script, summary note), walk through it in the browser as a beginner, fix.
+5. Step 4: create the public repository under the personal GitHub account, enable Pages, verify the live link.
+6. Step 5: build modules in order 0, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. One lesson at a time through the six-step loop in `PROMPT.md`.
+
+## How the work is organised
+
+- Research and the hardest writing: strongest model. Code: Opus. Verification passes: Sonnet. Mechanical checks: Haiku.
+- Per lesson: research claims → write → In the wild sources → run every cell in the browser → beginner re-read → separate claim and link check → commit → tick `PLAN.md` → update this file.
+
+## Done
+
+- 2026-12-25: `PROMPT.md` saved and git-ignored. Repository initialised with the GitHub noreply identity. `caffeinate -ims` running.
+- 2026-12-25: `AUTHORING.md` (site contract), `DECISIONS.md`, `PLAN.md` first draft (17 modules, about 290 lessons).
+- 2026-12-25: GitHub CLI is signed in to the personal account and it is the active account.
+
+## Verified
+
+- Nothing on the site yet.
+
+## Could not do, or blocked
+
+- Listing the account's existing repositories was denied by the permission check. Not worked around. `gh repo create` refuses an existing name by itself, so nothing existing can be changed.
+
+## Still missing
+
+- Everything in Next step.
