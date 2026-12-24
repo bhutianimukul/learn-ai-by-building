@@ -65,14 +65,10 @@ def build_vocab(merges):
 
 def encode(text, merges):
     ids = to_bytes(text)
-    while len(ids) >= 2:
-        counts = count_pairs(ids)
-        # Apply merges in the order they were learned (lowest new id first).
-        # A later merge may be built from an earlier one, so order matters.
-        pair = min(counts, key=lambda p: merges.get(p, float("inf")))
-        if pair not in merges:
-            break  # nothing left that we know how to merge
-        ids = merge(ids, pair, merges[pair])
+    # Replay the merges in the order they were learned. A later merge can be
+    # built from an earlier one, so the order is part of the tokenizer.
+    for pair, new_id in merges.items():
+        ids = merge(ids, pair, new_id)
     return ids
 
 

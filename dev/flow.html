@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow player and questions: test page</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/flow.css">
+<style>
+  body { margin: 0; background: #0c0c0d; color: #ebe8e1; font: 17px/1.6 system-ui, sans-serif; }
+  main.dev { display: block; max-width: 680px; margin: 0 auto; padding: 40px 20px 120px; }
+  main.dev.wide-test flow-player { width: min(1080px, 100vw - 40px); margin-left: 50%; transform: translateX(-50%); }
+  .dev h2 { margin: 56px 0 12px; font-size: 21px; }
+  .dev label.dev-in { display: block; font-size: 14px; color: #98958d; }
+</style>
+<script>
+  // ?reduce=1 forces the reduced-motion path. ?late=1 registers the flows two seconds after the players connect.
+  const query = new URLSearchParams(location.search);
+  if (query.get('reduce') === '1') document.documentElement.dataset.reduce = '1';
+  window.LA = window.LA || {};
+  const bag = new Map();
+  LA.store = LA.store || { get: (k, d) => (bag.has(k) ? bag.get(k) : d), set: (k, v) => bag.set(k, v) };
+  const parts = {};
+  LA.progress = LA.progress || { get: () => ({ parts }), mark: (id, part) => { parts[part] = true; } };
+  LA.lesson = LA.lesson || { id: 'dev/flow', meta: {}, el: null };
+  const days = [1, 3, 7, 21];
+  const steps = {};
+  LA.recall = LA.recall || { schedule: (qid, ok) => {
+    steps[qid] = ok ? Math.min((steps[qid] ?? 0) + 1, 3) : 0;
+    return { qid, due: new Date(Date.now() + days[steps[qid]] * 864e5).toISOString() };
+  } };
+</script>
+<script type="module">
+  import '../js/components/flow-player.js';
+  import '../js/components/predict-q.js';
+  import { renderReview } from '../js/components/recall-set.js';
+  if (query.get('late') === '1') await new Promise((r) => setTimeout(r, 2000));
+  await import('./flow-demo.js');
+  renderReview(document.getElementById('review'), [{ qid: 'dev/flow#r1', lessonId: 'dev/flow' }, { qid: 'dev/flow#gone', lessonId: 'dev/flow' }], async (qid) => {
+    if (qid.endsWith('gone')) throw new Error('missing');
+    return { questionHTML: '<p>What does each pass of bubble sort put in place?</p>', answerHTML: '<p>The largest remaining number.</p>', answerAttr: 'the largest remaining number|largest' };
+  });
+</script>
+</head>
+<body>
+<main class="dev wide-test">
+<h1>Flow player and questions</h1>
+
+<h2>Bubble sort</h2>
+<label class="dev-in" for="nums">Numbers to sort</label>
+<input id="nums" class="q-input" value="5, 2, 9, 1">
+<flow-player flow="bubble-sort" input-from="#nums" title="Bubble sort, one comparison at a time"></flow-player>
+
+<h2>Request hop</h2>
+<label class="dev-in" for="city">City</label>
+<input id="city" class="q-input" value="Pune">
+<flow-player flow="request-hop" input-from="#city" title="One question, from user to server and back"></flow-player>
+
+<h2>Errors</h2>
+<flow-player flow="broken" title="A flow that throws"></flow-player>
+<flow-player flow="broken-step" title="A step that throws"></flow-player>
+
+<h2>Questions</h2>
+<predict-q id="p-number" kind="number" answer="6" accept="six">
+<p>How many comparisons does bubble sort make on 4 numbers?</p>
+<div slot="reveal"><p>3 + 2 + 1 = 6. Each pass is one comparison shorter.</p></div>
+</predict-q>
+<predict-q id="p-text" kind="text" accept="the host|host">
+<p>Which program sends the tool call to the server?</p>
+<div slot="reveal"><p>The host. The model only writes text that asks for the call.</p></div>
+</predict-q>
+<predict-q id="p-open" kind="text">
+<p>What would make this sort slow on a large list?</p>
+<div slot="reveal"><p>The number of comparisons grows with the square of the length.</p></div>
+</predict-q>
+<predict-q id="p-choice" kind="choice">
+<p>When can bubble sort stop early?</p>
+<ul><li>After the first swap</li><li data-correct>After a pass with <strong>no swaps</strong></li><li>Never</li></ul>
+<div slot="reveal"><p>No swaps means every neighbour pair is already in order.</p></div>
+</predict-q>
+
+<h2>Recall</h2>
+<recall-set>
+<recall-q id="r1" answer="the largest remaining number|largest"><p>What does each pass of bubble sort put in place?</p><div slot="answer"><p>The largest remaining number.</p></div></recall-q>
+<recall-q id="r2"><p>Why does each pass get shorter?</p><div slot="answer"><p>The right end is already sorted.</p></div></recall-q>
+<recall-q id="r3" answer="host"><p>Who sends a tool call?</p><div slot="answer"><p>The host.</p></div></recall-q>
+</recall-set>
+
+<h2>Review page</h2>
+<div id="review"></div>
+</main>
+</body>
+</html>

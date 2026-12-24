@@ -1,0 +1,55 @@
+// <break-it>: an experiment. Its "why" opens after the reader has predicted and run.
+import { getLA } from '../py/client.js';
+
+class BreakIt extends HTMLElement {
+  async connectedCallback() {
+    if (this.started) return;
+    this.started = true;
+    // Listen before anything async, so an early answer is not missed.
+    this.done = { predicted: false, ran: false };
+    this.addEventListener('predict-q:answered', () => this.mark('predicted'));
+    this.addEventListener('py-cell:run', () => this.mark('ran'));
+
+    const LA = (this.LA = await getLA());
+    this.lesson = this.closest('[data-lesson]')?.dataset.lesson || LA.lesson?.id || 'page';
+    this.why = this.querySelector('[slot="why"]');
+    if (!this.why) return;
+    const saved = this.id ? LA.store.get(this.key) : null;
+    this.done = {
+      predicted: this.done.predicted || saved?.predicted || !this.querySelector('predict-q'),
+      ran: this.done.ran || saved?.ran || !this.querySelector('py-cell'),
+    };
+    const title = document.createElement('p');
+    title.className = 'bi-title';
+    title.textContent = 'Why';
+    this.why.prepend(title);
+    this.why.classList.add('bi-why');
+    this.wait = document.createElement('p');
+    this.wait.className = 'bi-wait';
+    this.why.before(this.wait);
+    this.classList.add('bi');
+    this.update();
+  }
+
+  get key() { return `break:${this.lesson}:${this.id}`; }
+  get open() { return this.done.predicted && this.done.ran; }
+
+  mark(what) {
+    if (this.done[what]) return;
+    this.done[what] = true;
+    if (!this.why) return;
+    if (this.id) this.LA.store.set(this.key, this.done);
+    this.update();
+    const all = [...document.querySelectorAll('break-it')];
+    if (this.open && all.every((b) => !b.why || b.open)) this.LA.progress.mark(this.lesson, 'break-it');
+  }
+
+  update() {
+    this.why.hidden = !this.open;
+    this.wait.hidden = this.open;
+    this.wait.textContent = this.done.predicted ? 'Run the cell to see why.'
+      : this.done.ran ? 'Write your prediction to see why.' : 'Predict, then run the cell. The reason opens after that.';
+  }
+}
+
+customElements.get('break-it') || customElements.define('break-it', BreakIt);

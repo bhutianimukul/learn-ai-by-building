@@ -1,0 +1,179 @@
+{
+  "modules": [
+    {
+      "id": "0-start",
+      "n": 0,
+      "title": "See the whole thing",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "1-neural-networks",
+      "n": 1,
+      "title": "Neural networks",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "2-language-models",
+      "n": 2,
+      "title": "Language models",
+      "blurb": "",
+      "project": "",
+      "lessons": [
+        {
+          "id": "2-language-models/tokenization-bpe",
+          "title": "Tokenization: build BPE",
+          "build": "A byte-pair-encoding tokenizer, trained on your own text.",
+          "status": "planned",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "bytes-and-unicode"
+          ],
+          "checked": "",
+          "review_after": ""
+        }
+      ]
+    },
+    {
+      "id": "3-transformer",
+      "n": 3,
+      "title": "The transformer",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "4-architectures",
+      "n": 4,
+      "title": "Modern architectures",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "5-training",
+      "n": 5,
+      "title": "Training",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "6-post-training",
+      "n": 6,
+      "title": "Post-training and reasoning",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "7-inference",
+      "n": 7,
+      "title": "Inference",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "8-building",
+      "n": 8,
+      "title": "Building with models",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "9-rag",
+      "n": 9,
+      "title": "Search, vector databases and RAG",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "10-agents",
+      "n": 10,
+      "title": "Agents and harnesses",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "11-evals",
+      "n": 11,
+      "title": "Evals",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "12-production",
+      "n": 12,
+      "title": "Running AI in production",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "13-inside-claude-codex",
+      "n": 13,
+      "title": "Inside Claude and Codex",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "14-beyond-text",
+      "n": 14,
+      "title": "Beyond text",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "15-interpretability",
+      "n": 15,
+      "title": "Looking inside a model",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    },
+    {
+      "id": "16-frontier",
+      "n": 16,
+      "title": "Frontier",
+      "blurb": "",
+      "project": "",
+      "lessons": []
+    }
+  ],
+  "order": [
+    "0-start",
+    "8-building",
+    "9-rag",
+    "10-agents",
+    "11-evals",
+    "12-production",
+    "13-inside-claude-codex",
+    "1-neural-networks",
+    "2-language-models",
+    "3-transformer",
+    "4-architectures",
+    "5-training",
+    "6-post-training",
+    "7-inference",
+    "14-beyond-text",
+    "15-interpretability",
+    "16-frontier"
+  ],
+  "catchups": {
+    "bytes-and-unicode": {
+      "title": "Bytes and Unicode",
+      "lesson": "2-language-models/tokenization-bpe~the-idea"
+    }
+  }
+}

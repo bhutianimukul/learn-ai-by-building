@@ -46,7 +46,7 @@ A lesson id is `<module-folder>/<slug>`, for example `2-language-models/tokeniza
 
 ## Routes
 
-`#/` home · `#/l/<lesson-id>` lesson · `#/l/<lesson-id>~<anchor>` lesson at a section · `#/map` · `#/notes` · `#/glossary` (`#/glossary~<term-id>`) · `#/wild` · `#/resources` · `#/new` · `#/coverage` · `#/skipped` · `#/settings` (export, import, API key).
+`#/` home · `#/progress` · `#/l/<lesson-id>` lesson · `#/l/<lesson-id>~<anchor>` lesson at a section · `#/map` · `#/notes` · `#/glossary` (`#/glossary~<term-id>`) · `#/wild` · `#/resources` · `#/new` · `#/coverage` · `#/skipped` · `#/settings` (export, import, API key).
 
 ## Global JS API (`window.LA`), provided by `js/app.js` and `js/store.js`
 

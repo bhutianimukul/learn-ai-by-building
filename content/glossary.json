@@ -1,0 +1,25 @@
+[
+  {
+    "id": "token",
+    "term": "Token",
+    "short": "A small piece of text, often a word or part of a word, that a language model reads and writes as one unit.",
+    "example": "A tokenizer may split \"unhappiness\" into pieces such as \"un\", \"happiness\". Different models split it differently.",
+    "lesson": "2-language-models/tokenization-bpe"
+  },
+  {
+    "id": "context-window",
+    "term": "Context window",
+    "short": "The most tokens a model can work with at once, counting your input and what it writes back.",
+    "example": "With a window of 8 tokens, a 6-token question leaves room for a 2-token answer.",
+    "loose": "People also say “the context” for whatever text is in the window right now.",
+    "lesson": ""
+  },
+  {
+    "id": "llm",
+    "term": "LLM",
+    "short": "Large language model: a neural network trained on a lot of text to predict the next token, then run in a loop to write.",
+    "example": "Given \"The sky is\", it gives every token a probability, picks one such as \" blue\", adds it, and repeats.",
+    "loose": "Often used for a whole product such as a chat app, which is a model plus prompts, tools and other software.",
+    "lesson": ""
+  }
+]

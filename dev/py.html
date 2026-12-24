@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python cells: harness</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/py.css">
+<style>
+  body { display: block; margin: 0; background: var(--bg, #0c0c0d); color: var(--text, #ebe8e1); font: 17px/1.6 var(--sans, system-ui, sans-serif); }
+  main { max-width: 46rem; margin: 0 auto; padding: 24px 16px 120px; }
+</style>
+<script type="module" src="../js/py/client.js"></script>
+<script type="module" src="../js/components/py-cell.js"></script>
+<script type="module" src="../js/components/break-it.js"></script>
+</head>
+<body>
+<main data-lesson="dev/py">
+<h1>Python cells</h1>
+
+<py-cell id="gap" title="Step 1: count pairs">
+<script type="text/x-python" data-part="setup">
+ids = [1, 2, 1, 2, 3]
+print("setup output is not shown")
+</script>
+<script type="text/x-python" data-part="starter">
+def count_pairs(ids):
+    counts = {}
+
+    for pair in zip(ids, ids[1:]):
+        ____            # your line
+    return counts
+
+print(count_pairs(ids))
+</script>
+<script type="text/x-python" data-part="solution">
+def count_pairs(ids):
+    counts = {}
+
+    for pair in zip(ids, ids[1:]):
+        counts[pair] = counts.get(pair, 0) + 1
+    return counts
+
+print(count_pairs(ids))
+</script>
+<script type="text/x-python" data-part="check">
+got = count_pairs([1, 2, 1, 2, 3])
+assert got == {(1, 2): 2, (2, 1): 1, (2, 3): 1}, f"Expected (1, 2) twice. You returned {got}. Are you adding 1 each time you see a pair?"
+</script>
+<div data-hint>A dict can hold one number per pair.</div>
+<div data-hint><p><code>counts.get(pair, 0)</code> is the count so far, or 0.</p></div>
+</py-cell>
+
+<py-cell id="best" title="Step 2: the most common pair (needs step 1)" needs="gap" saves="pairs">
+<script type="text/x-python" data-part="starter">
+def best(ids):
+    counts = count_pairs(ids)
+    return ____
+
+print(best([1, 2, 1, 2, 3]))
+</script>
+<script type="text/x-python" data-part="solution">
+def best(ids):
+    counts = count_pairs(ids)
+    return max(counts, key=counts.get)
+
+print(best([1, 2, 1, 2, 3]))
+</script>
+<script type="text/x-python" data-part="check">
+assert best([5, 6, 5, 6]) == (5, 6), "The pair (5, 6) appears most often."
+</script>
+</py-cell>
+
+<py-cell id="lib" title="Uses a library file that does not exist" uses="missing">
+<script type="text/x-python" data-part="starter">
+print("never printed")
+</script>
+</py-cell>
+
+<py-cell id="mine" title="Uses pairs (toggle appears once step 2 has passed)" uses="pairs">
+<script type="text/x-python" data-part="starter">
+print(best([7, 8, 7, 8, 9]))
+</script>
+</py-cell>
+
+<py-cell id="numpy" title="NumPy" packages="numpy">
+<script type="text/x-python" data-part="starter">
+import numpy as np
+
+x = np.array([[1.0, 2.0], [3.0, 4.0]])
+print(np.__version__)
+print(x @ x)
+</script>
+</py-cell>
+
+<py-cell id="trace" title="Step through a loop" trace>
+<script type="text/x-python" data-part="starter">
+def total(prices):
+    running = 0
+    for p in prices:
+        running += p
+        print("so far", running)
+    return running
+
+basket = [3, 4, 5]
+answer = total(basket)
+print("total 🧺", answer)
+</script>
+</py-cell>
+
+<py-cell id="error" title="An error inside a function">
+<script type="text/x-python" data-part="starter">
+import json
+
+def load(text):
+    data = json.loads(text)
+    return data["name"]
+
+print(f"first: {load('{"name": "a"}')!r:>5}")
+load('{"nome": "b"}')
+</script>
+</py-cell>
+
+<py-cell id="syntax" title="A syntax error" readonly>
+<script type="text/x-python" data-part="starter">
+x = 1
+if x == 1
+    print("missing colon")
+</script>
+</py-cell>
+
+<py-cell id="setuperror" title="An error in setup, and one in the check">
+<script type="text/x-python" data-part="setup">
+ok = True
+broken = 1 / 0
+</script>
+<script type="text/x-python" data-part="starter">
+print("not reached")
+</script>
+</py-cell>
+
+<py-cell id="many" title="A million lines">
+<script type="text/x-python" data-part="starter">
+for i in range(1_000_000):
+    print(i)
+</script>
+</py-cell>
+
+<py-cell id="async" title="asyncio, a dataclass and main">
+<script type="text/x-python" data-part="starter">
+import asyncio, time
+from dataclasses import dataclass
+
+@dataclass
+class Job:
+    name: str
+    wait: float
+
+async def work(job: Job) -> str:
+    await asyncio.sleep(job.wait)
+    return job.name.upper()
+
+async def main():
+    start = time.perf_counter()
+    done = await asyncio.gather(*(work(Job(n, 0.2)) for n in "abc"))
+    print(done, "in about", round(time.perf_counter() - start, 1), "s")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</script>
+</py-cell>
+
+<break-it id="b1">
+<p><strong>Experiment.</strong> What happens when the loop never ends? Press Run, then Stop.</p>
+<py-cell id="loop" title="An infinite loop">
+<script type="text/x-python" data-part="starter">
+print("printed before the loop")
+while True:
+    pass
+</script>
+</py-cell>
+<div slot="why"><p>Nothing changes the condition, so the loop has no way to finish.</p></div>
+</break-it>
+</main>
+</body>
+</html>
