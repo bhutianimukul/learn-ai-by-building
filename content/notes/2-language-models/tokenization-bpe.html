@@ -1,0 +1,31 @@
+<svg viewBox="0 0 720 560" role="img" aria-label="Summary of byte-pair encoding: text becomes bytes, the most frequent pair is merged again and again, and the list of merges is the tokenizer">
+  <text x="24" y="44" font-size="30">Tokenization: BPE</text>
+  <path class="ink hl" d="M22 54 C120 60 220 50 300 56"/>
+
+  <text x="24" y="100" font-size="20">1. text → bytes (UTF-8)</text>
+  <text x="44" y="130" font-size="19">"a" = 1 byte   "न" = 3   "🙂" = 4</text>
+  <text x="44" y="156" font-size="17" class="soft">start vocab = 256. nothing is ever "unknown".</text>
+
+  <text x="24" y="204" font-size="20">2. train: repeat</text>
+  <g font-size="22">
+    <text x="48" y="246">a</text><text x="78" y="246">a</text><text x="108" y="246">a</text><text x="138" y="246">b</text><text x="168" y="246">d</text><text x="198" y="246">a</text><text x="228" y="246">a</text><text x="258" y="246">a</text><text x="288" y="246">b</text>
+  </g>
+  <path class="ink hl" d="M44 254 Q64 270 90 254 M194 254 Q214 270 240 254"/>
+  <path class="ink" d="M330 240 C360 232 380 232 410 240 M400 231 L412 240 L399 248"/>
+  <text x="430" y="234" font-size="19">count pairs → take the top one</text>
+  <text x="430" y="260" font-size="19">→ replace it with a new id</text>
+  <text x="48" y="300" font-size="19">(a,a) → 256    (256,a) → 257    (257,b) → 258</text>
+  <path class="ink hl" d="M40 276 Q30 296 44 312 L470 314 Q486 296 474 278 Z"/>
+  <text x="496" y="300" font-size="18">← this list IS the tokenizer</text>
+
+  <text x="24" y="360" font-size="20">3. encode = replay the merges, same order</text>
+  <text x="44" y="388" font-size="20">    decode = look up each id, join the bytes</text>
+  <text x="44" y="414" font-size="17" class="soft">vocab size = 256 + merges (+ special tokens)</text>
+
+  <text x="24" y="462" font-size="20">Watch out</text>
+  <text x="44" y="490" font-size="18">token = character</text>
+  <path class="ink no" d="M40 484 L210 484"/>
+  <text x="230" y="490" font-size="18">a token is a frequent chunk of bytes</text>
+  <text x="44" y="518" font-size="18">" the" and "the" are different tokens</text>
+  <text x="44" y="546" font-size="18">text unlike the training data costs more tokens</text>
+</svg>
