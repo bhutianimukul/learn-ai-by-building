@@ -24,6 +24,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [ ] `messages` **Messages** — build: a chat client by hand that resends the whole conversation each turn; delete the history and watch the model "forget" · source: Anthropic Messages API docs
 - [ ] `sampling` **Sampling: temperature and top-p** — build: temperature, top-k and top-p from scratch on live probabilities from the local model · source: Holtzman et al., nucleus sampling (2019)
 - [ ] `embeddings-map` **Embeddings** — build: embed your own sentences with a small local model, compute cosine similarity by hand, and place them on a 2-D map · source: Sentence-BERT (2019); Transformers.js feature-extraction docs
+- [ ] `follow-an-ai-conversation` **(m) Follow an AI conversation** — build: decode a real model release announcement line by line: parameters, context length, benchmark names, quantization labels, prices · source: a current vendor release post and model card
 - [ ] `project-tiny-assistant` **Project: a tiny assistant** — build: combine the loop, messages, a token budget and sampling settings into one command-line chat script · source: this module
 
 ## 8 · Building with models — `8-building`
@@ -31,6 +32,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [ ] `first-api-call` **(m) Your first API call** — build: one request by raw HTTP, then with the SDK; read every field of the response, including usage and stop reason · source: Anthropic Messages API; OpenAI Responses API docs
 - [ ] `choosing-a-model` **(m) Choosing a model on your own task** — build: a harness that runs 20 of your own examples through three models and reports quality, cost and latency side by side · source: Chip Huyen, AI Engineering ch. 4 (2025)
 - [ ] `when-not-to-use-an-llm` **When a problem does not need an LLM** — build: solve one task three ways (regex, a small classifier, an LLM) and compare accuracy, cost and latency · source: Chip Huyen, AI Engineering ch. 1 (2025)
+- [ ] `is-this-worth-building` **Is this worth building?** — build: score three product ideas on value, risk, data and a first milestone; write the one-paragraph case a non-engineer can follow · source: Chip Huyen, AI Engineering ch. 1 and 4 (2025)
 - [ ] `prompting-clear-instructions` **Prompting 1: say exactly what you want** — build: turn a vague prompt into a specific one in five measured edits · source: Anthropic prompt engineering docs
 - [ ] `prompting-examples` **Prompting 2: examples** — build: add, order and vary few-shot examples and measure the change on a labelled set · source: Brown et al., GPT-3 (2020); Anthropic multishot docs
 - [ ] `prompting-reasoning` **(m) Prompting 3: reasoning** — build: compare no reasoning, written step-by-step reasoning and a reasoning model on problems where each wins · source: Wei et al., Chain-of-Thought (2022); vendor extended-thinking docs
@@ -41,6 +43,8 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [ ] `tool-calling` **Tool calling** — build: define two tools, parse the model's tool request, run it, return the result; handle parallel calls and a tool error · source: Anthropic tool use docs
 - [ ] `streaming` **Streaming** — build: parse server-sent events by hand, render tokens as they arrive, and measure time to first token against total time · source: Anthropic streaming docs; WHATWG SSE
 - [ ] `errors-and-retries` **Errors, timeouts and retries** — build: a client wrapper with timeouts, exponential backoff with jitter and idempotency, tested against a fault-injecting fake server · source: AWS Architecture Blog, Exponential Backoff and Jitter (2015); vendor error docs
+- [ ] `testing-code-that-calls-a-model` **Testing code that calls a model** — build: unit tests with a fake model, record and replay, and the line between a test and an eval · source: Chip Huyen, AI Engineering ch. 10 (2025)
+- [ ] `prompt-attacks` **(m) Prompt attacks: extraction, jailbreaks, injection** — build: extract a system prompt and inject an instruction into your own app, then add the first defences and measure them · source: Chip Huyen, AI Engineering ch. 5 (2025); OWASP Top 10 for LLM Applications
 - [ ] `images-and-files` **(m) Images, PDFs and files as input** — build: send an image and a PDF, see how they are counted in tokens, and extract a table from each · source: Anthropic vision and PDF docs
 - [ ] `first-eval` **Your first eval** — build: 20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it · source: Husain and Shankar, Evals for AI Engineers (2026)
 - [ ] `project-document-extraction` **Project: document extraction** — build: invoices to validated JSON, with a schema, retries and an eval · source: this module
@@ -84,6 +88,7 @@ One project that grows: question answering over your own documents.
 - [ ] `query-rewriting` **Better RAG 3: query rewriting** — build: multi-query, HyDE and decomposition; find when each hurts · source: Gao et al., HyDE (2022)
 - [ ] `contextual-retrieval` **Better RAG 4: contextual retrieval** — build: prepend a generated context line to each chunk before indexing and measure failed retrievals · source: Anthropic, Introducing Contextual Retrieval (2024)
 - [ ] `parent-child-chunks` **Better RAG 5: parent and child chunks** — build: search small, return large · source: LlamaIndex auto-merging retriever docs
+- [ ] `fine-tuning-embeddings` **Better RAG 5b: fine-tune the embedding model** — build: mine hard negatives from your own queries and measure recall before and after (Colab) · source: Sentence Transformers training docs
 - [ ] `graphrag` **(m) Better RAG 6: GraphRAG** — build: extract entities and relations into a small graph and answer a question no single chunk can · source: Edge et al., From Local to Global (2024); LinkedIn (2024)
 - [ ] `tree-retrieval` **(m) Better RAG 7: tree and page-index retrieval** — build: a table-of-contents tree the model navigates instead of a vector index · source: RAPTOR (2024); PageIndex repository
 - [ ] `multimodal-documents` **(m) Better RAG 8: multimodal documents** — build: retrieve page images directly and compare with OCR-then-text · source: ColPali (2024)
@@ -115,6 +120,8 @@ One project that grows: question answering over your own documents.
 - [ ] `pattern-reflection` **Patterns 3: reflection and evaluator-optimizer** — build: a generate, critique, revise loop and a test of when it helps · source: Andrew Ng, Agentic AI course (2025)
 - [ ] `pattern-planning` **Patterns 4: planning** — build: plan first, then execute, with re-planning on failure · source: Berkeley LLM Agents MOOC
 - [ ] `pattern-orchestrator` **Patterns 5: orchestrator and workers** — build: a lead agent that splits a task, runs workers and merges results · source: Anthropic, How we built our multi-agent research system (2025)
+- [ ] `multi-agent-handoffs` **(m) Patterns 5b: handoffs between agents** — build: a triage agent that hands a conversation to a specialist with the right context, and the ways that fails · source: OpenAI Agents SDK handoffs docs; Andrew Ng, Agentic AI (2025)
+- [ ] `code-as-action` **(m) Patterns 5c: code as the action** — build: let the agent write and run a short program instead of ten tool calls; compare tokens and success rate · source: Wang et al., CodeAct (2024); Anthropic, Code execution with MCP (2025)
 - [ ] `human-approval` **Patterns 6: human approval** — build: pause before a risky tool call, show the exact action, resume or reject · source: Claude Code permissions docs
 - [ ] `workflow-or-agent` **When a plain workflow beats an agent** — build: the same task as fixed code and as an agent; compare success rate, cost and variance · source: Anthropic, Building effective agents (2024)
 - [ ] `mcp-1-why` **(m) MCP 1: why it exists** — build: connect three tools to two apps by hand (six integrations), then through one protocol (five) · source: MCP specification 2026-07-28, architecture
@@ -149,6 +156,7 @@ One project that grows: question answering over your own documents.
 - [ ] `langgraph-human-approval` **(m) LangGraph 3: human approval** — build: interrupt before a tool and resume · source: LangGraph docs
 - [ ] `langsmith-tracing` **(m) LangGraph 4: tracing with LangSmith** — build: trace one run and find its slowest step · source: LangSmith docs
 - [ ] `agent-sdks-compared` **(m) One agent, three SDKs** — build: the same agent in the OpenAI Agents SDK, the Claude Agent SDK and one more framework · source: each SDK's docs
+- [ ] `the-framework-landscape` **(m) The framework landscape** — build: the same 20-line agent in two more frameworks and a dated comparison table of the rest, with how to judge a new one in an hour · source: each framework's docs
 - [ ] `system-design-agents` **System design: a support agent with tools** — build: your design, then a scoring guide · source: this module
 - [ ] `capstone-coding-agent` **Capstone: a coding agent that fixes a failing test** — build: read, search, edit and run tools, your own MCP server and your own compaction · source: SWE-bench (2023)
 - [ ] `project-assistant-gets-an-agent` **Project: the assistant becomes an agent** — build: the portfolio service, version 2: tools, approval and a trace · source: this module
@@ -160,8 +168,11 @@ One project that grows: question answering over your own documents.
 - [ ] `golden-datasets` **Golden datasets** — build: a labelled set with coverage across features, scenarios and personas · source: Husain and Shankar, Evals for AI Engineers (2026)
 - [ ] `synthetic-eval-data` **Synthetic test inputs** — build: generate inputs along dimensions, and review them before trusting them · source: Husain and Shankar, Evals for AI Engineers (2026)
 - [ ] `code-checks-first` **Code checks before model checks** — build: ten assertions that catch real failures at no cost · source: Hamel Husain, Your AI product needs evals (2024)
+- [ ] `reference-metrics` **Reference metrics: exact match, BLEU, ROUGE, embedding similarity** — build: each from scratch, and three answers where each one misleads · source: Papineni et al., BLEU (2002); Lin, ROUGE (2004)
 - [ ] `llm-as-judge` **LLM as judge** — build: a binary judge prompt with a rubric and examples · source: Zheng et al., Judging LLM-as-a-Judge (2023)
 - [ ] `does-the-judge-agree` **Does the judge agree with a human?** — build: true-positive and true-negative rates and Cohen's kappa against your own labels; correct the pass rate for judge error · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `a-review-interface` **A review interface for your traces** — build: a one-file viewer that shows one trace at a time with keyboard labels, because spreadsheets stop people reading · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `just-enough-statistics` **Just enough statistics for evals** — build: mean, variance, a binomial by simulation, and a standard error you can compute by hand · source: Miller, Adding Error Bars to Evals (2024)
 - [ ] `sample-size-and-confidence` **Trusting the number 1: sample size and confidence intervals** — build: a bootstrap and a Wilson interval; how many examples you need to see a 5-point change · source: Miller, Adding Error Bars to Evals (2024)
 - [ ] `repeated-runs` **Trusting the number 2: repeated runs, pass@k and pass^k** — build: run one task ten times; compute both and see why they tell opposite stories · source: Yao et al., τ-bench (2024)
 - [ ] `comparing-two-versions` **Trusting the number 3: is B really better than A?** — build: a paired comparison with a sign test and a paired bootstrap · source: Miller, Adding Error Bars to Evals (2024)
@@ -171,6 +182,7 @@ One project that grows: question answering over your own documents.
 - [ ] `regression-gates-in-ci` **Evals in the workflow 1: regression gates in CI** — build: a GitHub Actions job that fails a pull request when the pass rate drops · source: GitHub Actions docs
 - [ ] `online-evals-and-ab-tests` **Evals in the workflow 2: online checks and A/B tests** — build: sample production traffic, judge it, and analyse an A/B test · source: Kohavi et al., Trustworthy Online Controlled Experiments (2020)
 - [ ] `public-benchmarks` **(m) Public benchmarks: what they measure** — build: run five items from three benchmarks by hand and read what a score means · source: SWE-bench; METR time-horizon reports
+- [ ] `arenas-and-elo` **(m) Arenas and Elo** — build: Elo from pairwise votes, by hand, and what an arena rank can and cannot tell you · source: Chiang et al., Chatbot Arena (2024)
 - [ ] `why-benchmarks-break` **(m) Why benchmarks saturate and leak** — build: test a model for memorised benchmark items · source: SWE-bench Verified (2024) and later analyses
 - [ ] `system-design-evals` **System design: an eval pipeline** — build: your design, then a scoring guide · source: this module
 - [ ] `project-assistant-eval-suite` **Project: the assistant gets an eval suite** — build: the portfolio service, version 3: error analysis, checks, a validated judge and a CI gate · source: this module
@@ -183,6 +195,7 @@ One project that grows: question answering over your own documents.
 - [ ] `a-containerised-api` **Ship 1: a containerised API** — build: a FastAPI service with a Dockerfile, built and run in GitHub Actions · source: FastAPI docs; Docker docs
 - [ ] `streaming-and-background-jobs` **Ship 2: streaming and background jobs** — build: a streaming endpoint and a queue with a worker for long tasks · source: FastAPI docs
 - [ ] `versioning-prompts-and-models` **Ship 3: prompt and model versioning** — build: pin model ids, version prompts, and log both on every request · source: vendor model deprecation pages
+- [ ] `migrating-to-a-new-model` **(m) Ship 3b: migrating to a new model** — build: a migration runbook: rerun evals, fix prompt regressions, canary, and what to do on a deprecation date · source: vendor deprecation and migration guides
 - [ ] `cicd-canary-and-rollback` **Ship 4: CI/CD, canary release and rollback** — build: a pipeline that runs evals, ships to 5% and rolls back on a bad metric · source: Google SRE Workbook, canarying releases
 - [ ] `measuring-latency` **Measure 1: time to first token, tokens per second, percentiles** — build: instrument a client and compute p50, p95 and p99 · source: vLLM metrics docs
 - [ ] `cost-per-successful-task` **Measure 2: cost per request and per successful task** — build: a cost ledger joined with eval results · source: this module's own measurements
@@ -204,8 +217,11 @@ One project that grows: question answering over your own documents.
 - [ ] `red-teaming-your-app` **Protect 1: red team your own app** — build: an attack list, a runner and a score · source: OWASP Top 10 for LLM Applications
 - [ ] `prompt-injection-and-tool-poisoning` **(m) Protect 2: prompt injection, tool poisoning and the agentic top 10** — build: three working attacks on your agent and the defence for each · source: OWASP Top 10 for Agentic Applications
 - [ ] `guardrails-and-personal-data` **Protect 3: guardrails and personal data** — build: input and output filters, PII redaction, and their false-positive cost · source: Chip Huyen, AI Engineering ch. 10 (2025)
+- [ ] `bias-and-fairness` **Protect 3b: bias and fairness** — build: measure a classifier's error rates across groups and see why the fairness definitions cannot all hold at once · source: Barocas, Hardt and Narayanan, Fairness and Machine Learning (2023)
 - [ ] `licences-and-regulation` **(m) Protect 4: model and data licences; rules in India, the EU and the US** — build: a compliance checklist for the assistant · source: EU AI Act; India DPDP Act and AI governance guidelines; NIST AI RMF
 - [ ] `incident-drill` **Break it on purpose** — build: diagnose a broken service (cost spike, quality drop or outage) from its traces and write the postmortem · source: Google SRE Book, postmortem culture
+- [ ] `working-on-an-ai-team` **Working on an AI team** — build: the roles, the project lifecycle, why AI projects fail, and a weekly rhythm built around error analysis · source: Chip Huyen, AI Engineering ch. 10 (2025); Full Stack Deep Learning (2022)
+- [ ] `the-ai-engineer-interview` **The AI engineer interview** — build: a mock loop: implement top-p and attention from memory, debug a trace, design an eval, defend a design · source: this course
 - [ ] `system-design-production` **System design: a multi-tenant AI gateway** — build: your design, then a scoring guide · source: this module
 - [ ] `project-assistant-in-production` **Project: the assistant in production** — build: the portfolio service, version 4: deployed, monitored, with a cost and latency report and a postmortem · source: this module
 
@@ -218,6 +234,7 @@ One project that grows: question answering over your own documents.
 - [ ] `compaction-in-claude-code-and-codex` **(m) Compaction in both** — build: trigger compaction in each and compare what survives · source: openai/codex repository; Claude Code docs
 - [ ] `sandbox-and-approvals-compared` **(m) Sandboxes and approvals compared** — build: a table of what each allows by default, verified by trying · source: both docs
 - [ ] `claude-code-against-codex` **(m) Claude Code against Codex CLI** — build: the same three tasks in both, with traces side by side · source: both docs
+- [ ] `other-harnesses` **(m) Other harnesses: Gemini CLI and open-source agents** — build: run the same task in one more harness and map its loop, tools and context handling onto what you built · source: each project's repository and docs
 - [ ] `what-is-documented-and-what-is-not` **(m) What is documented, inferred and not public** — build: an evidence table for ten common claims about closed models · source: vendor docs and system cards
 
 ## 1 · Neural networks — `1-neural-networks`
@@ -264,6 +281,7 @@ One project that grows: question answering over your own documents.
 - [ ] `bigram-model` **A bigram model** — build: count which character follows which, sample names, compute the loss · source: Karpathy, makemore part 1 (2022)
 - [ ] `tokenization-bpe` **Tokenization: build BPE** — build: a byte-pair-encoding tokenizer trained on your own text; compare English, Hindi, code and emoji · source: Sennrich et al. (2016); Karpathy, minbpe (2024)
 - [ ] `tokenizers-in-practice` **(m) Tokenizers in practice** — build: special tokens, regex pre-splitting, decoding errors; compare real tokenizers on the same text · source: tiktoken; Hugging Face tokenizers docs
+- [ ] `wordpiece-unigram-and-normalisation` **WordPiece, Unigram, normalisation and pre-tokenization** — build: the three subword algorithms on the same text, and what normalisation silently changes · source: Hugging Face LLM Course ch. 6; Kudo, Subword Regularization (2018)
 - [ ] `embeddings-from-scratch` **Embeddings and cosine similarity** — build: a lookup table of vectors, trained so that similar words land close · source: Mikolov et al., word2vec (2013)
 - [ ] `mlp-language-model` **An MLP language model** — build: predict the next character from the last three through an embedding and a hidden layer · source: Bengio et al. (2003); Karpathy, makemore part 2
 - [ ] `perplexity` **Perplexity** — build: the model's average surprise, computed by hand for a tiny example and then for your models · source: Jurafsky and Martin, Speech and Language Processing ch. 3
@@ -284,6 +302,8 @@ One project that grows: question answering over your own documents.
 - [ ] `assembling-a-gpt` **Assembling a GPT** — build: embeddings, blocks and the output head as one forward pass, with a shape printed at every step · source: Radford et al., GPT-2 (2019); Karpathy, nanoGPT
 - [ ] `training-microgpt` **Training microgpt** — build: train your GPT on a small text in the browser and in Colab; read the loss curve · source: Karpathy, microgpt (2026)
 - [ ] `generating-text` **Generating text from your GPT** — build: the sampling loop with your tokenizer, temperature and top-p · source: Karpathy, Let's build GPT (2023)
+- [ ] `encoders-and-bert` **Encoders: BERT and masked language models** — build: flip the mask to see both directions; fill in a blank; when an encoder still beats a GPT · source: Devlin et al., BERT (2018)
+- [ ] `encoder-decoder-and-beam-search` **Encoder-decoder, cross-attention and beam search** — build: add cross-attention to translate toy sequences; greedy against beam search · source: Vaswani et al. (2017); Sutskever et al. (2014)
 - [ ] `reading-attention-is-all-you-need-1` **Reading the paper 1: the model** — build: match sections 1 to 3 and each equation and figure to code you wrote · source: Vaswani et al. (2017)
 - [ ] `reading-attention-is-all-you-need-2` **Reading the paper 2: training, results, and what changed since** — build: a kept, changed, dropped table against a 2026 model · source: Vaswani et al. (2017); Raschka, LLM Architecture Gallery
 - [ ] `project-microgpt` **Project: your GPT, from memory** — build: rebuild the whole model without looking at the solution · source: this module
@@ -301,6 +321,7 @@ One project that grows: question answering over your own documents.
 - [ ] `looped-transformers` **(m) Looped and recursive transformers** — build: reuse one block many times and compare with a deep stack · source: primary paper chosen on the day of writing
 - [ ] `two-attention-variants-compared` **(m) Two attention variants, measured** — build: implement two variants and benchmark memory and time against context length · source: this lesson's own measurements
 - [ ] `reading-a-model-config` **(m) Read a current model's config and draw it** — build: from a real `config.json` to an architecture diagram · source: a current open model's Hugging Face config
+- [ ] `rebuild-a-current-open-model` **(m) Turn your GPT into a current open model** — build: apply the diffs one by one (RMSNorm, RoPE, SwiGLU, GQA) and load real weights (Colab) · source: Raschka, LLMs-from-scratch bonus material
 - [ ] `project-architecture-card` **Project: an architecture card for a new model** — build: a one-page explanation of a model released this quarter · source: Raschka, LLM Architecture Gallery
 
 ## 5 · Training — `5-training`
@@ -309,19 +330,26 @@ One project that grows: question answering over your own documents.
 - [ ] `dedupe-clean-filter` **Dataset engineering 2: remove duplicates, clean, filter** — build: exact and near-duplicate detection with MinHash, and quality filters · source: Stanford CS336 data lectures
 - [ ] `format-and-coverage` **Dataset engineering 3: format and check coverage** — build: a coverage table over topics and lengths, and the gaps it shows · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [ ] `test-set-leakage` **Dataset engineering 4: do not leak the test set** — build: find leakage between splits and measure how much it inflates the score · source: Chip Huyen, AI Engineering ch. 8 (2025)
+- [ ] `data-sources-and-annotation` **Dataset engineering 5: sources and annotation** — build: an annotation guideline, two annotators and an agreement score; where training data comes from and what its licence allows · source: Chip Huyen, AI Engineering ch. 8 (2025); Stanford CS336 data lectures
 - [ ] `synthetic-data` **Synthetic data** — build: generate, filter and verify training examples; measure diversity collapse · source: Chip Huyen, AI Engineering ch. 8 (2025)
+- [ ] `the-hugging-face-stack` **(m) The Hugging Face stack** — build: Hub, Datasets, Transformers pipelines, a model card and a small demo (Colab) · source: Hugging Face LLM Course ch. 2 to 5 and 9
 - [ ] `adamw` **AdamW** — build: momentum, RMS scaling and decoupled weight decay from scratch · source: Loshchilov and Hutter, AdamW (2017)
 - [ ] `newer-optimizers` **(m) Newer optimizers: Muon** — build: orthogonalised updates on a small matrix and where Muon is used · source: Muon write-up and later papers
+- [ ] `counting-flops-and-memory` **Counting FLOPs, parameters and memory** — build: account for every tensor in your GPT's forward and backward pass and predict its training time · source: Stanford CS336, resource accounting lecture (2026)
 - [ ] `scaling-laws` **Scaling laws** — build: fit loss against parameters and data on your own small runs; what Chinchilla changed · source: Kaplan et al. (2020); Hoffmann et al., Chinchilla (2022)
 - [ ] `the-pretraining-loop` **The pretraining loop at scale** — build: gradient accumulation, mixed precision, checkpointing and logging (Colab) · source: Karpathy, nanochat (2025)
+- [ ] `experiment-tracking` **Experiment tracking and a model registry** — build: log runs, compare them and promote one, first with a CSV and then with a tracker (Colab) · source: MLflow docs; Weights & Biases docs
 - [ ] `multi-gpu-training` **Multi-GPU training** — build: data-parallel training simulated with processes; what DDP and FSDP do · source: PyTorch distributed docs
 - [ ] `sft` **Supervised fine-tuning** — build: fine-tune a small model on instruction pairs (Colab) · source: Ouyang et al., InstructGPT (2022)
 - [ ] `chat-templates-and-special-tokens` **Chat templates and special tokens** — build: render a conversation with three templates and see a mismatched template break a model · source: Hugging Face chat templates docs
 - [ ] `should-you-fine-tune` **Should you fine-tune at all?** — build: a decision checklist run on three scenarios · source: Chip Huyen, AI Engineering ch. 7 (2025)
 - [ ] `lora` **LoRA** — build: a low-rank adapter on a linear layer from scratch; count trainable parameters · source: Hu et al., LoRA (2021)
 - [ ] `qlora` **QLoRA** — build: fine-tune a 4-bit model with adapters (Colab) · source: Dettmers et al., QLoRA (2023)
+- [ ] `adapters-beyond-lora` **Other ways to adapt a model: freezing, soft prompts, merging** — build: freeze layers, train a soft prompt and merge two fine-tunes; compare with LoRA · source: Lester et al., Prompt Tuning (2021); Chip Huyen, AI Engineering ch. 7 (2025)
+- [ ] `hosted-fine-tuning` **(m) Fine-tuning a hosted model, and fine-tuning for tool calls** — build: prepare a file, read a hosted job's metrics, and decide from the price whether it pays · source: vendor fine-tuning docs
 - [ ] `distillation` **Distillation** — build: train a small student on a teacher's soft outputs · source: Hinton et al. (2015)
 - [ ] `when-fine-tuning-hurts` **When fine-tuning makes the model worse** — build: cause catastrophic forgetting and overfitting on purpose, then detect both · source: Chip Huyen, AI Engineering ch. 7 (2025)
+- [ ] `one-model-end-to-end` **One chat model, end to end** — build: follow a small model from tokenizer to pretraining, SFT and a chat UI, with the cost of each stage · source: Karpathy, nanochat (2025)
 - [ ] `project-fine-tune-and-prove-it` **Project: fine-tune a small model and prove it helped** — build: data card, training run, before and after eval (Colab) · source: this module
 
 ## 6 · Post-training and reasoning (moving) — `6-post-training`
@@ -332,6 +360,7 @@ One project that grows: question answering over your own documents.
 - [ ] `rlhf` **(m) RLHF** — build: a reward model from pairwise preferences on toy text · source: Ouyang et al., InstructGPT (2022)
 - [ ] `ppo` **(m) PPO** — build: the clipped objective on the grid world · source: Schulman et al., PPO (2017)
 - [ ] `dpo` **(m) DPO** — build: the DPO loss from preference pairs, no reward model · source: Rafailov et al., DPO (2023)
+- [ ] `rlaif-and-constitutions` **(m) RLAIF and constitutions** — build: use a model and a written principle to produce the preference labels; see where it drifts · source: Bai et al., Constitutional AI (2022)
 - [ ] `reasoning-models` **(m) Reasoning models** — build: measure accuracy against thinking tokens on a puzzle set · source: DeepSeek-R1 (2025)
 - [ ] `grpo` **(m) GRPO and its variants** — build: group-relative advantages on a toy task · source: DeepSeek-R1 (2025); DeepSeekMath (2024)
 - [ ] `verifiable-rewards` **(m) Verifiable rewards** — build: reward functions for maths and code that run a checker · source: Hugging Face, How frontier models train on outcomes in 2026
@@ -347,14 +376,17 @@ One project that grows: question answering over your own documents.
 ## 7 · Inference (moving) — `7-inference`
 
 - [ ] `sampling-in-depth` **Sampling in depth** — build: top-k, top-p, min-p, repetition penalties and seeds; where each lives in a serving stack · source: Hugging Face generation docs
+- [ ] `constrained-decoding` **Constrained decoding** — build: mask the logits so your GPT can only emit valid JSON; the cost and the quality trap · source: Willard and Louf, Outlines (2023); vendor structured output docs
 - [ ] `prefill-and-decode` **Prefill and decode** — build: time both phases of your GPT and see why they scale differently · source: vLLM docs
 - [ ] `kv-cache` **The KV cache** — build: add a KV cache to your GPT and run it beside the uncached version · source: Raschka, Understanding and Coding the KV Cache (2025)
 - [ ] `prompt-caching` **(m) Prompt caching** — build: a prefix cache keyed by token ids; what breaks a hit; the price arithmetic · source: Anthropic and OpenAI prompt caching docs
 - [ ] `gpu-basics` **GPU basics: memory and bandwidth** — build: a calculator for whether a model fits and how fast it can decode · source: vLLM docs; NVIDIA GPU specifications
 - [ ] `quantization` **Quantization** — build: 8-bit and 4-bit weights from scratch; measure error and size · source: Jacob et al. (2018); GGUF docs
+- [ ] `pruning-and-sparsity` **Pruning** — build: remove small weights from your GPT, measure loss against sparsity, and see why quantization won in practice · source: Han et al., Deep Compression (2015); Chip Huyen, AI Engineering ch. 9 (2025)
 - [ ] `continuous-batching` **Continuous batching** — build: a scheduler simulator: static batches against continuous · source: Anyscale continuous batching post (2023); vLLM docs
 - [ ] `paged-attention` **Paged attention** — build: a block allocator for KV memory and the fragmentation it removes · source: Kwon et al., vLLM (2023)
 - [ ] `flash-attention` **FlashAttention** — build: attention computed in tiles with an online softmax, matching the naive result · source: Dao et al., FlashAttention (2022)
+- [ ] `profiling-and-gpu-kernels` **Profiling, and what a GPU kernel is** — build: profile your GPT, find the hot spot, and read what a fused kernel replaces · source: Stanford CS336, kernels and Triton lecture (2026)
 - [ ] `speculative-decoding` **Speculative decoding** — build: a small draft model, a large verifier and the accept/reject rule that keeps the output distribution exact · source: Leviathan et al. (2022)
 - [ ] `prefill-decode-disaggregation` **(m) Prefill/decode disaggregation** — build: a two-pool simulator and when splitting helps · source: vLLM disaggregated serving guide
 - [ ] `kv-offloading` **(m) KV offloading** — build: move cold cache blocks to cheaper storage and model the latency · source: vLLM and LMCache docs
@@ -368,6 +400,7 @@ One project that grows: question answering over your own documents.
 ## 14 · Beyond text (moving) — `14-beyond-text`
 
 - [ ] `convolutions` **CNNs** — build: a convolution by hand and a small CNN on digits · source: LeCun et al. (1998)
+- [ ] `resnets-detection-segmentation` **ResNets, detection and segmentation** — build: a residual block; boxes, masks and IoU on toy images · source: He et al., ResNet (2015); Coursera Deep Learning Specialization course 4
 - [ ] `vision-transformers` **Vision transformers** — build: cut an image into patches and feed your transformer · source: Dosovitskiy et al., ViT (2020)
 - [ ] `clip` **CLIP** — build: contrastive loss on toy image-text pairs; zero-shot classification in the browser · source: Radford et al., CLIP (2021)
 - [ ] `diffusion-build-a-tiny-one` **Diffusion 1: build a tiny one** — build: add noise, train a denoiser, sample 2-D points · source: Ho et al., DDPM (2020)
@@ -400,6 +433,8 @@ One project that grows: question answering over your own documents.
 - [ ] `test-time-training` **(m) Test-time training** — build: a few gradient steps on the test input itself · source: Akyürek et al. (2024)
 - [ ] `continual-learning` **(m) Continual learning** — build: measure forgetting across two tasks and try two fixes · source: primary papers chosen on the day of writing
 - [ ] `agents-that-run-experiments` **(m) Agents that run ML experiments** — build: a loop that proposes a change, trains, reads the result and decides · source: Karpathy, autoresearch (2026)
+- [ ] `agents-for-maths-and-science` **(m) Agents for maths and science** — build: a propose-and-verify loop against a proof checker or a numeric test · source: Berkeley Agentic AI MOOC (2025)
+- [ ] `ai-safety-and-alignment` **(m) AI safety and alignment as a field** — build: run three published behavioural tests on a small model and read a system card critically · source: a current vendor system card; Berkeley Agentic AI MOOC (2025)
 - [ ] `project-reproduce-a-result` **Project: reproduce one result from a new paper** — build: a small reproduction with an honest report · source: this module
 
 ---

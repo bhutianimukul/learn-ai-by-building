@@ -6,7 +6,7 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 1. Collect the results of the seven background agents started on 2026-12-25 (four research files in `research/`, three shell builds). If a session restarted and they are gone, check which output files exist and re-run only what is missing.
 2. Integrate the shell in the browser (`python3 -m http.server 8800`, T3 preview browser), fix what is broken, commit.
-3. Step 1 wrap-up: fold `research/course-outlines.md` gaps into `PLAN.md`; verify plan sources (`research/plan-sources.md`); write `PLAN-REVIEW.md` (beginner, AI engineer, hiring manager) and apply fixes; fill `content/curriculum.json` and `content/coverage.json` from the plan.
+3. Step 1 wrap-up, remaining: verify plan sources by opening each (`research/plan-sources.md`, Sonnet agent); fill `content/curriculum.json` and `content/coverage.json` from `PLAN.md` and `PLAN-REVIEW.md` (after the core-shell agent has finished, it owns those files until then).
 4. Step 3: finish the tokenization lesson `2-language-models/tokenization-bpe` (lesson, widget, script, summary note), walk through it in the browser as a beginner, fix.
 5. Step 4: create the public repository under the personal GitHub account, enable Pages, verify the live link.
 6. Step 5: build modules in order 0, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. One lesson at a time through the six-step loop in `PROMPT.md`.
@@ -20,6 +20,9 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 - 2026-12-25: `PROMPT.md` saved and git-ignored. Repository initialised with the GitHub noreply identity. `caffeinate -ims` running.
 - 2026-12-25: `AUTHORING.md` (site contract), `DECISIONS.md`, `PLAN.md` first draft (17 modules, about 290 lessons).
+- 2026-12-25: Course-outline gap check done (`research/course-outlines.md`). Plan reviewed as beginner, AI engineer and hiring manager (`PLAN-REVIEW.md`); plan now has 374 lessons.
+- 2026-12-25: Progress tracker page (`#/progress`) requested by the owner mid-build; passed to the core-shell agent.
+- 2026-12-25: One-time resume tasks scheduled on this thread for 08:32 and 13:32 IST (usage-limit refills). From 08:30 IST run at most 3 subagents at a time until the other session says its reset is done. Never press a usage reset button.
 - 2026-12-25: GitHub CLI is signed in to the personal account and it is the active account.
 
 ## Verified
