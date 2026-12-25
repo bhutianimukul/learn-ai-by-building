@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Context engineering 1. Five things fill the window: tools, instructions and files are there before the user asks, history and results grow with every step. In this run request 1 was 822 tokens, 61% tools and 3% question. Request 7 was 3,058 tokens, 64% tool results. The bill of a piece is its tokens times the requests that carry it: the log, 1,428 times 6, is 8,568, or 51% of the run. Ten unused tools added 8,064 tokens and request 7 no longer fit. Count the whole request, not only the messages. Put what changes last.">
+  <text x="20" y="42" font-size="29">What is in the window?</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 326 54"/>
+
+  <text x="20" y="96" font-size="20">before anyone asks:</text>
+  <text x="206" y="96" font-size="20">tools, instructions, files</text>
+  <text x="20" y="126" font-size="20">with every step:</text>
+  <text x="206" y="126" font-size="20">history, tool results</text>
+  <text x="38" y="152" font-size="16" class="soft">five owners, so five numbers in the log. not one total.</text>
+
+  <text x="20" y="200" font-size="21">Look at the last request, not the first</text>
+  <text x="38" y="230" font-size="18">request 1:    822 tokens. tools 61%, question 3%</text>
+  <text x="38" y="256" font-size="18">request 7:  3,058 tokens. tool results 64%</text>
+  <text x="38" y="280" font-size="16" class="soft">the run sends 16,637. four in five are repeats.</text>
+
+  <text x="20" y="328" font-size="21">bill = tokens × requests that carry it</text>
+  <path class="ink hl" d="M18 337 Q190 345 372 336"/>
+  <text x="38" y="366" font-size="18">the log          1,428 × 6 = 8,568</text>
+  <text x="38" y="392" font-size="18">test output        209 × 1 = 209</text>
+  <text x="38" y="416" font-size="16" class="soft">early and large hurts. the log is 51% of this run.</text>
+
+  <text x="20" y="464" font-size="21">Ten tools nobody calls</text>
+  <text x="38" y="494" font-size="18">1,152 × 7 requests = 8,064 tokens more</text>
+  <text x="38" y="520" font-size="18">and request 7 is over the limit by 210</text>
+
+  <text x="20" y="568" font-size="20">count the messages, and stop in time</text>
+  <path class="ink no" d="M14 563 L352 556"/>
+  <text x="20" y="598" font-size="19">count the whole request, plus room for the reply</text>
+  <text x="38" y="622" font-size="16" class="soft">the guard said 2,404. it was 4,210.</text>
+
+  <text x="20" y="668" font-size="20">What changes goes last</text>
+  <text x="38" y="694" font-size="17">a clock in the system prompt: 92% reusable becomes 16%</text>
+
+  <text x="20" y="730" font-size="15" class="soft">a run scripted by us, counted with o200k_base.</text>
+  <text x="20" y="750" font-size="15" class="soft">no model was called. measure your own.</text>
+</svg>

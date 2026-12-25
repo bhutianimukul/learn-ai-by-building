@@ -2179,9 +2179,18 @@
         {
           "id": "10-agents/context-engineering-what-fills-the-window",
           "title": "Context engineering 1: what fills the window",
-          "build": "A context inspector that shows instructions, tools, files, history and results by token count on every turn",
-          "status": "planned",
-          "moving": true
+          "build": "A context inspector. It splits every request of an agent run into tool definitions, instructions, files, history and tool results, counts each in tokens, and names the piece that costs the most over the whole run.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "context-window",
+            "stateless-api",
+            "agent-loop",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/context-engineering-trimming",
