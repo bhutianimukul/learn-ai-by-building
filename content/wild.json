@@ -1295,5 +1295,32 @@
       "type": "company engineering blog"
     },
     "as_of": "used in 2025"
+  },
+  {
+    "id": "dropbox-dash-relevance-labels",
+    "company": "Dropbox",
+    "industry": "File storage and workplace search",
+    "country": "USA",
+    "topics": [
+      "relevance labels",
+      "search ranking",
+      "evaluation",
+      "LLM as judge"
+    ],
+    "lessons": [
+      "9-rag/retrieval-metrics"
+    ],
+    "problem": "Dash searches a company's documents and hands a few of them to a language model. The model that orders the results learns from labelled pairs of a question and a document, so the labels decide its quality. They write that \"human labeling is expensive and difficult to scale\", and that people can hardly be asked to read customers' private documents.",
+    "turn": "You need far more relevance labels than your people can write, and your users' clicks are free. Would you use the clicks as labels? If not, where do the labels come from, and how do you know they are any good?",
+    "built": "They grade relevance from 1 to 5. People label a small set of internal, non-customer data. A language model is tuned until its grades agree with theirs, and it then writes the labels in volume. Agreement is measured by the average of the squared difference in grades: 0 is full agreement and 16 the worst possible. The language model works offline only. A smaller, faster model orders the results when someone searches.",
+    "happened": "They report \"hundreds of thousands—or even millions\" of labels made this way, and human labelling effort \"multiplied 100x\". The post gives no before-and-after figure for the quality of the search itself.",
+    "surprise": "Clicks were not good enough as labels. They \"tend to be incomplete, influenced by existing rankings, and unevenly distributed\", so they only supplement the labels. The labelling model also needed company knowledge: inside Dropbox, \"diet sprite\" is a performance tool, not a drink.",
+    "source": {
+      "title": "Using LLMs to amplify human labeling and improve Dash search relevance",
+      "url": "https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash",
+      "date": "2026-02-26",
+      "type": "engineering blog"
+    },
+    "as_of": "described in February 2026"
   }
 ]

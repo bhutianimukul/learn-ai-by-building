@@ -27,6 +27,22 @@ widget=$(sed -n 's/^widget: *//p' "lessons/$id.md" | head -1); [ -z "$widget" ] 
 # Catch-up cards this lesson needs, shows, or is the home of; and the libraries its cells load.
 for c in $(grep -o '<catch-up id="[^"]*"' "lessons/$id.md" | cut -d'"' -f2) $(sed -n 's/^needs: *//p' "lessons/$id.md" | tr -d '[]",') $(grep -l "^lesson: $id" content/catchups/*.md | xargs -n1 basename | sed 's/\.md$//'); do git add "content/catchups/$c.md"; done
 for u in $(grep -o 'uses="[^"]*"' "lessons/$id.md" | cut -d'"' -f2 | tr ',' ' ' | sort -u); do git add "code/_lib/$u.py"; done
+# Shared files the script or the widget imports, directly or through another shared file.
+python3 - "$id" "$widget" <<'PY' | xargs git add
+import pathlib, re, sys
+todo = [pathlib.Path("code", sys.argv[1] + ".py")] + ([pathlib.Path("widgets", sys.argv[2] + ".js")] if sys.argv[2] else [])
+seen = set()
+while todo:
+    f = todo.pop()
+    if f in seen or not f.is_file(): continue
+    seen.add(f)
+    text = f.read_text(encoding="utf-8")
+    if f.suffix == ".py":
+        todo += [pathlib.Path("code/_lib", m + ".py") for m in re.findall(r"^\s*(?:from|import)\s+(\w+)", text, re.M)]
+    else:
+        todo += [pathlib.Path("widgets", m) for m in re.findall(r"""['"]\./([\w-]+\.js)['"]""", text)]
+print(*seen, sep="\n")
+PY
 # .private-words is a local, uncommitted list of strings that must never be published.
 [ -s .private-words ] || { echo "missing .private-words"; exit 1; }
 grep -q '^[[:space:]]*$' .private-words && { echo ".private-words has a blank line"; exit 1; }

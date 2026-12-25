@@ -61,7 +61,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 One project that grows: question answering over your own documents.
 
 - [x] `keyword-search-bm25` **Keyword search: build BM25** — build: an inverted index and BM25 scoring from scratch over a small document set · source: Robertson and Zaragoza, The Probabilistic Relevance Framework (2009)
-- [ ] `semantic-search` **Semantic search with embeddings** — build: embed documents and a query, rank by cosine similarity in NumPy · source: Sentence-BERT (2019)
+- [x] `semantic-search` **Semantic search with embeddings** — build: embed documents and a query, rank by cosine similarity in NumPy · source: Sentence-BERT (2019)
 - [ ] `keyword-vs-semantic` **Keyword against semantic, side by side** — build: one query box, two result lists; find five queries where each side wins · source: BEIR benchmark (2021)
 - [ ] `choosing-an-embedding-model` **(m) Choosing an embedding model** — build: score three embedding models on your own 30 query-document pairs; dimensions, Matryoshka truncation, cost · source: MTEB leaderboard; Matryoshka Representation Learning (2022)
 - [ ] `brute-force-search` **Vector search by brute force** — build: exact k-nearest-neighbour in NumPy, timed at 1k, 100k and 1M vectors · source: FAISS wiki

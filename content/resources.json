@@ -1166,10 +1166,11 @@
     "kind": "docs",
     "cost": "free",
     "adds": "The current Claude price table, with cache, batch, long-prompt and tool prices on one page, and a worked example.",
-    "date": "opened 2026-12-25",
+    "date": "opened 2026-12-26",
     "lessons": [
       "0-start/tokens-and-cost",
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "12-production/cost-per-successful-task"
     ]
   },
   {
@@ -1179,9 +1180,10 @@
     "kind": "docs",
     "cost": "free",
     "adds": "The current GPT price table. Switch the tabs to see batch and long-context rates.",
-    "date": "opened 2026-12-25",
+    "date": "opened 2026-12-26",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "12-production/cost-per-successful-task"
     ]
   },
   {
@@ -1228,9 +1230,10 @@
     "kind": "docs",
     "cost": "free",
     "adds": "How cache writes and reads work, the minimum prompt lengths, and how to read the three input counts in a response.",
-    "date": "opened 2026-12-25",
+    "date": "opened 2026-12-26",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "12-production/cost-per-successful-task"
     ]
   },
   {
@@ -1240,9 +1243,10 @@
     "kind": "docs",
     "cost": "free",
     "adds": "Explains what is stored in a prompt cache and why only an exact matching start of the request can be reused, with a worked input-cost calculation.",
-    "date": "opened 2026-12-25",
+    "date": "opened 2026-12-26",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "12-production/cost-per-successful-task"
     ]
   },
   {
@@ -2806,9 +2810,10 @@
     "kind": "docs",
     "cost": "free",
     "adds": "Two sentences that decide what a retry costs: failed requests are not charged, and a request your client disconnects from or times out on, while it was on track to succeed, is still charged.",
-    "date": "opened 2026-12-25",
+    "date": "opened 2026-12-26",
     "lessons": [
-      "8-building/errors-and-retries"
+      "8-building/errors-and-retries",
+      "12-production/cost-per-successful-task"
     ]
   },
   {
@@ -3429,7 +3434,8 @@
     "date": "2021-04-17",
     "lessons": [
       "9-rag/keyword-search-bm25",
-      "9-rag/semantic-search"
+      "9-rag/semantic-search",
+      "9-rag/retrieval-metrics"
     ]
   },
   {
@@ -3712,6 +3718,55 @@
     "lessons": [
       "10-agents/context-engineering-what-fills-the-window",
       "10-agents/compaction-build-it"
+    ]
+  },
+  {
+    "id": "anthropic-cost-intelligence-guide",
+    "title": "Anthropic: Optimizing for cost and intelligence",
+    "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A vendor's own case for comparing models by the cost of a finished task, with measured dollars per solved task and a section on where the money goes.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/cost-per-successful-task"
+    ]
+  },
+  {
+    "id": "manning-ir-book-ranked-evaluation",
+    "title": "Manning, Raghavan and Schütze: Evaluation of ranked retrieval results",
+    "url": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Section 8.4 of the standard textbook: precision-recall curves, MAP, precision at k, R-precision and NDCG, with exercises.",
+    "date": "2008",
+    "lessons": [
+      "9-rag/retrieval-metrics"
+    ]
+  },
+  {
+    "id": "sklearn-ndcg-score",
+    "title": "scikit-learn: ndcg_score",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A tested implementation to check yours against. It takes scores instead of a ranking and has its own rule for equal scores.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/retrieval-metrics"
+    ]
+  },
+  {
+    "id": "anthropic-contextual-retrieval",
+    "title": "Anthropic: Introducing Contextual Retrieval",
+    "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+    "kind": "article",
+    "cost": "free",
+    "adds": "One metric, 1 minus recall@20, followed through four versions of a system: embeddings, BM25 beside them, added context, and reranking.",
+    "date": "2024-09-19",
+    "lessons": [
+      "9-rag/retrieval-metrics",
+      "9-rag/hybrid-search"
     ]
   }
 ]

@@ -1615,9 +1615,18 @@
         {
           "id": "9-rag/semantic-search",
           "title": "Semantic search with embeddings",
-          "build": "Embed documents and a query, rank by cosine similarity in NumPy",
-          "status": "planned",
-          "moving": false
+          "build": "Embed 25 documents once, embed each question, and rank by cosine similarity with one matrix product in NumPy.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "embedding",
+            "cosine-similarity",
+            "numpy-matmul",
+            "numpy-axis"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/keyword-vs-semantic",

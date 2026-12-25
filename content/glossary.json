@@ -193,6 +193,13 @@
     "lesson": "9-rag/keyword-search-bm25~the-idea"
   },
   {
+    "id": "bootstrap",
+    "term": "Bootstrap",
+    "short": "A way to see how far chance can move a result: draw again and again from your own sample, with repeats allowed, and compute the result each time.",
+    "example": "Cost per 1,000 right answers from 50 simulated tickets: 95 in 100 redraws fall between $0.56 and $0.98.",
+    "lesson": "12-production/cost-per-successful-task~when-only-some-answers-are-judged"
+  },
+  {
     "id": "break-even-quality",
     "term": "Break-even quality",
     "short": "The share of right answers at which a feature earns exactly nothing. Above it the average request earns. Below it the average request loses.",
@@ -407,6 +414,13 @@
     "short": "A score for how alike two rows of numbers are: their dot product divided by the length of each. 1 means they point the same way, 0 means they share nothing, -1 means they point opposite ways.",
     "example": "[3, 4] against [3, 4] scores 1.0; against [1, 0] it scores 0.6.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "cost-ledger",
+    "term": "Cost ledger",
+    "short": "A table with one row for every request to a model, failed and repeated ones included: which task it was for, how it ended and how many tokens of each price it used.",
+    "example": "A ticket whose first reply was malformed and whose second timed out has three rows, and its cost is the sum of the three.",
+    "lesson": "12-production/cost-per-successful-task~the-idea"
   },
   {
     "id": "cost-per-successful-task",
@@ -998,6 +1012,13 @@
     "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
   },
   {
+    "id": "json-rpc",
+    "term": "JSON-RPC",
+    "short": "A small format for calling a function in another program with JSON: a method, its parameters and an id. The answer carries the same id and either a result or an error.",
+    "example": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"} is answered by a message with id 1.",
+    "lesson": "10-agents/mcp-2-messages-by-hand~the-idea"
+  },
+  {
     "id": "kappa",
     "term": "Kappa",
     "short": "A number for how well two readers agree, after taking away the agreement that chance alone would give. 1 is perfect, 0 is no better than chance.",
@@ -1259,6 +1280,13 @@
     "lesson": "8-building/prompt-versioning~what-is-inside-the-id-and-what-cannot-be"
   },
   {
+    "id": "mrr",
+    "term": "MRR (mean reciprocal rank)",
+    "short": "One divided by the position of the first relevant document, averaged over all questions. Never found counts as 0.",
+    "example": "First relevant document at positions 1, 2 and 4: (1 + 0.5 + 0.25) / 3 = 0.58.",
+    "lesson": "9-rag/retrieval-metrics~step-2-reciprocal-rank"
+  },
+  {
     "id": "mtok",
     "term": "MTok",
     "short": "One million tokens. Model prices are quoted in US dollars per million tokens, written per MTok or per 1M tokens.",
@@ -1309,6 +1337,13 @@
     "short": "A shared label for the tools of one service, so that similar tools from different systems can be told apart. It can be a prefix in the name or a named group around the tools.",
     "example": "asana_search and jira_search instead of two tools called search.",
     "lesson": "10-agents/tool-design-names-and-descriptions~names"
+  },
+  {
+    "id": "ndcg",
+    "term": "nDCG@k",
+    "short": "Scores the whole order of the first k results with graded labels. Each label is divided by log2(position + 1), the results are added up, and the sum is divided by that of the best possible order. 1 means the order could not be better.",
+    "example": "Labels 0, 2, 1 in that order earn 1.76. The best order earns 2.63. nDCG@3 is 0.67.",
+    "lesson": "9-rag/retrieval-metrics~step-3-ndcgk"
   },
   {
     "id": "nearest-neighbour",
@@ -1476,6 +1511,13 @@
     "lesson": "10-agents/tool-design-inputs-and-errors~the-idea"
   },
   {
+    "id": "judgement-pool",
+    "term": "Pooling (of judgements)",
+    "short": "Labelling the combined top results of all searches you compare, without showing which search found what. A document that nobody judged counts as wrong, so labels from one search favour that search.",
+    "example": "Labelled only from BM25's first three results, our handbook questions give BM25 a perfect recall@3 and the search by meaning 0.88. On all questions meaning is ahead.",
+    "lesson": "9-rag/retrieval-metrics~break-it"
+  },
+  {
     "id": "position-bias",
     "term": "Position bias (primacy and recency)",
     "short": "A model using a passage more or less depending on where it sits in the prompt. Primacy bias favours the start. Recency bias favours the end.",
@@ -1495,6 +1537,13 @@
     "short": "The entry of one word in an inverted index: the documents that hold the word, usually with how many times.",
     "example": "refund: refund-policy ×4, refund-policy-2024 ×4.",
     "lesson": "9-rag/keyword-search-bm25~the-idea"
+  },
+  {
+    "id": "precision-at-k",
+    "term": "Precision@k",
+    "short": "The share of the first k results that is relevant. The divisor is k, not the number of relevant documents.",
+    "example": "One useful document in the first three: precision@3 is 0.33, even if it was the only useful one that exists.",
+    "lesson": "9-rag/retrieval-metrics~precision-and-why-rag-people-talk-about-recall"
   },
   {
     "id": "prefill",
@@ -1627,6 +1676,13 @@
     "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
   },
   {
+    "id": "ranking",
+    "term": "Ranking",
+    "short": "The result of a search: document ids in order, best first. Metrics such as recall@k read only this order and the labels, never the scores behind it.",
+    "example": "For “Locker shows E17” the ranking starts with error-e17.",
+    "lesson": "9-rag/retrieval-metrics~the-idea"
+  },
+  {
     "id": "rate-limit",
     "term": "Rate limit",
     "short": "The most a provider lets you use in a short period, counted in requests per minute and in tokens per minute.",
@@ -1648,6 +1704,14 @@
     "example": "A 500-token answer with 3,000 reasoning tokens is billed as 3,500 output tokens.",
     "loose": "Anthropic and Google call them thinking tokens. OpenAI calls them reasoning tokens.",
     "lesson": "0-start/tokens-and-cost~break-it"
+  },
+  {
+    "id": "recall-at-k",
+    "term": "Recall@k",
+    "short": "Of the documents that should have been found, the share that is among the first k results. The order inside the first k does not count.",
+    "example": "Two documents answer the question and one of them is in the first three: recall@3 is 0.5.",
+    "loose": "With one right document per question it is the same as hit rate@k: how many questions had it in the first k.",
+    "lesson": "9-rag/retrieval-metrics~step-1-recallk"
   },
   {
     "id": "record-and-replay",
@@ -1680,6 +1744,14 @@
     "example": "The pattern [A-Z]{2,5}-\\d+ finds PAY-1432 in a commit subject. It also finds UTF-8, which has the same shape.",
     "loose": "Usually shortened to regex.",
     "lesson": "8-building/when-not-to-use-an-llm~step-1-the-rule-and-its-tests"
+  },
+  {
+    "id": "relevance",
+    "term": "Relevance",
+    "short": "Whether a document helps with a question, as a person judged it. It can be yes or no, or a grade such as 0, 1, 2.",
+    "example": "For “How do we go back to the previous version?” the rollback page is a 2 (answers it) and the deploy page a 1 (helps).",
+    "loose": "People also say relevance for the score a search gives. That is the system's guess, not a judgement.",
+    "lesson": "9-rag/retrieval-metrics~the-idea"
   },
   {
     "id": "repetition-penalty",
@@ -1921,6 +1993,13 @@
     "short": "The three-digit number at the start of every HTTP response. 200 means the request was processed. 4xx means the request was at fault, 5xx that the server was.",
     "example": "401 for a wrong key, 429 for a rate limit, 400 for a body the API cannot accept. A reply that was cut off or refused is still a 200.",
     "lesson": "8-building/first-api-call~two-channels"
+  },
+  {
+    "id": "stdio-transport",
+    "term": "stdio transport",
+    "short": "Two programs that talk through standard input and output. In MCP, the client starts the server as a second process, and each message is one line.",
+    "example": "A print() in the server lands between the messages and breaks the client, so logs go to standard error.",
+    "lesson": "10-agents/mcp-2-messages-by-hand~step-1-write-a-request"
   },
   {
     "id": "stemming",
