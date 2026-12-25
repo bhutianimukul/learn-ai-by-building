@@ -6,13 +6,13 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 **Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
 
-1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 12:00 IST:
-   - **Live:** `just-enough-python` (exam 13/13), `just-enough-numpy` (exam 12 right, 1 partly).
-   - `run-a-tiny-model`: Stage 3 running, then exam and publish. Questions-only exam copies are made with a small script (`## Questions` up to `## Rubric`) so the learner never sees the rubric.
-   - `messages`: Stages 1, 2, 4 done; Stage 3 running.
-   - `what-an-llm-is`, `training-vs-inference`: Stages 1, 4 done; Stage 2 running.
-   - `embeddings-map`, `agent-loop-in-40-lines`: Stage 1 done; Stage 2 running; Stage 4 not started.
-   - `sampling` (22 to 25 minutes as drafted; consider `moving: true`), `tokens-and-cost` (about 21): Stage 1 done; Stages 2 and 4 not started.
+1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 12:15 IST:
+   - **Live:** `run-a-tiny-model` (exam 11 right, 1 partly), `just-enough-python` (13/13), `just-enough-numpy` (12 right, 1 partly).
+   - `messages`: Stages 1 to 4 done; learner exam running, then publish.
+   - `what-an-llm-is`, `training-vs-inference`, `embeddings-map`: Stages 1, 2, 4 done; Stage 3 running.
+   - `agent-loop-in-40-lines`: Stages 1, 4 done; Stage 2 running.
+   - `sampling` (consider `moving: true`): Stage 1 done; Stage 2 running; Stage 4 not started.
+   - `tokens-and-cost`: Stage 1 done; Stages 2 and 4 not started.
    - Not started: `kinds-of-models`, `context-window-and-limits`, `follow-an-ai-conversation`, `project-tiny-assistant`.
    - Stage 6 for a lesson: tick it `[x]` in `PLAN.md`, run `python3 tools/index.py` (only ticked lessons become "written"; the rest print as drafts), commit that lesson's files plus shared files, push, check the "Check lessons" workflow, open the live page at desktop and phone width.
    - **Pacing.** One lesson costs about 1.6 million subagent tokens across its stages. With about 14 agents at once the 5-hour usage window lasted about 50 minutes (06:18 to 07:10 IST), and twelve agents were cut off mid-stage. Finish lessons that are close to publishing before starting new authors, and keep to about six agents at once.
@@ -41,6 +41,8 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 - 2026-12-25: GitHub CLI is signed in to the personal account and it is the active account.
 
 ## Verified
+
+- 2026-12-25: `0-start/run-a-tiny-model` is live. On the live site at 1280 px the model loaded in 8.6 s and gave the quoted probabilities. The site now revalidates content on every load, because GitHub Pages lets browsers keep a file for 10 minutes and a returning reader saw an old map.
 
 - 2026-12-25: `0-start/just-enough-python` and `0-start/just-enough-numpy` passed every stage; "Check lessons" is green; opened on the live site at 390 px (render, widgets, a NumPy run). Not opened live at desktop width.
 
