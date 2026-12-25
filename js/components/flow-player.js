@@ -360,7 +360,10 @@ class FlowPlayer extends HTMLElement {
     if (!this.ui) this.buildUI();
     this.pause();
     this.flow = null;
-    this.ui.error.textContent = `This flow could not be drawn: ${err?.message || err}`;
+    // A flow that waits for the reader (throw an error with notReady: true) says so calmly. Anything else is a fault.
+    const waiting = !!err?.notReady;
+    this.ui.error.classList.toggle('fp-waiting', waiting);
+    this.ui.error.textContent = waiting ? err.message : `This flow could not be drawn: ${err?.message || err}`;
     this.ui.error.hidden = false;
     this.ui.main.hidden = true;
   }

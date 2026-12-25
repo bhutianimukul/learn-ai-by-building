@@ -400,7 +400,7 @@ class StandIn:
         makes every text answer upper case. It is the only standing instruction it follows.
     """
     NAME = "stand-in (rules, not a neural network)"
-    ABOUT = ("I am the stand-in: about 300 lines of rules, not a neural network. I can only do arithmetic, count "
+    ABOUT = ("I am the stand-in: a few hundred lines of rules, not a neural network. I can only do arithmetic, count "
              "letters and words, repeat text, and call a tool when your words match its description. "
              "Add an API key to talk to a real model.")
     IGNORE = set("a about all an and any are as at be by can could do does for from get given give has have how i if in is "

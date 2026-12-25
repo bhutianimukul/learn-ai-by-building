@@ -46,9 +46,17 @@
         {
           "id": "0-start/agent-loop-in-40-lines",
           "title": "An agent in 40 lines",
-          "build": "A loop that calls a model, runs the tool it asks for, returns the result and stops; runs on the local model or a real API with a key",
-          "status": "planned",
-          "moving": false
+          "build": "A loop that sends a conversation and a list of tools to a model, runs the tool the model asks for, returns the result, and stops.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "generate-loop",
+            "next-token-prediction",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/what-an-llm-is",

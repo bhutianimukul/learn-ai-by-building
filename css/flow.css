@@ -84,6 +84,7 @@ flow-player { margin: 1.75rem 0; padding: 0; border: 0; background: none; contai
 .fp-wait { min-height: 380px; box-sizing: border-box; }
 .fp-title { margin: 0 0 14px; font-size: 14px; line-height: 1.4; color: var(--muted, #98958d); }
 .fp-error { margin: 0 0 14px; font-size: 15px; color: var(--bad, #e58b7a); }
+.fp-error.fp-waiting { color: var(--muted, #98958d); }
 
 .fp-body { display: grid; gap: 14px 24px; grid-template-columns: minmax(0, 1fr); }
 .fp-svg { display: block; width: 100%; height: auto; max-width: 860px; margin: 0 auto; overflow: visible; }

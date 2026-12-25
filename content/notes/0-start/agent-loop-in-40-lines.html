@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 690" style="max-width:34rem" role="img" aria-label="Summary of the lesson. An agent is a model, a list of tools and a loop that you write. The loop: send all the messages and every tool description; if the reply is plain text, stop; if it asks for a tool, your code runs it and appends the result; go round again, up to a turn limit. The model never runs anything and remembers nothing, so the messages list only grows and every turn costs more. The model asked, your code called it. Watch out: every loop needs a limit, a description is all the model sees of a tool, and a tool that changes things can run twice.">
+  <text x="20" y="42" font-size="30">An agent in 40 lines</text>
+  <path class="ink hl" d="M18 52 C110 58 210 48 300 54"/>
+
+  <text x="20" y="96" font-size="21">1. agent = model + tools + YOUR loop</text>
+  <path class="ink" d="M40 112 Q34 130 42 148 L128 149 Q136 130 130 112 Q86 106 40 112 Z"/>
+  <text x="56" y="137" font-size="21">model</text>
+  <path class="ink" d="M150 122 L206 122 M158 115 L148 122 L158 129"/>
+  <path class="ink" d="M150 140 L206 140 M198 133 L208 140 L198 147"/>
+  <path class="ink hl" d="M220 110 Q212 130 222 150 L344 151 Q354 130 346 110 Q282 102 220 110 Z"/>
+  <text x="232" y="137" font-size="21">YOUR loop</text>
+  <path class="ink" d="M358 122 L402 122 M394 115 L404 122 L394 129"/>
+  <path class="ink" d="M358 140 L402 140 M366 133 L356 140 L366 147"/>
+  <text x="410" y="137" font-size="19">tools</text>
+  <text x="40" y="178" font-size="17" class="soft">the model only returns text, or a request. it never runs anything.</text>
+
+  <text x="20" y="226" font-size="21">2. the loop</text>
+  <text x="56" y="258" font-size="19">send ALL messages + every tool description</text>
+  <text x="56" y="286" font-size="19">plain text? that is the answer: stop</text>
+  <text x="56" y="314" font-size="19">a request? run it yourself, append the result</text>
+  <text x="56" y="342" font-size="19">go round again, at most max_turns times</text>
+  <path class="ink hl" d="M44 346 Q22 342 22 298 Q22 258 42 252 M34 244 L46 252 L36 262"/>
+
+  <text x="20" y="394" font-size="21">3. the list only grows</text>
+  <text x="40" y="424" font-size="19">2 tools, one after the other = 3 model calls</text>
+  <text x="40" y="452" font-size="19">they send 1, then 3, then 5 messages</text>
+  <text x="40" y="478" font-size="17" class="soft">no memory in the model: every turn resends, and costs more</text>
+
+  <text x="20" y="528" font-size="20">"the model called the API"</text>
+  <path class="ink no" d="M14 523 L262 516"/>
+  <text x="20" y="558" font-size="20">the model asked. your code called it.</text>
+  <path class="ink hl" d="M18 567 Q190 575 366 565"/>
+
+  <text x="20" y="612" font-size="21">Watch out</text>
+  <text x="40" y="640" font-size="18">every loop needs a limit, and a sentence for when it is hit</text>
+  <text x="40" y="664" font-size="18">the description is all the model sees of a tool</text>
+  <text x="40" y="686" font-size="17" class="soft">a tool that changes things can run twice: make it safe to repeat</text>
+</svg>

@@ -212,6 +212,8 @@ LA.flows.register('double', (input) => {
 });
 ```
 
+A thrown error is shown as "This flow could not be drawn: …" in the error colour. When the flow is only waiting for the reader (a button not pressed yet), throw `Object.assign(new Error('Press Run above first.'), { notReady: true })`: the player then shows that one line in quiet text, with no prefix.
+
 Step fields: `caption` (one line), `why` (optional), `line` (1-based, or `[from, to]`), `render(layer, api)`, `data` (object), `ask` (optional). `render` redraws the whole step into that step's `<g>` layer and must be pure, because it is also called to measure. `ask` is `{q, accept, reveal, kind: 'text'|'number', choices, tolerance}`; `accept` is `'a|b'`, an array or a number, and with `choices` it is the text of the right choice. The question appears before the step is drawn. Never put the answer in the previous step's `data`: the reader can open it while the question waits.
 
 | `api` member | What it does |
@@ -432,7 +434,7 @@ Streaming is not here. The streaming lesson teaches it with its own code.
 
 ### The stand-in model
 
-It is about 300 lines of rules in the `StandIn` class of `llm.py`: not a neural network and not a recording. It reads its input, so a different question gives a different answer. The same input always gives the same output. Always call it "the stand-in" in prose. Never present its answers as what Claude or GPT would say.
+It is a few hundred lines of rules in the `StandIn` class of `llm.py`: not a neural network and not a recording. It reads its input, so a different question gives a different answer. The same input always gives the same output. Always call it "the stand-in" in prose. Never present its answers as what Claude or GPT would say.
 
 What it can do:
 
