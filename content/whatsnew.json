@@ -506,6 +506,20 @@
     }
   },
   {
+    "date": "2026-08-19",
+    "title": "Anthropic's Files API is out of beta",
+    "what": "Uploading a file once and pointing to it by file_id from later requests no longer needs a beta header on the Claude API. Files stay until you delete them or they reach an expiry you set at upload.",
+    "why": "A PDF or image that is used in many requests no longer has to be sent as base64 each time. The stored files are visible to every key in the workspace, so file ids must never come from users.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/images-and-files"
+    ],
+    "source": {
+      "title": "Claude release notes",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  },
+  {
     "date": "2026-08-10",
     "title": "Hugging Face survey: frontier models train on checkable outcomes",
     "what": "The post surveys public lab reports showing rewards from runnable checks, several GRPO variants and a move towards multi-step environments. It does not cover Anthropic or Cohere.",

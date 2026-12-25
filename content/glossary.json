@@ -386,6 +386,13 @@
     "lesson": "0-start/tokens-and-cost~price-per-token-against-price-per-task"
   },
   {
+    "id": "criteria-drift",
+    "term": "Criteria drift",
+    "short": "The reader's idea of a good output changes while reading outputs.",
+    "example": "Reply 5 passes. After reply 20 you decide that no promise may be made up, and now reply 5 is wrong too. Write the rule down and read the early ones again.",
+    "lesson": "11-evals/error-analysis-read-the-outputs~when-your-standard-moves"
+  },
+  {
     "id": "deadline",
     "term": "Deadline",
     "short": "The time allowed for a whole operation: every attempt and every wait between them.",
@@ -1229,6 +1236,14 @@
     "lesson": "8-building/images-and-files~a-pdf-is-two-inputs"
   },
   {
+    "id": "open-coding",
+    "term": "Open coding",
+    "short": "Reading outputs one by one and writing free-text notes about what is wrong, with no list of categories in advance.",
+    "example": "“Charges small orders 2.50 euros per kilometer. The facts give no such price.”",
+    "loose": "The word comes from social science, where a code is a label for a piece of text. It has nothing to do with programming.",
+    "lesson": "11-evals/error-analysis-read-the-outputs~the-idea"
+  },
+  {
     "id": "open-source-ai",
     "term": "Open source (AI)",
     "short": "By the Open Source Initiative's definition: weights, training code and enough information about the data to build an equivalent system, under terms that allow any use.",
@@ -1794,6 +1809,13 @@
     "lesson": "0-start/agent-loop-in-40-lines~step-1-one-call"
   },
   {
+    "id": "stratified-sample",
+    "term": "Stratified sample",
+    "short": "A sample that takes a set number at random from each group, so that no group is left out by chance.",
+    "example": "48 traces from four prompt versions: 6 at random from each version, 24 in all.",
+    "lesson": "11-evals/error-analysis-read-the-outputs~step-2-choose-which-traces-to-read"
+  },
+  {
     "id": "streaming",
     "term": "Streaming",
     "short": "Sending a model's reply piece by piece while it is being written, instead of all at once when it is finished.",
@@ -1969,6 +1991,14 @@
     "example": "With p = 0.9 and probabilities 0.67, 0.22, 0.025, …, three tokens are kept: the first two reach only 0.89.",
     "loose": "Top-p 0.1 does not mean a random tenth of the tokens. It usually means one token: the top one, if it alone holds 10%.",
     "lesson": "0-start/sampling~top-k-and-top-p-cut-the-tail"
+  },
+  {
+    "id": "trace",
+    "term": "Trace",
+    "short": "The full record of one request to an AI system: what the model was told, what the user wrote, any tool calls and documents, and the reply.",
+    "example": "For one help desk question: the system prompt with six facts, the question “How long does delivery take?”, and the reply. Without the facts nobody can say whether the reply is right.",
+    "loose": "In ordinary monitoring a trace is a tree of timed steps across services. The AI use adds the full text that went in and came out. Also called a transcript.",
+    "lesson": "11-evals/error-analysis-read-the-outputs~the-idea"
   },
   {
     "id": "traceback",

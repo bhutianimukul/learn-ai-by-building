@@ -1509,9 +1509,16 @@
         {
           "id": "8-building/images-and-files",
           "title": "Images, PDFs and files as input",
-          "build": "Send an image and a PDF, see how they are counted in tokens, and extract a table from each",
-          "status": "planned",
-          "moving": true
+          "build": "A token counter for images from the vendor's documented rule, the resize the API does to your picture, a PDF read two ways, and a validator that catches a table that looks right and is wrong.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "token-pricing",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "8-building/first-eval",

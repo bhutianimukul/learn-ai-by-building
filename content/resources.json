@@ -3127,7 +3127,9 @@
     "adds": "A free public guide as questions and answers, and the main source of this lesson: why error analysis comes first, when a code check is enough, pass or fail against a 1 to 5 scale, how many examples, and what runs in CI. Long. Start with the questions on error analysis and on a minimum setup.",
     "date": "2026-09-18, last modified 2026-11-28",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/error-analysis-read-the-outputs",
+      "11-evals/error-analysis-name-and-count"
     ]
   },
   {
@@ -3151,7 +3153,9 @@
     "adds": "Error analysis told as cases from consulting work, including a team that found a date-handling failure only by reading conversations. Argues against generic metrics and for pass or fail judgments.",
     "date": "2025-03-24",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/error-analysis-read-the-outputs",
+      "11-evals/error-analysis-name-and-count"
     ]
   },
   {
@@ -3163,7 +3167,9 @@
     "adds": "225 pages. Its catalogue page lists error analysis, test sets, code based checks, LLM judges, human feedback and monitoring. We opened only that page, so nothing in the lesson is taken from the book. The link is the catalogue page.",
     "date": "2026-10-23",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/error-analysis-read-the-outputs",
+      "11-evals/error-analysis-name-and-count"
     ]
   },
   {
@@ -3175,7 +3181,8 @@
     "adds": "Written for agents, but its advice on starting applies to any eval: begin with 20 to 50 tasks taken from real failures, read the transcripts, and know what a score of 0% or 100% is telling you. Also compares checks written as code with a model that judges.",
     "date": "2026-01-09",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/error-analysis-read-the-outputs"
     ]
   },
   {
@@ -3430,6 +3437,44 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/tool-design-names-and-descriptions"
+    ]
+  },
+  {
+    "id": "langfuse-error-analysis-guide",
+    "title": "Langfuse: Error Analysis for LLM Applications",
+    "url": "https://langfuse.com/guides/cookbook/error-analysis-llm-applications",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The whole method on one real chatbot, from choosing 100 traces to a decision for each kind of failure, with example notes. It is a vendor's guide, so the steps use its own product. The method works in a spreadsheet too.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/error-analysis-read-the-outputs",
+      "11-evals/error-analysis-name-and-count"
+    ]
+  },
+  {
+    "id": "shankar-who-validates-validators",
+    "title": "Shankar et al.: Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+    "url": "https://arxiv.org/abs/2404.12272",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where the name criteria drift comes from: people need criteria to grade outputs, and find their criteria by grading. Read the abstract and the user study.",
+    "date": "2024-04-18",
+    "lessons": [
+      "11-evals/error-analysis-read-the-outputs",
+      "11-evals/error-analysis-name-and-count"
+    ]
+  },
+  {
+    "id": "cemri-mast-multi-agent-failures",
+    "title": "Cemri et al.: Why Do Multi-Agent LLM Systems Fail?",
+    "url": "https://arxiv.org/abs/2503.13657",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Error analysis done at research scale: a failure taxonomy built from 150 traces, tested for agreement between readers, then applied to more than 1,600. Useful as a model of how to write definitions.",
+    "date": "2025-03-17, revised 2025-10-26",
+    "lessons": [
+      "11-evals/error-analysis-name-and-count"
     ]
   }
 ]

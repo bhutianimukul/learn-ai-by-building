@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Images, PDFs and files as input: an image becomes tokens by a documented rule, on Claude one token for each 28 by 28 pixel patch, so 1000 by 1000 pixels is 36 times 36, 1,296 tokens; each model has a ceiling, 1,568 tokens on the standard tier and 4,784 on the high-resolution tier, and an image over it is shrunk before the model sees it, so a 4032 by 3024 photo becomes 1270 by 952 and 1,564 tokens; a PDF page is a text layer with exact characters and lost layout, and a picture with the layout and guessed characters, and Anthropic and OpenAI send both; three ways to send a file: base64, a third bigger and resent every turn, a URL, or an uploaded file id; check an extracted table in code: quantity times price, rows against subtotal, subtotal plus tax against total; the lesson's validator caught 4 of 7 hand-made wrong tables, because a check only catches what the document says twice">
+  <text x="20" y="42" font-size="29">Images, PDFs, files</text>
+  <path class="ink hl" d="M18 52 C90 58 170 48 262 54"/>
+  <text x="280" y="42" font-size="16" class="soft">everything becomes tokens</text>
+
+  <text x="20" y="94" font-size="21">1. an image = a grid of patches</text>
+  <path class="ink" d="M38 110 L118 110 L118 170 L38 170 Z M58 110 L58 170 M78 110 L78 170 M98 110 L98 170 M38 130 L118 130 M38 150 L118 150"/>
+  <text x="136" y="130" font-size="18">tokens = ⌈w / 28⌉ × ⌈h / 28⌉</text>
+  <text x="136" y="156" font-size="17">1000 × 1000 → 36 × 36 = 1,296</text>
+  <text x="136" y="178" font-size="15" class="soft">Claude's rule. other vendors: other rules.</text>
+
+  <text x="20" y="222" font-size="21">2. over the ceiling, the API shrinks it</text>
+  <text x="38" y="250" font-size="18">bigger photo = model sees more</text>
+  <path class="ink no" d="M32 245 L300 238"/>
+  <text x="38" y="278" font-size="18">4032 × 3024 → 1270 × 952 → 1,564 tokens</text>
+  <text x="38" y="302" font-size="15" class="soft">standard tier: 1,568 tokens. high: 4,784 (3× the bill)</text>
+  <text x="38" y="324" font-size="15" class="soft">crop first, resize yourself, look at what you send</text>
+
+  <text x="20" y="368" font-size="21">3. a PDF page is two inputs</text>
+  <text x="38" y="396" font-size="18">text layer: exact characters, layout lost</text>
+  <text x="38" y="420" font-size="18">picture: layout kept, characters guessed</text>
+  <text x="38" y="444" font-size="15" class="soft">a scan has only the picture. Anthropic and OpenAI send both.</text>
+
+  <text x="20" y="488" font-size="21">4. three ways to send</text>
+  <text x="38" y="516" font-size="17">base64: +1/3 size, resent every turn</text>
+  <text x="38" y="540" font-size="17">URL: the vendor must reach it</text>
+  <text x="38" y="564" font-size="17">file id: stored at the vendor. not a permission.</text>
+
+  <text x="20" y="608" font-size="21">5. check the table in code</text>
+  <text x="38" y="636" font-size="17">qty × price = amount · rows = subtotal</text>
+  <text x="38" y="660" font-size="17">subtotal + tax = total</text>
+  <text x="38" y="688" font-size="18">caught 4 of 7 hand-made wrong tables</text>
+  <path class="ink hl" d="M36 696 Q180 703 340 695"/>
+  <text x="38" y="722" font-size="15" class="soft">missed: invoice number, a name, two cells swapped</text>
+
+  <text x="20" y="758" font-size="19">a check catches only what the page says twice.</text>
+  <path class="ink hl" d="M18 767 Q220 774 440 766"/>
+</svg>
