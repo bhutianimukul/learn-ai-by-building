@@ -128,7 +128,7 @@ A span runs from 0 to 500 ms. It has two children: one from 20 to 200 ms, one fr
   <text x="326" y="34" font-size="16" class="soft">that is the root</text>
   <text x="12" y="82" font-size="21">look at the longest SELF time</text>
   <path class="ink hl" d="M10 91 Q150 98 292 90"/>
-  <text x="12" y="116" font-size="16" class="soft">self times of one request add up to its total, if nothing overlaps</text>
+  <text x="12" y="116" font-size="16" class="soft">self times of a request add up to its total, if none overlap</text>
 </svg>
 </figure>
 

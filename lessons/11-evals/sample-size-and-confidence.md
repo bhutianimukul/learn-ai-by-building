@@ -108,7 +108,7 @@ You use this logic when you read a bug report: which causes would make this symp
 The second question is the size. An interval shrinks with √n, so you can fix the width you need first and solve for n. The answer depends on what you ask:
 
 <figure class="hand-note" data-side="margin">
-<svg viewBox="0 0 300 220" role="img" aria-label="Two questions, two sizes. How good is it, to within 5 points, near 70 percent: 323 examples. Is the new one 5 points better: 1247 examples for each version.">
+<svg viewBox="0 0 300 226" role="img" aria-label="Two questions, two sizes. How good is it, to within 5 points, near 70 percent: 323 examples. Is the new one 5 points better: 1247 examples for each version.">
   <text x="12" y="30" font-size="19">how good is it?</text>
   <text x="26" y="56" font-size="17">70%, give or take 5</text>
   <text x="26" y="84" font-size="21">323 examples</text>
