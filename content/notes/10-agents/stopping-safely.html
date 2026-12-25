@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Stopping safely: every run ends with a reason and an answer. Before every call check turns, tokens with a reserve, and repeats. The reserve is this call plus a final call. On stop: tools off, one last call, status and answer; if it fails, code writes the sentence. Spent less than budget used 4,360 of 4,000 tokens and gave no answer; with a reserve 3,660 and 8 of 12 invoices. A fingerprint is tool, arguments and result. Clean the arguments, exempt polling tools. A turn limit is not a cost limit: 3 turns 1,017 tokens, 40 turns 65,429.">
+  <text x="20" y="42" font-size="29">Every run ends with a reason</text>
+  <text x="20" y="76" font-size="29">and an answer.</text>
+  <path class="ink hl" d="M18 86 C80 92 140 82 204 88"/>
+
+  <text x="20" y="128" font-size="20">Before EVERY call:</text>
+  <text x="38" y="158" font-size="19">1  turns: too many?</text>
+  <text x="38" y="186" font-size="19">2  tokens: room for a round AND an ending?</text>
+  <text x="38" y="214" font-size="19">3  same request, same result, 3 times?</text>
+  <path class="ink" d="M60 226 L60 252 M53 243 L60 254 L67 243"/>
+  <text x="80" y="246" font-size="16" class="soft">any yes: stop. nothing is waiting here</text>
+  <text x="38" y="280" font-size="19">tools OFF, one last call, status + answer</text>
+  <text x="38" y="306" font-size="16" class="soft">empty or cut off? code writes the sentence</text>
+
+  <text x="20" y="352" font-size="20">spent + this call + final call ≤ budget</text>
+  <path class="ink hl" d="M18 361 Q190 368 374 360"/>
+  <text x="38" y="390" font-size="17">budget 4,000, 12 invoices to add:</text>
+  <text x="38" y="416" font-size="17">with a reserve:  3,660, "8 of 12, 985 so far"</text>
+  <text x="38" y="442" font-size="17">spent &lt; budget:  4,360, no answer at all</text>
+  <path class="ink no" d="M34 437 L160 433"/>
+
+  <text x="20" y="488" font-size="20">A turn limit is not a cost limit</text>
+  <text x="38" y="516" font-size="17">3 turns: 1,017 tokens.   40 turns: 65,429</text>
+  <text x="38" y="540" font-size="16" class="soft">each call sends the whole list again</text>
+
+  <text x="20" y="586" font-size="20">fingerprint = tool + arguments + RESULT</text>
+  <text x="38" y="614" font-size="17">INV-9999, inv-9999, 9999: clean it first</text>
+  <text x="38" y="640" font-size="17">a job that says "running" 4 times: exempt it</text>
+  <text x="38" y="664" font-size="16" class="soft">it stops runs EARLY. the hard limits stay behind it</text>
+
+  <text x="20" y="706" font-size="19">Limits come from good runs, not from a guess.</text>
+  <text x="20" y="738" font-size="16" class="soft">the guards are real. the model here is a stand-in: rules, not AI.</text>
+</svg>

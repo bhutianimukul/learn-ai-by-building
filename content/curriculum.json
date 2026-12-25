@@ -1962,9 +1962,17 @@
         {
           "id": "10-agents/stopping-safely",
           "title": "Stopping safely",
-          "build": "Turn limits, token budgets, loop detection and a clean final answer when the budget runs out",
-          "status": "planned",
-          "moving": false
+          "build": "An agent loop with a turn limit, a token budget that it cannot overspend, a check for going round in circles, and a last call with tools switched off, so that every run ends with a reason and an answer.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "stop-reason",
+            "max-output-tokens"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/tool-design-names-and-descriptions",
