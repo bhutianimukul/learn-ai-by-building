@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 820" style="max-width:34rem" role="img" aria-label="Summary of Provider outages and fallbacks. A chain tries the next model when the failure is the provider's, not when the request is bad, and records who answered. A circuit breaker is closed when all is well, opens when half of at least 10 recent calls failed, and after a pause lets one probe through. In a simulated outage of 120 seconds the breaker opened after 25 seconds and closed 37 seconds after the recovery; 28 people waited 24 seconds instead of 120. A backup with half the needed limit left 79 of 157 without an answer. Two providers at 99 percent: 4 minutes down a month if independent, 220 if they share half a percent. A second model is another writer: one check for both.">
+  <text x="20" y="42" font-size="30">Stop asking. Ask someone else.</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 408 54"/>
+
+  <text x="20" y="94" font-size="21">The chain: whose problem is it?</text>
+  <text x="38" y="122" font-size="17">theirs (overloaded, broken, silent)</text>
+  <path class="ink" d="M314 116 L342 116 M333 110 L344 116 L333 122"/>
+  <text x="354" y="122" font-size="17">next model</text>
+  <text x="38" y="148" font-size="17">mine (a bad request)</text>
+  <path class="ink" d="M314 142 L342 142 M333 136 L344 142 L333 148"/>
+  <text x="354" y="148" font-size="17">raise</text>
+  <text x="38" y="172" font-size="16" class="soft">always keep served_by</text>
+
+  <text x="20" y="220" font-size="21">The breaker: closed is good</text>
+  <text x="38" y="256" font-size="20">closed</text>
+  <path class="ink" d="M104 250 L298 250 M288 243 L300 250 L288 257"/>
+  <text x="120" y="240" font-size="15" class="soft">half of 10+ calls failed</text>
+  <text x="312" y="256" font-size="20">open</text>
+  <path class="ink" d="M330 266 Q324 298 270 312 M282 302 L268 313 L286 315"/>
+  <text x="338" y="296" font-size="15" class="soft">after 30 s</text>
+  <text x="168" y="326" font-size="20">half-open</text>
+  <path class="ink hl" d="M166 334 Q210 340 256 333"/>
+  <path class="ink" d="M160 314 Q90 304 64 270 M62 286 L62 268 L78 276"/>
+  <text x="36" y="326" font-size="15" class="soft">probe ok</text>
+  <text x="38" y="358" font-size="16" class="soft">one user pays for finding out, not all of them</text>
+
+  <text x="20" y="406" font-size="21">main hangs for 120 s, timeout 20 s</text>
+  <text x="38" y="434" font-size="18">chain only</text><text x="190" y="434" font-size="18">120 people wait 24 s</text>
+  <text x="38" y="460" font-size="18">with a breaker</text><text x="190" y="460" font-size="18">28 people do</text>
+  <path class="ink hl" d="M188 468 Q240 474 294 467"/>
+  <text x="38" y="486" font-size="16" class="soft">25 s to notice the outage, 37 s to notice the recovery</text>
+
+  <text x="20" y="534" font-size="21">Size the backup for ALL the traffic</text>
+  <text x="38" y="562" font-size="18">half the limit: 79 of 157 got no answer</text>
+  <text x="38" y="586" font-size="16" class="soft">use it every day, or it fails on the day you need it</text>
+
+  <text x="20" y="634" font-size="21">Two providers at 99%, minutes down a month</text>
+  <text x="38" y="662" font-size="18">independent: 4</text>
+  <text x="210" y="662" font-size="18">sharing 0.5%: 220</text>
+  <path class="ink hl" d="M208 670 Q280 676 352 669"/>
+
+  <text x="20" y="718" font-size="20">second model = second replica</text>
+  <path class="ink no" d="M14 713 L292 706"/>
+  <text x="20" y="746" font-size="19">it is another writer. one check for both.</text>
+  <text x="20" y="770" font-size="16" class="soft">a wrong answer with status 200 opens no breaker.</text>
+  <text x="20" y="804" font-size="16" class="soft">all numbers: a simulation. no vendor was tested.</text>
+</svg>

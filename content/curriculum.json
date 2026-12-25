@@ -2714,10 +2714,17 @@
         },
         {
           "id": "12-production/fallbacks-and-outages",
-          "title": "Survive 2: provider outages and fallbacks",
-          "build": "A fallback chain with a circuit breaker; switch a provider off and watch the route change",
-          "status": "planned",
-          "moving": false
+          "title": "Provider outages and fallbacks",
+          "build": "A chain of two models that says who answered, a circuit breaker with a half-open state in front of each, and one check that every model's reply must pass.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "api-request",
+            "rate-limits"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/a-model-gateway",

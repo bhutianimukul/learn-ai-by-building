@@ -201,7 +201,7 @@ One project that grows: question answering over your own documents.
 - [x] `cost-per-successful-task` **Measure 2: cost per request and per successful task** — build: a cost ledger joined with eval results · source: this module's own measurements
 - [ ] `load-testing` **Measure 3: load testing** — build: ramp concurrency against a fake and a real endpoint and find the knee · source: Locust docs
 - [x] `rate-limits-and-timeouts` **Survive 1: rate limits, timeouts and retries** — build: a token-bucket limiter, deadlines and retry budgets · source: Google SRE Book, Handling Overload
-- [ ] `fallbacks-and-outages` **Survive 2: provider outages and fallbacks** — build: a fallback chain with a circuit breaker; switch a provider off and watch the route change · source: provider status-page postmortems
+- [x] `fallbacks-and-outages` **Survive 2: provider outages and fallbacks** — build: a fallback chain with a circuit breaker; switch a provider off and watch the route change · source: provider status-page postmortems
 - [ ] `a-model-gateway` **(m) Survive 3: a model gateway** — build: one internal endpoint for all providers with keys, budgets, logging and routing · source: LiteLLM docs
 - [ ] `budgets-and-graceful-failure` **Survive 4: budgets and graceful failure** — build: per-user and per-feature budgets, and what the product does when they run out · source: Chip Huyen, AI Engineering ch. 10 (2025)
 - [ ] `routing-cheap-and-strong` **Save 1: routing between cheap and strong models** — build: a router with an escalation rule, scored on quality kept and money saved · source: Ong et al., RouteLLM (2024)

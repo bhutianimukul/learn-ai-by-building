@@ -3172,7 +3172,9 @@
     "lessons": [
       "8-building/first-eval",
       "11-evals/error-analysis-read-the-outputs",
-      "11-evals/error-analysis-name-and-count"
+      "11-evals/error-analysis-name-and-count",
+      "11-evals/golden-datasets",
+      "11-evals/code-checks-first"
     ]
   },
   {
@@ -3184,7 +3186,8 @@
     "adds": "The essay that made “look at your data” common advice. Three levels of evaluation, with assertions that run on every code change as the first, shown on one real product.",
     "date": "2024-03-29",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/code-checks-first"
     ]
   },
   {
@@ -3213,7 +3216,9 @@
     "lessons": [
       "8-building/first-eval",
       "11-evals/error-analysis-read-the-outputs",
-      "11-evals/error-analysis-name-and-count"
+      "11-evals/error-analysis-name-and-count",
+      "11-evals/golden-datasets",
+      "11-evals/code-checks-first"
     ]
   },
   {
@@ -3226,7 +3231,9 @@
     "date": "2026-01-09",
     "lessons": [
       "8-building/first-eval",
-      "11-evals/error-analysis-read-the-outputs"
+      "11-evals/error-analysis-read-the-outputs",
+      "11-evals/golden-datasets",
+      "11-evals/code-checks-first"
     ]
   },
   {
@@ -3238,7 +3245,8 @@
     "adds": "One vendor's steps for designing an eval, from the objective to running it on every change, and a short list of anti-patterns such as generic metrics, a dataset unlike production traffic, and “it seems like it's working”.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/golden-datasets"
     ]
   },
   {
@@ -4412,6 +4420,66 @@
     "date": "2025",
     "lessons": [
       "12-production/prompt-and-semantic-caching"
+    ]
+  },
+  {
+    "id": "husain-llm-judge-guide",
+    "title": "Hamel Husain: Using LLM-as-a-Judge For Evaluation: A Complete Guide",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Its section on the dataset is where the features, scenarios and personas of this lesson come from, with example tables and prompts for writing test inputs. The rest is about building a judge, which is a later lesson.",
+    "date": "2024-10-29, last modified 2026-09-01",
+    "lessons": [
+      "11-evals/golden-datasets"
+    ]
+  },
+  {
+    "id": "northcutt-label-errors",
+    "title": "Northcutt et al.: Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+    "url": "https://arxiv.org/abs/2103.14749",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How often the labels of ten famous test sets are wrong, and how corrected labels can change which model wins. We read the abstract.",
+    "date": "2021-03-26, revised 2021-11-07",
+    "lessons": [
+      "11-evals/golden-datasets"
+    ]
+  },
+  {
+    "id": "nist-combinatorial-testing",
+    "title": "NIST: Combinatorial Methods for Trust and Assurance",
+    "url": "https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The home of pairwise and higher coverage for ordinary software, with free tools and reports. Read it when your map has more than three dimensions.",
+    "date": "updated 2026-06-08",
+    "lessons": [
+      "11-evals/golden-datasets"
+    ]
+  },
+  {
+    "id": "promptfoo-assertions",
+    "title": "Promptfoo: Assertions and metrics",
+    "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A long list of ready-made checks for model output, those decided by code apart from those that ask a model. Useful as a menu even if you write your own.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/code-checks-first"
+    ]
+  },
+  {
+    "id": "shankar-spade-assertions",
+    "title": "Shankar et al.: SPADE: Synthesizing Data Quality Assertions for Large Language Model Pipelines",
+    "url": "https://arxiv.org/abs/2401.03038",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Finds checks in the history of a prompt: each instruction added after a failure is a candidate for an assertion. We read the abstract.",
+    "date": "2024-01-05, revised 2024-03-31",
+    "lessons": [
+      "11-evals/code-checks-first"
     ]
   }
 ]

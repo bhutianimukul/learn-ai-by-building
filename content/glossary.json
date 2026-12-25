@@ -953,6 +953,14 @@
     "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
   {
+    "id": "golden-dataset",
+    "term": "Golden dataset",
+    "short": "An eval set that is chosen on purpose, so that every kind of situation you care about is in it, with a written label for each input that says what a good reply does.",
+    "example": "“Is the phone line open on Saturday?”, tagged phone and answer is no, with the label “Says no: Monday to Friday.”",
+    "loose": "Also called a golden set or a gold set. Some people mean a second thing: replies that a person has marked pass or fail, used to test a judge. Ask which one.",
+    "lesson": "11-evals/golden-datasets~the-idea"
+  },
+  {
     "id": "gpu",
     "term": "GPU",
     "short": "A chip built to do very many small calculations at the same moment. Models are trained and run on GPUs.",
@@ -989,6 +997,14 @@
     "example": "An answer that quotes the paragraph of the policy it relied on.",
     "loose": "Used as “it won't make things up”. Ask which sources, and who checks that the source says so.",
     "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
+  },
+  {
+    "id": "guardrail",
+    "term": "Guardrail",
+    "short": "A check that runs in the request, before the user sees the reply, and can stop it. It has to be fast and almost never wrong about good replies.",
+    "example": "A reply that holds a staff code is not sent. The model gets a second try, and after that the user gets a safe text.",
+    "loose": "Used for anything that is meant to make a model safer, also for lines in a prompt. A line in a prompt is a request, not a check.",
+    "lesson": "11-evals/code-checks-first~the-same-check-as-a-guard"
   },
   {
     "id": "half-open",
@@ -1623,6 +1639,13 @@
     "lesson": "8-building/choosing-a-model~the-slowest-of-twenty-is-not-p95"
   },
   {
+    "id": "pairwise-coverage",
+    "term": "Pairwise coverage",
+    "short": "Choosing test cases so that every pair of values meets in at least one case, instead of testing every full combination.",
+    "example": "6 topics, 4 scenarios and 3 personas have 72 combinations and 54 pairs. 24 cases cover all the pairs.",
+    "lesson": "11-evals/golden-datasets~three-dimensions-count-pairs"
+  },
+  {
     "id": "parallel-tool-calls",
     "term": "Parallel tool calls",
     "short": "Several tool requests in one reply from a model. Your code decides whether to run them at the same time or one by one, and returns one result for each.",
@@ -1688,6 +1711,14 @@
     "example": "deny read_file .env. The agent can ask for the file in any spelling, and the guard refuses.",
     "loose": "People also call an instruction in the prompt a rule. The model may ignore that one. A permission rule is enforced by code.",
     "lesson": "10-agents/permissions~the-idea"
+  },
+  {
+    "id": "persona",
+    "term": "Persona",
+    "short": "In a test set, a kind of user with their own needs and way of asking. It is one of the tags that show what the set covers.",
+    "example": "A shopper who has not bought yet, an owner with a broken tool, a trade buyer who orders 20 rakes.",
+    "loose": "In a prompt, persona often means the character the model should play. That is another use of the word.",
+    "lesson": "11-evals/golden-datasets~the-idea"
   },
   {
     "id": "poka-yoke",
