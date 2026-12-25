@@ -164,7 +164,7 @@ One project that grows: question answering over your own documents.
 ## 11 · Evals — `11-evals`
 
 - [x] `error-analysis-read-the-outputs` **Error analysis 1: read the outputs** — build: open-code 50 real traces with free-text notes · source: Shankar and Husain, Evals for AI Engineers (2026)
-- [ ] `error-analysis-name-and-count` **Error analysis 2: name, group and count** — build: turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first · source: Shankar and Husain, Evals for AI Engineers (2026)
+- [x] `error-analysis-name-and-count` **Error analysis 2: name, group and count** — build: turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `golden-datasets` **Golden datasets** — build: a labelled set with coverage across features, scenarios and personas · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `synthetic-eval-data` **Synthetic test inputs** — build: generate inputs along dimensions, and review them before trusting them · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `code-checks-first` **Code checks before model checks** — build: ten assertions that catch real failures at no cost · source: Hamel Husain, Your AI product needs evals (2024)

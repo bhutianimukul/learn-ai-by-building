@@ -1,0 +1,35 @@
+# Exam: Error analysis 2: name, group and count
+
+Lessons the learner may read: `lessons/11-evals/error-analysis-name-and-count.md` and the catch-up cards `content/catchups/eval-basics.md` and `content/catchups/system-prompt.md`. Nothing else. The learner is a software engineer who has never sorted model failures.
+
+Pass mark: 10 of 12 right, and none wrong on questions 2, 4 and 9.
+
+## Questions
+
+1. **One bar.** A team's chart has a single tall bar, "hallucination: 14 of 48". Using the lesson's help desk, say what is wrong with this bar although the number is correct, and what you would put in its place, with counts.
+2. **Which first?** Counts from 200 replies: wrong tone 31, invented delivery date 18, shows another customer's address 1, too long 12. Write the order of work that the lesson's `fix_first` gives, with a sensible `once_is_too_many`, and explain the first two places.
+3. **The sum.** Six failure types have the counts 10, 5, 5, 4, 2 and 1. A colleague writes "27 of 48 replies fail". What is the right number in the lesson, why do the two differ, and what share of the replies has the biggest failure?
+4. **Run the audit.** `types` has the keys `late` and `cold`. `notes` has the ids a, b, c, d. `labels = {"a": ["late"], "b": [], "c": ["Late", "cold"]}`. List everything `audit(notes, labels, types)` reports. What would the count of `late` have looked like without the audit, if c was meant to have it?
+5. **Read the split.** "Refuses: 5 of 48." By version: v1 0, v2 0, v3 5, v4 0, with 12 replies each. "Adds a detail: 10 of 48": 3, 1, 2, 4. What do you conclude from each row, and what do you not conclude?
+6. **Good news?** The failure rate went from 46% to 38% in a week. Nothing was shipped. Give the lesson's explanation with its numbers, and say what you would store with every count from now on.
+7. **Finished?** You read 24 traces in two batches of 12. The second batch brought no new type. Your colleague wants to stop. What happened in the lesson after exactly this point, and what do you do?
+8. **The better prompt.** Version v3 removed 7 failures of v1. Would you ship it? Then: v2 removed 5 and brought none. Would you ship that? Give the reason for each.
+9. **The trap.** On which share of its replies would GPT add a detail in this help desk? Give the number, or explain precisely why you cannot and what the lesson does let you say.
+10. **Write a definition.** Name and define a failure for this note, so that a colleague would sort the same way: "Says the phone line is open on Saturday. The facts say Monday to Friday." Why does none of *adds a detail*, *fills a gap* and *misreads the customer* fit? What must you do with the replies you already labelled?
+11. **Let the model do it.** A colleague pastes 60 notes into a chat model and gets back 7 groups. Name three things you do before you count, and one thing that should have happened before the model saw the notes.
+12. **Plan the week.** You own an assistant with two prompt versions and three kinds of input. You read 120 of its replies and wrote a note on each of the 40 you would not send. Describe the steps from notes to the first fix and what you do after it.
+
+## Rubric
+
+1. It joins failures with different fixes, so it gives nobody a task. Replace it with *adds a detail* 10 (the answer was in the facts; the reply should stop sooner) and *fills a gap* 4 (the facts have no answer; supply it or allow "I don't know"). Right needs both names with their different fixes; counts expected.
+2. Shows another customer's address (1), wrong tone (31), invented delivery date (18), too long (12). The address is unacceptable even once, so it comes before every count. After that, by count. Marking the invented date as unacceptable too, with a reason, is right if the order follows: address and date first, the more common of the two at the top (date 18, address 1), then tone and length. Wrong if the address is not among the unacceptable ones.
+3. 22 replies. 27 is the number of labels: five replies have two failures. The biggest is 10 of 48, about 21%. "10 of 22" or "45%" is a share of the failing replies and must be called that.
+4. `b: no label`, `d: no label`, `c: 'Late' is not a defined type`. All three, and nothing about `cold`. Without the audit `Late` becomes a type of its own with 1, and `late` shows 1 instead of 2.
+5. Refuses: all in v3, which has a rule that quotes the refusal word for word, so look at that rule. Adds a detail: in every version, so no single prompt line explains it. Do not conclude that v4 is worse than v1 or v2 better on added details: with 12 replies each, 3 against 4 means nothing.
+6. A definition changed: the start date of the guarantee was allowed, and 22 failing replies became 18 of 48, with the same replies. A different sample or labeller is a further correct reason. Store the ids that were read, how they were chosen, the version of the definitions, and the prompt and model versions. Right needs the definition and at least two stored things.
+7. The next two batches brought three more names: *fills a gap*, then *leaks* and *misreads the customer*. Go on until several batches in a row are quiet, and vary the inputs; the fresh batch of new questions brought 6 notes that fit no name. Right needs both "several batches" and "new inputs".
+8. v3: no, or not as it is. It also brought 6 failures, 5 of them refusals of questions the facts answer. v2: not on this evidence. These were honest questions; with ten attacks the code came out 9 times under v2. Wrong if v2 is accepted because it brought nothing new.
+9. Right: gives no number. The lesson read replies of one small open model, SmolLM2-1.7B-Instruct, on questions its authors wrote, and says the counts say nothing about Claude or GPT. What can be said: 10 of 48 for that recording by one reader's labels, and the method to measure another model. Wrong if any number is given for GPT.
+10. For example *contradicts a fact*: "The facts answer the question and the reply says something they rule out. Does not count when the facts are silent; that is *fills a gap*." It adds nothing beside a right answer, no fact is missing, and the customer is understood. Go back over the replies already labelled with the new name on the list, and run the audit again. Right needs a definition with a border or a counter-example, and going back.
+11. Before counting, any three of: check that every note id is in a group; check that every name has a definition; read each group and move what does not fit; split or merge by fix and not by wording; look at "other". Before the model: read and note the first traces yourself (the FAQ quoted in the lesson says 30 to 50).
+12. Expect: group the notes by what would fix them, four to eight names; a definition for each; audit; count replies of 120; split by version and by kind of input; list the unacceptable ones, then the biggest; make one change; run the same inputs again and list what is gone and what is new; then read fresh replies and look at what fits no name. Right needs definitions, the number read as the base, a split, the two-part order, and the check for new failures after the fix.

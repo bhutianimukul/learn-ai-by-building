@@ -2345,9 +2345,16 @@
         {
           "id": "11-evals/error-analysis-name-and-count",
           "title": "Error analysis 2: name, group and count",
-          "build": "Turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first",
-          "status": "planned",
-          "moving": false
+          "build": "A failure report from 22 free-text notes. Named failure types with written definitions, an audit of the labels, a count with honest shares, a split by prompt version, and a rule that picks what to fix first.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/golden-datasets",
