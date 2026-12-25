@@ -8,19 +8,19 @@ let model;
 let pipe;
 
 const ops = {
-  async load({ lib, id, device, dtype, embedding }) {
+  async load({ lib, id, device, dtype, embedding, revision }) {
     T = await import(lib);
     const progress_callback = ({ status, file, loaded, total }) => {
       if (status === 'progress' || status === 'done') postMessage({ progress: { status, file, loaded, total } });
     };
     if (embedding) {
-      pipe = await T.pipeline('feature-extraction', id, { device, dtype, progress_callback });
+      pipe = await T.pipeline('feature-extraction', id, { device, dtype, progress_callback, revision });
       tok = pipe.tokenizer;
       return { eos: -1 };
     }
     [tok, model] = await Promise.all([
-      T.AutoTokenizer.from_pretrained(id, { progress_callback }),
-      T.AutoModelForCausalLM.from_pretrained(id, { device, dtype, progress_callback }),
+      T.AutoTokenizer.from_pretrained(id, { progress_callback, revision }),
+      T.AutoModelForCausalLM.from_pretrained(id, { device, dtype, progress_callback, revision }),
     ]);
     return { eos: Number(tok.eos_token_id ?? model.config?.eos_token_id ?? -1) };
   },

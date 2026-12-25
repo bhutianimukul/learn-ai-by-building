@@ -352,6 +352,8 @@ await localModel.embed(texts)                // [Float32Array(384)], after load(
 
 The tiny model was trained on children's stories. It continues "Once upon a time" well and knows nothing about the world, so choose prompts that suit it and say so to the reader. Backends differ in the last digit, so write "about 67%", never an exact probability. `next` reads at most the last 256 tokens.
 
+`large` is SmolLM2 1.7B Instruct: about 1.1 GB and WebGPU only. Offer it only behind a button that states both, keep a labelled recording that is enough without it, and call `localModel.release('large')` when the reader stops it or leaves. All models are pinned to one commit in `js/versions.js` (`modelRevisions`); changing one means checking every recorded output again.
+
 `chat` is SmolLM2 135M Instruct, the chat-tuned sibling of `small` (about 124 MB). `await localModel.chatText('chat', messages)` returns the exact text its template makes. Both SmolLM2 models give the same answers with and without WebGPU for most prompts, but without it one pass takes a few tenths of a second or more. Every model runs in its own web worker (`js/model-worker.js`), and `onProgress` gets a `text` to show the reader while it loads.
 
 `embed` runs one text per forward pass, so a sentence always gets the same vector, whatever else is in the list.

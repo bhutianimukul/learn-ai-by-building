@@ -30,6 +30,11 @@ const KINDS = {
       { device: 'webgpu', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 124, bytes: 119796000 },
       { device: 'wasm', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 124, bytes: 119796000 }],
   },
+  // The model recorded in code/_lib/prompt_runs.py. Only offered behind a button that says its size, and only with WebGPU.
+  large: {
+    key: 'largeLm', label: 'SmolLM2 1.7B Instruct', plans: [
+      { device: 'webgpu', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 1115, bytes: 1110840000, startMs: 180000 }],
+  },
   embed: {
     key: 'embed', label: 'MiniLM L6 (sentence embeddings)', plans: [
       { device: 'wasm', dtype: 'q8', file: Q8, mb: 29, bytes: 23685000 }],
@@ -41,8 +46,9 @@ const START_MS = { webgpu: 60000, wasm: 180000 }; // the first pass; after WebGP
 const PASS_MS = 60000; // any later pass
 
 const modelId = (kind) => cdn().models[KINDS[kind].key];
+const revision = (kind) => cdn().modelRevisions[modelId(kind)];
 const known = (kind) => {
-  if (!KINDS[kind]) throw new Error(`There is no local model called "${kind}". Use tiny, small, chat or embed.`);
+  if (!KINDS[kind]) throw new Error(`There is no local model called "${kind}". Use tiny, small, chat, large or embed.`);
   return KINDS[kind];
 };
 
@@ -73,7 +79,7 @@ async function cached(kind = 'tiny') {
   const k = known(kind);
   await probe();
   try {
-    const url = `https://huggingface.co/${modelId(kind)}/resolve/main/onnx/${k.plans.find(usable).file}`;
+    const url = `https://huggingface.co/${modelId(kind)}/resolve/${revision(kind)}/onnx/${k.plans.find(usable).file}`;
     return (await caches.has('transformers-cache')) && !!(await (await caches.open('transformers-cache')).match(url));
   } catch { return false; }
 }
@@ -119,6 +125,7 @@ async function start(kind, job) {
   const fromCache = await cached(kind);
   const tell = (p) => { job.last = p; for (const fn of job.listeners) fn(p); };
   const plans = KINDS[kind].plans.filter(usable);
+  if (!plans.length) throw new Plain('This model needs WebGPU, which this browser does not offer.');
   let switched = false;
   for (const [i, plan] of plans.entries()) {
     try {
@@ -183,7 +190,7 @@ function attempt(kind, plan, fromCache, switched, tell) {
           : 'The download stopped. Check your connection and try again.');
         e.retryOther = now === 'starting';
         settle(reject)(e);
-      }, now === 'starting' ? START_MS[plan.device] : STALL_MS);
+      }, now === 'starting' ? plan.startMs ?? START_MS[plan.device] : STALL_MS);
     };
     m.onFile = (e) => {
       if (e.status === 'progress') files.set(e.file, { loaded: e.loaded || 0, total: Math.max(e.total || 0, e.loaded || 0) });
@@ -193,7 +200,7 @@ function attempt(kind, plan, fromCache, switched, tell) {
     };
     report('downloading');
     (async () => {
-      const { eos } = await m.ask('load', { lib: cdn().transformers, id: modelId(kind), device: plan.device, dtype: plan.dtype, embedding: kind === 'embed' });
+      const { eos } = await m.ask('load', { lib: cdn().transformers, id: modelId(kind), device: plan.device, dtype: plan.dtype, embedding: kind === 'embed', revision: revision(kind) });
       m.eos = eos;
       if (kind !== 'embed') await forward(m, await encode(m, 'Once upon a time')); // compiles the shaders and proves that this backend gives real numbers
       report('ready');
@@ -233,8 +240,13 @@ function connect(kind, plan) {
     if (data.error) w?.reject(Object.assign(new Error(data.error.message), { name: data.error.name })); else w?.resolve(data.value);
   };
   worker.onerror = (e) => { e.preventDefault?.(); m.stop(plain(new Error(`could not run: ${e.message || 'the worker stopped'}`))); };
+  workers.set(kind, m);
   return m;
 }
+const workers = new Map(); // kind -> the last one started, also while it loads
+
+/** Ends a model, or its download, and frees its memory. The next load() starts afresh. */
+function release(kind) { workers.get(kind)?.stop(new Plain('Stopped.')); }
 
 async function need(kind) {
   known(kind);
@@ -392,7 +404,7 @@ function cosine(a, b) {
 }
 
 export const localModel = {
-  info, probe, cached, load, isReady: (kind = 'tiny') => ready.has(kind),
+  info, probe, cached, load, release, isReady: (kind = 'tiny') => ready.has(kind),
   tokenize, piece, chatText, next, softmax, sample, rng, generate, embed, cosine,
 };
 LA.model = localModel;

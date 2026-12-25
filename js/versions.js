@@ -16,7 +16,16 @@ export const cdn = {
     tinyLm: 'onnx-community/TinyStories-3M-ONNX',    // about 17 MB, dtype q8
     smallLm: 'onnx-community/SmolLM2-135M-ONNX',     // about 117.5 MB, dtype q4f16
     chatLm: 'HuggingFaceTB/SmolLM2-135M-Instruct',   // about 117.7 MB, dtype q4f16; the chat-tuned sibling of smallLm
+    largeLm: 'HuggingFaceTB/SmolLM2-1.7B-Instruct',  // about 1.1 GB, dtype q4f16, WebGPU only; recorded in code/_lib/prompt_runs.py
     embed: 'Xenova/all-MiniLM-L6-v2',                // about 23 MB, dtype q8, 384 dimensions
+  },
+  // The commit of each model's repository. Recorded outputs in the lessons depend on these files staying the same.
+  modelRevisions: {
+    'onnx-community/TinyStories-3M-ONNX': 'b8a0cb31c28e16808f6c5aaf0b02e2a046681528',
+    'onnx-community/SmolLM2-135M-ONNX': 'd0ae6834f1df45e0e95b5fdae95e536f9ca7cd3f',
+    'HuggingFaceTB/SmolLM2-135M-Instruct': '12fd25f77366fa6b3b4b768ec3050bf629380bac',
+    'HuggingFaceTB/SmolLM2-1.7B-Instruct': '31b70e2e869a7173562077fd711b654946d38674',
+    'Xenova/all-MiniLM-L6-v2': '751bff37182d3f1213fa05d7196b954e230abad9',
   },
 
   katexJs: `${J}/npm/katex@0.19.1/dist/katex.mjs`,
