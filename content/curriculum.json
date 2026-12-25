@@ -1501,9 +1501,16 @@
         {
           "id": "8-building/first-eval",
           "title": "Your first eval",
-          "build": "20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it",
-          "status": "planned",
-          "moving": false
+          "build": "An eval you run before every prompt change. 20 labelled support messages, one check written as code, a pass rate with its failures, a comparison of two prompts message by message, and a release step that runs the eval itself.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "fake-replay-eval"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "8-building/project-document-extraction",
