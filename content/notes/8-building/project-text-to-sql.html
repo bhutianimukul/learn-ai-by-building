@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of the text to SQL project. Four gates: choose the tables, a connection that cannot write, a dry run, a look at the rows. A failed query is asked again with the database's own error. On ten questions with a scripted stand-in: the first query run as it is gave 3 right, 6 wrong, 1 refused and deleted 15 orders; with four gates 6 right, 3 wrong, 1 refused. The three wrong ones: a missing filter, a join that repeats rows, a join on the wrong ids. A word filter let a WITH DELETE through. Read-only mode alone could still write an attached file, so a guard with an allow list is the second lock. Test for a fan-out by comparing count of rows with count of different keys.">
+  <text x="20" y="42" font-size="29">It ran. Is it true?</text>
+  <path class="ink hl" d="M18 52 C100 58 190 49 284 55"/>
+
+  <text x="20" y="92" font-size="20">four gates for a generated query</text>
+  <text x="38" y="122" font-size="19">1  choose the tables</text>
+  <text x="270" y="122" font-size="16" class="soft">measure it alone</text>
+  <text x="38" y="148" font-size="19">2  cannot write</text>
+  <text x="270" y="148" font-size="16" class="soft">a lock, not a word filter</text>
+  <path class="ink hl" d="M36 156 Q110 161 176 155"/>
+  <text x="38" y="174" font-size="19">3  dry run</text>
+  <text x="270" y="174" font-size="16" class="soft">do the names exist?</text>
+  <text x="38" y="200" font-size="19">4  look at the rows</text>
+  <text x="270" y="200" font-size="16" class="soft">none? far too many?</text>
+
+  <text x="20" y="246" font-size="20">it fails?</text>
+  <text x="108" y="246" font-size="19">ask again, with the database's error</text>
+
+  <text x="20" y="296" font-size="21">Ten questions</text>
+  <text x="168" y="296" font-size="16" class="soft">a script wrote the SQL</text>
+  <text x="250" y="324" font-size="17" class="soft">right</text>
+  <text x="314" y="324" font-size="17" class="soft">wrong</text>
+  <text x="384" y="324" font-size="17" class="soft">refused</text>
+  <text x="38" y="352" font-size="18">just run it</text>
+  <text x="262" y="352" font-size="18">3</text><text x="330" y="352" font-size="18">6</text><text x="404" y="352" font-size="18">1</text>
+  <text x="38" y="378" font-size="18">four gates</text>
+  <text x="262" y="378" font-size="18">6</text><text x="330" y="378" font-size="18">3</text><text x="404" y="378" font-size="18">1</text>
+  <path class="ink hl" d="M318 386 Q334 391 352 385"/>
+  <text x="38" y="402" font-size="16" class="soft">"just run it" also deleted 15 of 60 orders</text>
+
+  <text x="20" y="448" font-size="20">the 3 that pass every gate</text>
+  <text x="38" y="476" font-size="18">cancelled orders counted as sales</text>
+  <text x="38" y="502" font-size="18">one refund counted for each line</text>
+  <text x="38" y="528" font-size="18">orders.id = customers.id</text>
+  <path class="ink no" d="M34 523 L240 517"/>
+  <text x="38" y="554" font-size="16" class="soft">only questions with known answers find these</text>
+
+  <text x="20" y="600" font-size="20">two locks</text>
+  <text x="38" y="628" font-size="18">mode=ro</text>
+  <text x="140" y="628" font-size="16" class="soft">alone, it could still write an attached file</text>
+  <text x="38" y="654" font-size="18">a guard</text>
+  <text x="140" y="654" font-size="16" class="soft">lists what is allowed, denies the rest</text>
+
+  <text x="20" y="700" font-size="20">before you add up a join</text>
+  <text x="38" y="728" font-size="18">count(*) = count(DISTINCT id) ?</text>
+  <text x="20" y="758" font-size="16" class="soft">we wrote these mistakes. test on your own questions.</text>
+</svg>

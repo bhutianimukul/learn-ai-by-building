@@ -65,6 +65,21 @@
     "lesson": "8-building/first-api-call~before-you-spend-anything"
   },
   {
+    "id": "approval-fatigue",
+    "term": "Approval fatigue",
+    "short": "After many prompts a person stops reading them and approves by habit, so the prompt that matters gets no attention either.",
+    "example": "Forty prompts a day, 38 of them harmless. The two wrong ones look like the rest.",
+    "lesson": "10-agents/human-approval~break-it"
+  },
+  {
+    "id": "approval-gate",
+    "term": "Approval gate",
+    "short": "Code between a model's tool request and the function call that stops the request until a person has said yes to that exact action.",
+    "example": "set_config with value 30000 waits. The person rejects it with a reason, and the reason goes back to the model as the tool's result.",
+    "loose": "Also called human in the loop, which can mean any review by a person, for example of a finished answer.",
+    "lesson": "10-agents/human-approval~the-idea"
+  },
+  {
     "id": "array",
     "term": "Array",
     "short": "A grid of numbers, all of the same type, with a shape. NumPy's main object; its full name is ndarray.",
@@ -466,6 +481,13 @@
     "lesson": "8-building/errors-and-retries~step-3-the-loop-with-two-limits"
   },
   {
+    "id": "deadline-propagation",
+    "term": "Deadline propagation",
+    "short": "Handing the time that is left to every further call made for the same request, instead of choosing a new timeout for each.",
+    "example": "A request may take 30 seconds. After 7 seconds of work the next service is told 23, and after 4 more the one behind it is told 19.",
+    "lesson": "12-production/rate-limits-and-timeouts~step-3-pass-the-deadline-down"
+  },
+  {
     "id": "delimiter",
     "term": "Delimiter",
     "short": "A marker placed around one part of a prompt, such as <report> and </report>, so the model and your own code can tell where that part starts and ends.",
@@ -711,6 +733,13 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "fail-closed",
+    "term": "Fail closed",
+    "short": "When a check does not know the answer, it says no. The opposite, fail open, lets everything through that nobody thought of.",
+    "example": "A gate that lists the harmless tools stops delete_service, although nobody ever put that name on a list.",
+    "lesson": "10-agents/human-approval~step-1-which-requests-wait"
+  },
+  {
     "id": "failure-taxonomy",
     "term": "Failure taxonomy",
     "short": "A short list of named ways a system fails, each with a written definition, made from notes on its real outputs.",
@@ -928,6 +957,13 @@
     "example": "A support agent edits a drafted reply before sending it. The agent stops most wrong drafts before a customer sees them.",
     "loose": "Often said as if it removed the risk for free. The person's time is a cost on every answer, and they miss some mistakes.",
     "lesson": "8-building/is-this-worth-building~the-idea"
+  },
+  {
+    "id": "hybrid-search",
+    "term": "Hybrid search",
+    "short": "Running a search by words and a search by meaning on the same question, and joining the two results into one list.",
+    "example": "For “A driver left the company, how do we remove their access?” words have the right page at 1 and meaning at 8. Joined, it is at 2.",
+    "lesson": "9-rag/hybrid-search~the-idea"
   },
   {
     "id": "hyperparameter",
@@ -1711,6 +1747,14 @@
     "lesson": "0-start/tokens-and-cost~budgets-alerts-and-limits"
   },
   {
+    "id": "rate-limiter",
+    "term": "Rate limiter",
+    "short": "Code that decides when a request may be sent, so that traffic stays under a limit. It waits or refuses.",
+    "example": "Ten workers ask one limiter. It answers each with the time at which its request may leave.",
+    "loose": "The provider has one too, and it refuses with a 429. Yours sits in front of it and waits.",
+    "lesson": "12-production/rate-limits-and-timeouts~step-2-two-buckets-one-line"
+  },
+  {
     "id": "reasoning-model",
     "term": "Reasoning model",
     "short": "A chat model trained to write its working first and its answer second. The working is billed as output and delays the answer.",
@@ -1733,6 +1777,14 @@
     "example": "Two documents answer the question and one of them is in the first three: recall@3 is 0.5.",
     "loose": "With one right document per question it is the same as hit rate@k: how many questions had it in the first k.",
     "lesson": "9-rag/retrieval-metrics~step-1-recallk"
+  },
+  {
+    "id": "reciprocal-rank-fusion",
+    "term": "Reciprocal rank fusion (RRF)",
+    "short": "A way to join rankings that ignores scores. Each list gives a document 1 / (k + position), usually with k = 60. The points are added and the documents sorted.",
+    "example": "Second in both lists: 1/62 + 1/62 = 0.0323. First in one and 15th in the other: 1/61 + 1/75 = 0.0297.",
+    "loose": "Engines differ in k and in whether positions start at 0 or 1, so “RRF with default settings” is not one formula.",
+    "lesson": "9-rag/hybrid-search~the-idea"
   },
   {
     "id": "record-and-replay",
@@ -1794,6 +1846,14 @@
     "short": "An identifier the vendor gives every API request, returned in a response header. It is what their support team can look up.",
     "example": "Anthropic: the header request-id, such as req_018EeWyXxfu5pfWkrYcMdjWG, and the field request_id in an error body. OpenAI: the header x-request-id.",
     "lesson": "8-building/first-api-call~the-request-id"
+  },
+  {
+    "id": "retry-budget",
+    "term": "Retry budget",
+    "short": "A limit on how many retries a whole client or service may make, as a share of its calls.",
+    "example": "At 10%, 1,000 calls to a provider that is down cause at most 1,100 requests. With only a limit of 3 attempts per call they cause 3,000.",
+    "loose": "Google's SRE book also calls the limit on attempts for one request a retry budget, a per-request one.",
+    "lesson": "12-production/rate-limits-and-timeouts~step-4-a-budget-for-retries"
   },
   {
     "id": "retry-storm",

@@ -1558,9 +1558,16 @@
         {
           "id": "8-building/project-text-to-sql",
           "title": "Project: text to SQL",
-          "build": "A question becomes SQL over SQLite, with schema selection, a dry run and execution checks",
-          "status": "planned",
-          "moving": false
+          "build": "A program that turns a question into SQL and a checked answer. It picks the tables to show, opens the database so that nothing can be written, tests each query before running it, asks again with the database's own error, and is measured on ten questions.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "8-building/project-voice-assistant",

@@ -1326,7 +1326,8 @@
     "adds": "The three meters, the token bucket, why cached input does not count, the response headers, and the limits for each tier and model.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "12-production/rate-limits-and-timeouts"
     ]
   },
   {
@@ -1352,7 +1353,8 @@
     "adds": "The same subject from the other large provider: the units, the headers, the error codes on a 429, and when to stop retrying.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "12-production/rate-limits-and-timeouts"
     ]
   },
   {
@@ -1852,7 +1854,9 @@
     "adds": "Which tools a shipped agent asks about before it runs them, and the order in which deny, ask and allow rules are applied. The full version of the gate in this lesson's second extension.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "10-agents/human-approval",
+      "10-agents/permissions"
     ]
   },
   {
@@ -2795,7 +2799,8 @@
     "adds": "The longer treatment for ordinary services: choosing a timeout from a latency percentile, why retries are \"selfish\", how five layers of retries multiply load 243 times, and limiting retries with a token bucket. Nothing in it is about model APIs.",
     "date": "2019-12-05",
     "lessons": [
-      "8-building/errors-and-retries"
+      "8-building/errors-and-retries",
+      "12-production/rate-limits-and-timeouts"
     ]
   },
   {
@@ -3873,6 +3878,138 @@
     "date": "commit of 2026-12-25",
     "lessons": [
       "10-agents/compaction-build-it"
+    ]
+  },
+  {
+    "id": "cormack-rrf-2009",
+    "title": "Cormack, Clarke and Büttcher: Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+    "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Two pages, and the source of k = 60. Table 1 shows how little the choice of k mattered when 30 rankings were joined.",
+    "date": "2009-07",
+    "lessons": [
+      "9-rag/hybrid-search"
+    ]
+  },
+  {
+    "id": "bruch-fusion-functions",
+    "title": "Bruch, Gai and Ingber: An Analysis of Fusion Functions for Hybrid Retrieval",
+    "url": "https://arxiv.org/abs/2210.11934",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case against RRF as a default: compares it with a weighted sum of rescaled scores for one keyword and one semantic search.",
+    "date": "2023-05-04",
+    "lessons": [
+      "9-rag/hybrid-search"
+    ]
+  },
+  {
+    "id": "elastic-rrf-docs",
+    "title": "Elasticsearch: Reciprocal rank fusion",
+    "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A worked example that adds up the points document by document, and the exact rules for the window size.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/hybrid-search"
+    ]
+  },
+  {
+    "id": "qdrant-hybrid-queries",
+    "title": "Qdrant: Hybrid and multi-stage queries",
+    "url": "https://qdrant.tech/documentation/concepts/hybrid-queries/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Weighted RRF, a second fusion method that keeps the scores, and queries in several stages, with code in several languages.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/hybrid-search"
+    ]
+  },
+  {
+    "id": "opensearch-rrf-blog",
+    "title": "OpenSearch: Introducing reciprocal rank fusion for hybrid search",
+    "url": "https://opensearch.org/blog/introducing-reciprocal-rank-fusion-hybrid-search/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A vendor's own table in which RRF loses to rescaled scores on six datasets, and sometimes to one side alone. Also latency numbers.",
+    "date": "2025-02-12",
+    "lessons": [
+      "9-rag/hybrid-search"
+    ]
+  },
+  {
+    "id": "anthropic-agent-sdk-user-input",
+    "title": "Anthropic: Agent SDK, Handle approvals and user input",
+    "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The approval callback of a shipped SDK, with code: approve, approve with changes, approve and remember, reject with a message.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/human-approval"
+    ]
+  },
+  {
+    "id": "openai-agents-sdk-hitl",
+    "title": "OpenAI: Agents SDK, Human-in-the-loop",
+    "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Pausing a run, saving it and resuming it in another process, and the best list we found of what an approval page's server must check.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/human-approval"
+    ]
+  },
+  {
+    "id": "anthropic-auto-mode",
+    "title": "Anthropic: How we built Claude Code auto mode",
+    "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What to do when people approve nearly everything: a second model as reviewer, with its error rates in both directions.",
+    "date": "2026-03-25",
+    "lessons": [
+      "10-agents/human-approval"
+    ]
+  },
+  {
+    "id": "google-sre-handling-overload",
+    "title": "Google SRE Book, ch. 21: Handling Overload",
+    "url": "https://sre.google/sre-book/handling-overload/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The two retry budgets with the reasoning behind 10%, client-side throttling with its formula, and four levels of importance for requests. Written about ordinary services.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/rate-limits-and-timeouts"
+    ]
+  },
+  {
+    "id": "google-sre-cascading-failures",
+    "title": "Google SRE Book, ch. 22: Addressing Cascading Failures",
+    "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Deadlines handed down a chain of services with worked numbers, queues that are too long, and how retries keep a service down.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/rate-limits-and-timeouts"
+    ]
+  },
+  {
+    "id": "grpc-deadlines",
+    "title": "gRPC: Deadlines",
+    "url": "https://grpc.io/docs/guides/deadlines/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One page on how a widely used library passes a deadline on, and why it sends the time left and not the time of day.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/rate-limits-and-timeouts"
     ]
   }
 ]
