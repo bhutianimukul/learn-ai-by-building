@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Measuring latency. Two waits: the first text and the whole reply. Percentile: sort, take number p times n over 100. In a simulation of 985 replies the mean is 5.02 seconds, p50 4.33, p95 10.38, p99 21.62. Before any percentile: drop warm-up, count refusals apart, keep timeouts at the limit. A shorter limit made p95 of finished replies fall from 10.38 to 8.22 while 55 people got nothing. Percentiles cannot be averaged: 8.21 and 22.80 average 15.51, the true p95 was 8.94. Ten calls with 5 in 100 slow: 40 percent of tasks meet a slow one.">
+  <text x="20" y="42" font-size="30">Nobody waits the average</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 366 54"/>
+
+  <text x="20" y="94" font-size="20">two waits, two causes</text>
+  <path class="ink" d="M38 124 L440 124 M38 114 L38 134 M190 114 L190 134 M440 114 L440 134"/>
+  <text x="54" y="114" font-size="17">line + reading</text>
+  <text x="260" y="114" font-size="17">writing</text>
+  <text x="152" y="156" font-size="17">first text</text>
+  <text x="408" y="156" font-size="17">end</text>
+
+  <text x="20" y="202" font-size="21">p95: sort, take number 95 × n ÷ 100</text>
+  <text x="38" y="230" font-size="17">985 simulated replies:</text>
+  <text x="38" y="256" font-size="17">mean 5.02   p50 4.33   p95 10.38   p99 21.62 s</text>
+  <path class="ink hl" d="M206 264 Q320 270 420 263"/>
+  <text x="38" y="284" font-size="16" class="soft">show n. fewer than 10 beyond it: don't report it.</text>
+
+  <text x="20" y="330" font-size="21">Before any percentile</text>
+  <text x="38" y="358" font-size="18">warm-up: drop it, report it apart</text>
+  <text x="38" y="384" font-size="18">refused in 60 ms: count it, not a wait</text>
+  <text x="38" y="410" font-size="18">timed out: a wait, at least the limit</text>
+  <text x="38" y="436" font-size="18">then split: long prompts, model, feature</text>
+
+  <text x="20" y="482" font-size="21">Two ways to fool yourself</text>
+  <text x="38" y="510" font-size="18">drop the timeouts</text>
+  <path class="ink no" d="M32 505 L186 499"/>
+  <text x="38" y="534" font-size="16" class="soft">limit 10 s: p95 10.38 → 8.22, and 55 got nothing.</text>
+  <text x="38" y="566" font-size="18">average the p95s</text>
+  <path class="ink no" d="M32 561 L176 555"/>
+  <text x="38" y="590" font-size="16" class="soft">8.21 and 22.80 average 15.51. true: 8.94.</text>
+  <text x="38" y="612" font-size="16" class="soft">add histograms, then take the percentile.</text>
+
+  <text x="20" y="658" font-size="21">Every extra call grows the tail</text>
+  <text x="38" y="686" font-size="18">1 − 0.95¹⁰ = 40% of ten-call tasks</text>
+  <text x="38" y="710" font-size="16" class="soft">meet a slow call. set the target on the task.</text>
+
+  <text x="20" y="744" font-size="16" class="soft">all timings here are simulated. measure your own.</text>
+</svg>

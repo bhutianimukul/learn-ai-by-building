@@ -2601,10 +2601,17 @@
         },
         {
           "id": "12-production/measuring-latency",
-          "title": "Measure 1: time to first token, tokens per second, percentiles",
-          "build": "Instrument a client and compute p50, p95 and p99",
-          "status": "planned",
-          "moving": false
+          "title": "Measuring latency",
+          "build": "A client that times itself, failures included, and a report of p50, p95 and p99 that drops warm-up, keeps the people who gave up, and splits by kind of request.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "latency-percentile",
+            "streaming-events"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/cost-per-successful-task",
