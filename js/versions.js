@@ -15,6 +15,7 @@ export const cdn = {
   models: {
     tinyLm: 'onnx-community/TinyStories-3M-ONNX',    // about 17 MB, dtype q8
     smallLm: 'onnx-community/SmolLM2-135M-ONNX',     // about 117.5 MB, dtype q4f16
+    chatLm: 'HuggingFaceTB/SmolLM2-135M-Instruct',   // about 117.7 MB, dtype q4f16; the chat-tuned sibling of smallLm
     embed: 'Xenova/all-MiniLM-L6-v2',                // about 23 MB, dtype q8, 384 dimensions
   },
 

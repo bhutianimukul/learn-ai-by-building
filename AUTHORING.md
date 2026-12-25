@@ -338,7 +338,7 @@ Nothing downloads until the reader presses Load. Members: `el.value`, `el.setPro
 Widgets use the same model through `LA.model` (or `import { localModel } from '../js/local-model.js'`):
 
 ```js
-localModel.info(kind)                        // {id, sizeMB, label}; kinds: tiny, small, embed
+localModel.info(kind)                        // {id, sizeMB, label}; kinds: tiny, small, chat, embed
 await localModel.load(kind, {onProgress})    // -> {kind, backend, id}
 await localModel.tokenize(kind, text)        // {ids, pieces}
 await localModel.piece(kind, id)             // the text of one token id, no forward pass
@@ -351,6 +351,8 @@ await localModel.embed(texts)                // [Float32Array(384)], after load(
 ```
 
 The tiny model was trained on children's stories. It continues "Once upon a time" well and knows nothing about the world, so choose prompts that suit it and say so to the reader. Backends differ in the last digit, so write "about 67%", never an exact probability. `next` reads at most the last 256 tokens.
+
+`chat` is SmolLM2 135M Instruct, the chat-tuned sibling of `small` (about 124 MB). `await localModel.chatText('chat', messages)` returns the exact text its template makes. Both SmolLM2 models give the same answers with and without WebGPU for most prompts, but without it one pass takes a few tenths of a second or more. Every model runs in its own web worker (`js/model-worker.js`), and `onProgress` gets a `text` to show the reader while it loads.
 
 `embed` runs one text per forward pass, so a sentence always gets the same vector, whatever else is in the list.
 
@@ -376,7 +378,7 @@ print(chat([{"role": "user", "content": "What is 17 * 23?"}])["text"])
 </py-cell>
 ```
 
-**The `llm` attribute** runs `llm.py` before everything else in the cell, so `chat`, `tool_result`, `pretty` and `LLMError` are already defined. It passes the keys from `<api-key>` to Python for that one run, and shows a line under the buttons: "Model: stand-in (no key)", "Claude via your key" or "GPT via your key". Use `llm`, not `uses="llm"`: only `llm` passes the keys. A cell that `needs` an `llm` cell gets the same treatment, except for the line. In a script, import it:
+**The `llm` attribute** runs `llm.py` before everything else in the cell, so `chat`, `tool_result`, `pretty` and `LLMError` are already defined. It passes the keys from `<api-key>` to Python for that one run, and shows a line under the buttons: "Model: stand-in (no key)", "Claude via your key" or "GPT via your key". Use `llm`, not `uses="llm"`: only `llm` passes the keys. A cell that `needs` an `llm` cell gets the same treatment, except for the line. Write `llm="anthropic"` or `llm="openai"` when the code speaks one vendor's format only: the cell then gets that provider's key alone, and without it the line says "stand-in (no Anthropic key)". In a script, import it:
 
 ```python
 import sys

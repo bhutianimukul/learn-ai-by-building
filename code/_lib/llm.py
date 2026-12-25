@@ -51,6 +51,8 @@ def chat(messages, *, system=None, tools=None, model=None, max_tokens=1024, temp
     if provider not in ("anthropic", "openai", "standin"):
         raise ValueError(f'provider must be "anthropic", "openai" or "standin", not {provider!r}')
     _check(messages, tools)
+    if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or max_tokens < 0:
+        raise LLMError(400, "bad_request", "max_tokens must be a whole number, 0 or more.")
     if provider == "openai":
         body = _openai_request(messages, system, tools, model, max_tokens, temperature)
         raw = _post("openai", "https://api.openai.com/v1/responses", {}, body)

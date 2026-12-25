@@ -1,5 +1,6 @@
 // Small models that run in the reader's browser: real logits, sampling, a plain generate loop, embeddings.
 // Nothing is downloaded until load() is called. Also available as LA.model.
+// Each model runs in its own web worker (js/model-worker.js), so the page never freezes and a stuck model can be stopped.
 import { cdn as pinned } from './versions.js';
 
 const LA = (window.LA = window.LA || {});
@@ -17,10 +18,17 @@ const KINDS = {
       { device: 'wasm', dtype: 'q8', file: Q8, mb: 23, bytes: 20576000 },
       { device: 'webgpu', dtype: 'q8', file: Q8, mb: 23, bytes: 20576000 }],
   },
+  // The two SmolLM2 models use one file for both backends. Their q8 file is faster on WASM, but larger, and its answers
+  // are different and worse: the chat model did not stop after "The capital of France is Paris."
   small: {
     key: 'smallLm', label: 'SmolLM2 135M', plans: [
       { device: 'webgpu', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 124, bytes: 119797000 },
-      { device: 'wasm', dtype: 'q8', file: Q8, mb: 144, bytes: 140030000 }],
+      { device: 'wasm', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 124, bytes: 119797000 }],
+  },
+  chat: {
+    key: 'chatLm', label: 'SmolLM2 135M Instruct', plans: [
+      { device: 'webgpu', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 124, bytes: 119796000 },
+      { device: 'wasm', dtype: 'q4f16', file: 'model_q4f16.onnx', mb: 124, bytes: 119796000 }],
   },
   embed: {
     key: 'embed', label: 'MiniLM L6 (sentence embeddings)', plans: [
@@ -28,12 +36,13 @@ const KINDS = {
   },
 };
 const MAX_CONTEXT = 256; // tokens per pass; every position returns a score for the whole vocabulary
-const STALL_MS = 60000;
-const START_MS = 180000;
+const STALL_MS = 60000; // no news from the download
+const START_MS = { webgpu: 60000, wasm: 180000 }; // the first pass; after WebGPU gives up, WASM is tried
+const PASS_MS = 60000; // any later pass
 
 const modelId = (kind) => cdn().models[KINDS[kind].key];
 const known = (kind) => {
-  if (!KINDS[kind]) throw new Error(`There is no local model called "${kind}". Use tiny, small or embed.`);
+  if (!KINDS[kind]) throw new Error(`There is no local model called "${kind}". Use tiny, small, chat or embed.`);
   return KINDS[kind];
 };
 
@@ -87,9 +96,6 @@ function plain(e) {
 
 /* ---------- loading ---------- */
 
-let libPromise = null;
-const lib = () => (libPromise ||= import(cdn().transformers).catch((e) => { libPromise = null; throw e; }));
-
 const loads = new Map(); // kind -> {promise, listeners, last}
 const ready = new Map(); // kind -> loaded model
 
@@ -113,63 +119,120 @@ async function start(kind, job) {
   const fromCache = await cached(kind);
   const tell = (p) => { job.last = p; for (const fn of job.listeners) fn(p); };
   const plans = KINDS[kind].plans.filter(usable);
+  let switched = false;
   for (const [i, plan] of plans.entries()) {
     try {
-      return await attempt(kind, plan, fromCache, tell);
+      return await attempt(kind, plan, switched ? plan.file === plans[i - 1].file : fromCache, switched, tell);
     } catch (e) {
       const err = plain(e);
       if (i === plans.length - 1 || !err.retryOther) throw err;
       console.warn(`${plan.device} failed, trying ${plans[i + 1].device}`, e);
+      switched = true;
     }
   }
 }
 
-function attempt(kind, plan, fromCache, tell) {
+const mega = (n) => (n / 1e6).toFixed(1);
+/** What to show the reader while a model loads. */
+function progressText({ status, loaded, total, cached: fromCache, backend, seconds, switched }) {
+  const why = switched ? 'The graphics card could not run it, so the processor will. ' : '';
+  if (status === 'downloading') return `${why}${fromCache ? 'Reading from this browser’s cache' : 'Downloading'}: ${mega(loaded)} of ${mega(total)} MB`;
+  if (status === 'ready') return 'Ready.';
+  const wait = seconds < 5 ? '' : ` ${seconds} seconds so far.${backend === 'wasm' ? ' The first start is slow on some computers and phones.' : ''}`;
+  return `${why}Starting the model…${wait}`;
+}
+
+function attempt(kind, plan, fromCache, switched, tell) {
   return new Promise((resolve, reject) => {
     const files = new Map();
-    let timer;
+    const m = connect(kind, plan);
+    let timer; // gives up when nothing happens
+    let clock; // counts the seconds of the start
+    let status;
+    let since;
     let over = false;
-    const settle = (fn) => (v) => { over = true; clearTimeout(timer); fn(v); };
-    const report = (status, extra) => {
+    const settle = (fn) => (v) => {
       if (over) return;
+      over = true;
+      clearTimeout(timer);
+      clearInterval(clock);
+      if (fn === reject) m.stop(v);
+      fn(v);
+    };
+    const say = () => {
       let loaded = 0;
       let total = 0;
       for (const f of files.values()) { loaded += f.loaded; total += f.total; }
       total = Math.max(total, plan.bytes, loaded);
       if (status !== 'downloading') loaded = total;
-      tell({ status, loaded, total, fraction: loaded / total, cached: fromCache, backend: plan.device, ...extra });
-      clearTimeout(timer);
-      if (status === 'ready') return;
-      timer = setTimeout(() => settle(reject)(new Plain(status === 'starting'
-        ? 'The model took too long to start. Reload the page and try again.'
-        : 'The download stopped. Check your connection and try again.')), status === 'starting' ? START_MS : STALL_MS);
+      const p = { status, loaded, total, fraction: loaded / total, cached: fromCache, backend: plan.device, switched, seconds: Math.round((performance.now() - since) / 1000) };
+      tell({ ...p, text: progressText(p) });
     };
-    const onFile = (e) => {
+    const report = (now) => {
+      if (over || (status === 'starting' && now === 'downloading')) return;
+      const fresh = now !== status;
+      if (fresh) { status = now; since = performance.now(); }
+      say();
+      if (now === 'starting' && !fresh) return; // its time limit runs from the first moment
+      clearTimeout(timer);
+      if (now === 'ready') return;
+      if (now === 'starting') clock = setInterval(say, 1000);
+      timer = setTimeout(() => {
+        const e = new Plain(now === 'starting'
+          ? 'The model took too long to start on this device, so it was stopped. Everything else on this page still works.'
+          : 'The download stopped. Check your connection and try again.');
+        e.retryOther = now === 'starting';
+        settle(reject)(e);
+      }, now === 'starting' ? START_MS[plan.device] : STALL_MS);
+    };
+    m.onFile = (e) => {
       if (e.status === 'progress') files.set(e.file, { loaded: e.loaded || 0, total: Math.max(e.total || 0, e.loaded || 0) });
-      else if (e.status !== 'done') return;
       const weights = [...files].filter(([f]) => f.includes('.onnx'));
       const all = weights.reduce((n, [, f]) => n + f.loaded, 0);
       report(all > plan.bytes * 0.8 && weights.every(([, f]) => f.loaded >= f.total) ? 'starting' : 'downloading');
     };
     report('downloading');
-    build(kind, plan, onFile).then((m) => { report('ready'); settle(resolve)(m); }, settle(reject));
+    (async () => {
+      const { eos } = await m.ask('load', { lib: cdn().transformers, id: modelId(kind), device: plan.device, dtype: plan.dtype, embedding: kind === 'embed' });
+      m.eos = eos;
+      if (kind !== 'embed') await forward(m, await encode(m, 'Once upon a time')); // compiles the shaders and proves that this backend gives real numbers
+      report('ready');
+      return m;
+    })().then(settle(resolve), settle(reject));
   });
 }
 
-async function build(kind, plan, onFile) {
-  const T = await lib();
-  const id = modelId(kind);
-  const opts = { device: plan.device, dtype: plan.dtype, progress_callback: onFile };
-  if (kind === 'embed') {
-    const pipe = await T.pipeline('feature-extraction', id, opts);
-    return { backend: plan.device, tok: pipe.tokenizer, pipe, queue: Promise.resolve() };
-  }
-  const [tok, model] = await Promise.all([
-    T.AutoTokenizer.from_pretrained(id, { progress_callback: onFile }),
-    T.AutoModelForCausalLM.from_pretrained(id, opts),
-  ]);
-  const m = { backend: plan.device, T, tok, model, queue: Promise.resolve(), pieces: new Map(), eos: Number(tok.eos_token_id ?? model.config?.eos_token_id ?? -1) };
-  await forward(m, encode(m, 'Once upon a time')); // compiles the shaders and proves that this backend gives real numbers
+/** Starts a worker for one model. `ask` sends it one job; `stop` ends it and fails whatever still waits. */
+function connect(kind, plan) {
+  const worker = new Worker(new URL('./model-worker.js', import.meta.url), { type: 'module' });
+  const waiting = new Map();
+  let n = 0;
+  let dead = null;
+  const m = {
+    kind, backend: plan.device, queue: Promise.resolve(), pieces: new Map(), eos: -1, onFile: () => {},
+    ask(op, args) {
+      if (dead) return Promise.reject(dead);
+      return new Promise((resolve, reject) => {
+        waiting.set(++n, { resolve, reject });
+        worker.postMessage({ n, op, args });
+      });
+    },
+    stop(e) {
+      if (dead) return;
+      dead = e;
+      worker.terminate();
+      for (const w of waiting.values()) w.reject(e);
+      waiting.clear();
+      if (ready.get(kind) === m) { ready.delete(kind); loads.delete(kind); } // the next load() starts afresh
+    },
+  };
+  worker.onmessage = ({ data }) => {
+    if (data.progress) { m.onFile(data.progress); return; }
+    const w = waiting.get(data.n);
+    waiting.delete(data.n);
+    if (data.error) w?.reject(Object.assign(new Error(data.error.message), { name: data.error.name })); else w?.resolve(data.value);
+  };
+  worker.onerror = (e) => { e.preventDefault?.(); m.stop(plain(new Error(`could not run: ${e.message || 'the worker stopped'}`))); };
   return m;
 }
 
@@ -189,41 +252,31 @@ function enqueue(m, fn) {
 
 /* ---------- tokens and logits ---------- */
 
-const encode = (m, text) => (text ? Array.from(m.tok(text).input_ids.data, Number) : []);
-const decode = (m, ids) => (ids.length ? m.tok.decode(ids, { skip_special_tokens: false, clean_up_tokenization_spaces: false }) : '');
-function pieceOf(m, id) {
-  if (!m.pieces) return decode(m, [id]);
-  if (!m.pieces.has(id)) m.pieces.set(id, decode(m, [id]));
-  return m.pieces.get(id);
+const encode = async (m, text) => (text ? m.ask('encode', { text }) : []);
+const decode = async (m, ids) => (ids.length ? (await m.ask('decode', { lists: [ids] }))[0] : '');
+/** The text of each id, in order. */
+async function piecesOf(m, ids) {
+  const fresh = [...new Set(ids)].filter((id) => !m.pieces.has(id));
+  if (fresh.length) (await m.ask('decode', { lists: fresh.map((id) => [id]) })).forEach((s, i) => m.pieces.set(fresh[i], s));
+  return ids.map((id) => m.pieces.get(id));
 }
 
 async function tokenize(kind, text) {
   const m = await need(kind);
-  const ids = encode(m, String(text));
-  return { ids, pieces: ids.map((id) => pieceOf(m, id)) };
+  const ids = await encode(m, String(text));
+  return { ids, pieces: await piecesOf(m, ids) };
 }
 
 /** The text of one token id, as it is: a space stays a space. No forward pass. */
-async function piece(kind, id) { return pieceOf(await need(kind), Number(id)); }
+async function piece(kind, id) { return (await piecesOf(await need(kind), [Number(id)]))[0]; }
 
-/** One forward pass. Returns the scores after the last token. */
+/** The exact text a chat model receives for a list of {role, content}: the model's own template, with the assistant's turn opened. */
+async function chatText(kind, messages) { return (await need(kind)).ask('chat', { messages }); }
+
+/** One forward pass. Returns the scores after the last token and the time it took. */
 async function forward(m, ids) {
-  const { Tensor } = m.T;
-  const dims = [1, ids.length];
-  const out = await m.model({
-    input_ids: new Tensor('int64', BigInt64Array.from(ids, BigInt), dims),
-    attention_mask: new Tensor('int64', new BigInt64Array(ids.length).fill(1n), dims),
-  });
-  try {
-    const [, seq, vocab] = out.logits.dims;
-    const { data } = out.logits;
-    if (data instanceof Uint16Array) throw new Error('could not run: raw half-precision output');
-    const logits = Float32Array.from(data.subarray((seq - 1) * vocab, seq * vocab));
-    if (!logits.every(Number.isFinite)) throw new Error('could not run: the scores are not numbers');
-    return logits;
-  } finally {
-    for (const t of Object.values(out)) t?.dispose?.(); // the attention cache lives in GPU memory
-  }
+  const limit = ready.get(m.kind) === m && setTimeout(() => m.stop(new Plain('The model stopped answering, so it was closed. Reload the page to load it again.')), PASS_MS);
+  try { return await m.ask('forward', { ids }); } finally { clearTimeout(limit); }
 }
 
 /** probs[i] = e^(logits[i] / T) / sum of the same over the vocabulary. */
@@ -240,20 +293,16 @@ const byScore = (xs) => Uint32Array.from(xs, (_, i) => i).sort((a, b) => xs[b] -
 
 async function next(kind, textOrIds, { topN = 50 } = {}) {
   const m = await need(kind);
-  if (!m.model) throw new Plain('This model makes embeddings. It does not predict tokens.');
-  const all = Array.isArray(textOrIds) || ArrayBuffer.isView(textOrIds) ? Array.from(textOrIds, Number) : encode(m, String(textOrIds));
+  if (kind === 'embed') throw new Plain('This model makes embeddings. It does not predict tokens.');
+  const all = Array.isArray(textOrIds) || ArrayBuffer.isView(textOrIds) ? Array.from(textOrIds, Number) : await encode(m, String(textOrIds));
   if (!all.length) throw new Plain('Type at least one word, so that the model has something to continue.');
   const ids = all.slice(-MAX_CONTEXT);
-  let ms = 0;
-  const logits = await enqueue(m, async () => {
-    const t = performance.now();
-    const r = await forward(m, ids);
-    ms = performance.now() - t;
-    return r;
-  });
+  const { logits, ms } = await enqueue(m, () => forward(m, ids));
   const probs = softmax(logits);
-  const top = Array.from(byScore(logits).subarray(0, topN), (id) => ({ id, piece: pieceOf(m, id), logit: logits[id], prob: probs[id] }));
-  return { ids, pieces: ids.map((id) => pieceOf(m, id)), logits, probs, top, ms, truncated: all.length > ids.length };
+  const best = Array.from(byScore(logits).subarray(0, topN));
+  const names = await piecesOf(m, [...ids, ...best]);
+  const top = best.map((id, i) => ({ id, piece: names[ids.length + i], logit: logits[id], prob: probs[id] }));
+  return { ids, pieces: names.slice(0, ids.length), logits, probs, top, ms, truncated: all.length > ids.length };
 }
 
 /* ---------- sampling ---------- */
@@ -304,9 +353,9 @@ function sample(logits, { temperature = 1, topK = 0, topP = 1, rng: random = Mat
 async function generate(kind, text, { maxNewTokens = 20, temperature = 1, topK = 0, topP = 1, seed, onNext, onToken, signal } = {}) {
   const m = await need(kind);
   const random = seed == null ? Math.random : rng(seed);
-  const ids = encode(m, String(text));
+  const ids = await encode(m, String(text));
   const made = [];
-  const result = (stoppedBy) => ({ text: text + decode(m, made), ids: made, stoppedBy });
+  const result = async (stoppedBy) => ({ text: text + await decode(m, made), ids: made, stoppedBy });
   while (made.length < maxNewTokens) {
     if (signal?.aborted) return result('signal');
     const step = await next(kind, [...ids, ...made]);
@@ -314,7 +363,7 @@ async function generate(kind, text, { maxNewTokens = 20, temperature = 1, topK =
     await onNext?.(step);
     const { id, probs } = sample(step.logits, { temperature, topK, topP, rng: random });
     made.push(id);
-    await onToken?.({ id, piece: pieceOf(m, id), prob: probs[id], top: step.top, text: text + decode(m, made) });
+    await onToken?.({ id, piece: (await piecesOf(m, [id]))[0], prob: probs[id], top: step.top, text: text + await decode(m, made) });
     if (id === m.eos) return result('end');
     await new Promise((r) => setTimeout(r)); // lets the page paint and react
   }
@@ -328,9 +377,8 @@ async function embed(texts) {
   const list = Array.isArray(texts) ? texts.map(String) : [String(texts)];
   if (!list.length) return [];
   return enqueue(m, async () => {
-    // One text per pass: in a batch, padding changes the quantised model's numbers, so a sentence would not always get the same vector.
-    const vectors = [];
-    for (const text of list) vectors.push(Float32Array.from((await m.pipe(text, { pooling: 'mean', normalize: true })).data));
+    const vectors = []; // one text per pass: see js/model-worker.js
+    for (const text of list) vectors.push(await m.ask('embed', { text }));
     return vectors;
   });
 }
@@ -345,6 +393,6 @@ function cosine(a, b) {
 
 export const localModel = {
   info, probe, cached, load, isReady: (kind = 'tiny') => ready.has(kind),
-  tokenize, piece, next, softmax, sample, rng, generate, embed, cosine,
+  tokenize, piece, chatText, next, softmax, sample, rng, generate, embed, cosine,
 };
 LA.model = localModel;

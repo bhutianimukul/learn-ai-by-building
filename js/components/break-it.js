@@ -1,5 +1,5 @@
 // <break-it>: an experiment. Its "why" opens after the reader has predicted and run.
-// "Run" is a py-cell run or, in an experiment without a py-cell, a <model-play> that generated (mode="next": predicted).
+// "Run" is a py-cell run or, in an experiment without a py-cell, a <model-play> or <kinds-play mode="swap"> that generated (mode="next": predicted).
 import { getLA } from '../py/client.js';
 
 class BreakIt extends HTMLElement {
@@ -12,7 +12,7 @@ class BreakIt extends HTMLElement {
     this.addEventListener('py-cell:run', () => this.mark('ran'));
     const played = (e) => {
       if (this.querySelector('py-cell')) return;
-      const wanted = e.target.getAttribute('mode') === 'generate' ? 'model-play:generated' : 'model-play:next';
+      const wanted = ['generate', 'swap'].includes(e.target.getAttribute('mode')) ? 'model-play:generated' : 'model-play:next';
       if (e.type === wanted) this.mark('ran');
     };
     this.addEventListener('model-play:generated', played);
@@ -25,7 +25,7 @@ class BreakIt extends HTMLElement {
     const saved = this.id ? LA.store.get(this.key) : null;
     this.done = {
       predicted: this.done.predicted || saved?.predicted || !this.querySelector('predict-q'),
-      ran: this.done.ran || saved?.ran || !this.querySelector('py-cell, model-play'),
+      ran: this.done.ran || saved?.ran || !this.querySelector('py-cell, model-play, kinds-play'),
     };
     const title = document.createElement('p');
     title.className = 'bi-title';
@@ -55,7 +55,7 @@ class BreakIt extends HTMLElement {
   update() {
     this.why.hidden = !this.open;
     this.wait.hidden = this.open;
-    const run = this.querySelector('py-cell') || !this.querySelector('model-play') ? 'run the cell' : 'run the model';
+    const run = this.querySelector('py-cell') || !this.querySelector('model-play, kinds-play') ? 'run the cell' : 'run the model';
     this.wait.textContent = this.done.predicted ? `R${run.slice(1)} to see why.`
       : this.done.ran ? 'Write your prediction to see why.' : `Predict, then ${run}. The reason opens after that.`;
   }

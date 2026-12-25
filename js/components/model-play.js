@@ -76,7 +76,6 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 const visible = (s) => s.replace(/ /g, '␣').replace(/\r?\n/g, '↵').replace(/\t/g, '⇥');
 const percent = (p) => (p <= 0 ? '0%' : p < 0.001 ? '<0.1%' : p >= 0.9995 ? '100%' : p >= 0.1 && p < 0.99 ? `${Math.round(p * 100)}%` : `${(p * 100).toFixed(1)}%`);
-const MB = (n) => (n / 1e6).toFixed(1);
 const pause = (ms, signal) => new Promise((r) => { const t = setTimeout(r, ms); signal?.addEventListener('abort', () => { clearTimeout(t); r(); }, { once: true }); });
 
 const NEW_TOKENS = 20;
@@ -182,13 +181,11 @@ class ModelPlay extends HTMLElement {
     } finally { this.loading = false; }
   }
 
-  showProgress({ status, loaded, total, fraction, cached }) {
+  showProgress({ fraction, text }) {
     if (!this.bar) return;
     this.bar.style.width = `${fraction * 100}%`;
     this.meter.setAttribute('aria-valuenow', Math.round(fraction * 100));
-    this.stage.textContent = status === 'downloading'
-      ? `${cached ? 'Reading from this browser’s cache' : 'Downloading'}: ${MB(loaded)} of ${MB(total)} MB`
-      : 'Starting the model…';
+    this.stage.textContent = text;
   }
 
   /* ---------- the widget ---------- */

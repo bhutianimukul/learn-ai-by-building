@@ -20,7 +20,14 @@ function el(tag, props = {}, ...children) {
 }
 const list = (value) => (value || '').split(',').map((s) => s.trim()).filter(Boolean);
 const MODELS = { anthropic: 'Claude via your key', openai: 'GPT via your key' };
-const keysNow = () => Object.fromEntries(Object.keys(MODELS).map((p) => [p, LA.key?.get(p) ?? null]));
+const NAMES = { anthropic: 'Anthropic', openai: 'OpenAI' };
+const keysNow = (providers) => Object.fromEntries(providers.map((p) => [p, LA.key?.get(p) ?? null]));
+/** The providers a cell may call: none without `llm`, one for llm="anthropic" or llm="openai", else all. */
+const providersOf = (cell) => {
+  if (!cell.hasAttribute('llm')) return [];
+  const only = cell.getAttribute('llm');
+  return only in MODELS ? [only] : Object.keys(MODELS);
+};
 const button = (label, cls, onclick) => el('button', { type: 'button', class: `pc-btn ${cls}`.trim(), onclick }, label);
 
 function loadLib(name) {
@@ -328,9 +335,11 @@ class PyCell extends HTMLElement {
 
   /** Cells with the llm attribute: which model chat() will call, in the order code/_lib/llm.py picks one. */
   showModel() {
-    const keys = keysNow();
-    const used = Object.keys(MODELS).find((p) => keys[p]);
-    const box = document.querySelector(used ? `api-key[provider="${used}"]` : 'api-key') || document.querySelector('api-key');
+    const providers = providersOf(this);
+    const only = providers.length === 1 ? providers[0] : null; // a key for the other provider does nothing here
+    const used = providers.find((p) => LA.key?.get(p));
+    const wanted = used || only;
+    const box = (wanted && document.querySelector(`api-key[provider="${wanted}"]`)) || (only ? null : document.querySelector('api-key'));
     const label = used ? 'Change key' : 'Use a real model';
     // Without a key box on the page, the one in the site's settings does the same job.
     const link = box
@@ -340,7 +349,7 @@ class PyCell extends HTMLElement {
         box.querySelector('input')?.focus({ preventScroll: true });
       } }, label)
       : el('a', { href: '#/settings' }, label);
-    this.modelLine.replaceChildren(`Model: ${used ? MODELS[used] : 'stand-in (no key)'} · `, link);
+    this.modelLine.replaceChildren(`Model: ${used ? MODELS[used] : `stand-in (no ${only ? `${NAMES[only]} ` : ''}key)`} · `, link);
   }
 
   /* ---------- Editing and saving ---------- */
@@ -450,8 +459,10 @@ class PyCell extends HTMLElement {
     const segments = [];
     const notes = [];
     const packages = new Set(list(this.getAttribute('packages')));
-    let llm = this.hasAttribute('llm');
-    if (llm && !seen.has('lib llm')) {
+    // The cell's own attribute decides which keys Python gets. Without one, the cells it needs decide.
+    const own = providersOf(this);
+    const llm = new Set(own);
+    if (own.length && !seen.has('lib llm')) {
       seen.add('lib llm');
       segments.push({ label: 'supplied llm.py', code: await loadLib('llm') });
       notes.push('the supplied llm.py');
@@ -471,11 +482,11 @@ class PyCell extends HTMLElement {
       if (!cell) throw new Error(`This cell needs the cell "${id}", which is not on this page.`);
       await cell.ready;
       const before = await cell.prelude(seen);
-      const own = cell.usable();
-      segments.push(...before.segments, { label: own.label, code: own.code });
-      notes.push(...before.notes, own.note);
+      const used = cell.usable();
+      segments.push(...before.segments, { label: used.label, code: used.code });
+      notes.push(...before.notes, used.note);
       before.packages.forEach((p) => packages.add(p));
-      llm ||= before.llm;
+      if (!own.length) before.llm.forEach((p) => llm.add(p));
     }
     return { segments, notes, packages, llm };
   }
@@ -515,7 +526,7 @@ class PyCell extends HTMLElement {
         setup: before.segments,
         check: this.parts.check,
         packages: [...before.packages],
-        keys: before.llm ? keysNow() : undefined, // read now, kept nowhere
+        keys: before.llm.size ? keysNow([...before.llm]) : undefined, // read now, kept nowhere
         trace,
         signal,
         onStatus: (text) => { this.status.textContent = text; },
