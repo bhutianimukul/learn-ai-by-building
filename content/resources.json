@@ -872,7 +872,8 @@
       "0-start/agent-loop-in-40-lines",
       "0-start/project-tiny-assistant",
       "10-agents/the-loop",
-      "10-agents/context-engineering-what-fills-the-window"
+      "10-agents/context-engineering-what-fills-the-window",
+      "10-agents/compaction-build-it"
     ]
   },
   {
@@ -1428,7 +1429,8 @@
     "adds": "Five ways a coding agent keeps text out of the window by putting it in files, written by the team that built it.",
     "date": "2026-01-06",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "10-agents/compaction-build-it"
     ]
   },
   {
@@ -2096,7 +2098,8 @@
     "adds": "A team that found highly prescriptive prompts made results worse, and moved to describing the goal. Also shows evals built from questions with a known answer.",
     "date": "2026-01-29",
     "lessons": [
-      "8-building/prompting-clear-instructions"
+      "8-building/prompting-clear-instructions",
+      "8-building/project-text-to-sql"
     ]
   },
   {
@@ -2340,7 +2343,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/structured-output",
-      "10-agents/tool-design-inputs-and-errors"
+      "10-agents/tool-design-inputs-and-errors",
+      "8-building/project-document-extraction"
     ]
   },
   {
@@ -2353,7 +2357,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/structured-output",
-      "10-agents/tool-design-inputs-and-errors"
+      "10-agents/tool-design-inputs-and-errors",
+      "8-building/project-document-extraction"
     ]
   },
   {
@@ -2620,7 +2625,8 @@
     "adds": "A team listing what zero, one and several examples did for a shipped feature, and saying plainly that they could not measure it well.",
     "date": "2023-05-26",
     "lessons": [
-      "8-building/prompting-examples"
+      "8-building/prompting-examples",
+      "8-building/project-text-to-sql"
     ]
   },
   {
@@ -2632,7 +2638,8 @@
     "adds": "Examples chosen for each question by similarity search, from past queries. The section on few-shot learning has the before and after numbers.",
     "date": "2025-09-03",
     "lessons": [
-      "8-building/prompting-examples"
+      "8-building/prompting-examples",
+      "8-building/project-text-to-sql"
     ]
   },
   {
@@ -3177,7 +3184,8 @@
     "lessons": [
       "8-building/first-eval",
       "11-evals/error-analysis-read-the-outputs",
-      "11-evals/error-analysis-name-and-count"
+      "11-evals/error-analysis-name-and-count",
+      "8-building/project-document-extraction"
     ]
   },
   {
@@ -3276,7 +3284,8 @@
     "adds": "What happens to each PDF page (a picture and the extracted text), the token figures for a page, the page and size limits, and runnable requests for the three ways to send a PDF.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "8-building/images-and-files"
+      "8-building/images-and-files",
+      "8-building/project-document-extraction"
     ]
   },
   {
@@ -3348,7 +3357,8 @@
     "adds": "A health insurer's account of extracting data from invoices and prescriptions: image only against text only against both, schema validation with human review, and backtests before any change ships.",
     "date": "2026-03-23",
     "lessons": [
-      "8-building/images-and-files"
+      "8-building/images-and-files",
+      "8-building/project-document-extraction"
     ]
   },
   {
@@ -3767,6 +3777,102 @@
     "lessons": [
       "9-rag/retrieval-metrics",
       "9-rag/hybrid-search"
+    ]
+  },
+  {
+    "id": "peppol-invoice-rules",
+    "title": "Peppol BIS Billing 3.0: rules",
+    "url": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The arithmetic an electronic invoice must satisfy, written as numbered rules. A ready list of checks for an extractor.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-document-extraction"
+    ]
+  },
+  {
+    "id": "sqlite-authorizer",
+    "title": "SQLite: Compile-time authorization callbacks",
+    "url": "https://www.sqlite.org/c3ref/set_authorizer.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The function SQLite asks before each action of a statement, meant for SQL from an untrusted source. Also names the other limits to set.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-text-to-sql"
+    ]
+  },
+  {
+    "id": "python-sqlite3",
+    "title": "Python: sqlite3",
+    "url": "https://docs.python.org/3/library/sqlite3.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to open a file with mode=ro, set the authorizer from Python, and stop a long query with a progress handler.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-text-to-sql"
+    ]
+  },
+  {
+    "id": "sqlite-quirks",
+    "title": "SQLite: Quirks, caveats and gotchas",
+    "url": "https://www.sqlite.org/quirks.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Where SQLite differs from other databases, such as a misspelled name in double quotes that becomes a text. Read it before you trust a dry run.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-text-to-sql"
+    ]
+  },
+  {
+    "id": "bird-benchmark",
+    "title": "BIRD: a benchmark for text-to-SQL",
+    "url": "https://bird-bench.github.io/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Current scores on 95 databases beside the human score, and the news of corrections to the test itself.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-text-to-sql"
+    ]
+  },
+  {
+    "id": "bird-paper-2023",
+    "title": "Li et al.: Can LLM Already Serve as A Database Interface?",
+    "url": "https://arxiv.org/abs/2305.03111",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How the BIRD questions were made, how a result is judged, and what the first models got wrong.",
+    "date": "2023-05-04",
+    "lessons": [
+      "8-building/project-text-to-sql"
+    ]
+  },
+  {
+    "id": "anthropic-compaction-on-demand",
+    "title": "Anthropic: Compaction on demand",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same four decisions as in this lesson, made by an API: how to ask for the summary, what to swap in your history, how to keep recent turns, and what to do when no summary comes back.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/compaction-build-it"
+    ]
+  },
+  {
+    "id": "codex-compact-source",
+    "title": "openai/codex: compact.rs",
+    "url": "https://github.com/openai/codex/blob/f8cc658d4616a071489aa0d2d67a04b57cb20412/codex-rs/core/src/compact.rs",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The compaction step of a real agent. Look for the budget for the user's own messages, and compare how the new list is built with your compact().",
+    "date": "commit of 2026-12-25",
+    "lessons": [
+      "10-agents/compaction-build-it"
     ]
   }
 ]

@@ -1986,9 +1986,17 @@
         {
           "id": "10-agents/tool-design-names-and-descriptions",
           "title": "Tools 1: names and descriptions",
-          "build": "Fix a bad tool description and watch the agent start choosing correctly, measured over 20 tasks",
-          "status": "planned",
-          "moving": false
+          "build": "A test of tool choice. 20 requests with the tool each one should get, a chooser to run them on, and two rewritten definitions, compared request by request so that you also see what the rewrite broke.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "tool-calling-basics",
+            "agent-loop",
+            "json-schema"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/tool-design-inputs-and-errors",

@@ -300,7 +300,8 @@
       "agents"
     ],
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "10-agents/compaction-build-it"
     ],
     "problem": "Cursor's coding agent works on long tasks, and its context window fills up. Two things fill it: long outputs from tools such as shell commands, and the conversation itself. For the first, they describe the usual fix as cutting the output short, which “can lead to data loss, which could include important information you wanted in the context”. For the second they summarise, and say what that costs: “the agent's knowledge can degrade after summarization since it's a lossy compression of the context.”",
     "built": "They moved text out of the window and into files. A long tool output is written to a file: “The agent calls tail to check the end, and then read more if it needs to.” When the window fills, the agent gets a summary and also “a reference to the history file”, and “it can search through the history to recover” details that the summary left out.",
@@ -935,7 +936,8 @@
       "evals"
     ],
     "lessons": [
-      "8-building/prompting-examples"
+      "8-building/prompting-examples",
+      "8-building/project-text-to-sql"
     ],
     "problem": "Hermes lets Swiggy employees ask for data in plain English and get SQL and results. A large store of examples already existed, as the SQL queries people had run on Snowflake, but they had no questions attached: in the post's words, “really nobody adds a comment or docstring about what a query is for”.",
     "built": "They used a model to write the missing half of each example. A pipeline they call SQL2Text took an old query and the context of its business line and wrote the question it answers. Their reason: “LLMs are a lot better at understanding SQL queries than writing them.” The pairs go into a vector database. For each new question Hermes, in their words, “Searches for similar prompts using vector similarity”, “Injects the top results as few-shot examples” and “Uses these to guide the LLM to generate more accurate SQL.”",
@@ -1121,7 +1123,8 @@
       "product design"
     ],
     "lessons": [
-      "8-building/prompt-attacks"
+      "8-building/prompt-attacks",
+      "8-building/project-text-to-sql"
     ],
     "problem": "Honeycomb shipped a feature that turns a customer's plain-English question into a query over that customer's data. Anyone with an account can type into it, so anyone can try to inject instructions. Their engineer's summary of the state of the art: “It's kinda like SQL injection, except worse and with no solution today.”",
     "built": "They did not try to make the model refuse. They limited what a reply can do. The list in their post: “The LLM isn't connected to our databases or any other service.” “The output of our LLM call is non-destructive and undoable.” “We have rate limits per user, per day.” “Our input textbox and allowed outputs are truncated.” And there is no chat box: “By not having a chat UI, we make it annoying and difficult to ‘experiment’ with prompt injection inputs.”",
@@ -1200,7 +1203,8 @@
       "human review"
     ],
     "lessons": [
-      "8-building/images-and-files"
+      "8-building/images-and-files",
+      "8-building/project-document-extraction"
     ],
     "problem": "Turning French healthcare documents, such as invoices and prescriptions, into structured data. Many arrive as scans or phone photos. An earlier post in the same series says the pipeline had reached “70% automation on French insurance documents”.",
     "built": "Their pipeline first transcribes each document to text with OCR, then asks a language model to extract the fields. They tried the other inputs too: “Then we experimented with sending only the document image to the LLM, skipping the transcription entirely.” What they kept: “The current best approach combines both: the OCR Markdown transcription and the document image together.” The reply is checked in code: “The LLM’s output is parsed and validated against a Pydantic schema that defines exactly which fields are expected and what types they should be.”",

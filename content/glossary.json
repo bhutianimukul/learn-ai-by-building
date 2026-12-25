@@ -452,6 +452,13 @@
     "lesson": "10-agents/tool-design-inputs-and-errors~exercise-pages-that-move"
   },
   {
+    "id": "database-schema",
+    "term": "Database schema",
+    "short": "The description of a database: its tables, their columns and how the tables are linked.",
+    "example": "orders(id, customer_id, status, placed_on), where customer_id points to customers.id.",
+    "lesson": "8-building/project-text-to-sql"
+  },
+  {
     "id": "deadline",
     "term": "Deadline",
     "short": "The time allowed for a whole operation: every attempt and every wait between them.",
@@ -546,6 +553,13 @@
     "short": "Take two lists of the same length, multiply the numbers in matching positions, and add the results. One number comes out.",
     "example": "[1, 2, 3] and [4, 5, 6] give 1*4 + 2*5 + 3*6 = 32. In NumPy: a @ b.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "dry-run",
+    "term": "Dry run",
+    "short": "Testing a query or command without doing it. For SQL, the database checks the names and permissions and reads no data.",
+    "example": "EXPLAIN SELECT order_date FROM orders fails with \"no such column\" before anything is read.",
+    "lesson": "8-building/project-text-to-sql"
   },
   {
     "id": "dspy",
@@ -718,6 +732,13 @@
     "example": "FakeModel(ModelError(\"overloaded\")) makes the call fail on demand, so a test can check that the ticket goes to a person and the code does not crash.",
     "loose": "Also called a mock or a stub. Whatever the name, its replies were typed by you, so it shows what your code does with a reply and nothing about what a model writes.",
     "lesson": "8-building/testing-code-that-calls-a-model~step-1-a-fake-model"
+  },
+  {
+    "id": "join-fan-out",
+    "term": "Fan-out (in a join)",
+    "short": "A join that repeats a row once for every row it matches, so that adding up the row's value counts it several times.",
+    "example": "One refund of 500 joined to an order with two games becomes two rows and adds 1000.",
+    "lesson": "8-building/project-text-to-sql"
   },
   {
     "id": "few-shot-prompting",

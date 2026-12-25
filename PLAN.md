@@ -112,7 +112,7 @@ One project that grows: question answering over your own documents.
 
 - [x] `the-loop` **The loop** — build: an agent from scratch: call the model, run the tool, return the result, repeat · source: Anthropic, Building effective agents (2024)
 - [x] `stopping-safely` **Stopping safely** — build: turn limits, token budgets, loop detection and a clean final answer when the budget runs out · source: OpenAI, Unrolling the Codex agent loop (2026)
-- [ ] `tool-design-names-and-descriptions` **Tools 1: names and descriptions** — build: fix a bad tool description and watch the agent start choosing correctly, measured over 20 tasks · source: Anthropic, Writing effective tools for agents (2025)
+- [x] `tool-design-names-and-descriptions` **Tools 1: names and descriptions** — build: fix a bad tool description and watch the agent start choosing correctly, measured over 20 tasks · source: Anthropic, Writing effective tools for agents (2025)
 - [ ] `tool-design-inputs-and-errors` **Tools 2: inputs, outputs and error messages** — build: schemas that prevent mistakes, small results, and errors that tell the model what to do next · source: Anthropic, Writing effective tools for agents (2025)
 - [ ] `react` **ReAct: reason, act, observe** — build: the ReAct trace format by hand, and why native tool calling replaced the text format · source: Yao et al., ReAct (2022)
 - [ ] `pattern-chaining-and-routing` **Patterns 1: chaining and routing** — build: a prompt chain with a gate, and a router that sends easy and hard requests to different prompts · source: Anthropic, Building effective agents (2024)
