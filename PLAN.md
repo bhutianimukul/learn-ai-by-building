@@ -143,7 +143,7 @@ One project that grows: question answering over your own documents.
 - [ ] `hooks` **(m) Hooks** — build: before-tool and after-tool hooks that block, log and format · source: Claude Code hooks docs
 - [ ] `subagents` **(m) Subagents** — build: a child agent with its own context that returns only a summary; measure the context saved · source: Claude Code subagents docs
 - [ ] `checkpoints-and-resuming` **Long-running 1: checkpoints and resuming** — build: save state after every step and resume a killed run · source: LangGraph persistence docs
-- [ ] `permissions` **Long-running 2: permissions** — build: allow, ask and deny rules for tools and paths · source: Claude Code permissions docs
+- [x] `permissions` **Long-running 2: permissions** — build: allow, ask and deny rules for tools and paths · source: Claude Code permissions docs
 - [ ] `sandboxing` **(m) Long-running 3: sandboxing** — build: run agent-written code with no network and a read-only filesystem, in GitHub Actions · source: Claude Code sandboxing docs; Codex sandbox docs
 - [ ] `tracing-an-agent` **Long-running 4: tracing** — build: spans for every model and tool call, and a trace viewer for one run · source: OpenTelemetry GenAI semantic conventions
 - [ ] `computer-use` **(m) Computer use** — build: the screenshot, action, screenshot loop against a toy page · source: Anthropic computer use docs

@@ -194,7 +194,8 @@
     ],
     "lessons": [
       "0-start/embeddings-map",
-      "9-rag/semantic-search"
+      "9-rag/semantic-search",
+      "9-rag/chunking"
     ],
     "problem": "Their customer support chatbot walked a two-step menu or matched a typed question against a fixed set of phrases. They report that with a question which did not fit, the user \"wouldn't be able to get the right answer\". The new bot had to find, by meaning, the right ones among about 370 help articles.",
     "turn": "You have about 370 help articles and a question such as \"reset password\". What exactly would you turn into vectors: whole articles, paragraphs, or something else? And where would you keep the vectors?",
@@ -1380,5 +1381,58 @@
       "type": "company security advisory"
     },
     "as_of": "August 2025, fixed"
+  },
+  {
+    "id": "salesforce-agentforce-failover",
+    "company": "Salesforce",
+    "industry": "Business software",
+    "country": "United States",
+    "topics": [
+      "fallback",
+      "circuit breaker",
+      "outages",
+      "gateway"
+    ],
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ],
+    "problem": "Agentforce runs customers' AI agents on models from OpenAI. When the model is slow or down, the agents look broken. Salesforce writes in 2025 that such outages happen \"at least once or twice a quarter\".",
+    "built": "Failover in the gateway that all model calls pass through. A single failed request is tried again at the same model on Azure OpenAI. If 40% or more of the OpenAI traffic fails within 60 seconds, a circuit breaker sends everything to Azure and skips the retries. It resets after 20 minutes if OpenAI has recovered. When a reply is merely slow, a second request starts in parallel and the first answer wins.",
+    "happened": "The company claims 99.99% availability \"thanks to this failover design\". The post gives no method and no figures from an outage.",
+    "surprise": "The backup is not another model. It is the same model at a second host, so prompts and formats keep working. The post says other providers would follow. Our reading: that is the easy half of the problem, and it helps only when the host fails, not the model.",
+    "turn": "You run agents on one vendor's model, with prompts tuned to it for a year. The vendor has an outage every quarter. What do you put behind it: the same model at another host, or another vendor's model? What would you have to test for each?",
+    "source": {
+      "title": "Agentforce's failover design",
+      "url": "https://www.salesforce.com/blog/failover-design/",
+      "date": "2025-10-02",
+      "type": "company blog"
+    },
+    "as_of": "reported in 2025"
+  },
+  {
+    "id": "anthropic-research-subagents",
+    "company": "Anthropic",
+    "industry": "AI research",
+    "country": "United States",
+    "topics": [
+      "subagents",
+      "cost",
+      "agents"
+    ],
+    "lessons": [
+      "10-agents/subagents"
+    ],
+    "problem": "Questions that need wide research, for example a list of all board members of the companies in one stock index. A single agent worked through them with slow searches, one after the other, and failed to find the answer to that one.",
+    "built": "A lead agent that plans and starts helpers. Each helper searches with a context window of its own and returns its findings, and the lead agent puts them together. In their words, each helper needs “an objective, an output format, guidance on the tools and sources to use, and clear task boundaries”.",
+    "happened": "On their own internal research evaluation, the system beat a single agent with the same lead model by 90.2%. The price: “multi-agent systems use about 15× more tokens than chats”, where a single agent uses about 4×.",
+    "surprise": "Delegating was the easy part to get wrong. Early versions started 50 helpers for simple questions. Short briefs such as “research the semiconductor shortage” sent several helpers to the same searches. They also say what it does not suit: work in which all agents need the same context or that has many dependencies, and they name most coding tasks as less suited than research.",
+    "turn": "Your research agent is slow and misses things, because it does everything in one long window. You could split each question among helpers. How do you decide how many, and what would you measure before you ship it?",
+    "source": {
+      "title": "How we built our multi-agent research system",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "date": "2025-06-13",
+      "type": "company blog"
+    },
+    "as_of": "reported in June 2025, with the models of that time"
   }
 ]

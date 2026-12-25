@@ -2283,9 +2283,16 @@
         {
           "id": "10-agents/permissions",
           "title": "Long-running 2: permissions",
-          "build": "Allow, ask and deny rules for tools and paths",
-          "status": "planned",
-          "moving": false
+          "build": "A guard that reads allow, ask and deny rules, follows a path to where it really leads, splits a command line into its commands, and lets a request run only when every part of it is allowed.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "tool-calling-basics",
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/sandboxing",

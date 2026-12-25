@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Permissions: work out the meaning first, then ask the rules. Paths: follow dot dot and links on both sides, compare whole names. src/../.env is .env, project-secrets is a neighbour, src/notes is a link. Commands: split the line, every command needs its own yes, cannot read it means ask. Deny beats ask beats allow, no rule means ask. Claude Code and Codex take the strictest, OpenCode the last match. Eight requests, two ran. git diff --output writes a file, python runs anything. Open what you checked. Test the rules. A sandbox behind them.">
+  <text x="20" y="42" font-size="29">First the meaning,</text>
+  <text x="20" y="76" font-size="29">then the rules.</text>
+  <path class="ink hl" d="M18 86 C80 92 140 82 206 88"/>
+
+  <text x="20" y="126" font-size="20">Paths: follow them to the end</text>
+  <text x="38" y="154" font-size="17">src/../.env</text>
+  <text x="210" y="154" font-size="17">goes out again</text>
+  <text x="38" y="180" font-size="17">project-secrets</text>
+  <text x="210" y="180" font-size="17">only a neighbour</text>
+  <text x="38" y="206" font-size="17">src/notes</text>
+  <text x="210" y="206" font-size="17">a link to elsewhere</text>
+  <text x="38" y="236" font-size="17">realpath on BOTH sides, then commonpath</text>
+  <path class="ink hl" d="M36 244 Q190 250 356 243"/>
+  <text x="38" y="266" font-size="16" class="soft">startswith says yes to all three</text>
+
+  <text x="20" y="314" font-size="20">Commands: split the line</text>
+  <text x="38" y="342" font-size="17">git diff ; rm -rf src</text>
+  <text x="250" y="342" font-size="17">allow + deny = deny</text>
+  <text x="38" y="368" font-size="17">git status "$(…)"</text>
+  <text x="250" y="368" font-size="17">can't read it = ask</text>
+  <text x="38" y="392" font-size="16" class="soft">every command needs a yes of its own</text>
+
+  <text x="20" y="440" font-size="22">deny &gt; ask &gt; allow.   no rule: ask</text>
+  <path class="ink hl" d="M18 450 Q170 457 356 449"/>
+  <text x="38" y="476" font-size="17">Claude Code, Codex: the strictest wins</text>
+  <text x="38" y="502" font-size="17">OpenCode: the LAST match wins</text>
+  <text x="38" y="526" font-size="16" class="soft">same two lines, other result. read the docs first</text>
+
+  <text x="20" y="574" font-size="20">What a rule cannot see</text>
+  <text x="38" y="602" font-size="17">git diff --output=app.py   writes a file</text>
+  <text x="38" y="628" font-size="17">python, make, bash -c   run anything</text>
+  <text x="38" y="654" font-size="17">a link swapped after the check: open the target</text>
+
+  <text x="20" y="700" font-size="19">Test the rules with hostile requests.</text>
+  <text x="20" y="728" font-size="19">Behind the rules: a sandbox.</text>
+  <text x="20" y="764" font-size="16" class="soft">8 requests, written by us: 2 ran.</text>
+</svg>

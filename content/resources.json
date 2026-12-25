@@ -1604,7 +1604,8 @@
     "adds": "What a refused reply looks like as JSON, why it is a 200, what it costs, and how to retry on another model.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/first-api-call"
+      "8-building/first-api-call",
+      "12-production/fallbacks-and-outages"
     ]
   },
   {
@@ -2117,7 +2118,8 @@
     "lessons": [
       "8-building/prompting-clear-instructions",
       "8-building/prompting-examples",
-      "8-building/prompt-optimisation"
+      "8-building/prompt-optimisation",
+      "9-rag/rag-from-scratch"
     ]
   },
   {
@@ -2460,7 +2462,8 @@
     "adds": "The source of the first company story: an agent that tests a tool and rewrites its description. Read the section on tool design; the rest is about agents, which module 10 covers.",
     "date": "2025-06-13",
     "lessons": [
-      "8-building/tool-calling"
+      "8-building/tool-calling",
+      "10-agents/subagents"
     ]
   },
   {
@@ -3253,7 +3256,9 @@
     "adds": "The formulas behind this lesson's two simulations: how uncertain a score on n examples is, and how to compare two models or prompts on the same examples. Written for readers with some statistics. Module 11 builds what it describes.",
     "date": "2024-11-01",
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/just-enough-statistics",
+      "11-evals/sample-size-and-confidence"
     ]
   },
   {
@@ -3513,7 +3518,8 @@
     "adds": "Error analysis done at research scale: a failure taxonomy built from 150 traces, tested for agreement between readers, then applied to more than 1,600. Useful as a model of how to write definitions.",
     "date": "2025-03-17, revised 2025-10-26",
     "lessons": [
-      "11-evals/error-analysis-name-and-count"
+      "11-evals/error-analysis-name-and-count",
+      "10-agents/subagents"
     ]
   },
   {
@@ -3719,7 +3725,9 @@
     "date": "2025-09-29",
     "lessons": [
       "10-agents/context-engineering-what-fills-the-window",
-      "10-agents/compaction-build-it"
+      "10-agents/compaction-build-it",
+      "10-agents/subagents",
+      "10-agents/memory"
     ]
   },
   {
@@ -3781,7 +3789,9 @@
     "date": "2024-09-19",
     "lessons": [
       "9-rag/retrieval-metrics",
-      "9-rag/hybrid-search"
+      "9-rag/hybrid-search",
+      "9-rag/chunking",
+      "9-rag/rag-from-scratch"
     ]
   },
   {
@@ -4058,6 +4068,296 @@
     "date": "2025-08-01",
     "lessons": [
       "10-agents/permissions"
+    ]
+  },
+  {
+    "id": "azure-circuit-breaker",
+    "title": "Microsoft, Azure Architecture Center: Circuit Breaker pattern",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The three states in full, and a long list of things to decide: which errors count, how long to pause, a manual switch, and when not to use one.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ]
+  },
+  {
+    "id": "aws-avoiding-fallback",
+    "title": "AWS: Avoiding fallback in distributed systems",
+    "url": "https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The best argument against what this lesson builds, with an Amazon outage that a fallback made worse. Read it before you add a second provider.",
+    "date": "2019-12-05",
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ]
+  },
+  {
+    "id": "openai-june-2025-writeup",
+    "title": "OpenAI: write-up of the incident of 10 June 2025",
+    "url": "https://status.openai.com/incidents/01JXCAW3K3JAE0EP56AEZ7CBG3/write-up",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What a long, partial outage looks like from the inside: a timeline, the error rates and why recovery was slow.",
+    "date": "2025-06-10",
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ]
+  },
+  {
+    "id": "anthropic-three-issues-postmortem",
+    "title": "Anthropic: A postmortem of three recent issues",
+    "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Weeks of worse answers without errors, and an honest section on why it was hard to detect. No circuit breaker sees this kind.",
+    "date": "2025-09-17",
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ]
+  },
+  {
+    "id": "anthropic-server-side-fallback",
+    "title": "Anthropic: Server-side fallback",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What the vendor's own fallback does (refusals) and does not do (rate limits, overload, server errors).",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ]
+  },
+  {
+    "id": "salesforce-failover-design",
+    "title": "Salesforce: Agentforce's failover design",
+    "url": "https://www.salesforce.com/blog/failover-design/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A company's own thresholds: 40% failures in 60 seconds, a reset after 20 minutes, and a second request sent in parallel when the first is slow. A product blog, so read the claims as claims.",
+    "date": "2025-10-02",
+    "lessons": [
+      "12-production/fallbacks-and-outages"
+    ]
+  },
+  {
+    "id": "chroma-evaluating-chunking",
+    "title": "Evaluating Chunking Strategies for Retrieval (Chroma)",
+    "url": "https://www.trychroma.com/research/evaluating-chunking",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Several ways of cutting, compared on five sets of documents by the words of the evidence they bring back. Read how the questions were made, and the limitations at the end.",
+    "date": "2024-07-03",
+    "lessons": [
+      "9-rag/chunking"
+    ]
+  },
+  {
+    "id": "langchain-recursive-splitter",
+    "title": "LangChain: recursive text splitter",
+    "url": "https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The splitter many projects start with. Compare its default separators with the list in your own version.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/chunking"
+    ]
+  },
+  {
+    "id": "openai-retrieval-guide",
+    "title": "OpenAI: Retrieval guide",
+    "url": "https://developers.openai.com/api/docs/guides/retrieval",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a hosted search decides for you: default chunk size and overlap, and the limits within which you can change them.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/chunking"
+    ]
+  },
+  {
+    "id": "lewis-rag-paper-2020",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that gave RAG its name. Its system trains the search and the writer together, which most systems called RAG today do not.",
+    "date": "2020-05-22",
+    "lessons": [
+      "9-rag/rag-from-scratch"
+    ]
+  },
+  {
+    "id": "anthropic-reduce-hallucinations",
+    "title": "Anthropic: Reduce hallucinations",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Short, with example prompts: permission to say that the answer is missing, quotes first, and checking claims against sources.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/rag-from-scratch"
+    ]
+  },
+  {
+    "id": "claude-code-subagents",
+    "title": "Claude Code docs: Create custom subagents",
+    "url": "https://code.claude.com/docs/en/sub-agents",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a helper starts with, forks, limits on depth and number, and how reports are marked. Read \"Manage subagent context\" and \"Choose between subagents and main conversation\" first.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/subagents"
+    ]
+  },
+  {
+    "id": "codex-subagents",
+    "title": "Codex docs: Subagents",
+    "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same idea in another product: when to split work, custom agent files, and how approvals and the sandbox carry over.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/subagents"
+    ]
+  },
+  {
+    "id": "anthropic-memory-tool",
+    "title": "Anthropic: Memory tool",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The real tool behind this lesson's small one: all six commands, the exact return texts, and a security section you should read before you write a handler.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/memory"
+    ]
+  },
+  {
+    "id": "claude-code-memory",
+    "title": "Claude Code docs: How Claude remembers your project",
+    "url": "https://code.claude.com/docs/en/memory",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Instructions that you write next to notes that the model writes, the index with its limit of 200 lines, and what is not worth saving.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/memory"
+    ]
+  },
+  {
+    "id": "codex-memories",
+    "title": "Codex docs: Memories",
+    "url": "https://learn.chatgpt.com/docs/customization/memories",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A design that writes memories in the background after a chat, with a switch that leaves out chats that used outside text.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/memory"
+    ]
+  },
+  {
+    "id": "microsoft-recommendation-poisoning",
+    "title": "Microsoft: Manipulating AI memory for profit",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Real attempts found in the wild, with the wording they used and queries to hunt for them in your own mail traffic.",
+    "date": "2026-02-10",
+    "lessons": [
+      "10-agents/memory"
+    ]
+  },
+  {
+    "id": "pulipaka-sleeper-memory-poisoning",
+    "title": "Pulipaka et al.: Hidden in Memory: Sleeper Memory Poisoning in LLM Agents",
+    "url": "https://arxiv.org/abs/2605.15338",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Measures each step of the attack on real models: is the note written, is it found again, does the agent act on it. Start with the abstract.",
+    "date": "2026-05-14, revised 2026-05-18",
+    "lessons": [
+      "10-agents/memory"
+    ]
+  },
+  {
+    "id": "anthropic-statistical-approach-evals",
+    "title": "Anthropic: A statistical approach to model evaluations",
+    "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The same paper in a few pages without most of the formulas: five recommendations, from reporting the standard error to planning the size of an eval. Read this before the paper.",
+    "date": "2024-11-19",
+    "lessons": [
+      "11-evals/just-enough-statistics",
+      "11-evals/sample-size-and-confidence"
+    ]
+  },
+  {
+    "id": "python-statistics-module",
+    "title": "Python documentation: statistics",
+    "url": "https://docs.python.org/3/library/statistics.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Mean, variance and standard deviation without installing anything, and a clear note on when to use the sample version (n − 1).",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/just-enough-statistics"
+    ]
+  },
+  {
+    "id": "python-random-module",
+    "title": "Python documentation: random",
+    "url": "https://docs.python.org/3/library/random.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a seed guarantees between Python versions, how choices draws with replacement, and a short bootstrap among the examples at the end.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/just-enough-statistics",
+      "11-evals/sample-size-and-confidence"
+    ]
+  },
+  {
+    "id": "brown-cai-dasgupta-2001",
+    "title": "Brown, Cai and DasGupta: Interval Estimation for a Binomial Proportion",
+    "url": "https://repository.upenn.edu/handle/20.500.14332/47517",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The study that measured how often the usual interval misses, and recommends Wilson for small samples. We read the abstract. It says enough to settle the choice.",
+    "date": "2001",
+    "lessons": [
+      "11-evals/sample-size-and-confidence"
+    ]
+  },
+  {
+    "id": "nist-proportion-intervals",
+    "title": "NIST/SEMATECH e-Handbook: Confidence intervals for a proportion",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Wilson's formula from a standards institute, with a worked example to test your code against, a one-sided version, and an exact method for very small samples.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/sample-size-and-confidence"
+    ]
+  },
+  {
+    "id": "statsmodels-proportion-confint",
+    "title": "statsmodels: proportion_confint",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The library call for this lesson's intervals. Its default method is the weak one, so pass method='wilson'.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/sample-size-and-confidence"
     ]
   }
 ]
