@@ -84,7 +84,7 @@ The brackets mean "round up". A 1000 × 1000 image is 1000 ÷ 28 = 35.7, so 36 p
   <path class="ink" d="M52 20 L52 180 M84 20 L84 180 M116 20 L116 180 M148 20 L148 180 M20 52 L180 52 M20 84 L180 84 M20 116 L180 116 M20 148 L180 148"/>
   <path class="ink hl" d="M84 84 L116 84 L116 116 L84 116 Z"/>
   <text x="200" y="50" font-size="20">1000 × 1000 pixels</text>
-  <text x="200" y="84" font-size="18">28 px patches: 36 across, 36 down</text>
+  <text x="200" y="84" font-size="18">28 px patches: 36 by 36</text>
   <text x="200" y="120" font-size="22">36 × 36 = 1,296 tokens</text>
   <path class="ink hl" d="M198 128 Q300 135 410 127"/>
   <text x="200" y="160" font-size="16" class="soft">one patch = one token</text>
