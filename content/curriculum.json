@@ -2530,9 +2530,15 @@
         {
           "id": "11-evals/sample-size-and-confidence",
           "title": "Trusting the number 1: sample size and confidence intervals",
-          "build": "A bootstrap and a Wilson interval; how many examples you need to see a 5-point change",
-          "status": "planned",
-          "moving": false
+          "build": "A range you can defend around any pass rate, and the number of examples to collect. A bootstrap of 100 real grades, a Wilson interval found by trying every true rate, the same interval as a formula, and a planner that says what a 5-point change costs.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/repeated-runs",
