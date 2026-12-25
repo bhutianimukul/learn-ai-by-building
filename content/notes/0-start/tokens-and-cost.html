@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 690" style="max-width:34rem" role="img" aria-label="Summary of tokens and cost: everything is metered in tokens; a bill is input tokens times the input price plus output tokens times the output price, per million; a chat sends the whole conversation again on every turn; hidden thinking, retries and tokenizers change the bill; cached input and batch make it cheaper; compare cost per success">
+  <text x="20" y="42" font-size="30">Tokens and cost</text>
+  <path class="ink hl" d="M18 52 C90 58 170 48 236 54"/>
+
+  <text x="20" y="94" font-size="21">1. everything is metered in tokens</text>
+  <text x="38" y="122" font-size="19">price · speed · limits</text>
+  <text x="38" y="150" font-size="19">1,000 words = 1,000 tokens</text>
+  <path class="ink no" d="M32 145 L270 138"/>
+  <text x="290" y="150" font-size="19">count, per model</text>
+
+  <text x="20" y="198" font-size="21">2. the bill has two lines (prices per million)</text>
+  <text x="38" y="230" font-size="19">in</text>
+  <text x="84" y="230" font-size="19">1,000 × $2</text>
+  <text x="300" y="230" font-size="19" text-anchor="end">$0.002</text>
+  <text x="38" y="258" font-size="19">out</text>
+  <text x="84" y="258" font-size="19">300 × $10</text>
+  <text x="300" y="258" font-size="19" text-anchor="end">$0.003</text>
+  <path class="ink" d="M36 268 L302 268"/>
+  <text x="300" y="292" font-size="19" text-anchor="end">$0.005</text>
+  <path class="ink hl" d="M22 214 Q12 256 24 302 L318 304 Q330 258 320 216 Q170 208 22 214 Z"/>
+  <text x="338" y="236" font-size="17" class="soft">out costs</text>
+  <text x="338" y="258" font-size="17" class="soft">5× in.</text>
+  <text x="338" y="286" font-size="17" class="soft">× traffic</text>
+
+  <text x="20" y="346" font-size="21">3. a chat sends everything again, every turn</text>
+  <path class="ink hl" d="M44 430 L44 424 L72 424 L72 430 Z"/>
+  <path class="ink" d="M92 430 L92 412 L120 412 L120 430 Z"/>
+  <path class="ink hl" d="M92 412 L92 406 L120 406 L120 412 Z"/>
+  <path class="ink" d="M140 430 L140 394 L168 394 L168 430 Z"/>
+  <path class="ink hl" d="M140 394 L140 388 L168 388 L168 394 Z"/>
+  <path class="ink" d="M188 430 L188 376 L216 376 L216 430 Z"/>
+  <path class="ink hl" d="M188 376 L188 370 L216 370 L216 376 Z"/>
+  <text x="240" y="392" font-size="18">turn n = all messages</text>
+  <text x="240" y="416" font-size="18">+ all replies so far</text>
+  <text x="38" y="456" font-size="17" class="soft">100, 400, 700, 1,000 … twice as long ≈ 4× the input</text>
+
+  <text x="20" y="504" font-size="21">Watch out</text>
+  <text x="38" y="532" font-size="19">hidden thinking is billed as output</text>
+  <text x="38" y="558" font-size="19">every retry is a full request</text>
+  <text x="38" y="584" font-size="19">same price ≠ same count (tokenizers differ)</text>
+
+  <text x="20" y="630" font-size="21">Cheaper</text>
+  <text x="130" y="630" font-size="19">cached input · batch = half</text>
+  <text x="20" y="670" font-size="19">cost per success = cost per attempt ÷ success rate</text>
+  <path class="ink hl" d="M18 679 Q230 686 452 678"/>
+</svg>

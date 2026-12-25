@@ -157,7 +157,7 @@
     "term": "Cost per successful task",
     "short": "What you pay for the attempts, divided by the number that worked. The price to compare models on.",
     "example": "$0.0045 an attempt at a 40% success rate is $0.01125 per success, more than $0.009 an attempt at 90%, which is $0.01.",
-    "lesson": "0-start/tokens-and-cost~step-5-cost-per-successful-task"
+    "lesson": "0-start/tokens-and-cost~price-per-token-against-price-per-task"
   },
   {
     "id": "dict",

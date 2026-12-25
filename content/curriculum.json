@@ -98,9 +98,15 @@
         {
           "id": "0-start/tokens-and-cost",
           "title": "Tokens and cost",
-          "build": "A token counter and a price calculator for your own text, checked against a real tokenizer",
-          "status": "planned",
-          "moving": false
+          "build": "A token counter and a price calculator for your own text, checked against a real tokenizer.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "messages-list"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "0-start/context-window-and-limits",

@@ -1077,7 +1077,7 @@
     "url": "https://huggingface.co/docs/transformers/generation_strategies",
     "kind": "docs",
     "cost": "free",
-    "adds": "Greedy search, sampling and beam search side by side, each with runnable code on an open model. Shows where the settings from this lesson go in a real library.",
+    "adds": "Greedy search, sampling and beam search side by side, each with runnable code on an open model. Shows how to switch between the three in a real library.",
     "date": "2026-07-31",
     "lessons": [
       "0-start/sampling"
@@ -1245,7 +1245,7 @@
     "url": "https://www.vanta.com/resources/the-cache-miss-that-made-our-agent-faster",
     "kind": "article",
     "cost": "free",
-    "adds": "A production account of a bill made mostly of tool descriptions, and why sending fewer tokens beat a high cache-hit rate. Explains prefill and prompt caching in a few paragraphs.",
+    "adds": "A production account of a request made heavy by 280 tool descriptions, and why sending fewer tokens beat a high cache-hit rate. Explains prefill and prompt caching in a few paragraphs.",
     "date": "2026-09-16",
     "lessons": [
       "0-start/tokens-and-cost"
