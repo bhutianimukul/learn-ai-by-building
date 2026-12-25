@@ -20,3 +20,9 @@ One line each: what was chosen, and why. Newest at the bottom.
 - **Every lesson is examined on a learner that knows nothing else** (owner's request). A small-model agent reads only the lesson, then answers situation questions: trace a request, debug a symptom, judge a claim, apply the algorithm to new numbers. It must name the section behind each statement or say "not taught". A miss is a defect in the lesson. Chosen because a writer who knows the subject cannot see the gaps in their own explanation.
 - **The repository is `learn-ai-by-building`** under the personal account, served by GitHub Pages from the root of `main`.
 - **Three course topics the coverage check first marked "left out" got lessons instead** (probing, comparing representations, fine-tuning an encoder), because the rule is to never drop a topic. Retired APIs and removed protocol features are taught as "the old way" inside the lesson on what replaced them, not left out.
+
+## Recording model replies on a GitHub runner (2026-12-25)
+
+Models over 200 MB are recorded by `.github/workflows/record.yml` with `tools/record.mjs`, not on a laptop. The prompts are committed as `recordings/<job>.json`; the replies come back as an artifact and go into the lesson's file in `code/_lib/`. The model file, its commit and the Transformers.js version are the ones the site uses.
+
+Checked with `browser-against-runner`: SmolLM2-1.7B-Instruct, greedy, 80 prompts. The runner (CPU) and a desktop browser (WebGPU) gave the same label on 77 of 80 (0 examples: 15 of 40 right on both; 2 examples: 25 against 27 right). The raw scores of the four labels at the first step differed by at most 0.38 (compared on 40 prompts). So "greedy" repeats on one machine and not exactly across machines. Rule: all numbers a lesson compares come from one machine, and the lesson names it. A result that hangs on two or three replies is not a finding.

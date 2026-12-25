@@ -6,6 +6,7 @@
 // Decoding is always greedy, so the same files on the same kind of machine give the same text.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
+import { basename } from 'node:path';
 import { AutoModelForCausalLM, AutoTokenizer, env } from '@huggingface/transformers';
 
 const [jobPath, outPath] = process.argv.slice(2);
@@ -20,7 +21,7 @@ const eos = Number(tok.eos_token_id);
 
 const done = {};
 const save = () => writeFileSync(outPath, JSON.stringify({
-  job: jobPath, model: job.model, revision: job.revision, dtype: job.dtype, decoding: 'greedy', library: `@huggingface/transformers ${env.version}`,
+  job: basename(jobPath), model: job.model, revision: job.revision, dtype: job.dtype, decoding: 'greedy', library: `@huggingface/transformers ${env.version}`,
   machine: `GitHub Actions runner, CPU (${cpus()[0].model}, ${cpus().length} threads)`, date: new Date().toISOString().slice(0, 10), replies: done,
 }, null, 1));
 
