@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Testing code that calls a model. Your code is tested with the model replaced; how often the model is right is measured. Three checks: a fake answers whether the code is right for one reply, a replay answers whether the code handles what the model really sent that day, an eval answers how often the answer is right. A fake fails on demand and keeps the requests; it is a copy of what you believe the model sends. Planted bugs: two tests killed 1 of 4, five tests killed 4 of 4. The replay key is a hash of everything that is sent, and a miss is an error. With a ticket-only key a prompt edit left replay at 19 of 20 routed while the model's real replies routed 0 of 20. Never assert on exact text: 0 of 20 texts survived a model swap, 19 of 20 replies were usable before and after. Five tests were green while 19 of 20 tickets were routed and 0 of 20 were right. The replies are recordings of two small open models.">
+  <text x="20" y="42" font-size="29">Test your half. Measure theirs.</text>
+  <path class="ink hl" d="M18 52 C120 58 270 48 408 54"/>
+
+  <text x="20" y="92" font-size="20">three checks, three questions</text>
+  <text x="38" y="122" font-size="18">fake</text>
+  <text x="120" y="122" font-size="17">is my code right for THIS reply?</text>
+  <text x="38" y="148" font-size="18">replay</text>
+  <text x="120" y="148" font-size="17">…for what the model sent, that day?</text>
+  <text x="38" y="174" font-size="18">eval</text>
+  <text x="120" y="174" font-size="17">how OFTEN is the answer right?</text>
+  <path class="ink" d="M30 182 L450 182"/>
+  <text x="38" y="204" font-size="16" class="soft">fake, replay: every commit. eval: a rate, before a release.</text>
+
+  <text x="20" y="250" font-size="21">A fake = what you believe it sends</text>
+  <text x="38" y="278" font-size="17">fails on demand. keeps every request.</text>
+  <text x="38" y="302" font-size="17">an unscripted call fails the test.</text>
+  <text x="38" y="326" font-size="16" class="soft">it never told us the model writes "suspension"</text>
+
+  <text x="20" y="372" font-size="21">Plant a bug. Does a test go red?</text>
+  <text x="38" y="400" font-size="18">2 tests: 1 of 4 mutants killed</text>
+  <text x="38" y="426" font-size="18">5 tests, real replies: 4 of 4</text>
+
+  <text x="20" y="472" font-size="21">key = hash(everything that is sent)</text>
+  <path class="ink hl" d="M150 480 Q280 487 410 479"/>
+  <text x="38" y="506" font-size="17">a miss is an error, never a live call</text>
+  <text x="38" y="530" font-size="17">ticket-only key, prompt edited:</text>
+  <text x="38" y="554" font-size="17">replay says 19 of 20. the model: 0 of 20.</text>
+  <text x="38" y="578" font-size="16" class="soft">scrub keys and addresses, then make the key</text>
+
+  <text x="20" y="622" font-size="20">assert text == "…"</text>
+  <path class="ink no" d="M14 617 L196 610"/>
+  <text x="214" y="622" font-size="17">0 of 20 survive a swap</text>
+  <text x="38" y="648" font-size="17">assert a decision or a property: 19, 19</text>
+
+  <text x="20" y="694" font-size="21">Green is not right</text>
+  <text x="38" y="722" font-size="18">5 of 5 tests · 19 routed · 0 of 20 right</text>
+  <path class="ink hl" d="M300 730 Q360 736 420 729"/>
+
+  <text x="20" y="766" font-size="15" class="soft">replies: recordings of two small open models (135M, 1.7B),</text>
+  <text x="20" y="786" font-size="15" class="soft">20 tickets, one run each. not Claude, not GPT.</text>
+</svg>

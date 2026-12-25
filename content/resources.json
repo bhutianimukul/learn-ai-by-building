@@ -3114,7 +3114,7 @@
     "url": "https://hamel.dev/blog/posts/evals-faq/",
     "kind": "post",
     "cost": "free",
-    "adds": "The free public guide by the authors of the book this lesson draws on, as questions and answers: why error analysis comes first, when a code check is enough, pass or fail against a 1 to 5 scale, how many examples, and what runs in CI. Long. Start with the questions on error analysis and on a minimum setup.",
+    "adds": "A free public guide as questions and answers, and the main source of this lesson: why error analysis comes first, when a code check is enough, pass or fail against a 1 to 5 scale, how many examples, and what runs in CI. Long. Start with the questions on error analysis and on a minimum setup.",
     "date": "2026-09-18, last modified 2026-11-28",
     "lessons": [
       "8-building/first-eval"
@@ -3150,7 +3150,7 @@
     "url": "https://books.google.co.in/books/about/Evals_for_AI_Engineers.html?id=J0Tx0QEACAAJ",
     "kind": "book",
     "cost": "paid",
-    "adds": "The book this lesson is named after in the plan: 225 pages on finding failures by error analysis and building checks you can trust. We could open only its catalogue page, so the lesson quotes the authors' free guide and not the book. The link is the catalogue page.",
+    "adds": "225 pages. Its catalogue page lists error analysis, test sets, code based checks, LLM judges, human feedback and monitoring. We opened only that page, so nothing in the lesson is taken from the book. The link is the catalogue page.",
     "date": "2026-10-23",
     "lessons": [
       "8-building/first-eval"

@@ -1472,9 +1472,17 @@
         {
           "id": "8-building/testing-code-that-calls-a-model",
           "title": "Testing code that calls a model",
-          "build": "Unit tests with a fake model, record and replay, and the line between a test and an eval",
-          "status": "planned",
-          "moving": false
+          "build": "A test suite for code that calls a model. A fake model that answers from a script, tests that kill four planted bugs, a recorder and a replay with a key made of the whole request, and a count that shows what none of them can see.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "api-request",
+            "stop-reason",
+            "eval-basics"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/prompt-attacks",
