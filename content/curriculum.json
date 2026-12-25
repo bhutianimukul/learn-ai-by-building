@@ -134,9 +134,15 @@
         {
           "id": "0-start/sampling",
           "title": "Sampling: temperature and top-p",
-          "build": "Temperature, top-k and top-p from scratch on live probabilities from the local model",
-          "status": "planned",
-          "moving": false
+          "build": "The twenty lines that turn a model's scores into one chosen token: softmax, temperature, top-k, top-p and a seeded pick.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "0-start/embeddings-map",
@@ -2884,9 +2890,21 @@
       "title": "The agent loop",
       "lesson": "0-start/agent-loop-in-40-lines~the-idea"
     },
+    "base-vs-chat-model": {
+      "title": "Base model and chat model",
+      "lesson": "0-start/kinds-of-models~one-machine-trained-three-ways"
+    },
     "bytes-and-unicode": {
       "title": "Bytes and Unicode",
       "lesson": "2-language-models/tokenization-bpe~the-idea"
+    },
+    "chat-template": {
+      "title": "Chat template",
+      "lesson": "0-start/kinds-of-models~the-wrapper"
+    },
+    "context-window": {
+      "title": "Context window",
+      "lesson": "0-start/context-window-and-limits~the-idea"
     },
     "cosine-similarity": {
       "title": "Cosine similarity",
@@ -2912,9 +2930,17 @@
       "title": "Knowledge cutoff",
       "lesson": "0-start/training-vs-inference~the-file-in-between"
     },
+    "max-output-tokens": {
+      "title": "The output limit and the stop reason",
+      "lesson": "0-start/context-window-and-limits~three-limits-three-symptoms"
+    },
     "messages-list": {
       "title": "A chat is a list of messages",
       "lesson": "0-start/messages~a-chat-is-a-list"
+    },
+    "model-size-and-memory": {
+      "title": "Model size and memory",
+      "lesson": "0-start/follow-an-ai-conversation~step-1-a-parameter-count-becomes-gigabytes"
     },
     "next-token-prediction": {
       "title": "Next-token prediction",
@@ -2939,6 +2965,10 @@
     "numpy-shapes": {
       "title": "Arrays and shapes",
       "lesson": "0-start/just-enough-numpy~a-grid-of-numbers-with-a-shape"
+    },
+    "open-weights": {
+      "title": "Open weights, open source and closed",
+      "lesson": "0-start/kinds-of-models~open-and-closed"
     },
     "parameters": {
       "title": "Parameters",
@@ -2967,6 +2997,18 @@
     "python-zip-enumerate": {
       "title": "zip, enumerate and range",
       "lesson": "0-start/just-enough-python~zip-enumerate-and-range"
+    },
+    "rate-limits": {
+      "title": "Rate limits",
+      "lesson": "0-start/context-window-and-limits~step-3-a-rate-limit-in-tokens-per-minute"
+    },
+    "reading-a-benchmark-claim": {
+      "title": "Reading a benchmark claim",
+      "lesson": "0-start/follow-an-ai-conversation~six-questions-for-any-claim"
+    },
+    "reasoning-tokens": {
+      "title": "Reasoning tokens",
+      "lesson": "0-start/kinds-of-models~what-reasoning-tokens-cost"
     },
     "softmax": {
       "title": "Softmax",

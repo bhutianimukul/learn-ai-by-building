@@ -1,5 +1,12 @@
 [
   {
+    "id": "active-parameters",
+    "term": "Active parameters",
+    "short": "The parameters a mixture of experts model actually uses for one token. They set the work per token, not the memory.",
+    "example": "The “A3B” in Qwen4-35B-A3B: 3 billion active out of 35 billion.",
+    "lesson": "0-start/follow-an-ai-conversation~step-2-what-the-active-count-predicts"
+  },
+  {
     "id": "agent",
     "term": "Agent",
     "short": "A program that runs a model in a loop. The model asks for tools, the program runs them and sends back the results, until the model answers in plain text or a limit is hit.",
@@ -59,6 +66,14 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "base-model",
+    "term": "Base model",
+    "short": "A model that has only been trained to continue text. It does not answer a question: it writes what tends to come after it.",
+    "example": "Sent \"What is the capital of France?\", the base model SmolLM2-135M wrote \"The capital of France is the capital of the country.\" and carried on.",
+    "loose": "Also called a pretrained or foundation model. \"Base model\" can also mean the model a fine-tune started from, whatever kind it was.",
+    "lesson": "0-start/kinds-of-models~one-machine-trained-three-ways"
+  },
+  {
     "id": "batch",
     "term": "Batch",
     "short": "A group of training examples handled together in one step. Their adjustments are averaged and applied once.",
@@ -81,6 +96,21 @@
     "lesson": "0-start/sampling~beam-search-and-why-chat-models-do-not-use-it"
   },
   {
+    "id": "benchmark",
+    "term": "Benchmark",
+    "short": "A fixed set of test tasks with a way to mark them. A score is the share marked correct.",
+    "example": "SWE-bench Verified has 500 coding problems, so 2 points are 10 problems.",
+    "loose": "A score is quoted without the number of tasks, the setting, or who ran it. Ask for all three.",
+    "lesson": "0-start/follow-an-ai-conversation~the-idea"
+  },
+  {
+    "id": "bits-per-weight",
+    "term": "Bits per weight",
+    "short": "How many bits a file spends on each parameter, on average. Size in bytes is parameters times bits per weight divided by 8.",
+    "example": "A 60.17 GB file holding 56.8 billion parameters spends 8.47 bits on each.",
+    "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
+  },
+  {
     "id": "broadcasting",
     "term": "Broadcasting",
     "short": "How NumPy does arithmetic on arrays of different shapes: line the shapes up on the right; sizes must be equal or 1; a size of 1 is stretched to fit.",
@@ -93,6 +123,14 @@
     "short": "A way to build a tokenizer: start with one token per byte, then again and again glue the most frequent neighbouring pair into one new token.",
     "example": "On \"aaabdaaabac\" the pair (a, a) is the most frequent, so it becomes token 256 first.",
     "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "chat-model",
+    "term": "Chat model",
+    "short": "A base model trained further on conversations written in a fixed format, and used through a chat template in that same format.",
+    "example": "SmolLM2-135M-Instruct is SmolLM2-135M after chat training. Sent the wrapped question, it wrote \"The capital of France is Paris.\" and then its end marker.",
+    "loose": "Model names often say \"Instruct\" or \"it\" (instruction-tuned) for the same thing.",
+    "lesson": "0-start/kinds-of-models~one-machine-trained-three-ways"
   },
   {
     "id": "chat-template",
@@ -110,11 +148,27 @@
     "lesson": "0-start/training-vs-inference~what-a-checkpoint-file-contains"
   },
   {
+    "id": "closed-model",
+    "term": "Closed model",
+    "short": "A model you can reach only through its maker's API or apps. The weights are not published.",
+    "example": "Claude, GPT and Gemini are closed: you send text and get text back, and the company sets the price and the retirement date.",
+    "loose": "Also called a proprietary or hosted model.",
+    "lesson": "0-start/kinds-of-models~open-and-closed"
+  },
+  {
     "id": "code-point",
     "term": "Code point",
     "short": "The number Unicode gives to one character. Python's len() counts code points. One shape on screen can be built from several of them.",
     "example": "\"नमस्ते\" is 6 code points and 18 bytes, and on screen it joins into fewer shapes.",
     "lesson": "2-language-models/tokenization-bpe~play"
+  },
+  {
+    "id": "compaction",
+    "term": "Compaction",
+    "short": "Replacing the older part of a conversation with a summary written by a model, so that the conversation fits the context window again. The gist stays and details are lost.",
+    "example": "Nine old messages become one message that begins “Summary of the conversation so far”. The newest messages stay word for word.",
+    "loose": "Also called summarisation. Dropping old messages without a summary is trimming, or truncation.",
+    "lesson": "0-start/context-window-and-limits~when-it-is-full-something-must-go"
   },
   {
     "id": "comprehension",
@@ -124,12 +178,27 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "contamination",
+    "term": "Contamination",
+    "short": "When a model has seen a benchmark's questions or answers during training, so its score no longer measures ability.",
+    "example": "OpenAI found that leading models could reproduce the reference fix for some SWE-bench Verified problems.",
+    "lesson": "0-start/follow-an-ai-conversation~a-benchmark-that-broke-and-the-one-after-it"
+  },
+  {
+    "id": "context-rot",
+    "term": "Context rot",
+    "short": "The drop in a model's accuracy and recall as its input gets longer, even when the input still fits the context window.",
+    "example": "In a 2025 test, GPT-4o found a planted fact 99.3% of the time in a short input and 69.7% of the time in a 32,000-token one.",
+    "loose": "Anthropic's documentation uses the term. Researchers also write “long-context degradation”.",
+    "lesson": "0-start/context-window-and-limits~fits-is-not-the-same-as-used-well"
+  },
+  {
     "id": "context-window",
     "term": "Context window",
-    "short": "The most tokens a model can work with at once, counting your input and what it writes back.",
-    "example": "With a window of 8 tokens, a 6-token question leaves room for a 2-token answer.",
+    "short": "The most tokens a model can work with in one request. Everything you send and everything it writes back, hidden thinking included, has to fit inside it together.",
+    "example": "With a window of 1,000 tokens and a 700-token request, the model can write at most 300 tokens, whatever output limit you set.",
     "loose": "People also say “the context” for whatever text is in the window right now.",
-    "lesson": ""
+    "lesson": "0-start/context-window-and-limits~the-idea"
   },
   {
     "id": "contrastive-learning",
@@ -160,6 +229,13 @@
     "lesson": "0-start/tokens-and-cost~price-per-token-against-price-per-task"
   },
   {
+    "id": "dense-model",
+    "term": "Dense model",
+    "short": "A model in which every parameter works on every token. The opposite of a mixture of experts.",
+    "example": "A dense 27B model does 27 billion parameters' worth of arithmetic per token.",
+    "lesson": "0-start/follow-an-ai-conversation~step-2-what-the-active-count-predicts"
+  },
+  {
     "id": "dict",
     "term": "Dict",
     "short": "Python's key-to-value table, short for dictionary. It keeps keys in the order they were first added.",
@@ -174,6 +250,13 @@
     "example": "[0.9, 0.1] has 2 dimensions. The small embedding model in the course gives 384; the hosted models in the Embeddings lesson give 1,024 to 3,072 by default.",
     "loose": "In NumPy and PyTorch, \"dimension\" can also mean an axis of an array, which is a different thing: an array of shape (10, 384) has 2 axes and holds 10 vectors of 384 dimensions.",
     "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "distillation",
+    "term": "Distillation",
+    "short": "Training a small model, the student, to copy the outputs of a bigger one, the teacher.",
+    "example": "A name with “distilled” in it is a claim. Ask: from what, on which data, and scored against the teacher on what?",
+    "lesson": "0-start/follow-an-ai-conversation~distillation-in-one-line"
   },
   {
     "id": "dot-product",
@@ -196,6 +279,13 @@
     "example": "__init__ runs when an object is made, __repr__ when it is printed, and __add__ when you write a + b.",
     "loose": "Also called a special method or a magic method.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "reasoning-effort",
+    "term": "Effort (reasoning effort)",
+    "short": "A setting that tells a reasoning model how much to think before it answers. More effort means more thinking tokens, more cost and a longer wait.",
+    "example": "Anthropic's effort runs from low to max, OpenAI's reasoning.effort can go from none to max, and Gemini's thinking_level from minimal to xhigh, depending on the model.",
+    "lesson": "0-start/kinds-of-models~in-real-models"
   },
   {
     "id": "elementwise",
@@ -287,11 +377,25 @@
     "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
   },
   {
+    "id": "generation-prompt",
+    "term": "Generation prompt",
+    "short": "The last piece a chat template writes: the marker that opens the assistant's turn. The model continues from there.",
+    "example": "For SmolLM2 and Qwen3 it is <|im_start|>assistant followed by a new line.",
+    "lesson": "0-start/kinds-of-models~the-wrapper"
+  },
+  {
     "id": "generator",
     "term": "Generator",
     "short": "A function that hands back values one at a time with yield and pauses in between, instead of building a whole list first.",
     "example": "A generator of batches gives [0, 1, 2], then [3, 4, 5], then [6], each only when the loop asks for it.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "gguf",
+    "term": "GGUF",
+    "short": "A file format for model weights, used by llama.cpp. Its labels, such as Q4_K_M, say how many bits each weight is stored in.",
+    "example": "Hugging Face's docs list Q4_K at 4.5 bits per weight.",
+    "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
   {
     "id": "gpu",
@@ -307,6 +411,14 @@
     "example": "From girl 0.6, boy 0.3, dog 0.1, greedy picking takes \"girl\", every time.",
     "loose": "Greedy text is not the most likely text overall: the best first token can lead to a worse rest.",
     "lesson": "0-start/run-a-tiny-model~step-2-pick-the-top-token"
+  },
+  {
+    "id": "grounding",
+    "term": "Grounded",
+    "short": "Said of an answer that is tied to sources the reader can check.",
+    "example": "An answer that quotes the paragraph of the policy it relied on.",
+    "loose": "Used as “it won't make things up”. Ask which sources, and who checks that the source says so.",
+    "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
   },
   {
     "id": "hallucination",
@@ -486,6 +598,21 @@
     "lesson": "0-start/sampling~min-p-and-other-ways-to-cut"
   },
   {
+    "id": "mixture-of-experts",
+    "term": "Mixture of experts (MoE)",
+    "short": "A model that holds many small sub-networks, called experts, and uses only a few of them for each token.",
+    "example": "“35B-A3B”: 35 billion parameters in total, about 3 billion active for any one token.",
+    "loose": "People quote the active count as if it were the size. Memory follows the total.",
+    "lesson": "0-start/follow-an-ai-conversation~the-idea"
+  },
+  {
+    "id": "model-card",
+    "term": "Model card",
+    "short": "The page published with a model that states what it is: size, context length, licence, scores and how to run it.",
+    "example": "The card of Qwen4-35B-A3B says “35B with 3B activated, plus 20B n-gram embedding and 2B MTP”.",
+    "lesson": "0-start/follow-an-ai-conversation~predict"
+  },
+  {
     "id": "mtok",
     "term": "MTok",
     "short": "One million tokens. Model prices are quoted in US dollars per million tokens, written per MTok or per 1M tokens.",
@@ -522,6 +649,30 @@
     "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
   },
   {
+    "id": "open-source-ai",
+    "term": "Open source (AI)",
+    "short": "By the Open Source Initiative's definition: weights, training code and enough information about the data to build an equivalent system, under terms that allow any use.",
+    "example": "A model with downloadable weights and no published training data or code is open weights, not open source in this sense.",
+    "loose": "In everyday talk \"open-source model\" usually just means the weights can be downloaded.",
+    "lesson": "0-start/kinds-of-models~open-and-closed"
+  },
+  {
+    "id": "open-weights",
+    "term": "Open weights",
+    "short": "A model whose weights file you can download and run yourself. Its licence says what you may do with it.",
+    "example": "SmolLM2-135M-Instruct is open weights under Apache 2.0: you may use, change and redistribute it. Mistral Large 4's licence asks for a separate deal before you sell access to the model.",
+    "loose": "Often called \"open source\", which asks for more: the training code and enough about the data to rebuild the model.",
+    "lesson": "0-start/kinds-of-models~open-and-closed"
+  },
+  {
+    "id": "max-output-tokens",
+    "term": "Output limit (max tokens)",
+    "short": "A cap on how many tokens a model may write in one reply, thinking included. You set it per request, and each model has a ceiling of its own. When it is reached the reply is cut off and the stop reason says so.",
+    "example": "With a cap of 16 tokens, a 27-token sentence comes back as its first 16 tokens with the stop reason max_tokens. The call still counts as a success.",
+    "loose": "Anthropic's parameter is max_tokens. OpenAI's and Google's is max_output_tokens.",
+    "lesson": "0-start/context-window-and-limits~three-limits-three-symptoms"
+  },
+  {
     "id": "output-tokens",
     "term": "Output tokens",
     "short": "Every token a model writes in one response, including thinking you are not shown. Billed at the output price, which is higher than the input price.",
@@ -538,11 +689,25 @@
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
   },
   {
+    "id": "percentage-point",
+    "term": "Percentage point",
+    "short": "The plain difference between two percentages. From 55.9% to 57.9% is 2 points.",
+    "example": "2 points on a test of 500 tasks is 10 tasks.",
+    "lesson": "0-start/follow-an-ai-conversation~step-3-a-score-becomes-a-count-of-questions"
+  },
+  {
     "id": "prefill",
     "term": "Prefill",
     "short": "Ending the list with a half-written assistant message, so that the model continues your words.",
     "example": "Ending the list with an assistant message that holds only { was a way to make a model start its answer as JSON. Claude 4.6 and later models refuse a prefill.",
     "lesson": "0-start/messages~prefill-and-what-happened-to-it"
+  },
+  {
+    "id": "pretraining",
+    "term": "Pretraining",
+    "short": "A model's first and largest training: predict the next token over a huge amount of plain text. It produces a base model.",
+    "example": "The SmolLM2-135M card says the model was trained on 2 trillion tokens.",
+    "lesson": "0-start/kinds-of-models~how-the-three-kinds-are-made"
   },
   {
     "id": "probability-distribution",
@@ -568,11 +733,35 @@
     "lesson": "0-start/tokens-and-cost~when-does-a-cache-write-pay-for-itself"
   },
   {
+    "id": "quantization",
+    "term": "Quantization",
+    "short": "Storing a model's weights in fewer bits each. The file and the memory shrink, and the answers can get worse.",
+    "example": "57 billion weights are 114 GB at 16 bits and about 32 GB at 4.5 bits.",
+    "loose": "“It runs in 4-bit” says nothing about how much quality was lost. Ask for a measurement.",
+    "lesson": "0-start/follow-an-ai-conversation~the-idea"
+  },
+  {
+    "id": "rag",
+    "term": "RAG (retrieval-augmented generation)",
+    "short": "Search your documents, put the best passages in the prompt, then let the model answer from them.",
+    "example": "A support bot that looks up three help-centre articles before answering.",
+    "loose": "Used for any system that has documents somewhere. Ask what is searched and how often the right passage is found.",
+    "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
+  },
+  {
     "id": "rate-limit",
     "term": "Rate limit",
     "short": "The most a provider lets you use in a short period, counted in requests per minute and in tokens per minute.",
     "example": "Anthropic limits requests per minute, input tokens per minute and output tokens per minute. Going over any of them returns an error with status 429.",
     "lesson": "0-start/tokens-and-cost~budgets-alerts-and-limits"
+  },
+  {
+    "id": "reasoning-model",
+    "term": "Reasoning model",
+    "short": "A chat model trained to write its working first and its answer second. The working is billed as output and delays the answer.",
+    "example": "Asked a pen-price question, Qwen3-0.6B wrote 389 tokens between <think> and </think>, then an 88-token answer.",
+    "loose": "Vendors say \"thinking\" (Anthropic, Google) or \"reasoning\" (OpenAI) for the same thing.",
+    "lesson": "0-start/kinds-of-models~one-machine-trained-three-ways"
   },
   {
     "id": "reasoning-tokens",
@@ -684,6 +873,14 @@
     "lesson": "0-start/agent-loop-in-40-lines~play"
   },
   {
+    "id": "state-of-the-art",
+    "term": "State of the art (SOTA)",
+    "short": "The best published score on one named benchmark on one date.",
+    "example": "On SWE-bench Verified it moved from 74.9% to 80.9% in six months, which is 30 problems.",
+    "loose": "Used as “very good”. Ask: on which benchmark, which version, measured by whom, when?",
+    "lesson": "0-start/follow-an-ai-conversation~the-same-questions-in-a-meeting"
+  },
+  {
     "id": "stateless",
     "term": "Stateless",
     "short": "Keeping nothing between calls. What a model returns depends only on the tokens sent in that one call.",
@@ -729,6 +926,14 @@
     "example": "GPT-4o's tokenizer cuts \"strawberry\" into three tokens: \"st\", \"raw\", \"berry\". Different models cut the same text differently.",
     "loose": "People say “1 token is about 1 word”. It is not: a token is whatever chunk of bytes the tokenizer learned.",
     "lesson": "2-language-models/tokenization-bpe"
+  },
+  {
+    "id": "token-bucket",
+    "term": "Token bucket",
+    "short": "A way to enforce a rate limit. A bucket holds an allowance that refills at a steady rate up to a maximum. Each request takes its size out of the bucket, and is refused if not enough is left.",
+    "example": "A bucket of 600 tokens per minute refills 10 a second. Two 250-token requests in a row pass, a third is refused, and 13 seconds later it fits.",
+    "loose": "The “token” in the name is older than language models. Here the bucket happens to count model tokens.",
+    "lesson": "0-start/context-window-and-limits~step-3-a-rate-limit-in-tokens-per-minute"
   },
   {
     "id": "token-id",

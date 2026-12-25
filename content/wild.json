@@ -286,5 +286,109 @@
       "type": "company blog"
     },
     "as_of": "happened in 2025"
+  },
+  {
+    "id": "cursor-context-files",
+    "company": "Cursor",
+    "industry": "Developer tools",
+    "country": "United States",
+    "topics": [
+      "context window",
+      "compaction",
+      "agents"
+    ],
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ],
+    "problem": "Cursor's coding agent works on long tasks, and its context window fills up. Two things fill it: long outputs from tools such as shell commands, and the conversation itself. For the first, they describe the usual fix as cutting the output short, which “can lead to data loss, which could include important information you wanted in the context”. For the second they summarise, and say what that costs: “the agent's knowledge can degrade after summarization since it's a lossy compression of the context.”",
+    "built": "They moved text out of the window and into files. A long tool output is written to a file: “The agent calls tail to check the end, and then read more if it needs to.” When the window fills, the agent gets a summary and also “a reference to the history file”, and “it can search through the history to recover” details that the summary left out.",
+    "happened": "They report that writing tool outputs to files “has resulted in fewer unnecessary summarizations when reaching context limits”, without a number. For a related change, loading the descriptions of outside tools only when needed, they report an A/B test: in runs that called such a tool it “reduced total agent tokens by 46.9%”, with high variance.",
+    "surprise": "Neither of this lesson's two automatic choices was good enough alone. Dropping lost data and summarising lost details, so they added a third place to keep things: outside the window, where the agent can look them up. The post gives no figure for how often the agent goes back to the history file.",
+    "turn": "Your coding agent runs a test suite and gets 4,000 lines of output. If all of it goes into the context window, the window is full after a few runs. If you keep only the first 100 lines, the one failing test may be gone. What do you do with the output?",
+    "source": {
+      "title": "Dynamic context discovery",
+      "url": "https://cursor.com/blog/dynamic-context-discovery",
+      "date": "2026-01-06",
+      "type": "company blog"
+    },
+    "as_of": "reported in January 2026"
+  },
+  {
+    "id": "grab-limits-shaped-design",
+    "company": "Grab",
+    "industry": "Ride-hailing, delivery and payments",
+    "country": "Singapore",
+    "topics": [
+      "rate limits",
+      "context window",
+      "classification"
+    ],
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ],
+    "problem": "Grab wanted a model to label the columns of its data tables, for example as personal data, across a very large number of tables. Two limits stood in the way, and the post names both. “The input length cannot surpass the context length, which was 4000 tokens for GPT3.5 at the time of development (or around 3000 words).” And all their model deployments shared one quota, “set at 240K tokens per minute”.",
+    "built": "A service in front of the model. It collects requests and groups them “into reasonable mini-batches” using a message queue at fixed intervals, and “a rate limiter is attached at the workflow level” so that calls stay under the provider's limit.",
+    "happened": "They report that within a month of rollout the system had “scanned more than 20,000 data entities, averaging around 300-400 entities per day”, and they estimate a saving of “approximately 360 man-days per year”.",
+    "surprise": "The limits decided the architecture: a queue, batches small enough for a 4,000-token window, and a limiter in front of a shared quota of 240,000 tokens a minute. That window was about 250 times smaller than the million-token windows of late 2026. A per-minute quota shared by every team is the part that has not gone away.",
+    "source": {
+      "title": "LLM-powered data classification for data entities at scale",
+      "url": "https://engineering.grab.com/llm-powered-data-classification",
+      "date": "2024-07-15",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2023; post updated in July 2024"
+  },
+  {
+    "id": "phonepe-open-and-frontier",
+    "company": "PhonePe",
+    "industry": "Payments",
+    "country": "India",
+    "topics": [
+      "open and closed models",
+      "self-hosting",
+      "cost",
+      "agents"
+    ],
+    "lessons": [
+      "0-start/kinds-of-models"
+    ],
+    "problem": "PhonePe built an internal platform on which staff run AI agents for work such as fraud investigation and auditing loan documents. A regulated payments company has rules about where data is hosted, and they wanted to avoid being tied to one model vendor. Some of the work is routine reading of documents, and some needs hard reasoning.",
+    "built": "A mixed stack. They write: “we process routine document tasks cost-effectively via open-source models hosted on our own infrastructure, while reserving paid frontier models for tasks demanding complex reasoning.”",
+    "happened": "They report that the platform “runs over 200 internal agents that handle more than 1,600 daily queries for 759 Weekly Active Users”, and that in fraud work, “By leveraging open-source models, the cost per investigation plummeted from Rs. 50 to price points between Rs.5 and Rs.15”.",
+    "surprise": "They did not pick a side. The choice between open and closed is made per task, and the saving they report comes from moving the routine work, not all of it. The post gives no evaluation results and no failure cases, so we cannot tell what quality the open models reached.",
+    "turn": "Your company must keep customer documents on its own servers where it can. Most of the work is routine: read a document, pull out fields. A small share needs careful multi-step reasoning. Do you use one model for everything? Which kind goes where?",
+    "source": {
+      "title": "Engineering Agent Hub: How PhonePe Built a Production-Grade Internal AI Platform",
+      "url": "https://tech.phonepe.com/engineering-agent-hub-how-phonepe-built-a-production-grade-internal-ai-platform/",
+      "date": "2026-07-07",
+      "type": "engineering blog"
+    },
+    "as_of": "reported in July 2026"
+  },
+  {
+    "id": "mercari-small-open-model",
+    "company": "Mercari",
+    "industry": "Online marketplace",
+    "country": "Japan",
+    "topics": [
+      "open and closed models",
+      "fine-tuning",
+      "cost",
+      "small models"
+    ],
+    "lessons": [
+      "0-start/kinds-of-models"
+    ],
+    "problem": "Mercari wanted to pull attributes out of sellers' listings, where the list of attributes keeps changing. They had used commercial model APIs. They write that at production volume these would be “prohibitively expensive”, and that it is harder to control made-up output “purely through prompt engineering with commercial APIs”.",
+    "built": "An experiment: they took a small open-weights chat model, gemma-2b-it (2 billion parameters), trained it further on their own data with a method called QLoRA, and compressed the result to 4-bit numbers.",
+    "happened": "They report that the final model “is approximately 95% smaller than the gemma-2b-it base model”, scored “slightly more than five percentage points higher than gpt-3.5-turbo-0125” on BLEU, a measure of overlap with reference answers, and that a rough estimate “showed that using the fine-tuned model could reduce the cost by more than 14 times”.",
+    "surprise": "This was possible only because the weights were open: a closed model cannot be retrained or compressed by its users. The limits are theirs to state: the baseline was GPT-3.5 because GPT-4o was not yet available, and of the cost figure they say “this figure should be taken with a grain of salt”. Our reading: the team also took on the data, the GPU and the retraining that an API would have hidden.",
+    "source": {
+      "title": "Fine-Tuning an LLM to Extract Dynamically Specified Attributes",
+      "url": "https://engineering.mercari.com/en/blog/entry/20240913-fine-tuning-an-llm-to-extract-dynamically-specified-attributes",
+      "date": "2024-09-13",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2024 (an experiment write-up)"
   }
 ]

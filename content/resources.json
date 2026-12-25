@@ -768,7 +768,8 @@
     "adds": "Shows the same list of messages flattened by two different models' templates, and what add_generation_prompt does. The best short proof that a chat is one token sequence.",
     "date": "2026-12-25",
     "lessons": [
-      "0-start/messages"
+      "0-start/messages",
+      "0-start/kinds-of-models"
     ]
   },
   {
@@ -1188,7 +1189,8 @@
     "adds": "How hidden thinking is billed and where the response reports it, with a worked example in which thinking is the largest line.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "0-start/kinds-of-models"
     ]
   },
   {
@@ -1249,6 +1251,282 @@
     "date": "2026-09-16",
     "lessons": [
       "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "anthropic-context-windows",
+    "title": "Anthropic: Context windows",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What counts toward the window, how thinking from earlier turns is handled, and exactly what the API does on overflow. The diagrams of turns filling a window are worth a minute.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "anthropic-stop-reasons",
+    "title": "Anthropic: Stop reasons and fallback",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every stop reason with what to do about it, and code for handling a reply that was cut off.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "anthropic-rate-limits",
+    "title": "Anthropic: Rate limits",
+    "url": "https://platform.claude.com/docs/en/api/rate-limits",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The three meters, the token bucket, why cached input does not count, the response headers, and the limits for each tier and model.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "openai-reasoning-guide",
+    "title": "OpenAI: Reasoning models",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Effort levels, how reasoning tokens are counted and billed, and the warning about a limit reached before any visible output.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/kinds-of-models"
+    ]
+  },
+  {
+    "id": "openai-rate-limits",
+    "title": "OpenAI: Rate limits",
+    "url": "https://developers.openai.com/api/docs/guides/rate-limits",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same subject from the other large provider: the units, the headers, the error codes on a 429, and when to stop retrying.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "gemini-long-context",
+    "title": "Google: Long context",
+    "url": "https://aistudio.google.com/docs/long-context",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a million tokens holds in practice, and Google's own list of where long context works less well.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "lost-in-the-middle-paper",
+    "title": "Liu and others: Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The experiment behind “position matters”: one answer passage moved through a long input, and accuracy drawn as a U. Figure 1 is the whole result. The models are from 2023.",
+    "date": "2023-07-06",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "nolima-paper",
+    "title": "Modarressi and others: NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+    "url": "https://arxiv.org/abs/2502.05167",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A harder version of the find-the-fact test, where the question shares no words with the fact. Shows accuracy falling well before the window is full.",
+    "date": "2025-02-07",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "chroma-context-rot-report",
+    "title": "Chroma: Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+    "url": "https://www.trychroma.com/research/context-rot",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Eighteen models on simple tasks at growing input lengths, with many charts. A company report, not a peer-reviewed paper, from a company that works on retrieval.",
+    "date": "2025-07-14",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "loca-bench-paper",
+    "title": "Zeng, Huang, He: LOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth",
+    "url": "https://arxiv.org/abs/2602.07962",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same question asked of agents, whose context grows as they work, and a comparison of ways to manage it. A preprint.",
+    "date": "2026-02-08",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "cursor-dynamic-context-post",
+    "title": "Cursor: Dynamic context discovery",
+    "url": "https://cursor.com/blog/dynamic-context-discovery",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Five ways a coding agent keeps text out of the window by putting it in files, written by the team that built it.",
+    "date": "2026-01-06",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "grab-llm-classification-post",
+    "title": "Grab: LLM-powered data classification for data entities at scale",
+    "url": "https://engineering.grab.com/llm-powered-data-classification",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A production system designed around a 4,000-token window and a shared per-minute quota: queue, mini-batches, rate limiter.",
+    "date": "2024-07-15",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ]
+  },
+  {
+    "id": "qwen4-35b-a3b-model-card",
+    "title": "Qwen Team: Qwen4-35B-A3B model card",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The release decoded in this lesson. Read the Model Overview list and the footnotes under the benchmark chart, then open Files to see the 33 weight files.",
+    "date": "2026-12-03",
+    "lessons": [
+      "0-start/follow-an-ai-conversation"
+    ]
+  },
+  {
+    "id": "hf-welcome-qwen4",
+    "title": "Hugging Face: Welcome Qwen 4",
+    "url": "https://huggingface.co/blog/qwen4",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The launch post for the same model. It states the parameter counts differently from the card, and explains the 20-billion lookup table.",
+    "date": "2026-12-04",
+    "lessons": [
+      "0-start/follow-an-ai-conversation"
+    ]
+  },
+  {
+    "id": "openai-swe-bench-verified-retired",
+    "title": "OpenAI: Why SWE-bench Verified no longer measures frontier coding capabilities",
+    "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The primary source for Break it 2: the audit of 138 problems, the two kinds of broken test, and the evidence that models had seen the answers.",
+    "date": "2026-02-23",
+    "lessons": [
+      "0-start/follow-an-ai-conversation"
+    ]
+  },
+  {
+    "id": "openai-swe-bench-pro-audit",
+    "title": "OpenAI: Separating signal from noise in coding evaluations",
+    "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Five months later, the same audit on the replacement benchmark, and the retraction. Shows that the problem was not one bad benchmark.",
+    "date": "2026-07-08",
+    "lessons": [
+      "0-start/follow-an-ai-conversation"
+    ]
+  },
+  {
+    "id": "hf-gguf-quantization-types",
+    "title": "Hugging Face Hub docs: GGUF",
+    "url": "https://huggingface.co/docs/hub/gguf",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The table of GGUF quantization types with bits per weight for each. The place to look up a label you do not know.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/follow-an-ai-conversation"
+    ]
+  },
+  {
+    "id": "anthropic-opus-5-6-announcement",
+    "title": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+    "url": "https://www.anthropic.com/news/claude-opus-5-6",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A closed-model announcement to practise on. Find the price, the effort footnote under the score table, and what is not stated at all.",
+    "date": "2026-12-21",
+    "lessons": [
+      "0-start/follow-an-ai-conversation"
+    ]
+  },
+  {
+    "id": "smollm2-135m-instruct-card",
+    "title": "SmolLM2-135M-Instruct: model card",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+    "kind": "model card",
+    "cost": "free",
+    "adds": "The chat model you ran in Play. The card says how it was made from the base model, and puts the two models' scores side by side.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/kinds-of-models"
+    ]
+  },
+  {
+    "id": "qwen3-06b-card",
+    "title": "Qwen3-0.6B: model card",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "kind": "model card",
+    "cost": "free",
+    "adds": "A small open reasoning model. Shows the <think> block, the code that splits it from the answer, and the enable_thinking switch you wrote by hand.",
+    "date": "2025-04-27",
+    "lessons": [
+      "0-start/kinds-of-models"
+    ]
+  },
+  {
+    "id": "anthropic-thinking-overview",
+    "title": "Anthropic: Thinking",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What thinking is for Claude, what comes back (a signature and a summary or nothing, never the raw text), and how to carry it into the next turn.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/kinds-of-models"
+    ]
+  },
+  {
+    "id": "gemini-thinking-docs",
+    "title": "Google: Thinking (Gemini API)",
+    "url": "https://aistudio.google.com/docs/thinking",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A table of every Gemini model's default thinking level and the levels it accepts, plus thought summaries and how thinking is priced.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/kinds-of-models"
+    ]
+  },
+  {
+    "id": "osi-open-source-ai-definition",
+    "title": "Open Source Initiative: The Open Source AI Definition 1.0",
+    "url": "https://opensource.org/ai/open-source-ai-definition",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "One page. Lists the four freedoms and the three things a model must come with (data information, code, parameters) to be called open source.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/kinds-of-models"
     ]
   }
 ]

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 668" style="max-width:34rem" role="img" aria-label="Summary of sampling: the model gives scores; ordinary code divides them by the temperature, turns them into probabilities with softmax, cuts the tail with top-k or top-p, and picks one token with a random number">
+  <text x="20" y="42" font-size="30">Sampling</text>
+  <path class="ink hl" d="M18 52 C70 58 110 48 150 54"/>
+  <text x="176" y="34" font-size="17" class="soft">the model gives scores.</text>
+  <text x="176" y="60" font-size="17" class="soft">ordinary code picks the token.</text>
+
+  <text x="20" y="104" font-size="21">1. ÷ temperature</text>
+  <text x="200" y="104" font-size="18">score ÷ T, before softmax</text>
+  <path class="ink" d="M40 176 L40 124 L54 124 L54 176 Z M60 176 L60 169 L74 169 L74 176 Z M80 176 L80 174 L94 174 L94 176 Z"/>
+  <path class="ink hl" d="M180 176 L180 136 L194 136 L194 176 Z M200 176 L200 162 L214 162 L214 176 Z M220 176 L220 171 L234 171 L234 176 Z"/>
+  <path class="ink" d="M320 176 L320 146 L334 146 L334 176 Z M340 176 L340 158 L354 158 L354 176 Z M360 176 L360 165 L374 165 L374 176 Z"/>
+  <text x="34" y="200" font-size="17">T = 0.5 sharper</text>
+  <text x="180" y="200" font-size="17">T = 1</text>
+  <text x="314" y="200" font-size="17">T = 2 flatter</text>
+  <text x="38" y="226" font-size="17" class="soft">the order never changes.  T = 0: take the top one.</text>
+
+  <text x="20" y="272" font-size="21">2. softmax</text>
+  <text x="140" y="272" font-size="18">exp of each score, then ÷ the total</text>
+  <text x="38" y="300" font-size="19">2, 1, 0 → 7.39, 2.72, 1 → 0.67, 0.24, 0.09</text>
+  <text x="38" y="324" font-size="17" class="soft">positive, adds up to 1. only the gaps matter.</text>
+
+  <text x="20" y="370" font-size="21">3. cut the tail, then rescale to 1</text>
+  <text x="38" y="398" font-size="19">top-k: keep the k biggest</text>
+  <text x="38" y="424" font-size="19">top-p: keep the smallest set that reaches p</text>
+  <path class="ink hl" d="M36 432 Q200 440 404 431"/>
+  <text x="38" y="456" font-size="17" class="soft">sure model: 1 token.  unsure model: hundreds.</text>
+
+  <text x="20" y="502" font-size="21">4. pick</text>
+  <text x="110" y="502" font-size="18">a random r lands in one token's slice</text>
+  <text x="38" y="528" font-size="17" class="soft">same seed, same r's. change the prompt: new text.</text>
+
+  <text x="20" y="574" font-size="21">Watch out</text>
+  <text x="38" y="604" font-size="19">temperature = creativity</text>
+  <path class="ink no" d="M32 599 L250 592"/>
+  <text x="270" y="598" font-size="18">it reshapes what</text>
+  <text x="270" y="626" font-size="18">the model gave</text>
+  <text x="38" y="654" font-size="19">T = 0 is greedy, not "always identical"</text>
+</svg>
