@@ -6,10 +6,10 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 **Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
 
-1. Finish Step 3 for `2-language-models/tokenization-bpe`: apply the beginner walk-through fixes (agent running; it also fixes the `train` stop condition that CI caught), apply `research/lesson-tokenization-check.md` (claim and link check), run the learner exam `exams/2-language-models/tokenization-bpe.md` on a fresh zero-knowledge learner (Haiku; may read only the lesson and its two catch-up cards), fix every miss, re-run until it passes. Tick the lesson in `PLAN.md`, push, confirm the "Check lessons" workflow is green and the live page works at desktop and phone width.
-2. Apply `research/plan-sources.md` (Sonnet agent running) to `PLAN.md`: correct every source marked wrong; then `python3 tools/plan_to_curriculum.py && python3 tools/index.py`.
-3. Step 5: build modules in order 0, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. Start with `0-start/run-a-tiny-model`. Module 0 needs the shared `<model-play>` component (`js/components/model-play.js`, not built yet; Transformers.js URL and model ids are in `js/versions.js`, tested patterns in `research/tech-and-viewinter.md`).
-4. After each module: push, check the live site, record in this file what was verified and what was not.
+1. **Module 0 is in progress.** Authors (Stage 1 of `PIPELINE.md`) were started on 2026-12-25 for `0-start/run-a-tiny-model`, `0-start/just-enough-python` and `0-start/just-enough-numpy`. For each one that has finished (its files exist under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `research/lessons/`): run Stage 2 (builder, Opus: widget from the author's spec, every cell run in the browser), Stage 3 (beginner walk-through, fresh agent), Stage 4 (claim and link check, Sonnet), Stage 5 (learner exam, Haiku), then Stage 6 (index, commit, tick `PLAN.md`, push, CI green, live check). If an author's files are missing or half-written, start that author again.
+2. Then the rest of module 0 in `PLAN.md` order: `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `kinds-of-models`, `tokens-and-cost`, `context-window-and-limits`, `messages`, `sampling`, `embeddings-map`, `follow-an-ai-conversation`, `project-tiny-assistant`. Up to three lessons in flight at once.
+3. Then modules 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. After each module: push, check the live site at desktop and phone width, and record here what was verified and what was not.
+4. Open small items: re-run the tokenization exam on a fresh learner now that its two gaps are fixed; the flow's code panel cuts long lines at 1280 px; a passing cell says only "Passed"; the tokenization core measured 22 to 27 minutes before one cell moved to Go deeper (re-time it); a full keyboard tab-through of a lesson has not been done.
 
 ## How the work is organised
 
@@ -31,6 +31,8 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 - 2026-12-25: GitHub CLI is signed in to the personal account and it is the active account.
 
 ## Verified
+
+- 2026-12-25: **`2-language-models/tokenization-bpe` is live and passed every stage.** Beginner walk-through by a fresh agent at 1280 and 390 px (all 11 cells: starters fail, solutions pass, the expect-error cell raises the right error; 7 blocking bugs fixed). Independent claim and link check (every link opened; 8 must-fix facts corrected). Learner exam 10 right, 2 partly, 0 wrong (`exams/results/`), both gaps fixed. "Check lessons" workflow green. Live page: 11 cells, 7 questions, flow, widget and cards render; Python ran on the live site; no sideways scroll at 390 px on the lesson and nine other routes (checked by script, not by eye).
 
 - 2026-12-25: Shell at 1280 and 390 px by real interaction (integration agent's report): Python cells in a lesson (run, fail, pass, hints, solution, Stop, NumPy, Step through, autosave), questions, break-it, recall and review, progress page, settings export and import, flow player. Not verified: a full keyboard tab-through of a lesson, clipboard copy, browsers other than the built-in one, real phones.
 - 2026-12-25: GitHub Pages build succeeded. The first "Check lessons" run failed correctly: it caught `train()` crashing on repetitive text in four cells.
