@@ -97,11 +97,14 @@ def prelude(cell, by_id, seen):
 def execute(command, timeout):
     """Returns (status, last lines of output); status is 'ok', 'error' or 'timeout'."""
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"}
-    try:
-        done = subprocess.run(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, timeout=timeout,
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
-    except subprocess.TimeoutExpired:
-        return "timeout", f"still running after {timeout} s"
+    # Cells run in parallel and several write the same file name to the temp folder, so each gets its own.
+    with tempfile.TemporaryDirectory() as temp:
+        env.update(TMPDIR=temp, TEMP=temp, TMP=temp)
+        try:
+            done = subprocess.run(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, timeout=timeout,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+        except subprocess.TimeoutExpired:
+            return "timeout", f"still running after {timeout} s"
     return ("ok" if done.returncode == 0 else "error"), "\n".join(done.stdout.strip().splitlines()[-12:])
 
 
