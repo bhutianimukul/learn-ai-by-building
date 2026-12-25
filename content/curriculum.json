@@ -2468,9 +2468,16 @@
         {
           "id": "11-evals/golden-datasets",
           "title": "Golden datasets",
-          "build": "A labelled set with coverage across features, scenarios and personas",
-          "status": "planned",
-          "moving": false
+          "build": "A labelled set of 30 test questions on a map of 25 cells. A coverage count that shows its holes, new cases you write for them, a picker that fills cells from a pool, and a choice between four prompts that one average cannot spoil.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/synthetic-eval-data",

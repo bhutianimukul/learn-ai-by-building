@@ -814,7 +814,8 @@
     "lessons": [
       "0-start/agent-loop-in-40-lines",
       "10-agents/the-loop",
-      "10-agents/stopping-safely"
+      "10-agents/stopping-safely",
+      "10-agents/workflow-or-agent"
     ]
   },
   {
@@ -2469,7 +2470,8 @@
     "date": "2025-06-13",
     "lessons": [
       "8-building/tool-calling",
-      "10-agents/subagents"
+      "10-agents/subagents",
+      "10-agents/workflow-or-agent"
     ]
   },
   {
@@ -3233,7 +3235,8 @@
       "8-building/first-eval",
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/golden-datasets",
-      "11-evals/code-checks-first"
+      "11-evals/code-checks-first",
+      "10-agents/workflow-or-agent"
     ]
   },
   {
@@ -3680,7 +3683,8 @@
     "adds": "Every field of tools/list and tools/call, the two kinds of error, and how to keep state without a session.",
     "date": "2026-07-28",
     "lessons": [
-      "10-agents/mcp-2-messages-by-hand"
+      "10-agents/mcp-2-messages-by-hand",
+      "10-agents/mcp-7-security"
     ]
   },
   {
@@ -4579,6 +4583,66 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/alerts-worth-waking-for"
+    ]
+  },
+  {
+    "id": "tau-bench",
+    "title": "Yao et al.: τ-bench, a benchmark for tool-agent-user interaction",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where pass^k comes from: the share of tasks solved in every one of k tries. Its results are for models of 2024. Read it for the way of measuring.",
+    "date": "2024-06-17",
+    "lessons": [
+      "10-agents/workflow-or-agent"
+    ]
+  },
+  {
+    "id": "mcp-security-best-practices-2026-07-28",
+    "title": "MCP: security best practices (2026-07-28)",
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The full list of attacks with message diagrams and the MUST and SHOULD rules for each. Includes the ones that the lesson only names, such as requests into your own network.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-7-security"
+    ]
+  },
+  {
+    "id": "mcp-authorization-2026-07-28",
+    "title": "MCP specification: authorization",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a client gets a token for one server, what the server checks, and how it asks for a missing scope.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-7-security"
+    ]
+  },
+  {
+    "id": "invariant-tool-poisoning",
+    "title": "Invariant Labs: Tool Poisoning Attacks",
+    "url": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The report that named tool poisoning, with a tested example, the change after approval, and one server steering the tools of another.",
+    "date": "2025-04-01",
+    "lessons": [
+      "10-agents/mcp-7-security"
+    ]
+  },
+  {
+    "id": "owasp-agentic-top10",
+    "title": "OWASP Top 10 for Agentic Applications for 2026",
+    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "A list of risks for whole agent systems, written with many reviewers. Use it to see what an MCP review alone leaves out.",
+    "date": "2025-12-09",
+    "lessons": [
+      "10-agents/mcp-7-security"
     ]
   }
 ]
