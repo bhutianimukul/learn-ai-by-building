@@ -111,9 +111,16 @@
         {
           "id": "0-start/context-window-and-limits",
           "title": "Context window and token limits",
-          "build": "Fill a simulated window until it overflows; a budget function for input, output and reasoning tokens; a rate-limit simulator",
-          "status": "planned",
-          "moving": true
+          "build": "A budget function for one request, a trimmer that keeps the system prompt, and a rate limiter counted in tokens per minute.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "messages-list",
+            "token"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "0-start/messages",
@@ -2890,6 +2897,14 @@
       "title": "The agent loop",
       "lesson": "0-start/agent-loop-in-40-lines~the-idea"
     },
+    "api-key-safety": {
+      "title": "Where an API key lives, and where it must never go",
+      "lesson": "8-building/first-api-call~before-you-spend-anything"
+    },
+    "api-request": {
+      "title": "A model call is one HTTP request",
+      "lesson": "8-building/first-api-call~one-post"
+    },
     "base-vs-chat-model": {
       "title": "Base model and chat model",
       "lesson": "0-start/kinds-of-models~one-machine-trained-three-ways"
@@ -2922,6 +2937,10 @@
       "title": "Embedding",
       "lesson": "0-start/embeddings-map~from-toy-to-real"
     },
+    "eval-basics": {
+      "title": "What an eval is",
+      "lesson": "8-building/choosing-a-model~the-idea"
+    },
     "generate-loop": {
       "title": "The generate loop",
       "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
@@ -2929,6 +2948,10 @@
     "knowledge-cutoff": {
       "title": "Knowledge cutoff",
       "lesson": "0-start/training-vs-inference~the-file-in-between"
+    },
+    "latency-percentile": {
+      "title": "Latency and percentiles",
+      "lesson": "8-building/choosing-a-model~the-idea"
     },
     "max-output-tokens": {
       "title": "The output limit and the stop reason",
@@ -3017,6 +3040,10 @@
     "stateless-api": {
       "title": "The model starts from nothing on every request",
       "lesson": "0-start/messages~the-desk-is-cleared"
+    },
+    "stop-reason": {
+      "title": "Read the stop reason before the text",
+      "lesson": "8-building/first-api-call~check-the-stop-reason-before-you-use-the-text"
     },
     "system-prompt": {
       "title": "System prompt",

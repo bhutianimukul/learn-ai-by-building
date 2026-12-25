@@ -129,7 +129,8 @@
     "adds": "How to count tokens for Claude models through the API, and what the count does and does not include.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "0-start/context-window-and-limits"
     ]
   },
   {
@@ -660,7 +661,8 @@
     "adds": "The vendor's own statement that a model ID is a pinned snapshot and that new weights get a new ID.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/training-vs-inference"
+      "0-start/training-vs-inference",
+      "8-building/choosing-a-model"
     ]
   },
   {
@@ -720,7 +722,8 @@
     "adds": "Every field of the request and response. Read the entry for `messages`: it gives the rules on roles and on consecutive turns in two paragraphs.",
     "date": "2026-12-25",
     "lessons": [
-      "0-start/messages"
+      "0-start/messages",
+      "8-building/first-api-call"
     ]
   },
   {
@@ -1274,7 +1277,8 @@
     "adds": "Every stop reason with what to do about it, and code for handling a reply that was cut off.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/first-api-call"
     ]
   },
   {
@@ -1395,7 +1399,8 @@
     "adds": "A production system designed around a 4,000-token window and a shared per-minute quota: queue, mini-batches, rate limiter.",
     "date": "2024-07-15",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/choosing-a-model"
     ]
   },
   {
@@ -1452,7 +1457,7 @@
     "url": "https://huggingface.co/docs/hub/gguf",
     "kind": "docs",
     "cost": "free",
-    "adds": "The table of GGUF quantization types with bits per weight for each. The place to look up a label you do not know.",
+    "adds": "The table of GGUF quantization types with bits per weight for many of them. The place to look up a label you do not know.",
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/follow-an-ai-conversation"
@@ -1461,7 +1466,7 @@
   {
     "id": "anthropic-opus-5-6-announcement",
     "title": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-    "url": "https://www.anthropic.com/news/claude-opus-5-6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
     "kind": "article",
     "cost": "free",
     "adds": "A closed-model announcement to practise on. Find the price, the effort footnote under the score table, and what is not stated at all.",
@@ -1528,6 +1533,246 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/kinds-of-models"
+    ]
+  },
+  {
+    "id": "anthropic-get-started",
+    "title": "Anthropic: Get started with Claude",
+    "url": "https://platform.claude.com/docs/en/get-started",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The first call in curl, the ant CLI and eight languages, with the JSON that comes back. The page is free; the calls are paid.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "anthropic-refusals-fallback",
+    "title": "Anthropic: Refusals and fallback",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a refused reply looks like as JSON, why it is a 200, what it costs, and how to retry on another model.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "anthropic-api-errors",
+    "title": "Anthropic: Claude API errors",
+    "url": "https://platform.claude.com/docs/en/api/errors",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every status code with its cause, the shape of the error object, the request ID, and which errors the SDK retries.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "anthropic-get-api-key",
+    "title": "Anthropic: Get your Claude API key",
+    "url": "https://platform.claude.com/docs/en/get-api-key",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The steps to create a key: expiry, scope, and the one moment the full key is shown. Read it with the spend-limit section of the rate limits page.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "openai-developer-quickstart",
+    "title": "OpenAI: Developer quickstart",
+    "url": "https://developers.openai.com/api/docs/quickstart",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same first call for OpenAI's Responses API: create a key, export it, and run one request with the SDK. The page is free; the calls are paid.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "openai-responses-reference",
+    "title": "OpenAI: Create a model response (API reference)",
+    "url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every field of the request and of the Response object, including status, incomplete_details and usage. Very long: search it for the field you need.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "openai-spend-limits",
+    "title": "OpenAI: Spend limits",
+    "url": "https://developers.openai.com/api/docs/guides/spend-limits",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The difference between a spend alert and a hard limit, and the steps to cap an organization, a project or one API key.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "openai-api-key-safety",
+    "title": "OpenAI Help Center: Best practices for API key safety",
+    "url": "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Seven rules for keys with the reasons: one key per person, expiry and rotation, never in a browser or a repository, environment variables, and spend limits against a leak.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "openai-migrate-to-responses",
+    "title": "OpenAI: Migrate to the Responses API",
+    "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Chat Completions and Responses side by side, so you can read older tutorial code. Also states the status of Chat Completions and the end of the Assistants API.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "grab-ai-gateway-post",
+    "title": "Grab: Grab AI Gateway, connecting Grabbers to multiple GenAI providers",
+    "url": "https://engineering.grab.com/grab-ai-gateway",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What a company puts in front of the endpoint once many teams call it: internal keys, an audit log of every call, cost per request and rate limits.",
+    "date": "2025-02-19",
+    "lessons": [
+      "8-building/first-api-call"
+    ]
+  },
+  {
+    "id": "anthropic-choosing-a-model",
+    "title": "Anthropic: Choosing the right model",
+    "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The vendor's two routes, start small or start strong, a table of which Claude model suits which work, and the advice to build tests for your own use case.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "openai-model-selection",
+    "title": "OpenAI: Model selection",
+    "url": "https://developers.openai.com/api/docs/guides/model-selection",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which GPT-6 model to start with for which kind of work, and the advice to keep the lightest setting that meets your quality bar.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "gemini-choosing-a-model",
+    "title": "Google: Choosing a model",
+    "url": "https://aistudio.google.com/docs/choosing-a-model",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The Gemini models side by side with speed labels and thinking levels, and the advice to tune the thinking level before changing model.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "anthropic-develop-tests",
+    "title": "Anthropic: Define success criteria and build evaluations",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to turn “good” into a measurable target, with worked examples of exact-match and other automatic checks.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "anthropic-model-deprecations",
+    "title": "Anthropic: Model deprecations",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every Claude model's status and retirement date, the 60-day notice rule, and how to find old model IDs in your own usage.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "openai-deprecations",
+    "title": "OpenAI: Deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Shutdown dates for OpenAI models with the suggested replacement for each, and the minimum notice for each kind of model.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "gemini-deprecations",
+    "title": "Google: Gemini deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Shutdown dates for Gemini models, and the cases where requests to an old model are sent to a newer one at the newer price.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "anthropic-reducing-latency",
+    "title": "Anthropic: Reducing latency",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What latency and time to first token mean, and three ways to cut them: a smaller model, fewer tokens, streaming.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "thumbtack-embeddings-vs-prompting-paper",
+    "title": "Kokkodis, Demsyn-Jones, Raghavan: Beyond the Hype: Embeddings vs. Prompting for Multiclass Classification Tasks",
+    "url": "https://arxiv.org/abs/2504.04277",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A full comparison on one company's data in which a small trained classifier beat prompting large models on accuracy, speed and cost.",
+    "date": "2025-11-11",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ]
+  },
+  {
+    "id": "huyen-ai-engineering-toc",
+    "title": "Chip Huyen: AI Engineering (O'Reilly Media, 2025), table of contents",
+    "url": "https://github.com/chiphuyen/aie-book/blob/main/ToC.md",
+    "kind": "book",
+    "cost": "paid",
+    "adds": "Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. The table of contents is free. The book is not.",
+    "date": "2025",
+    "lessons": [
+      "8-building/choosing-a-model"
     ]
   }
 ]

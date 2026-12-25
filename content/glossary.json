@@ -4,7 +4,7 @@
     "term": "Active parameters",
     "short": "The parameters a mixture of experts model actually uses for one token. They set the work per token, not the memory.",
     "example": "The “A3B” in Qwen4-35B-A3B: 3 billion active out of 35 billion.",
-    "lesson": "0-start/follow-an-ai-conversation~step-2-what-the-active-count-predicts"
+    "lesson": "0-start/follow-an-ai-conversation~five-quantities-and-a-licence"
   },
   {
     "id": "agent",
@@ -262,7 +262,7 @@
     "term": "Dense model",
     "short": "A model in which every parameter works on every token. The opposite of a mixture of experts.",
     "example": "A dense 27B model does 27 billion parameters' worth of arithmetic per token.",
-    "lesson": "0-start/follow-an-ai-conversation~step-2-what-the-active-count-predicts"
+    "lesson": "0-start/follow-an-ai-conversation~five-quantities-and-a-licence"
   },
   {
     "id": "deprecation",
@@ -793,9 +793,9 @@
   {
     "id": "percentage-point",
     "term": "Percentage point",
-    "short": "The plain difference between two percentages. From 55.9% to 57.9% is 2 points.",
-    "example": "2 points on a test of 500 tasks is 10 tasks.",
-    "lesson": "0-start/follow-an-ai-conversation~step-3-a-score-becomes-a-count-of-questions"
+    "short": "The plain difference between two percentages. From 74.9% to 80.9% is 6 points.",
+    "example": "2 points on a pass-or-fail test of 500 tasks is 10 tasks.",
+    "lesson": "0-start/follow-an-ai-conversation~step-2-a-gap-in-points-becomes-a-count-of-tasks"
   },
   {
     "id": "prefill",

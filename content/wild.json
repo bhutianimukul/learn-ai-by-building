@@ -311,7 +311,7 @@
       "date": "2026-01-06",
       "type": "company blog"
     },
-    "as_of": "reported in January 2026"
+    "as_of": "reported in January 2026; the product has since been renamed Grok Build"
   },
   {
     "id": "grab-limits-shaped-design",
@@ -329,7 +329,7 @@
     "problem": "Grab wanted a model to label the columns of its data tables, for example as personal data, across a very large number of tables. Two limits stood in the way, and the post names both. “The input length cannot surpass the context length, which was 4000 tokens for GPT3.5 at the time of development (or around 3000 words).” And all their model deployments shared one quota, “set at 240K tokens per minute”.",
     "built": "A service in front of the model. It collects requests and groups them “into reasonable mini-batches” using a message queue at fixed intervals, and “a rate limiter is attached at the workflow level” so that calls stay under the provider's limit.",
     "happened": "They report that within a month of rollout the system had “scanned more than 20,000 data entities, averaging around 300-400 entities per day”, and they estimate a saving of “approximately 360 man-days per year”.",
-    "surprise": "The limits decided the architecture: a queue, batches small enough for a 4,000-token window, and a limiter in front of a shared quota of 240,000 tokens a minute. That window was about 250 times smaller than the million-token windows of late 2026. A per-minute quota shared by every team is the part that has not gone away.",
+    "surprise": "The post describes the design and the two limits side by side: a queue, mini-batches for a model with a 4,000-token window, and a limiter in front of a shared quota of 240,000 tokens a minute. It does not say the batches were sized by the window; that link is ours. That window was about 250 times smaller than the million-token windows of late 2026. A per-minute quota shared by every deployment is the part that has not gone away.",
     "source": {
       "title": "LLM-powered data classification for data entities at scale",
       "url": "https://engineering.grab.com/llm-powered-data-classification",
@@ -390,5 +390,86 @@
       "type": "engineering blog"
     },
     "as_of": "used in 2024 (an experiment write-up)"
+  },
+  {
+    "id": "grab-ai-gateway-base-url",
+    "company": "Grab",
+    "industry": "Ride-hailing, delivery and payments",
+    "country": "Singapore",
+    "topics": [
+      "API keys",
+      "gateways",
+      "logging",
+      "cost attribution",
+      "rate limits"
+    ],
+    "lessons": [
+      "8-building/first-api-call"
+    ],
+    "problem": "Many teams at Grab wanted to call models from several vendors. The post names the first obstacle: “Each AI provider has its own way of authenticating their services. Some providers use key-based authentication while others require instance roles or cloud credentials.” Every team would have needed its own vendor keys, its own cost tracking and its own review.",
+    "built": "One internal service between every team and every vendor. “At its core, the AI Gateway is a set of reverse proxies to different external AI providers like Azure, OpenAI, AWS, and others. From the user’s perspective, the AI Gateway acts like the actual provider where users are only required to set the correct base URLs to access the LLMs.” Teams never hold a vendor key. They get an internal one, either for exploration (“short-term personal key”) or for production (“long-term service key”), and “the AI Gateway replaces the internal key in request with the provider key and executes the request on behalf of the user.”",
+    "happened": "They report “more than 300 unique use cases onboarded” since the gateway began in 2023, and “more than 3,000 Grabbers requesting the key” for exploration. Those exploration keys are “short-lived with a validity period of a few days”, have stricter rate limits, and work only in staging. For every call the gateway records “request, response body, and additional metadata like token usage, URL path, and model name”, and it “performs cost calculations for each request once the response is received from the provider.”",
+    "surprise": "A model call is plain HTTP, so one proxy and a changed base URL were enough to put keys, logging and cost in one place. Being a proxy also cost them: “we have encountered edge cases where certain SDK functionalities do not work as expected due to a missing path in the gateway or a missing configuration.” And their limits count requests, not tokens or money: the post lists limits “based on token usage or daily/monthly running costs” as work still to do.",
+    "turn": "This lesson says not to log prompts by default. Grab logs every request and response body, on purpose, into a data lake kept for auditing, so that the archive “can be inspected for security threats like prompt injection or potential data policy violations.” The difference is where the text goes and who may read it.",
+    "source": {
+      "title": "Grab AI Gateway: Connecting Grabbers to multiple GenAI providers",
+      "url": "https://engineering.grab.com/grab-ai-gateway",
+      "date": "2025-02-19",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "thumbtack-embeddings-beat-prompting",
+    "company": "Thumbtack",
+    "industry": "Home-services marketplace",
+    "country": "United States",
+    "topics": [
+      "model choice",
+      "classification",
+      "small models",
+      "cost",
+      "latency"
+    ],
+    "lessons": [
+      "8-building/choosing-a-model"
+    ],
+    "problem": "Thumbtack connects customers with home-service professionals. Each project description, in text and sometimes photos, has to be sorted into a professional category such as “handyman” or “bathroom remodeling”. A large language model was one prompt away.",
+    "built": "Both, side by side, on their own customers' descriptions. One approach was “prompts that ask state-of-the-art LLM models to solve the same problem”. The other turned each description into an embedding, a list of numbers that stands for its meaning, and trained a small classifier on top (“embeddings-based softmax models”) with their own labelled data.",
+    "happened": "The authors report that “the embeddings approach has 49.5% higher accuracy than the prompting approach”, that it “is 14 and 81 times faster than prompting in processing images and text respectively”, and that “under realistic deployment assumptions, it can be up to 10 times cheaper”. They deployed a variation and report that in an A/B test they “observed performance consistent with our offline analysis”.",
+    "surprise": "The small approach won on every column of the table at once: “accuracy, calibration, latency, and financial cost”. Our reading: it could win only because they had labelled data of their own. The paper limits its claim to problems “that can leverage proprietary datasets”.",
+    "turn": "You must sort customer requests into several dozen categories. You have years of requests that staff already labelled. A large model is one API call away. What do you compare before you choose, and on whose data?",
+    "source": {
+      "title": "Beyond the Hype: Embeddings vs. Prompting for Multiclass Classification Tasks (Kokkodis, Demsyn-Jones, Raghavan)",
+      "url": "https://arxiv.org/abs/2504.04277",
+      "date": "2025-11-11",
+      "type": "paper (arXiv preprint, version 3)"
+    },
+    "as_of": "reported in 2025"
+  },
+  {
+    "id": "grab-llm-replaced-regex",
+    "company": "Grab",
+    "industry": "Ride-hailing, delivery and payments",
+    "country": "Singapore",
+    "topics": [
+      "model choice",
+      "classification",
+      "rules against models"
+    ],
+    "lessons": [
+      "8-building/choosing-a-model"
+    ],
+    "problem": "Grab had to tag the columns of its data tables by how sensitive they are. It already had two candidates running: “regex classifiers, alongside the third-party tool’s own machine learning classifiers”. They report that the tool “did not allow customisations of its machine learning classifiers, and the regex patterns produced too many false positives during our evaluation”.",
+    "built": "They considered training a classifier of their own and decided against it: it “would require a dedicated data science team to train a customised model”, with “manually labelled training data”. They wrote the tagging rules as a prompt and sent the work to GPT-3.5.",
+    "happened": "They report: “Regarding classification accuracy, we found that it is surprisingly accurate”. For tables whose owners checked the result, “users on average change less than one tag”. And on money: “for the current load, it is extremely affordable contrary to common intuition”.",
+    "surprise": "The opposite choice to Thumbtack's on a similar kind of task, and for a plain reason: Grab had no labelled data and no team to produce it, so the large model was the cheap candidate. Our reading: which candidate wins depends on what you already own. Neither company's result tells you yours.",
+    "source": {
+      "title": "LLM-powered data classification for data entities at scale",
+      "url": "https://engineering.grab.com/llm-powered-data-classification",
+      "date": "2024-07-15",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2023; post updated in July 2024"
   }
 ]
