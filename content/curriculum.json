@@ -2700,10 +2700,17 @@
         },
         {
           "id": "12-production/rate-limits-and-timeouts",
-          "title": "Survive 1: rate limits, timeouts and retries",
-          "build": "A token-bucket limiter, deadlines and retry budgets",
-          "status": "planned",
-          "moving": false
+          "title": "Rate limits, timeouts and retry budgets",
+          "build": "A limiter that many workers share, with one bucket for requests and one for tokens, a deadline passed down a chain of calls, and a budget that caps retries for the whole service.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "rate-limits",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/fallbacks-and-outages",

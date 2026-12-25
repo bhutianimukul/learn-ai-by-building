@@ -141,6 +141,14 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "back-of-envelope-estimate",
+    "term": "Back-of-envelope estimate",
+    "short": "A calculation from a few rounded numbers, made to choose between designs before anything is built.",
+    "example": "3,500 tokens at $2 and 300 at $10 per million is one cent. 40,000 questions a day for 30 days is about $12,000.",
+    "loose": "People also call it a rough estimate or sizing. The assumptions matter more than the last digit.",
+    "lesson": "12-production/estimating-cost-and-latency~the-idea"
+  },
+  {
     "id": "base-model",
     "term": "Base model",
     "short": "A model that has only been trained to continue text. It was not trained to answer a question: it writes what tends to come after it.",
@@ -258,6 +266,13 @@
     "short": "A way to build a tokenizer: start with one token per byte, then again and again glue the most frequent neighbouring pair into one new token.",
     "example": "On \"aaabdaaabac\" the pair (a, a) is the most frequent, so it becomes token 256 first.",
     "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "cache-breakpoint",
+    "term": "Cache breakpoint",
+    "short": "The place in a request up to which the provider stores its work, so that a later request with the same start can reuse it.",
+    "example": "A breakpoint after 8,700 fixed tokens: later requests read those 8,700 cheaply and pay full price for the 400 that follow.",
+    "lesson": "12-production/prompt-and-semantic-caching~step-2-what-a-run-costs"
   },
   {
     "id": "calibration",
@@ -832,6 +847,14 @@
     "lesson": "12-production/fallbacks-and-outages~step-1-the-chain"
   },
   {
+    "id": "false-hit",
+    "term": "False hit",
+    "short": "A cache lookup that returns the answer to a different question.",
+    "example": "\"Restart a BX-210 locker\" scores 0.96 against \"Restart a BX-200 locker\" and gets instructions for the wrong machine.",
+    "loose": "The false-hit rate here is the share of hits that are wrong. Some people divide by all questions instead, which gives a much smaller number.",
+    "lesson": "12-production/prompt-and-semantic-caching~the-idea"
+  },
+  {
     "id": "join-fan-out",
     "term": "Fan-out (in a join)",
     "short": "A join that repeats a row once for every row it matches, so that adding up the row's value counts it several times.",
@@ -1254,6 +1277,13 @@
     "short": "How long the arrow is: square each number, add them up, take the square root.",
     "example": "The length of [3, 4] is the square root of 9 + 16, which is 5. Libraries call it the norm.",
     "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "littles-law",
+    "term": "Little's law",
+    "short": "The average number of requests in progress equals how many arrive per second times how many seconds each one stays.",
+    "example": "2 questions a second, 5 seconds each: 10 in progress at any moment.",
+    "lesson": "12-production/estimating-cost-and-latency~how-many-are-in-progress-at-once"
   },
   {
     "id": "llm",
@@ -2065,6 +2095,14 @@
     "short": "Run the same step-by-step prompt several times with sampling and take the answer that comes up most often. It costs one full run for every vote.",
     "example": "Five sampled replies end on 10063, 10063, 11063, 9963 and 10063. The vote is 10063.",
     "lesson": "8-building/prompting-reasoning~exercise-vote-over-several-samples"
+  },
+  {
+    "id": "semantic-cache",
+    "term": "Semantic cache",
+    "short": "A store of finished answers that is looked up by meaning. If a new question is close enough to a stored one, its answer is returned and no model runs.",
+    "example": "\"How do I rotate a partner API key?\" scores 0.86 against the stored \"Rotate the API key of a partner shop\" and gets its answer.",
+    "loose": "Not the same as prompt caching, where the model still runs and still reads your question.",
+    "lesson": "12-production/prompt-and-semantic-caching~the-idea"
   },
   {
     "id": "semantic-search",

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Rate limits, timeouts and retry budgets. The provider counts the organisation, so all workers ask one limiter with two buckets, requests and tokens, and wait for the slower one. In the simulation ten workers with a limiter each answered 29 of 60 jobs, a tenth each answered 48 because big jobs did not fit, and one shared limiter answered 60. One deadline is passed down as time left: 30 minus 7 minus 4 leaves 19 seconds. A retry budget of 10 percent turns 3,000 requests in an outage into 1,100.">
+  <text x="20" y="42" font-size="30">One limit. One line. One deadline.</text>
+  <path class="ink hl" d="M18 52 C120 58 300 48 440 54"/>
+
+  <text x="20" y="96" font-size="21">Two buckets, for everybody</text>
+  <path class="ink" d="M40 116 L40 172 L120 172 L120 116"/>
+  <path class="ink" d="M42 138 Q60 133 80 138 T118 138"/>
+  <text x="46" y="194" font-size="16">requests</text>
+  <path class="ink" d="M160 116 L160 172 L240 172 L240 116"/>
+  <path class="ink hl" d="M162 160 Q180 155 200 160 T238 160"/>
+  <text x="172" y="194" font-size="16">tokens</text>
+  <text x="264" y="136" font-size="17">wait for the slower one</text>
+  <text x="264" y="162" font-size="16" class="soft">wait = missing ÷ refill</text>
+  <text x="264" y="184" font-size="16" class="soft">2,000 ÷ 1,000 = 2 s</text>
+
+  <text x="20" y="240" font-size="21">Ten workers, 60 jobs: where is the limiter?</text>
+  <text x="38" y="270" font-size="18">nowhere</text><text x="250" y="270" font-size="18">28 answered</text>
+  <text x="38" y="296" font-size="18">one each, full limit</text><text x="250" y="296" font-size="18">29 answered</text>
+  <text x="38" y="322" font-size="18">one each, a tenth</text><text x="250" y="322" font-size="18">48, big jobs never fit</text>
+  <text x="38" y="348" font-size="18">one for all</text><text x="250" y="348" font-size="18">60, and no 429</text>
+  <path class="ink hl" d="M36 356 Q190 363 366 355"/>
+
+  <text x="20" y="404" font-size="21">Pass on the time that is LEFT</text>
+  <text x="38" y="438" font-size="20">30</text>
+  <path class="ink" d="M66 432 L116 432 M106 425 L118 432 L106 439"/>
+  <text x="72" y="422" font-size="15" class="soft">− 7</text>
+  <text x="128" y="438" font-size="20">23</text>
+  <path class="ink" d="M156 432 L206 432 M196 425 L208 432 L196 439"/>
+  <text x="162" y="422" font-size="15" class="soft">− 4</text>
+  <text x="218" y="438" font-size="20">19 s for the last call</text>
+  <text x="38" y="468" font-size="18">too little left? stop BEFORE the model call</text>
+  <text x="38" y="492" font-size="16" class="soft">own timeouts only: 21 of 100 model calls were for nobody</text>
+
+  <text x="20" y="540" font-size="21">A budget for retries: 10 in 100 calls</text>
+  <text x="38" y="570" font-size="18">2 in 100 fail</text><text x="210" y="570" font-size="18">the budget changes nothing</text>
+  <text x="38" y="596" font-size="18">all fail</text><text x="210" y="596" font-size="18">3,000 requests become 1,100</text>
+  <path class="ink hl" d="M208 604 Q320 611 446 603"/>
+  <text x="38" y="622" font-size="16" class="soft">the price: at 20 in 100 it loses 117 answers of 991</text>
+
+  <text x="20" y="670" font-size="20">"every worker respects the limit"</text>
+  <path class="ink no" d="M14 665 L318 658"/>
+  <text x="20" y="698" font-size="19">the provider counts the organisation</text>
+
+  <text x="20" y="742" font-size="16" class="soft">output is unknown when you send: reserve, then settle.</text>
+  <text x="20" y="766" font-size="16" class="soft">all numbers: a simulation with a virtual clock. no vendor was</text>
+  <text x="20" y="786" font-size="16" class="soft">tested. the 30, 7, 4 example is from Google's SRE book.</text>
+</svg>

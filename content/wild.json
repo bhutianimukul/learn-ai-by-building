@@ -115,7 +115,8 @@
       "prompt caching"
     ],
     "lessons": [
-      "0-start/messages"
+      "0-start/messages",
+      "12-production/prompt-and-semantic-caching"
     ],
     "problem": "Their security agent, Neo, makes many model calls for one task. They report that an average task runs 26 steps with 40 tool calls, and that system prompts are over 20,000 tokens per agent. Every step sends everything before it again: “Each step re-sends the entire conversation: system prompt, tool definitions, and all prior messages.” They report that a single complex task could use 60 million tokens with Opus 4.5.",
     "built": "They kept sending the whole list and made the repeated part cheap with prompt caching. The parts that never change (the system prompt and the tool definitions) stay at the front. Text that changes on almost every step had been sitting in the middle of the request. They moved it to the end, as a user message.",
