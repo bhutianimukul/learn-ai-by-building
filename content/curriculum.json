@@ -2331,9 +2331,16 @@
         {
           "id": "11-evals/error-analysis-read-the-outputs",
           "title": "Error analysis 1: read the outputs",
-          "build": "Open-code 50 real traces with free-text notes",
-          "status": "planned",
-          "moving": false
+          "build": "A reading session over 48 recorded replies. A view that shows a whole trace, a sample that covers every version, a test for your own notes, and a comparison that shows what a keyword check missed.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/error-analysis-name-and-count",

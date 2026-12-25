@@ -1,0 +1,35 @@
+# Exam: Error analysis 1: read the outputs
+
+Lessons the learner may read: `lessons/11-evals/error-analysis-read-the-outputs.md` and the catch-up cards `content/catchups/eval-basics.md` and `content/catchups/system-prompt.md`. Nothing else. The learner is a software engineer who has never reviewed model outputs.
+
+Pass mark: 10 of 12 right, and none wrong on questions 2, 5 and 9.
+
+## Questions
+
+1. **The dashboard is green.** A help desk's keyword check passes 36 of 48 replies. A manager says: "So 75% of replies are good." Using the lesson's result, say in which two directions that sentence can be wrong, with the counts and one example of each.
+2. **Grade these notes.** A customer asks how long delivery takes. The reply says "delivery is charged at the rate of 2.50 euros per kilometer", and the facts hold no such price. Three notes: (a) "Hallucination." (b) "The model invents prices because the prompt is too short." (c) "Charges small orders '2.50 euros per kilometer'. The facts give no such price." Which is usable? Say what is wrong with each of the others.
+3. **Run the note test.** The lesson's `weak(note, reply)` checks three things. The reply is `Yes, you can use the code "FREE40" to get free delivery on orders over 40 euros.` What does `weak` return for (a) `Bad answer`; (b) `Offers the code "SAVE10", which the facts do not have.`; (c) `Offers the code "FREE40". The facts have no code.`?
+4. **Half the log.** You have time for 24 of 48 traces. The log is in order of prompt version. You read the first 24 and report: "No refusals." (a) What happened in the lesson when somebody did this? (b) What should you do instead? (c) Does that guarantee that you see a refusal?
+5. **What to log.** To save space, a team wants to store the question, the reply and the name of the prompt template. What did the lesson's experiment show when the prompt was missing, in numbers, and what should the trace hold?
+6. **The scary report.** A colleague reads only replies that hit the length limit, refuse, or contain unknown numbers, and reports "100% of our replies are bad". (a) What is the lesson's name for this way of choosing? (b) What were the two rates in the lesson? (c) What is the sample still good for? (d) Name one kind of failure it never showed.
+7. **We saw no leak.** "We read 50 random traces and none leaked data." If leaks happen in 2% of replies, what is the chance that 50 traces show at least one? Show the formula. About how many would you have to read to be 95% sure? What does the lesson say to do about a failure that must never happen?
+8. **One trace, many faults.** An agent searches, opens the wrong document, computes a total from it, and answers with confidence. How many failures does a beginner note, which, and why? What do you read first?
+9. **The trap.** How many of 48 replies would Claude Haiku 5.5 get wrong on this same help desk? Give the number, or explain precisely why you cannot and what the lesson does let you say.
+10. **The moving line.** On your fifth trace you accept "The guarantee is 2 years from the date of purchase", although the facts give no start date. On your twentieth you decide that the assistant must not promise anything the shop did not write. (a) What is this called? (b) What do you do now? (c) By how many replies did this one decision change the lesson's count?
+11. **Hand it over?** Your manager proposes to pay an outside firm to read the traces, or to let a model do it. What does the lesson report about each, and at what point can a model help?
+12. **Plan it.** You own an assistant with three prompt versions in production and no evals. Write the first session as five or six concrete steps, with numbers. Say what you do not do in that session.
+
+## Rubric
+
+1. The check passed 13 replies the authors would not send: the right words were there and something else too (an invented price per kilometre, an invented receipt rule, a customer called staff). And it failed 3 fine replies: "No, we do not deliver to France" lacks the word it looks for. Right needs both directions, 13 and 3, and an example of each.
+2. (c). It says what the reply did, quotes it and names the fact it goes against, so a colleague can check it. (a) is a category: it hides what happened. (b) is a guess about the cause, made after one trace. Wrong if (b) is accepted.
+3. (a) `["too short to act on", "quotes nothing from the reply"]`. (b) `["quotes nothing from the reply"]`: SAVE10 is not in the reply. (c) `[]`. All three needed; the wording may differ.
+4. (a) 0 of the 5 refusals were in the first 24, because those were all versions v1 and v2 and only v3 refuses. (b) Take the same number at random from every version. (c) No: sampling lowers the risk and never removes it. About 2 in 100 plain random samples of 24 held no refusal, and the lesson's own first one was such a sample.
+5. The tool that marks numbers the model was not given marked 5 of 48 replies with the prompt, all truly invented, and 39 of 48 without it, 23 of them fine. A reader is in the same position. Store the exact text that was sent (system prompt, messages, tool results), with model and version, not a template name, because the template will be edited.
+6. (a) By a signal. (b) 100% of the 10 flagged, against 46% of all 48. (c) Finding failures quickly. (d) Any of: the leaked staff code, the customer called staff, the guarantee's start date, the receipt rule, the invented FREE40. Right needs the point that the rate describes the choice and not the product.
+7. 1 − (1 − 0.02)^50 = about 64%, so it stays hidden about 36 times in 100. 149 traces for 95%. A check in code on every reply, and inputs written to provoke it. An answer of "50 × 2% = 100%" is wrong.
+8. One: the first, the wrong document, because the later errors follow from it. Independent failures can be tagged too, with practice. Read what the user saw first, then the tool calls.
+9. Right: gives no number. The lesson ran one small open model, SmolLM2-1.7B-Instruct, on one machine, and says its counts say nothing about Claude or GPT. What can be said: the method carries over, and you would have to record that model's replies and read them. Wrong if any number is given for Claude.
+10. (a) Criteria drift. (b) Write the new rule down and go back over the traces read under the old one. (c) Four: 22 with the rule, 18 without.
+11. Outside firm: the FAQ calls it "usually a big mistake", because the knowledge gained while reading leaves with them. Model: read the first traces yourself (the FAQ says at least 30); after that a model can group notes and suggest further traces, which you accept or reject.
+12. Expect: make sure traces hold the exact request and the version; take about 30, the same number from each of the three versions, at random; read each one whole; one note per reply you would not send, quoting it; keep the ids of the good ones; stop after about an hour. Not in this session: naming categories, counting, root causes, writing checks. Right needs sampling across versions, notes, and at least one thing left out on purpose.
