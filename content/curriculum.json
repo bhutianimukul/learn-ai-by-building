@@ -88,9 +88,18 @@
         {
           "id": "0-start/messages",
           "title": "Messages",
-          "build": "A chat client by hand that resends the whole conversation each turn; delete the history and watch the model \"forget\"",
-          "status": "planned",
-          "moving": false
+          "build": "A chat client in about fifteen lines that resends the whole conversation on every turn.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "generate-loop",
+            "next-token-prediction",
+            "training-vs-inference",
+            "python-classes-dunder"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "0-start/sampling",

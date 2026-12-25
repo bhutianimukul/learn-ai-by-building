@@ -73,6 +73,9 @@ def chat(messages, *, system=None, tools=None, model=None, max_tokens=1024, temp
 
 def tool_result(tool_call_id, content, is_error=False):
     """The message that answers one tool call. Append it to messages."""
+    if isinstance(tool_call_id, dict):
+        raise ValueError(f"tool_result needs the id of the tool call, a string. You passed a whole dict: {tool_call_id!r}. "
+                         'Pass only its id: tool_result(call["id"], ...)')
     if not isinstance(content, str):
         content = json.dumps(content, ensure_ascii=False)
     return {"role": "tool", "content": [
@@ -116,6 +119,9 @@ def _check(messages, tools):
                              'System text goes in chat(..., system="...")')
         if m["role"] == "tool" and (isinstance(m["content"], str) or any(b.get("type") != "tool_result" for b in m["content"])):
             raise ValueError("a tool message holds tool_result blocks. Make it with tool_result(tool_call_id, content)")
+    if isinstance(tools, dict):
+        raise ValueError("tools must be a list of tool descriptions, even when there is only one. You passed one dict, "
+                         f"with the keys {list(tools)}. Put the description in square brackets: tools=[your_tool]")
     for t in tools or []:
         if not {"name", "description", "input_schema"} <= set(t):
             raise ValueError('each tool needs "name", "description" and "input_schema"')

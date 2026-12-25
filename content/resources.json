@@ -477,7 +477,7 @@
     "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
     "kind": "book",
     "cost": "free",
-    "adds": "The textbook chapter on what you built: counting, the Markov assumption, sampling, why the tables are sparse, smoothing and back-off. About 20 pages. Its closing historical notes say in two sentences why neural models replaced n-grams.",
+    "adds": "The textbook chapter on what you built: counting, the Markov assumption, sampling, why the tables are sparse, smoothing and back-off. 26 pages. Its closing historical notes say in two sentences why neural models replaced n-grams.",
     "date": "2026-08-19",
     "lessons": [
       "0-start/what-an-llm-is"
@@ -501,7 +501,7 @@
     "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
     "kind": "paper",
     "cost": "free",
-    "adds": "Section 3, \"The series of approximations to English\", is two pages and needs no mathematics. It has the first published samples from count models, made by hand with a book.",
+    "adds": "Section 3, \"The series of approximations to English\", is two pages and needs no mathematics. It has early published samples from count models, made by hand with a book.",
     "date": "1948-07",
     "lessons": [
       "0-start/what-an-llm-is"
