@@ -2819,10 +2819,16 @@
         },
         {
           "id": "12-production/traces",
-          "title": "Observe 1: traces",
-          "build": "OpenTelemetry spans for a request through retrieval, model and tools",
-          "status": "planned",
-          "moving": false
+          "title": "Traces",
+          "build": "A tracer in plain Python. It records one request as a tree of timed steps under OpenTelemetry's own field names, finds where the time went, and exports nothing that is personal or secret.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/quality-monitoring-and-drift",

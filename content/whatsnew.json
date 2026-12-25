@@ -327,6 +327,20 @@
     }
   },
   {
+    "date": "2026-11-21",
+    "title": "OpenTelemetry's names for AI traces get their first release of their own: v0.1.0",
+    "what": "The GenAI semantic conventions moved to a separate repository. cache_creation token counts are now called cache_write. The status is still Development, so names can change again.",
+    "why": "If your traces use gen_ai field names, pin the version you follow.",
+    "solidity": "Shipped",
+    "lessons": [
+      "12-production/traces"
+    ],
+    "source": {
+      "title": "GenAI semantic conventions v0.1.0",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0"
+    }
+  },
+  {
     "date": "2026-11-18",
     "title": "Mercury 2: a diffusion language model offered as an API",
     "what": "Inception Labs describes a reasoning model that refines several tokens at once and reports about 1,009 tokens per second. The vendor page shows this date while press coverage dates the launch to February, so the date is unconfirmed.",

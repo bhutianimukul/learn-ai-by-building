@@ -207,7 +207,7 @@ One project that grows: question answering over your own documents.
 - [ ] `routing-cheap-and-strong` **Save 1: routing between cheap and strong models** — build: a router with an escalation rule, scored on quality kept and money saved · source: Ong et al., RouteLLM (2024)
 - [x] `prompt-and-semantic-caching` **(m) Save 2: prompt caching and semantic caching** — build: order a prompt for cache hits; a semantic cache with a threshold and its false-hit rate · source: Anthropic and OpenAI prompt caching docs
 - [ ] `batching-for-cost` **Save 3: batching** — build: move offline work to a batch API and compute the saving · source: vendor batch API docs
-- [ ] `traces` **Observe 1: traces** — build: OpenTelemetry spans for a request through retrieval, model and tools · source: OpenTelemetry GenAI semantic conventions
+- [x] `traces` **Observe 1: traces** — build: OpenTelemetry spans for a request through retrieval, model and tools · source: OpenTelemetry GenAI semantic conventions
 - [ ] `quality-monitoring-and-drift` **Observe 2: quality monitoring and drift** — build: a daily judged sample, input drift detection and a dashboard · source: DataTalksClub MLOps Zoomcamp, monitoring
 - [x] `alerts-worth-waking-for` **Observe 3: alerts worth waking up for** — build: service-level objectives for an AI service and three alerts that pass the 3 a.m. test · source: Google SRE Workbook, alerting on SLOs
 - [ ] `the-feedback-loop` **Learn: edits, ratings and silent failures become evals and training data** — build: a pipeline from production logs to new eval cases · source: Shankar and Husain, Evals for AI Engineers (2026)

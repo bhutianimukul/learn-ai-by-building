@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Traces: a trace is one request as a tree of timed steps. trace_id is the same for all, span_id is this step, parent_id is who started it. A span is recorded when it ends, so the root comes last. Look at self time, not length: a request of 3,487 ms had 22 ms of its own. A retried call grew from 845 to 2,905 ms without an error. A failed search gave a wrong answer with status 200. Another process needs the traceparent header, or one request becomes two traces. Export from an allow-list: five leaks became none, then one came back through an error message. Never record keys. Texts only on purpose. GenAI names have the status Development.">
+  <text x="20" y="42" font-size="30">One request, as a tree</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 322 54"/>
+
+  <text x="20" y="94" font-size="20">trace_id</text><text x="130" y="94" font-size="17" class="soft">the same on every step</text>
+  <text x="20" y="122" font-size="20">span_id</text><text x="130" y="122" font-size="17" class="soft">this step</text>
+  <text x="20" y="150" font-size="20">parent_id</text><text x="130" y="150" font-size="17" class="soft">who started it. the root has none</text>
+  <text x="20" y="178" font-size="16" class="soft">recorded when a step ENDS, so the root comes last</text>
+
+  <text x="20" y="226" font-size="21">Look at self time, not at length</text>
+  <path class="ink" d="M30 248 L440 248 M42 268 L56 268 M60 288 L158 288 M162 308 L184 308 M188 328 L434 328"/>
+  <path class="ink hl" d="M188 334 Q310 341 434 333"/>
+  <text x="38" y="362" font-size="17">3,487 ms in all, 22 ms of it our own code</text>
+  <text x="38" y="386" font-size="17">refused once: 845 grew to 2,905 ms, no error</text>
+  <text x="38" y="408" font-size="16" class="soft">record the retries, or you blame the model</text>
+
+  <text x="20" y="454" font-size="20">all green = the answer is right</text>
+  <path class="ink no" d="M14 449 L296 441"/>
+  <text x="38" y="480" font-size="17">search found 0 passages: status 200, wrong answer</text>
+
+  <text x="20" y="526" font-size="21">Next service: send traceparent</text>
+  <text x="38" y="552" font-size="17">00 - trace id - span id - 01</text>
+  <text x="38" y="574" font-size="16" class="soft">without it, one request shows as two traces</text>
+
+  <text x="20" y="620" font-size="21">Export from a list of allowed names</text>
+  <text x="38" y="646" font-size="17">never: keys, tokens, Authorization headers</text>
+  <text x="38" y="670" font-size="17">only on purpose: prompts, answers, queries</text>
+  <text x="38" y="694" font-size="17">5 leaks, then 0. then 1: an error message</text>
+  <text x="38" y="716" font-size="16" class="soft">test with a made-up key in a request that FAILS</text>
+
+  <text x="20" y="758" font-size="16" class="soft">gen_ai.* names: status Development on 26 Dec 2026.</text>
+  <text x="20" y="780" font-size="16" class="soft">simulated service. no model was run.</text>
+</svg>
