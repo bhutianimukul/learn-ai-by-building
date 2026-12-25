@@ -221,6 +221,14 @@
     "lesson": "0-start/training-vs-inference~what-a-checkpoint-file-contains"
   },
   {
+    "id": "citations",
+    "term": "Citations",
+    "short": "Pointers from a sentence of the answer to the exact passage of a source document that supports it.",
+    "example": "An answer sentence that carries the cited text \"The sky is blue.\" with the number of the document and the character positions where that text starts and ends.",
+    "loose": "Can mean a link the model typed, which may point at nothing, or a pointer made by the API from the document itself, which always points at real text. Ask which.",
+    "lesson": "8-building/prompting-long-documents~in-real-models"
+  },
+  {
     "id": "classifier",
     "term": "Classifier",
     "short": "A model that picks one answer from a fixed list of labels.",
@@ -262,7 +270,7 @@
     "term": "Constrained decoding",
     "short": "Generating with a rule about what may come next. At every step, each token that would break the rule gets probability zero, and the pick is made among the rest.",
     "example": "After {\"urgent\": a toy model gives \" yes\" 0.5, \" true\" 0.3 and \" false\" 0.2. The schema allows only true and false, so \" yes\" is removed and the other two become 0.6 and 0.4.",
-    "loose": "Also called constrained sampling, guided generation or grammar-based sampling. It guarantees the shape of the text, never that the values are right.",
+    "loose": "Also called constrained sampling, guided generation or grammar-based sampling. It guarantees the shape of a reply that reaches its end, never that the values are right.",
     "lesson": "8-building/structured-output~the-idea"
   },
   {
@@ -324,6 +332,14 @@
     "lesson": "8-building/prompting-clear-instructions~tags-mark-the-data-and-do-not-protect-it"
   },
   {
+    "id": "delta",
+    "term": "Delta",
+    "short": "An event that carries only what is new since the last one. Your code adds the deltas up to get the whole.",
+    "example": "Three text deltas \"The refund\", \" is approved\" and \".\" add up to \"The refund is approved.\"",
+    "loose": "In maths, delta means a change in a value. Here it is the new piece itself.",
+    "lesson": "8-building/streaming~the-idea"
+  },
+  {
     "id": "dense-model",
     "term": "Dense model",
     "short": "A model in which every parameter works on every token. The opposite of a mixture of experts.",
@@ -361,11 +377,26 @@
     "lesson": "0-start/embeddings-map"
   },
   {
+    "id": "dispatcher",
+    "term": "Dispatcher",
+    "short": "The code that receives a model's tool requests: it parses each one, checks it, runs the function it names and sends back a result.",
+    "example": "A reply holds three requests. The dispatcher returns three results, one of them an error message for a tool that failed.",
+    "loose": "Also called a tool executor or tool handler. SDKs ship one under names such as tool runner.",
+    "lesson": "8-building/tool-calling~the-idea"
+  },
+  {
     "id": "distillation",
     "term": "Distillation",
     "short": "Training a small model, the student, to copy the outputs of a bigger one, the teacher.",
     "example": "A name with “distilled” in it is a claim. Ask: from what, on which data, and scored against the teacher on what?",
     "lesson": "0-start/follow-an-ai-conversation~distillation-in-one-line"
+  },
+  {
+    "id": "distractor",
+    "term": "Distractor",
+    "short": "A passage in the prompt that looks relevant to the question and does not hold the answer.",
+    "example": "A note about when password reset links expire, in a prompt that asks when admin sessions expire.",
+    "lesson": "8-building/prompting-long-documents~the-idea"
   },
   {
     "id": "dot-product",
@@ -462,6 +493,13 @@
     "example": "20 support messages with the right queue for each. A candidate that sorts 14 correctly has a pass rate of 70%.",
     "loose": "People also say “evals” for public benchmarks. Here it means your own examples.",
     "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "stream-event",
+    "term": "Event (in a stream)",
+    "short": "One message of a streamed reply: a name and some data, usually JSON. A reply is a series of them.",
+    "example": "Anthropic's stream starts with message_start, sends content_block_delta events with the text, and ends with message_stop.",
+    "lesson": "8-building/streaming~the-idea"
   },
   {
     "id": "exact-match",
@@ -649,6 +687,13 @@
     "lesson": "2-language-models/tokenization-bpe~choosing-the-vocabulary-size"
   },
   {
+    "id": "idempotency-key",
+    "term": "Idempotency key",
+    "short": "A value that identifies one intended action, stored with its effect, so that a repeat of the same request is answered from memory and not done again.",
+    "example": "send_email is run for request call_99999def. When the same request arrives again after a timeout, the stored result is returned and no second email goes out.",
+    "lesson": "8-building/tool-calling~the-right-idempotency-key"
+  },
+  {
     "id": "idempotent",
     "term": "Idempotent",
     "short": "Safe to repeat: running the operation again with the same request has no further effect.",
@@ -804,6 +849,14 @@
     "lesson": "0-start/training-vs-inference~loss-and-where-error-x-comes-from"
   },
   {
+    "id": "lost-in-the-middle",
+    "term": "Lost in the middle",
+    "short": "The finding of a 2023 paper: models often answered best when the needed passage was at the start or the end of a long input, and worst when it was in the middle.",
+    "example": "With 20 passages, one 2023 model did worse with the right passage in the middle than with no passages at all.",
+    "loose": "Often quoted as a law of all models. It is a measurement on models of 2023. Newer tests find the shape differs by model and by task, so measure your own.",
+    "lesson": "8-building/prompting-long-documents~the-idea"
+  },
+  {
     "id": "markov-assumption",
     "term": "Markov assumption",
     "short": "The decision to predict the next word from only the last few words, and to ignore everything before them.",
@@ -914,6 +967,14 @@
     "lesson": "0-start/embeddings-map"
   },
   {
+    "id": "needle-in-a-haystack",
+    "term": "Needle in a haystack",
+    "short": "A test that hides one fact (the needle) in a long filler text (the haystack) and asks for it. It measures finding, not reasoning.",
+    "example": "One sentence about a door code placed 60% of the way into 100,000 tokens of essays, then the question: what is the door code?",
+    "loose": "A high score on it is often read as “the model uses its whole window”. Harder versions, where the question shares almost no words with the fact or several facts are needed, score much lower.",
+    "lesson": "8-building/prompting-long-documents~what-has-been-measured-since-2023"
+  },
+  {
     "id": "neural-network",
     "term": "Neural network",
     "short": "A function made of a fixed sequence of arithmetic steps and a long list of numbers, called parameters, that a training program sets.",
@@ -975,12 +1036,27 @@
     "lesson": "8-building/choosing-a-model~the-slowest-of-twenty-is-not-p95"
   },
   {
+    "id": "parallel-tool-calls",
+    "term": "Parallel tool calls",
+    "short": "Several tool requests in one reply from a model. Your code decides whether to run them at the same time or one by one, and returns one result for each.",
+    "example": "Asked about the weather in two cities, a model may ask for get_weather twice in one reply.",
+    "loose": "Parallel describes the requests arriving together. It does not mean your code must run them at the same time.",
+    "lesson": "8-building/tool-calling~several-requests-at-the-same-time"
+  },
+  {
     "id": "parameter",
     "term": "Parameter",
     "short": "One of the numbers inside a model that training adjusts. A model's size is given as a count of them.",
     "example": "A model named “135M” has about 135 million parameters.",
     "loose": "In API documentation, “parameter” also means a request option such as max_tokens. That is a different thing.",
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "partial-json",
+    "term": "Partial JSON",
+    "short": "A JSON value that arrives as pieces of text in a stream. No piece is valid JSON alone, so you join them and parse once at the end.",
+    "example": "The pieces '{\"location\":', ' \"San' and ' Francisco, CA\"}' join into {\"location\": \"San Francisco, CA\"}. The space at the start of the second and third piece is part of the piece.",
+    "lesson": "8-building/streaming~tool-input-joining-partial-json"
   },
   {
     "id": "payback-period",
@@ -995,6 +1071,20 @@
     "short": "The plain difference between two percentages. From 74.9% to 80.9% is 6 points.",
     "example": "2 points on a pass-or-fail test of 500 tasks is 10 tasks.",
     "lesson": "0-start/follow-an-ai-conversation~step-2-a-gap-in-points-becomes-a-count-of-tasks"
+  },
+  {
+    "id": "position-bias",
+    "term": "Position bias (primacy and recency)",
+    "short": "A model using a passage more or less depending on where it sits in the prompt. Primacy bias favours the start. Recency bias favours the end.",
+    "example": "A small model that answers from the first note in the prompt, whichever note holds the answer, has a primacy bias.",
+    "lesson": "8-building/prompting-long-documents~the-idea"
+  },
+  {
+    "id": "position-test",
+    "term": "Position test",
+    "short": "An eval for long prompts: keep the question and the documents fixed, move the one document that holds the answer, and score recall at each position.",
+    "example": "The same question with the right note 1st, 5th, 10th, 15th and 20th of 20. In this course's recording a small model was right 15, 10, 4, 3 and 1 times out of 24.",
+    "lesson": "8-building/prompting-long-documents~the-idea"
   },
   {
     "id": "prefill",
@@ -1073,6 +1163,13 @@
     "lesson": "8-building/prompt-versioning~the-idea"
   },
   {
+    "id": "proxy-buffering",
+    "term": "Proxy buffering",
+    "short": "A server between you and the model collects the response before passing it on, so a stream arrives as one late block.",
+    "example": "nginx buffers proxied responses by default. With it on, time to first token equals the total time.",
+    "lesson": "8-building/streaming~proxies-that-buffer"
+  },
+  {
     "id": "quality-bar",
     "term": "Quality bar",
     "short": "The pass rate a candidate must reach on your examples, decided before you look at the results.",
@@ -1086,6 +1183,14 @@
     "example": "57 billion weights are 114 GB at 16 bits and about 32 GB at 4.5 bits.",
     "loose": "“It runs in 4-bit” says nothing about how much quality was lost. Ask for a measurement.",
     "lesson": "0-start/follow-an-ai-conversation~the-idea"
+  },
+  {
+    "id": "quote-first",
+    "term": "Quote first",
+    "short": "Asking the model to copy the passage it will rely on, word for word, before it answers. Your code can then check that the passage really is in the document.",
+    "example": "The reply starts with <quote>They are kept for 35 days and then deleted.</quote>, and one line of code confirms that this sentence is in the notes.",
+    "loose": "A quote that exists shows where the answer came from. It does not show that the answer follows from it.",
+    "lesson": "8-building/prompting-long-documents~step-3-check-a-quote-in-code"
   },
   {
     "id": "rag",
@@ -1223,6 +1328,13 @@
     "lesson": "8-building/is-this-worth-building~step-3-which-assumption-does-the-case-rest-on"
   },
   {
+    "id": "server-sent-events",
+    "term": "Server-sent events (SSE)",
+    "short": "A web standard for sending a series of small text messages over one HTTP response. Each message is a few lines, and a blank line ends it.",
+    "example": "event: ping, then data: {\"type\": \"ping\"}, then an empty line, is one event.",
+    "lesson": "8-building/streaming~the-idea"
+  },
+  {
     "id": "shallow-copy",
     "term": "Shallow copy",
     "short": "A new outer container that still holds the same inner objects as the original.",
@@ -1325,11 +1437,19 @@
     "lesson": "0-start/agent-loop-in-40-lines~step-1-one-call"
   },
   {
+    "id": "streaming",
+    "term": "Streaming",
+    "short": "Sending a model's reply piece by piece while it is being written, instead of all at once when it is finished.",
+    "example": "With \"stream\": true the first words can be on screen after a second, while the whole reply takes ten.",
+    "loose": "People also say streaming for audio and video, and for data pipelines. Here it means one HTTP response whose body arrives slowly.",
+    "lesson": "8-building/streaming"
+  },
+  {
     "id": "structured-output",
     "term": "Structured output",
     "short": "A model reply that a program reads, not a person: usually JSON with fixed keys and types. Also the name of the API feature that forces a reply to fit a schema you send.",
     "example": "{\"category\": \"billing\", \"order_id\": \"H5623\", \"urgent\": false} in place of the sentence \"This looks like a billing problem with order H5623.\"",
-    "loose": "People use it both for the goal (a reply code can parse) and for the vendor feature that guarantees the shape. Ask which one is meant.",
+    "loose": "People use it both for the goal (a reply code can parse) and for the vendor feature that guarantees the shape of a finished reply, with documented exceptions. Ask which one is meant.",
     "lesson": "8-building/structured-output~the-idea"
   },
   {
@@ -1373,6 +1493,14 @@
     "lesson": "8-building/when-not-to-use-an-llm~step-3-the-layers"
   },
   {
+    "id": "time-to-first-token",
+    "term": "Time to first token (TTFT)",
+    "short": "How long it takes from sending a request until the first piece of the reply arrives.",
+    "example": "First text at 800 ms and the end at 1,400 ms: the time to first token is 800 ms, and a person can start reading then.",
+    "loose": "Teams measure it at different points: the first byte, the first event of any kind, or the first text a person can read. Say which one you mean.",
+    "lesson": "8-building/streaming~the-idea"
+  },
+  {
     "id": "token",
     "term": "Token",
     "short": "A piece of text that a language model reads and writes as one unit. It can be a word, part of a word, one character, or part of a character.",
@@ -1403,6 +1531,13 @@
     "lesson": "2-language-models/tokenization-bpe"
   },
   {
+    "id": "tokens-per-second",
+    "term": "Tokens per second",
+    "short": "How fast a model writes once it has started: output tokens divided by the time spent writing them.",
+    "example": "12 output tokens between 800 ms and 1,400 ms is 12 / 0.6 = 20 tokens per second.",
+    "lesson": "8-building/streaming~two-clocks-and-what-hides-in-the-first-one"
+  },
+  {
     "id": "tool",
     "term": "Tool",
     "short": "A function your program offers to a model, with a name, a description and the shape of its arguments. The model can ask for it. Your program runs it.",
@@ -1417,6 +1552,21 @@
     "example": "{\"id\": \"call_1\", \"name\": \"get_order\", \"input\": {\"order_id\": \"17\"}}",
     "loose": "“The model called the function” is loose. The model asked, and the application called it. OpenAI's name for the same thing is a function call.",
     "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
+  },
+  {
+    "id": "tool-choice",
+    "term": "Tool choice",
+    "short": "A request setting that says whether the model may, must or must not ask for a tool, or must ask for one named tool.",
+    "example": "Anthropic: {\"type\": \"any\"} means some tool must be called. OpenAI spells the same thing \"required\".",
+    "lesson": "8-building/tool-calling~tool-choice"
+  },
+  {
+    "id": "tool-definition",
+    "term": "Tool definition",
+    "short": "What you send a model about one tool: a name, a description in plain words, and a JSON Schema for its arguments. The model never sees the code.",
+    "example": "{\"name\": \"get_weather\", \"description\": \"Get the current weather in a given location\", \"input_schema\": {…}}",
+    "loose": "OpenAI calls it a function definition and names the schema parameters. Anthropic names the schema input_schema.",
+    "lesson": "8-building/tool-calling~the-description-is-a-prompt"
   },
   {
     "id": "tool-result",

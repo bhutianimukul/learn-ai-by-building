@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 784" style="max-width:34rem" role="img" aria-label="Summary of Tool calling: the model writes a request and your code is the server. Five duties: parse, validate, decide, run, report. One result for every request, carrying that request's id, and a failure is a result too. Anthropic pairs tool_use id with tool_result tool_use_id; OpenAI pairs function_call call_id with function_call_output call_id, and its arguments arrive as a string. Matching by position broke none of three rules and put results on the wrong requests. Handling one reply twice sent two emails; a key per request sent one. A tool definition is a prompt and is billed on every request.">
+  <text x="20" y="42" font-size="30">Model asks. Code decides.</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 366 54"/>
+
+  <text x="20" y="92" font-size="20">a tool request is input from outside:</text>
+  <text x="38" y="124" font-size="21">parse</text>
+  <path class="ink" d="M94 118 L116 118 M108 112 L118 118 L108 124"/>
+  <text x="126" y="124" font-size="21">validate</text>
+  <path class="ink" d="M208 118 L230 118 M222 112 L232 118 L222 124"/>
+  <text x="240" y="124" font-size="21">decide</text>
+  <path class="ink" d="M304 118 L326 118 M318 112 L328 118 L318 124"/>
+  <text x="336" y="124" font-size="21">run</text>
+  <path class="ink" d="M372 118 L394 118 M386 112 L396 118 L386 124"/>
+  <text x="402" y="124" font-size="21">report</text>
+  <path class="ink hl" d="M400 132 Q430 137 462 131"/>
+  <text x="38" y="156" font-size="16" class="soft">a failure at any step is a report too. run_call never raises.</text>
+
+  <text x="20" y="204" font-size="21">One result per request, by id</text>
+  <text x="38" y="234" font-size="17">Anthropic   tool_use.id</text>
+  <path class="ink" d="M236 228 L258 228 M250 222 L260 228 L250 234"/>
+  <text x="268" y="234" font-size="17">tool_result.tool_use_id</text>
+  <text x="38" y="262" font-size="17">OpenAI      function_call.call_id</text>
+  <path class="ink" d="M318 256 L340 256 M332 250 L342 256 L332 262"/>
+  <text x="350" y="262" font-size="17">….call_id</text>
+  <text x="38" y="288" font-size="16" class="soft">OpenAI: arguments is a STRING. the fc_ id is not the one.</text>
+  <text x="38" y="310" font-size="16" class="soft">Anthropic: every result of one reply in ONE user message.</text>
+
+  <text x="20" y="356" font-size="20">results[i] answers requests[i]</text>
+  <path class="ink no" d="M14 351 L302 344"/>
+  <text x="20" y="386" font-size="19">by position: 0 of 3 rules broken,</text>
+  <text x="20" y="410" font-size="19">Paris is told "Email sent to bob"</text>
+  <text x="38" y="434" font-size="16" class="soft">give a result its id where it is made</text>
+
+  <text x="20" y="480" font-size="21">Reads repeat safely. Writes do not.</text>
+  <text x="38" y="510" font-size="19">same reply handled twice: 2 emails</text>
+  <text x="38" y="536" font-size="19">with a key per request: 1 email</text>
+  <text x="38" y="560" font-size="16" class="soft">the request's id stops replays, not a model that asks again</text>
+  <text x="38" y="582" font-size="16" class="soft">a tool that changes things: a key, and a gate in code</text>
+
+  <text x="20" y="628" font-size="21">The definition is a prompt</text>
+  <text x="38" y="656" font-size="17">sent and billed on every request. our two tools:</text>
+  <text x="38" y="680" font-size="16">about 188 tokens + 286 the API adds (Claude Haiku 5.5)</text>
+  <text x="38" y="704" font-size="16" class="soft">shape: the schema. meaning: the tool. permission: your code.</text>
+
+  <text x="20" y="742" font-size="16" class="soft">the requests here are examples from the vendors' docs.</text>
+  <text x="20" y="764" font-size="16" class="soft">no model was run. 188 is our estimate.</text>
+</svg>

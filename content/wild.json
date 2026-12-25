@@ -775,9 +775,9 @@
       "8-building/structured-output"
     ],
     "problem": "An assistant on posts and job listings had to call LinkedIn's internal APIs, so the model had to write the parameters of each call in a form a program could read. They chose YAML for it: \"We picked YAML because it is less verbose, and hence consumes fewer tokens than JSON.\" They report that \"~10% of the time the LLM would make mistakes and often output data that was invalid as per the schema supplied\", \"or worse not even valid YAML.\"",
-    "built": "The standard fix was to ask the model again with the error. They say that this \"adds a non-trivial amount of latency\" and \"consumes precious GPU capacity due to the additional LLM call.\" So they looked at the mistakes the model actually made and \"ended up writing an in-house defensive YAML parser\": code to \"detect and patch these appropriately before parsing.\"",
+    "built": "The standard fix was to ask the model again with the error. They say that this \"adds a non-trivial amount of latency\" and \"consumes precious GPU capacity due to the additional LLM call.\" So they looked at the mistakes the model actually made and \"ended up writing an in-house defensive YAML parser\": code to \"detect and patch these appropriately before parsing.\" They add: \"We also modified our prompts to inject hints around some of these common mistakes, to improve the accuracy of our patching.\"",
     "happened": "They report: \"We were ultimately able to reduce occurrences of these errors to ~0.01%.\"",
-    "surprise": "The repair was ordinary code, written after reading the failures, and it made no second call. The post is from April 2024, four months before OpenAI announced Structured Outputs for its API. Our reading: a patching parser fixes shape and nothing else. A reply with a patched bracket can still name the wrong API or the wrong value.",
+    "surprise": "The repair was mostly ordinary code, written after reading the failures, and it made no second call. The post is from April 2024, four months before OpenAI announced Structured Outputs for its API. Our reading: a patching parser fixes shape and nothing else. A reply with a patched bracket can still name the wrong API or the wrong value.",
     "turn": "One reply in ten from your model is not valid against your schema. A retry fixes most of them and adds a second or more for those users. What would you look at before you choose between retrying, repairing in code, and forcing the format?",
     "source": {
       "title": "Musings on building a Generative AI product (Juan Pablo Bottaro and Karthik R.)",
@@ -804,7 +804,7 @@
     "problem": "An engineering team at Microsoft was turning shift logs from industrial operations into structured summaries for other systems to read. Their first design was one large prompt. Their result: \"100% of our outputs were valid JSON. 0% met the data contract.\"",
     "built": "The contract was more than the shape. They write that \"Not a single output contained all required operational sections with actual content\", and that the model was \"producing JSON where required sections were missing their subfields entirely or contained empty arrays.\" They then sorted every output field into two kinds: copied from the source by ordinary code, or needing the model. They report that \"over half the fields fell on the deterministic side.\" The new pipeline has four passes: code extracts what it can, the model judges only what is left, code merges the two, and the model then maps each statement to its evidence.",
     "happened": "They report: \"The modular pipeline brought schema compliance from 0% to 47%.\" And after more fixes: \"These fixes brought compliance from 47% to 73%, then to 100%.\"",
-    "surprise": "Every output parsed from the first day, so a JSON parser would have reported no problem at all. The failures were in what the fields held. Limits they state themselves: \"We ran 15 synthetic shift logs through the evaluation pipeline\", and \"All evaluation ran against synthetic logs designed to cover structural diversity, not real operational data.\" The post names no model and no API feature.",
+    "surprise": "They write: \"The JSON parsed every time.\" So a JSON parser would have reported no problem at all. The failures were in what the fields held. Limits they state themselves: \"We ran 15 synthetic shift logs through the evaluation pipeline\", and \"All evaluation ran against synthetic logs designed to cover structural diversity, not real operational data.\" The post names no model and no API feature.",
     "source": {
       "title": "Separating Deterministic Extraction from AI Inference in Industrial Summarization (Viktor Ciroski)",
       "url": "https://devblogs.microsoft.com/microsoft-frontier-company-engineering/separating-deterministic-extraction-from-ai-inference/",
@@ -812,5 +812,167 @@
       "type": "engineering blog"
     },
     "as_of": "used in 2026"
+  },
+  {
+    "id": "anthropic-tool-testing-agent",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "tool calling",
+      "tool descriptions",
+      "agents",
+      "evals"
+    ],
+    "lessons": [
+      "8-building/tool-calling"
+    ],
+    "problem": "Building the Research feature of Claude, the team connected agents to tools they had not written, through MCP servers. They write that agents then \"encounter unseen tools with descriptions of wildly varying quality\", and that \"Bad tool descriptions can send agents down completely wrong paths\".",
+    "built": "A \"tool-testing agent\". Given a flawed tool, \"it attempts to use the tool and then rewrites the tool description to avoid failures\". They report that by testing the tool \"dozens of times\" it \"found key nuances and bugs\".",
+    "happened": "They report \"a 40% decrease in task completion time for future agents using the new description, because they were able to avoid most mistakes.\" The post gives no baseline time, no number of tasks and no model for that figure. It is the company's own number.",
+    "surprise": "What the post reports changing is the description, not the code. And the words were rewritten by a model that had tried the tool and failed. The description was treated as something to test, not something to write once.",
+    "turn": "Your agents keep misusing a tool that another team wrote. Its code is correct and its description is one line. You cannot change the code. What would you change, and how would you know the change helped?",
+    "source": {
+      "title": "How we built our multi-agent research system",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "date": "2025-06-13",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "block-one-risk-level-per-tool",
+    "company": "Block",
+    "industry": "Fintech",
+    "country": "USA",
+    "topics": [
+      "tool calling",
+      "permissions",
+      "tool design",
+      "MCP"
+    ],
+    "lessons": [
+      "8-building/tool-calling"
+    ],
+    "problem": "Block writes that it has \"developed more than 60 MCP servers\", each a set of tools for AI agents. A person has to approve what a tool may do. In Goose, the agent the post takes its examples from, tools \"support three permission levels: Always Allow, Allow Once, and Denied\". A tool that sometimes reads and sometimes writes is hard to give one of those to.",
+    "built": "A rule for tool authors: \"each tool should stick to a single risk level—read-only (low risk) or non-read (higher risk)\". Their server for the issue tracker Linear started with \"30+ tools\" that mirrored the API. The latest version they describe has two: execute_readonly_query and execute_mutation_query.",
+    "happened": "They report that a question about one person's issues \"would require anywhere from 4-6 tool calls\" with the first version, and \"is now a single GraphQL call that the model can generate\". The post gives no success rates.",
+    "surprise": "The last version splits by reading against changing, not by feature. That matches a rule the same post gives for permissions: \"each tool should stick to a single risk level\". The post does not say the rule is why Linear ended there; its Linear section talks about cutting the number of calls. They add: \"There's always a trade off between the number of tools and how simple permission management stays.\"",
+    "source": {
+      "title": "Block's Playbook for Designing MCP Servers",
+      "url": "https://engineering.block.xyz/blog/blocks-playbook-for-designing-mcp-servers",
+      "date": "2025-06-16",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "endex-citations-not-prompts",
+    "company": "Endex",
+    "industry": "Financial research software",
+    "country": "USA",
+    "topics": [
+      "long documents",
+      "citations",
+      "quoting",
+      "prompting",
+      "hallucination"
+    ],
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ],
+    "problem": "Endex builds an agent that does financial research for firms. Its answers have to point at the passages they rest on, and those references were produced by instructions in the prompt.",
+    "built": "They moved the references out of the prompt and into Anthropic's Citations feature, where the API itself returns the quoted passage and where it sits in the document. Anthropic's announcement describes the older way in general: \"developers relied on complex prompts that instruct Claude to include source information, often resulting in inconsistent performance\".",
+    "happened": "In Anthropic's announcement, the company's chief executive reports: \"we reduced source hallucinations and formatting issues from 10% to 0% and saw a 20% increase in references per response.\" The quote adds that this \"removed the need for elaborate prompt engineering around references\". This is a customer quote on a vendor's page, with no description of how the 10% was measured.",
+    "surprise": "The fix was not a better prompt. A quote that the model types out can be wrong, and a quote that the API copies from the document cannot be made up. On the same page, Thomson Reuters says of its own citing code: \"We first built this ourselves, but it was really hard to build and maintain.\"",
+    "turn": "Your research assistant answers from long reports and must show the passage behind each claim. Suppose one reference in ten points at text that is not in the report, or is badly formatted. You can keep improving the prompt, or change where the quoting happens. Which do you try first, and how would you check a reference in code?",
+    "source": {
+      "title": "Introducing Citations on the Anthropic API",
+      "url": "https://claude.com/resources/articles/introducing-citations-api",
+      "date": "2025-06-23",
+      "type": "vendor announcement with customer quotes"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "honeycomb-fixed-examples",
+    "company": "Honeycomb",
+    "industry": "Observability software",
+    "country": "United States",
+    "topics": [
+      "prompting",
+      "few-shot examples",
+      "structured output",
+      "evals"
+    ],
+    "lessons": [
+      "8-building/prompting-examples"
+    ],
+    "problem": "Query Assistant had to turn a question in plain English into a valid Honeycomb query, with one call to gpt-3.5-turbo. A query has a fixed structure, and a reply that is nearly a query does not run.",
+    "built": "One prompt, the same for every question apart from the customer's own data. The post lists its parts: the user's question, what a Honeycomb query is made of, facts about the domain, the schema to query, “Several examples, similar to a few-shot prompt”, the existing query if there is one, and the instructions. The model's output is parsed, corrected where it can be, and run.",
+    "happened": "They list what they tried, in their words: “Zero-shot prompting: didn't work”, “Single-shot prompting: worked, but poorly”, “Few-shot prompting with examples: seems to work well”. The post gives no numbers for these three.",
+    "surprise": "They did not claim to have measured it: “experimenting with prompting is a time consuming process” and “It's hard to evaluate the effectiveness of a prompt for us because we have an interesting constraint to be correct and useful for broad inputs.” “Seems to work well” is an honest report of a judgement by eye. This lesson's labelled set is the thing that turns such a judgement into a number.",
+    "source": {
+      "title": "All the Hard Stuff Nobody Talks About when Building Products with LLMs (Phillip Carter)",
+      "url": "https://www.honeycomb.io/blog/hard-stuff-nobody-talks-about-llm",
+      "date": "2024-08-26",
+      "type": "company blog (the page shows “Updated: August 26, 2024”; it says the feature was released “earlier this month”, and the first publication date is not on the page)"
+    },
+    "as_of": "used in 2024 at the latest"
+  },
+  {
+    "id": "swiggy-hermes-retrieved-examples",
+    "company": "Swiggy",
+    "industry": "Food delivery and quick commerce",
+    "country": "India",
+    "topics": [
+      "prompting",
+      "few-shot examples",
+      "text to SQL",
+      "retrieval",
+      "evals"
+    ],
+    "lessons": [
+      "8-building/prompting-examples"
+    ],
+    "problem": "Hermes lets Swiggy employees ask for data in plain English and get SQL and results. No fixed handful of examples could cover every team's tables and metrics. The best examples already existed, as the SQL queries people had run on Snowflake, but they had no questions attached: in the post's words, “really nobody adds a comment or docstring about what a query is for”.",
+    "built": "They used a model to write the missing half of each example. A pipeline they call SQL2Text took an old query and the context of its business line and wrote the question it answers. Their reason: “LLMs are a lot better at understanding SQL queries than writing them.” The pairs go into a vector database. For each new question Hermes, in their words, “Searches for similar prompts using vector similarity”, “Injects the top results as few-shot examples” and “Uses these to guide the LLM to generate more accurate SQL.”",
+    "happened": "They report: “This drastically improved accuracy from 54% to 93% on a benchmark of ~100 manually tagged queries”. In their breakdown: “Old pipeline: 54% correct, 20% fully incorrect. New pipeline: 93% correct, 7% fully incorrect.”",
+    "surprise": "The examples are not written by hand and are not the same for two questions: they are chosen for each request, from text a model helped to write. They call this “One of the biggest leaps” of the version. Limits to keep in mind: the benchmark is about 100 queries, the company's own, and the post does not say that nothing else changed between the two pipelines.",
+    "turn": "Your prompt has room for five examples and you have 2,000 labelled ones. Before you read what Swiggy did: how would you choose the five for each request?",
+    "source": {
+      "title": "Hermes V3: Building Swiggy's Conversational AI Analyst (Amaresh Marripudi, with Meghana Negi and Rutvik Reddy)",
+      "url": "https://medium.com/swiggy-bytes/hermes-v3-building-swiggys-conversational-ai-analyst-a41057a2279d",
+      "date": "2025-09-03",
+      "type": "company engineering blog (Swiggy Bytes, on Medium)"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "linkedin-streams-end-to-end",
+    "company": "LinkedIn",
+    "industry": "Professional network",
+    "country": "USA",
+    "topics": [
+      "streaming",
+      "latency",
+      "time to first token",
+      "tool calls"
+    ],
+    "lessons": [
+      "8-building/streaming"
+    ],
+    "problem": "An assistant on posts and job listings ran several model calls and internal API calls for one answer. They write that \"a full answer might take minutes to complete\".",
+    "built": "They stream everything: \"we make all our requests stream to reduce perceived latency.\" And not only the last step: \"What's more, we actually stream within our pipeline end to end.\" The model's reply that decides which internal APIs to call \"is progressively parsed\", and \"we fire API calls as soon as parameters are ready\", before that reply has finished. The final answer \"is also streamed all the way to the client using our realtime messaging infrastructure\". The service is \"a fully async non-blocking pipeline\".",
+    "happened": "The post gives no before and after number for streaming. It reports what they learned to measure. At first \"we initially only bounded TTFT as that mapped to member latency directly for our initial product.\" Then step-by-step reasoning grew in their prompts. They call it \"very effective at improving quality and reducing hallucinations\", and note that its tokens are ones \"the member never sees, hence increasing their perceived latency.\"",
+    "surprise": "Time to first token was the wrong single number once the model reasoned before answering. Their own arithmetic: \"for a 200-token reasoning step, even a 10ms TBT increase means an extra 2s of latency\". TBT is their name for the time between tokens. Our reading: acting on a tool call's parameters before the reply has finished is the opposite of the rule in this lesson, and it is a deliberate trade of safety for speed that fits calls which only read data. The post does not say how they handle a reply that fails after a call was fired.",
+    "turn": "Your assistant shows its first word after one second, and your dashboard says time to first token is fine. Users still say it is slow. The model now thinks for 200 tokens before it answers. Which number would you add to the dashboard?",
+    "source": {
+      "title": "Musings on building a Generative AI product (Juan Pablo Bottaro and Karthik R.)",
+      "url": "https://www.linkedin.com/blog/engineering/generative-ai/musings-on-building-a-generative-ai-product",
+      "date": "2024-04-25",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2024"
   }
 ]

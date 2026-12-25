@@ -1400,9 +1400,18 @@
         {
           "id": "8-building/tool-calling",
           "title": "Tool calling",
-          "build": "Define two tools, parse the model's tool request, run it, return the result; handle parallel calls and a tool error",
-          "status": "planned",
-          "moving": false
+          "build": "A dispatcher for a model's tool requests. It parses both vendors' wire shapes, validates the arguments, runs each request, and sends back one result per request under its own id, failures included.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics",
+            "stop-reason",
+            "json-schema",
+            "messages-list"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/streaming",
@@ -3139,6 +3148,10 @@
     "stop-reason": {
       "title": "Read the stop reason before the text",
       "lesson": "8-building/first-api-call~check-the-stop-reason-before-you-use-the-text"
+    },
+    "streaming-events": {
+      "title": "A streamed reply and its events",
+      "lesson": "8-building/streaming~the-idea"
     },
     "system-prompt": {
       "title": "System prompt",

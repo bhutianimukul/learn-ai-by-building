@@ -833,7 +833,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "8-building/tool-calling"
     ]
   },
   {
@@ -845,7 +846,8 @@
     "adds": "The same loop in OpenAI's format, with complete examples in several languages, and plain advice to set a deadline and a maximum number of calls.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "8-building/tool-calling"
     ]
   },
   {
@@ -876,14 +878,15 @@
   },
   {
     "id": "anthropic-writing-tools-for-agents",
-    "title": "Anthropic: Writing effective tools for agents",
+    "title": "Anthropic: Writing effective tools for AI agents — with agents",
     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
     "kind": "article",
     "cost": "free",
-    "adds": "What to do after Experiment 2: how to name, describe and test tools so that a model chooses them correctly. Module 10 builds on it.",
+    "adds": "How to name, describe and test tools so that a model chooses them correctly. Module 10 builds on it.",
     "date": "2025-09-11",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "8-building/tool-calling"
     ]
   },
   {
@@ -1270,7 +1273,8 @@
     "adds": "What counts toward the window, how thinking from earlier turns is handled, and exactly what the API does on overflow. The diagrams of turns filling a window are worth a minute.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/prompting-long-documents"
     ]
   },
   {
@@ -1283,7 +1287,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/context-window-and-limits",
-      "8-building/first-api-call"
+      "8-building/first-api-call",
+      "8-building/structured-output"
     ]
   },
   {
@@ -1333,7 +1338,8 @@
     "adds": "What a million tokens holds in practice, and Google's own list of where long context works less well.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/prompting-long-documents"
     ]
   },
   {
@@ -1345,7 +1351,8 @@
     "adds": "The experiment behind “position matters”: one answer passage moved through a long input, and accuracy drawn as a U. Figure 1 is the whole result. The models are from 2023.",
     "date": "2023-07-06",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/prompting-long-documents"
     ]
   },
   {
@@ -1354,10 +1361,11 @@
     "url": "https://arxiv.org/abs/2502.05167",
     "kind": "paper",
     "cost": "free",
-    "adds": "A harder version of the find-the-fact test, where the question shares no words with the fact. Shows accuracy falling well before the window is full.",
+    "adds": "A harder version of the find-the-fact test, where the question shares almost no words with the fact. Shows accuracy falling well before the window is full.",
     "date": "2025-02-07",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/prompting-long-documents"
     ]
   },
   {
@@ -1369,7 +1377,8 @@
     "adds": "Eighteen models on simple tasks at growing input lengths, with many charts. A company report, not a peer-reviewed paper, from a company that works on retrieval.",
     "date": "2025-07-14",
     "lessons": [
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "8-building/prompting-long-documents"
     ]
   },
   {
@@ -1487,10 +1496,12 @@
     "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
     "kind": "model card",
     "cost": "free",
-    "adds": "The chat model you ran in Play. The card says how it was made from the base model, and gives score tables for the chat model and for a base version.",
+    "adds": "The chat model behind the lessons' small-model runs and recordings. The card says how it was made from the base model, and gives score tables for the chat model and for a base version.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "8-building/prompting-long-documents",
+      "8-building/structured-output"
     ]
   },
   {
@@ -1575,7 +1586,8 @@
     "adds": "Every status code with its cause, the shape of the error object, the request ID, and which errors the SDK retries.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/first-api-call"
+      "8-building/first-api-call",
+      "8-building/streaming"
     ]
   },
   {
@@ -1756,7 +1768,8 @@
     "adds": "What latency and time to first token mean, and three ways to cut them: a smaller model, fewer tokens, streaming.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "8-building/streaming"
     ]
   },
   {
@@ -1987,7 +2000,9 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/prompting-clear-instructions",
-      "8-building/prompting-reasoning"
+      "8-building/prompting-reasoning",
+      "8-building/prompting-long-documents",
+      "8-building/prompting-examples"
     ]
   },
   {
@@ -2011,7 +2026,8 @@
     "adds": "Message roles and their priority, prompts kept in code with tests, Markdown and XML to mark sections, and how prompting a reasoning model differs.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/prompting-clear-instructions"
+      "8-building/prompting-clear-instructions",
+      "8-building/prompting-examples"
     ]
   },
   {
@@ -2060,7 +2076,8 @@
     "adds": "The model behind this lesson's recording: how it was trained, what it is meant for, and its stated limits. The files to run it yourself are in the same repository.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/prompting-clear-instructions"
+      "8-building/prompting-clear-instructions",
+      "8-building/prompting-examples"
     ]
   },
   {
@@ -2237,9 +2254,10 @@
     "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
     "kind": "docs",
     "cost": "free",
-    "adds": "When to use a reasoning model and how to prompt one, including the advice to avoid chain-of-thought prompts. Its examples are the earlier o-series models.",
+    "adds": "When to use a reasoning model and how to prompt one, including the advice to avoid chain-of-thought prompts. Its examples are the earlier o-series models. It also says to try a reasoning model without examples first.",
     "date": "opened 2026-12-25",
     "lessons": [
+      "8-building/prompting-examples",
       "8-building/prompting-reasoning"
     ]
   },
@@ -2347,6 +2365,354 @@
     "cost": "free",
     "adds": "The case against forcing a format on everything: the authors report that reasoning got worse under format restrictions on the models they tested in 2024. One study, worth knowing before you put reasoning inside a schema.",
     "date": "2024-08-05",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "anthropic-define-tools",
+    "title": "Anthropic: Define tools",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a definition holds, a good and a poor description side by side, and the four tool choice settings with the list of models that refuse a forced call.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/tool-calling"
+    ]
+  },
+  {
+    "id": "anthropic-parallel-tool-use",
+    "title": "Anthropic: Parallel tool use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Several requests in one reply: who chooses the order, what to return for a request you did not run, and the formatting mistake that makes a model stop batching.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/tool-calling"
+    ]
+  },
+  {
+    "id": "anthropic-strict-tool-use",
+    "title": "Anthropic: Strict tool use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to have the API hold a model's arguments to your schema, what that guarantees, and the rare stop reason that means you must not run the calls.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/tool-calling"
+    ]
+  },
+  {
+    "id": "anthropic-multi-agent-research-system",
+    "title": "Anthropic: How we built our multi-agent research system",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The source of the first company story: an agent that tests a tool and rewrites its description. Read the section on tool design; the rest is about agents, which module 10 covers.",
+    "date": "2025-06-13",
+    "lessons": [
+      "8-building/tool-calling"
+    ]
+  },
+  {
+    "id": "block-mcp-playbook",
+    "title": "Block: Playbook for Designing MCP Servers",
+    "url": "https://engineering.block.xyz/blog/blocks-playbook-for-designing-mcp-servers",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The source of the second company story, with before and after code for two tool sets, and practical rules on result size, error messages and one risk level per tool.",
+    "date": "2025-06-16",
+    "lessons": [
+      "8-building/tool-calling"
+    ]
+  },
+  {
+    "id": "anthropic-citations-docs",
+    "title": "Anthropic: Citations",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to have the API return the exact passage behind each part of an answer, with its position in the document. Read the short comparison with asking for quotes in the prompt.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ]
+  },
+  {
+    "id": "zhang-positional-failures-2026",
+    "title": "Zhang and others: Positional Failures in Long-Context LLMs",
+    "url": "https://arxiv.org/abs/2605.23170",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A 2026 position test on nine current models, with a reasoning problem instead of a fact. Some models drop sharply in the middle and some barely move, and it depends on what fills the context. A preprint, with a long and honest list of limits.",
+    "date": "2026-05-22",
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ]
+  },
+  {
+    "id": "atlas-long-context-2026",
+    "title": "Huang and others: ATLAS, All-round Testing of Long-context Abilities across Scales",
+    "url": "https://arxiv.org/abs/2605.28079",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Twenty-six models scored from 8K to 1M tokens. Shows that the ranking up to 128K can change when the score runs to 1M. A preprint.",
+    "date": "2026-05-27",
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ]
+  },
+  {
+    "id": "openai-gpt-4-1-prompting-guide",
+    "title": "OpenAI: GPT-4.1 Prompting Guide",
+    "url": "https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The one vendor guide we found that says to put instructions on both sides of a long context, and which document formats did well in its tests. Written for one 2025 model and now shown as archived.",
+    "date": "2025-04-14",
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ]
+  },
+  {
+    "id": "anthropic-claude-2-1-long-context",
+    "title": "Anthropic: Long context prompting for Claude 2.1",
+    "url": "https://claude.com/blog/claude-2-1-prompting",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The 2023 post where one sentence at the start of the reply took a test from 27% to 98%. Worth reading as history: the mechanism it used, a prefill, is gone from current Claude models.",
+    "date": "2023-12-06",
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ]
+  },
+  {
+    "id": "gpt3-paper",
+    "title": "Brown et al.: Language Models are Few-Shot Learners (GPT-3)",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that named zero-shot, one-shot and few-shot prompting and showed the gain growing with model size. Read section 2 for the definitions and figure 2.1 for what the prompts looked like.",
+    "date": "2020-05-28",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "zhao-calibrate-before-use",
+    "title": "Zhao et al.: Calibrate Before Use: Improving Few-Shot Performance of Language Models",
+    "url": "https://arxiv.org/abs/2102.09690",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Names the three biases this lesson measures: towards the label that is most common in the examples, towards the label near the end, and towards common words. Section 4 and figure 4 are the part to read.",
+    "date": "2021-02-19",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "lu-fantastically-ordered-prompts",
+    "title": "Lu et al.: Fantastically Ordered Prompts and Where to Find Them",
+    "url": "https://arxiv.org/abs/2104.08786",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same examples in every possible order, scored one order at a time. Shows that a good order for one model is not a good order for another.",
+    "date": "2021-04-18",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "min-rethinking-demonstrations",
+    "title": "Min et al.: Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+    "url": "https://arxiv.org/abs/2202.12837",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Examples with random labels did almost as well as examples with correct ones, on the models of 2022. A careful paper to read before you say that a model learns from its examples.",
+    "date": "2022-02-25",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "agarwal-many-shot-icl",
+    "title": "Agarwal et al.: Many-Shot In-Context Learning",
+    "url": "https://arxiv.org/abs/2404.11018",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What happens with hundreds or thousands of examples in a long context window, and what that costs.",
+    "date": "2024-04-17",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "cobbina-demo-position",
+    "title": "Cobbina and Zhou: Where to show Demos in Your Prompt: A Positional Bias of In-Context Learning",
+    "url": "https://arxiv.org/abs/2507.22887",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A 2025 measurement on ten open models: moving the same block of examples to another place in the prompt changes predictions. Evidence that position effects did not end with GPT-3.",
+    "date": "2025-07-30",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "gemini-prompting-strategies",
+    "title": "Google: Prompt design strategies (Gemini API)",
+    "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A vendor that recommends examples in every prompt, with sections on how many to use and on keeping their format identical.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "honeycomb-hard-stuff-post",
+    "title": "Honeycomb: All the Hard Stuff Nobody Talks About when Building Products with LLMs",
+    "url": "https://www.honeycomb.io/blog/hard-stuff-nobody-talks-about-llm",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A team listing what zero, one and several examples did for a shipped feature, and saying plainly that they could not measure it well.",
+    "date": "updated 2024-08-26",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "swiggy-hermes-v3-post",
+    "title": "Swiggy: Hermes V3: Building Swiggy's Conversational AI Analyst",
+    "url": "https://medium.com/swiggy-bytes/hermes-v3-building-swiggys-conversational-ai-analyst-a41057a2279d",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Examples chosen for each question by similarity search, from past queries. The section on few-shot learning has the before and after numbers.",
+    "date": "2025-09-03",
+    "lessons": [
+      "8-building/prompting-examples"
+    ]
+  },
+  {
+    "id": "whatwg-server-sent-events",
+    "title": "WHATWG HTML Living Standard: Server-sent events",
+    "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+    "kind": "spec",
+    "cost": "free",
+    "adds": "The format itself: the grammar, the line-by-line parsing rules, and the notes on proxies and keep-alive comments. Short and readable.",
+    "date": "last updated 2026-12-21",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "anthropic-streaming-messages",
+    "title": "Anthropic: Streaming messages",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every event type with full example streams for text, tool use, thinking and web search, and how to recover an interrupted stream.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "anthropic-streaming-refusals",
+    "title": "Anthropic: Streaming refusals",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a stream looks like when a safety check stops it after text was shown, what to do with that text, and what it costs.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "anthropic-handle-errors",
+    "title": "Anthropic: Handle errors",
+    "url": "https://platform.claude.com/docs/en/api/handle-errors",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "SDK code for catching an error that arrives inside a stream, and the two other ways a stream fails.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "openai-streaming-responses",
+    "title": "OpenAI: Streaming API responses",
+    "url": "https://developers.openai.com/api/docs/guides/streaming-responses",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The Responses API's typed events, when streamed text may be trusted, and the note on moderating a stream.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "openai-error-codes",
+    "title": "OpenAI: Error codes",
+    "url": "https://developers.openai.com/api/docs/guides/error-codes",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Errors after a 200 in a stream, what to do when a user stops a request, and when a retry is safe.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "nginx-proxy-buffering",
+    "title": "nginx: ngx_http_proxy_module (proxy_buffering)",
+    "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The reference for a common reason a stream arrives all at once: response buffering, its default, and the header that switches it off.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "linkedin-musings-genai-product",
+    "title": "LinkedIn Engineering: Musings on building a Generative AI product",
+    "url": "https://www.linkedin.com/blog/engineering/generative-ai/musings-on-building-a-generative-ai-product",
+    "kind": "post",
+    "cost": "free",
+    "adds": "A product team on streaming end to end, time to first token against time between tokens, and what hidden reasoning tokens do to both.",
+    "date": "2024-04-25",
+    "lessons": [
+      "8-building/streaming"
+    ]
+  },
+  {
+    "id": "anthropic-structured-outputs-earlier-models",
+    "title": "Anthropic: Structured outputs on Claude 5.5 and earlier",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What differs on Claude 5.5 and earlier, which includes most current models: enum values that come back with other capital letters, no schema_enforcement_failed stop reason, and limits on optional and nullable fields.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "dottxt-say-what-you-mean",
+    "title": ".txt: Say What You Mean: A Response to 'Let Me Speak Freely'",
+    "url": "https://blog.dottxt.ai/say-what-you-mean.html",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The other side of the argument about format restrictions: the team behind the Outlines library reran tasks from the paper and reports that structured generation did not do worse. They build structured generation tools.",
+    "date": "opened 2026-12-25",
     "lessons": [
       "8-building/structured-output"
     ]

@@ -432,6 +432,21 @@
     }
   },
   {
+    "date": "2026-09-01",
+    "title": "Forcing a tool call is refused on most of the newest Claude models",
+    "what": "Since September 2026, starting with Claude Fable 5.1, Anthropic's newer Fable, Mythos, Opus and Sonnet models return a 400 error for tool_choice of type any or tool: Fable 5.1 and 5.2, Mythos 5.1 and 5.2, Opus 5.5 and 5.6, Sonnet 5.5 and 5.6. Anthropic's docs, read on 25 December 2026, say other models accept it, though not together with manual extended thinking, which also returns an error. The documented alternative is to leave tool_choice on auto, ask for the tool in the message, and check the reply for a tool request.",
+    "why": "Code that forces a tool to get structured output breaks when the model is upgraded. Use strict tool use or structured outputs for the shape, and check for a tool request in code.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/tool-calling"
+    ],
+    "source": {
+      "title": "Anthropic: Define tools, and the release notes",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "date": "opened 2026-12-25"
+    }
+  },
+  {
     "date": "2026-08-26",
     "title": "OpenAI Assistants API sunset",
     "what": "The Assistants API is no longer available, and OpenAI recommends the Responses API for new projects.",
