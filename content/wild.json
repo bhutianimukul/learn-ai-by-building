@@ -750,7 +750,7 @@
     "problem": "Claude Code is Anthropic's coding tool. They write that with the default reasoning effort at high, one model \"would occasionally think for too long, causing the UI to appear frozen and leading to disproportionate latency and token usage for those users.\"",
     "built": "On 4 March 2026 they changed the tool's default effort from high to medium. They report that in their internal tests \"medium effort achieved slightly lower intelligence with significantly less latency for the majority of tasks\", and they told users about the change in the product.",
     "happened": "They report: \"Soon after rolling out, users began reporting that Claude Code felt less intelligent.\" They added notices and an effort selector, \"but most users retained the medium effort default.\" On 7 April they reversed it. They call the change \"the wrong tradeoff\".",
-    "surprise": "Their own tests had measured the trade correctly: a little less quality, much less waiting. Users weighed it differently, and most never changed the setting they were given. The default was the product. After the reversal the defaults went up: \"xhigh effort for Opus 4.7, and high effort for all other models.\"",
+    "surprise": "Their own tests had shown the trade: a little less quality, much less waiting. Users weighed it differently, and most never changed the setting they were given. The default was the product. After the reversal the defaults went up: \"xhigh effort for Opus 4.7, and high effort for all other models.\"",
     "turn": "Your coding assistant sometimes thinks so long that the screen looks frozen. Your tests say a lower effort setting costs a little quality and saves a lot of waiting. Do you change the default for everyone?",
     "source": {
       "title": "An update on recent Claude Code quality reports",
@@ -759,5 +759,58 @@
       "type": "company postmortem"
     },
     "as_of": "incident in 2026"
+  },
+  {
+    "id": "linkedin-defensive-yaml-parser",
+    "company": "LinkedIn",
+    "industry": "Professional network",
+    "country": "USA",
+    "topics": [
+      "structured output",
+      "parsing",
+      "retries",
+      "latency"
+    ],
+    "lessons": [
+      "8-building/structured-output"
+    ],
+    "problem": "An assistant on posts and job listings had to call LinkedIn's internal APIs, so the model had to write the parameters of each call in a form a program could read. They chose YAML for it: \"We picked YAML because it is less verbose, and hence consumes fewer tokens than JSON.\" They report that \"~10% of the time the LLM would make mistakes and often output data that was invalid as per the schema supplied\", \"or worse not even valid YAML.\"",
+    "built": "The standard fix was to ask the model again with the error. They say that this \"adds a non-trivial amount of latency\" and \"consumes precious GPU capacity due to the additional LLM call.\" So they looked at the mistakes the model actually made and \"ended up writing an in-house defensive YAML parser\": code to \"detect and patch these appropriately before parsing.\"",
+    "happened": "They report: \"We were ultimately able to reduce occurrences of these errors to ~0.01%.\"",
+    "surprise": "The repair was ordinary code, written after reading the failures, and it made no second call. The post is from April 2024, four months before OpenAI announced Structured Outputs for its API. Our reading: a patching parser fixes shape and nothing else. A reply with a patched bracket can still name the wrong API or the wrong value.",
+    "turn": "One reply in ten from your model is not valid against your schema. A retry fixes most of them and adds a second or more for those users. What would you look at before you choose between retrying, repairing in code, and forcing the format?",
+    "source": {
+      "title": "Musings on building a Generative AI product (Juan Pablo Bottaro and Karthik R.)",
+      "url": "https://www.linkedin.com/blog/engineering/generative-ai/musings-on-building-a-generative-ai-product",
+      "date": "2024-04-25",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2024"
+  },
+  {
+    "id": "microsoft-valid-json-zero-contract",
+    "company": "Microsoft",
+    "industry": "Software",
+    "country": "USA",
+    "topics": [
+      "structured output",
+      "validation",
+      "evals",
+      "deterministic code"
+    ],
+    "lessons": [
+      "8-building/structured-output"
+    ],
+    "problem": "An engineering team at Microsoft was turning shift logs from industrial operations into structured summaries for other systems to read. Their first design was one large prompt. Their result: \"100% of our outputs were valid JSON. 0% met the data contract.\"",
+    "built": "The contract was more than the shape. They write that \"Not a single output contained all required operational sections with actual content\", and that the model was \"producing JSON where required sections were missing their subfields entirely or contained empty arrays.\" They then sorted every output field into two kinds: copied from the source by ordinary code, or needing the model. They report that \"over half the fields fell on the deterministic side.\" The new pipeline has four passes: code extracts what it can, the model judges only what is left, code merges the two, and the model then maps each statement to its evidence.",
+    "happened": "They report: \"The modular pipeline brought schema compliance from 0% to 47%.\" And after more fixes: \"These fixes brought compliance from 47% to 73%, then to 100%.\"",
+    "surprise": "Every output parsed from the first day, so a JSON parser would have reported no problem at all. The failures were in what the fields held. Limits they state themselves: \"We ran 15 synthetic shift logs through the evaluation pipeline\", and \"All evaluation ran against synthetic logs designed to cover structural diversity, not real operational data.\" The post names no model and no API feature.",
+    "source": {
+      "title": "Separating Deterministic Extraction from AI Inference in Industrial Summarization (Viktor Ciroski)",
+      "url": "https://devblogs.microsoft.com/microsoft-frontier-company-engineering/separating-deterministic-extraction-from-ai-inference/",
+      "date": "2026-06-19",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2026"
   }
 ]

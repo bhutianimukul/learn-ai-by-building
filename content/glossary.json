@@ -258,6 +258,14 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "constrained-decoding",
+    "term": "Constrained decoding",
+    "short": "Generating with a rule about what may come next. At every step, each token that would break the rule gets probability zero, and the pick is made among the rest.",
+    "example": "After {\"urgent\": a toy model gives \" yes\" 0.5, \" true\" 0.3 and \" false\" 0.2. The schema allows only true and false, so \" yes\" is removed and the other two become 0.6 and 0.4.",
+    "loose": "Also called constrained sampling, guided generation or grammar-based sampling. It guarantees the shape of the text, never that the values are right.",
+    "lesson": "8-building/structured-output~the-idea"
+  },
+  {
     "id": "contamination",
     "term": "Contamination",
     "short": "When a model has seen a benchmark's questions or answers during training, so its score no longer measures ability.",
@@ -479,7 +487,7 @@
   {
     "id": "reasoning-faithfulness",
     "term": "Faithfulness (of written reasoning)",
-    "short": "Whether the working a model writes is how it really got its answer. Often it is not, so read working as a clue to check, not as a log.",
+    "short": "Whether the working a model writes is how it really got its answer. It may not be, so read working as a clue to check, not as a log.",
     "example": "A reply commits to 12, works the problem through to 18, and ends by repeating 12.",
     "lesson": "8-building/prompting-reasoning~break-it"
   },
@@ -564,6 +572,13 @@
     "example": "Each user id is hashed to a bucket from 0 to 99. At 10%, users in buckets 0 to 9 get the candidate: 105 of 1,000 test ids.",
     "loose": "Also called a canary release or a staged release.",
     "lesson": "8-building/prompt-versioning~who-gets-the-new-version-first"
+  },
+  {
+    "id": "output-grammar",
+    "term": "Grammar (for model output)",
+    "short": "A precise description of every text that is allowed, in a form a program can follow one character at a time. A JSON Schema is compiled into one before constrained decoding starts.",
+    "example": "The grammar for {\"urgent\": true or false} accepts {\"urgent\": t and rejects {\"urgent\": y.",
+    "lesson": "8-building/structured-output~the-grammar-as-a-state-machine"
   },
   {
     "id": "greedy-decoding",
@@ -661,6 +676,14 @@
     "short": "The tokens you send in one request: the system prompt, every message so far, and any tool descriptions. You pay for them on every request.",
     "example": "By the stand-in's rough count, a second request that carries the first message, the reply and a new question cost 64 input tokens where the first cost 15.",
     "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "json-mode",
+    "term": "JSON mode",
+    "short": "An older API switch that makes the reply valid JSON without checking it against any schema. The keys and types can still be anything.",
+    "example": "With JSON mode a reply of {\"kind\": \"billing\"} is accepted, although your code expected the key category.",
+    "loose": "Often confused with structured outputs. OpenAI's guide: JSON mode gives valid JSON, and only Structured Outputs follow your schema.",
+    "lesson": "8-building/structured-output~json-mode-is-the-weaker-older-switch"
   },
   {
     "id": "json-schema",
@@ -940,7 +963,7 @@
     "id": "overthinking",
     "term": "Overthinking",
     "short": "A reasoning model that keeps re-checking a finished answer. It spends tokens, and can talk itself out of a right answer or reach the output limit with no answer.",
-    "example": "A thinking run reached 240, wrote \"But that seems odd\", started again, and hit its 1,000-token limit still thinking.",
+    "example": "A thinking run of a small model reached 240, wrote \"But that seems odd\", started again, and hit its 1,000-token limit still thinking. That run used greedy decoding, which the model's makers warn can cause repetition, so the setting may be the cause.",
     "lesson": "8-building/prompting-reasoning~predict"
   },
   {
@@ -1302,6 +1325,14 @@
     "lesson": "0-start/agent-loop-in-40-lines~step-1-one-call"
   },
   {
+    "id": "structured-output",
+    "term": "Structured output",
+    "short": "A model reply that a program reads, not a person: usually JSON with fixed keys and types. Also the name of the API feature that forces a reply to fit a schema you send.",
+    "example": "{\"category\": \"billing\", \"order_id\": \"H5623\", \"urgent\": false} in place of the sentence \"This looks like a billing problem with order H5623.\"",
+    "loose": "People use it both for the goal (a reply code can parse) and for the vendor feature that guarantees the shape. Ask which one is meant.",
+    "lesson": "8-building/structured-output~the-idea"
+  },
+  {
     "id": "system-prompt",
     "term": "System prompt",
     "short": "Instructions from the developer of an app, placed in front of the conversation. By default they are sent again with every request, and the model reads them every time.",
@@ -1491,6 +1522,14 @@
     "short": "The usual way to store text as bytes. Each character takes 1 to 4 bytes.",
     "example": "\"a\" is 1 byte (97), \"न\" is 3 bytes (224 164 168) and \"🙂\" is 4 bytes.",
     "lesson": "2-language-models/tokenization-bpe~step-1-text-becomes-bytes"
+  },
+  {
+    "id": "validator",
+    "term": "Validator",
+    "short": "Code that checks a reply against a contract and says what is wrong: is it JSON, are the keys right, is each value of the right type and in the allowed set.",
+    "example": "For {\"category\": \"suspension\", …} the validator answers: category must be one of billing, bug, account, shipping.",
+    "loose": "A validator checks shape. Whether the values are true to the input is a different question, and needs an eval.",
+    "lesson": "8-building/structured-output~step-4-count-the-recording"
   },
   {
     "id": "vector",

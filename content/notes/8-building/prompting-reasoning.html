@@ -1,0 +1,65 @@
+<svg viewBox="0 0 480 744" style="max-width:34rem" role="img" aria-label="Summary of Prompting 3: an answer can only use working that was written before it. Three ways to answer: direct, written steps, and thinking mode. In a recording of one small model on 20 problems, direct was enough for the lookups, 5 of 5 for 44 tokens; thinking mode scored highest on two-step problems and big sums; written steps scored highest on the multi-step problems, where thinking mode got 0 of 5. Totals: direct 8 for 220 tokens, steps 15 for 2,198, think 15 for 8,812. Thinking mode was run with greedy decoding, against its makers' advice, so its numbers describe this setup and are not a law. Watch out: a low output limit with thinking gives a cut answer or none, and a bill; working written after the answer is too late; written working is a clue and not a log; parse the answer with tested code. Use the least thinking that passes your eval, by kind of problem.">
+  <text x="20" y="42" font-size="30">Tokens to think with</text>
+  <path class="ink hl" d="M18 52 C90 58 200 48 300 54"/>
+
+  <text x="20" y="92" font-size="20">more thinking can't hurt</text>
+  <path class="ink no" d="M14 87 L250 80"/>
+  <text x="20" y="122" font-size="21">an answer can use only the working</text>
+  <text x="20" y="148" font-size="21">written BEFORE it</text>
+
+  <text x="20" y="192" font-size="21">Three ways</text>
+  <path class="ink" d="M38 206 H118 V230 H38 Z M124 206 H152 V230 H124 Z"/>
+  <text x="46" y="224" font-size="15">question</text>
+  <text x="132" y="224" font-size="15">A</text>
+  <text x="170" y="224" font-size="16" class="soft">direct: no room</text>
+  <path class="ink" d="M38 238 H118 V262 H38 Z M124 238 H204 V262 H124 Z M210 238 H238 V262 H210 Z"/>
+  <text x="46" y="256" font-size="15">question</text>
+  <text x="132" y="256" font-size="15">working</text>
+  <text x="218" y="256" font-size="15">A</text>
+  <text x="256" y="256" font-size="16" class="soft">steps: you ask for it</text>
+  <path class="ink" d="M38 270 H118 V294 H38 Z M210 270 H238 V294 H210 Z"/>
+  <path class="ink hl" d="M124 270 H204 V294 H124 Z"/>
+  <text x="46" y="288" font-size="15">question</text>
+  <text x="132" y="288" font-size="15">&lt;think&gt;</text>
+  <text x="218" y="288" font-size="15">A</text>
+  <text x="256" y="288" font-size="16" class="soft">think: trained to</text>
+
+  <text x="20" y="336" font-size="21">One small model, 20 problems</text>
+  <text x="150" y="362" font-size="16" class="soft">direct</text>
+  <text x="250" y="362" font-size="16" class="soft">steps</text>
+  <text x="350" y="362" font-size="16" class="soft">think</text>
+  <path class="ink" d="M36 370 L440 370"/>
+  <text x="38" y="394" font-size="17">lookup</text>
+  <text x="150" y="394" font-size="19">5 · 44</text>
+  <text x="250" y="394" font-size="19">5 · 183</text>
+  <text x="350" y="394" font-size="19">5 · 645</text>
+  <text x="38" y="420" font-size="17">two-step</text>
+  <text x="150" y="420" font-size="19">1</text>
+  <text x="250" y="420" font-size="19">4</text>
+  <text x="350" y="420" font-size="19">5</text>
+  <text x="38" y="446" font-size="17">multi-step</text>
+  <text x="150" y="446" font-size="19">1</text>
+  <text x="250" y="446" font-size="19">3</text>
+  <text x="350" y="446" font-size="19">0</text>
+  <text x="38" y="472" font-size="17">big sums</text>
+  <text x="150" y="472" font-size="19">1</text>
+  <text x="250" y="472" font-size="19">3</text>
+  <text x="350" y="472" font-size="19">5</text>
+  <path class="ink hl" d="M142 376 Q138 398 148 402 L206 402 Q214 390 210 376 Z"/>
+  <path class="ink hl" d="M342 402 Q338 424 346 428 L370 428 Q378 416 374 402 Z"/>
+  <path class="ink hl" d="M242 428 Q238 450 246 454 L270 454 Q278 442 274 428 Z"/>
+  <path class="ink hl" d="M342 454 Q338 476 346 480 L370 480 Q378 468 374 454 Z"/>
+  <text x="38" y="500" font-size="15" class="soft">right of 5 · output tokens. all 20: 8 · 220, 15 · 2,198, 15 · 8,812</text>
+  <text x="38" y="520" font-size="15" class="soft">a recording of Qwen3-0.6B, not Claude or GPT</text>
+  <text x="38" y="540" font-size="15" class="soft">think ran greedy, against its makers' advice:</text>
+  <text x="38" y="558" font-size="15" class="soft">its numbers are this setup's, not a law</text>
+
+  <text x="20" y="586" font-size="21">Watch out</text>
+  <text x="38" y="612" font-size="18">low limit + thinking = cut or no answer, + a bill</text>
+  <text x="38" y="636" font-size="18">working after the answer comes too late</text>
+  <text x="38" y="660" font-size="18">written working is a clue, not a log</text>
+  <text x="38" y="684" font-size="18">a right answer your parser misses is wrong</text>
+
+  <text x="20" y="724" font-size="19">least thinking that passes, by kind of problem</text>
+  <path class="ink hl" d="M18 732 Q230 739 440 731"/>
+</svg>

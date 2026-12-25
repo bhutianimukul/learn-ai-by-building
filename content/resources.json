@@ -2249,10 +2249,106 @@
     "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "kind": "model card",
     "cost": "free",
-    "adds": "The model behind this lesson's recording: how its thinking switch works, and the sampling settings its makers recommend.",
+    "adds": "The model behind this lesson's recording: how its thinking switch works, and the settings its makers recommend. Read the Best Practices section: it warns against greedy decoding in thinking mode, which is how this lesson's recording was made.",
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "anthropic-structured-outputs",
+    "title": "Anthropic: Structured outputs",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The request field (output_config.format), a first example in every SDK, and the list of things to check: stop reasons, values the API does not enforce, the compile step.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "anthropic-structured-outputs-troubleshooting",
+    "title": "Anthropic: Troubleshooting structured outputs",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What each failure looks like in the response: cut-off JSON, a refusal, a made-up value, and the stop reason schema_enforcement_failed, with the recovery steps for each.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "anthropic-structured-outputs-schema-rules",
+    "title": "Anthropic: Structured outputs schema rules",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which JSON Schema keywords are enforced, which return an error and which are accepted and ignored. Read it before you trust a pattern or a length limit.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "openai-structured-outputs-guide",
+    "title": "OpenAI: Structured model outputs",
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The request field (text.format with strict: true), the refusal field, the difference from JSON mode, and the schema limits: every field required, null for optional.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "openai-structured-outputs-announcement",
+    "title": "OpenAI: Introducing Structured Outputs in the API",
+    "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The clearest vendor description of the mechanism: the schema becomes a grammar, and invalid tokens are masked at every sampling step. Its numbers are for 2024 models on OpenAI's own eval.",
+    "date": "2024-08-06",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "llamacpp-gbnf-guide",
+    "title": "llama.cpp: GBNF Guide",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "An open implementation you can read and run: how a grammar is written, how a JSON Schema is converted to one, and which grammars make sampling slow.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "willard-louf-guided-generation",
+    "title": "Willard and Louf: Efficient Guided Generation for Large Language Models",
+    "url": "https://arxiv.org/abs/2307.09702",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to make the mask cheap: treat the grammar as a state machine and build, once, an index from each state to the tokens allowed there. The paper behind the Outlines library.",
+    "date": "2023-07-19",
+    "lessons": [
+      "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "tam-let-me-speak-freely",
+    "title": "Tam et al.: Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models",
+    "url": "https://arxiv.org/abs/2408.02442",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case against forcing a format on everything: the authors report that reasoning got worse under format restrictions on the models they tested in 2024. One study, worth knowing before you put reasoning inside a schema.",
+    "date": "2024-08-05",
+    "lessons": [
+      "8-building/structured-output"
     ]
   }
 ]

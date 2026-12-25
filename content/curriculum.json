@@ -1349,9 +1349,18 @@
         {
           "id": "8-building/prompting-reasoning",
           "title": "Prompting 3: reasoning",
-          "build": "Compare no reasoning, written step-by-step reasoning and a reasoning model on problems where each wins",
-          "status": "planned",
-          "moving": true
+          "build": "A scored comparison of three ways to answer the same 20 problems (no working, written steps, a thinking mode), with the token bill for each and a table that says which way to use for which kind of problem.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "next-token-prediction",
+            "eval-basics",
+            "reasoning-tokens",
+            "max-output-tokens"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/prompting-long-documents",

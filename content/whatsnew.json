@@ -121,6 +121,20 @@
     }
   },
   {
+    "date": "2026-12-25",
+    "title": "Asking Claude to write out its reasoning can be refused",
+    "what": "Anthropic's refusal categories page lists `reasoning_extraction` for Claude Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5. It usually comes from a prompt that asks for the model's thinking in the output, word for word or in a fixed format. The page is undated; this is the day it was read.",
+    "why": "Older prompts with a scratchpad, or with a reasoning field in the JSON, can now fail. Ask for a short explanation or the evidence instead.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ],
+    "source": {
+      "title": "Anthropic: refusal categories",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories"
+    }
+  },
+  {
     "date": "2026-12-23",
     "title": "vLLM disaggregated prefill and decode is still experimental",
     "what": "The guide labels the feature experimental and states that it does not improve throughput; it is for controlling latency.",
