@@ -141,8 +141,10 @@ class Bm25Box extends HTMLElement {
       input.sync = () => { input.value = this.state[key]; out.textContent = two(this.state[key]); };
       return [h('div', {}, h('label', { for: input.id }, `${label} `, out), input), input];
     };
-    const [k1, this.k1] = slider('k1', 'k1, how much repeats count:', 3, 0.1);
-    const [b, this.b] = slider('b', 'b, how much length counts:', 1, 0.05);
+    const [k1, k1Input] = slider('k1', 'k1, how much repeats count:', 3, 0.1);
+    this.k1 = k1Input;
+    const [b, bInput] = slider('b', 'b, how much length counts:', 1, 0.05);
+    this.b = bInput;
     this.rare = h('input', { type: 'checkbox', id: `${uid}-r`, onchange: () => this.set({ rare: this.rare.checked }) });
     this.words = h('ul', { class: 'kb-words' });
     this.count = h('p', { class: 'kb-note', role: 'status', style: 'margin-bottom:.75rem' });
