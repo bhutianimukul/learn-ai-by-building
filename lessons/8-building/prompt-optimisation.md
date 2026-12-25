@@ -92,7 +92,7 @@ The player shows one search slowly, with the settings in the box above. It stops
 ## The idea
 
 <figure class="hand-note" data-side="margin">
-<svg viewBox="0 0 300 250" role="img" aria-label="The loop of an optimiser: propose an edit, score it on the dev set, keep it if the score is higher, and repeat. The held-out set stands outside the loop and is used once at the end.">
+<svg viewBox="0 0 300 258" role="img" aria-label="The loop of an optimiser: propose an edit, score it on the dev set, keep it if the score is higher, and repeat. The held-out set stands outside the loop and is used once at the end.">
   <text x="96" y="28" font-size="19">propose</text>
   <path class="ink" d="M168 30 Q226 44 222 86 M214 78 L222 90 L230 78"/>
   <text x="170" y="116" font-size="19">score on dev</text>
