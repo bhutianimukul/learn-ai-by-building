@@ -4,6 +4,7 @@
 set -e
 id=$1; title=$2; slug=${id#*/}; key=$(echo "$id" | sed 's|/|--|')
 cd "$(dirname "$0")/.."
+[ "$(git symbolic-ref --short HEAD)" = main ] || { echo "not on main"; exit 1; }
 for f in "lessons/$id.md" "code/$id.py" "content/notes/$id.html" "exams/$id.md" "exams/results/$key.md" "research/lessons/$key.md"; do
   [ -f "$f" ] || { echo "missing: $f"; exit 1; }
 done
@@ -37,8 +38,9 @@ git commit -q -m "Publish $title
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 # Scan everything about to be public, including messages and earlier commits that were never pushed.
 git fetch -q origin main
+head=$(git rev-parse HEAD)  # scan and push the same commit, even if another one lands meanwhile
 out=$(mktemp); trap 'rm -f "$out"' EXIT
-git log -p --text --format='%an %ae %B' origin/main..HEAD > "$out"
+git log -p -m --text --no-textconv --no-ext-diff --format='%an %ae %cn %ce %B' "origin/main..$head" > "$out"
 rc=0; grep -qiF -f .private-words "$out" || rc=$?; clean $rc "unpushed commits"
-git push -q origin main
+git push -q origin "$head:refs/heads/main"
 git log --oneline | head -1
