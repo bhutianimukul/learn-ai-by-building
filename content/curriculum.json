@@ -2517,9 +2517,15 @@
         {
           "id": "11-evals/just-enough-statistics",
           "title": "Just enough statistics for evals",
-          "build": "Mean, variance, a binomial by simulation, and a standard error you can compute by hand",
-          "status": "planned",
-          "moving": false
+          "build": "The four numbers behind every honest pass rate. A mean, a variance and a standard deviation by hand, two thousand simulated evals of one system, a standard error that predicts how far they scatter, and a report line for 100 real grades.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/sample-size-and-confidence",
