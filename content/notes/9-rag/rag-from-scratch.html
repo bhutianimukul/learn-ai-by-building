@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of RAG from scratch. Once: load, chunk, embed. For every question: retrieve the best 3 chunks, build the prompt from rules, chunks with source and date, and the question, then ask the model. On 30 questions the right document was in the prompt for 27, and the small model answered 12 of them right, 11 after reading the replies. When an answer is wrong, first ask whether the right chunk was in the prompt. If not, repair the search. If yes, repair the prompt or the model. The rule Not in the documents raised refusals from 1 to 3 of 4 unanswerable questions.">
+  <text x="20" y="42" font-size="30">RAG: search, then read</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 312 54"/>
+
+  <text x="20" y="90" font-size="19">once</text>
+  <text x="96" y="90" font-size="18">load, chunk, embed</text>
+  <text x="20" y="120" font-size="19">each time</text>
+  <text x="96" y="120" font-size="18">retrieve 3, build the prompt, ask</text>
+
+  <text x="20" y="166" font-size="20">the prompt is all the model sees</text>
+  <path class="ink" d="M36 180 L440 180 L440 312 L36 312 Z"/>
+  <text x="50" y="206" font-size="17">Use only the documents. If the answer</text>
+  <text x="50" y="228" font-size="17">is not there: "Not in the documents."</text>
+  <text x="50" y="258" font-size="17">[1: refund-policy, updated 2026-03-02] …</text>
+  <text x="50" y="280" font-size="17">[2: …]  [3: …]</text>
+  <text x="50" y="304" font-size="17">the question</text>
+
+  <text x="20" y="356" font-size="20">two numbers, never one</text>
+  <text x="38" y="386" font-size="18">right document in the prompt</text>
+  <text x="318" y="386" font-size="18">27 of 30</text>
+  <text x="38" y="414" font-size="18">right answer when it was</text>
+  <text x="318" y="414" font-size="18">12 of 27</text>
+  <path class="ink hl" d="M314 422 Q350 427 388 421"/>
+  <text x="38" y="440" font-size="16" class="soft">11 after reading them. 11 more: refused, wrongly.</text>
+  <text x="38" y="462" font-size="16" class="soft">a 1.7B model, one recording. yours will differ.</text>
+
+  <text x="20" y="508" font-size="20">a wrong answer: was the chunk in the prompt?</text>
+  <text x="38" y="538" font-size="18">no: chunks or search</text>
+  <text x="38" y="566" font-size="18">yes: prompt or model</text>
+
+  <text x="20" y="612" font-size="20">nothing answers the question</text>
+  <text x="38" y="642" font-size="17">3 chunks come back all the same</text>
+  <text x="38" y="668" font-size="17">refused: 1 of 4 without the rule, 3 with it</text>
+
+  <text x="20" y="712" font-size="19">model, please pick the newest version</text>
+  <path class="ink no" d="M16 707 L338 700"/>
+  <text x="20" y="740" font-size="17">code removes the old one before the prompt</text>
+</svg>

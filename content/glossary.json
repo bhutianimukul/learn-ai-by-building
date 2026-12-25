@@ -118,6 +118,13 @@
     "lesson": ""
   },
   {
+    "id": "span-attribute",
+    "term": "Attribute (of a span)",
+    "short": "A named value on a span that says what happened in that step.",
+    "example": "gen_ai.usage.output_tokens = 40 on the span of a model call.",
+    "lesson": "12-production/traces~the-idea"
+  },
+  {
     "id": "autoregressive",
     "term": "Autoregressive",
     "short": "Generating one token at a time, each from all the tokens before it, including the ones just generated.",
@@ -259,6 +266,13 @@
     "short": "How NumPy does arithmetic on arrays of different shapes: line the shapes up on the right; sizes must be equal or 1; a size of 1 is stretched to fit.",
     "example": "(4, 3) divided by (4, 1) works and gives (4, 3). (4, 3) divided by (4,) is an error.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "burn-rate",
+    "term": "Burn rate",
+    "short": "The share of bad events now, divided by the share the target allows. At 1 the budget lasts exactly the whole period. At 10 it lasts a tenth of it.",
+    "example": "20 in 100 requests fail and 0.5 in 100 may: a burn rate of 40. A budget for 30 days is gone in 18 hours.",
+    "lesson": "12-production/alerts-worth-waking-for~the-idea"
   },
   {
     "id": "bpe",
@@ -454,6 +468,13 @@
     "example": "An agent's log result is 1,428 tokens and is sent with six requests. Returning only its last ten lines, 206 tokens, is context engineering.",
     "loose": "Often used as a newer word for prompt engineering. That is about writing instructions, and instructions are one of the parts that fill the window.",
     "lesson": "10-agents/context-engineering-what-fills-the-window~the-idea"
+  },
+  {
+    "id": "context-propagation",
+    "term": "Context propagation",
+    "short": "Sending the trace id and the id of the calling span along with a request, so that the next service can add its spans to the same trace.",
+    "example": "The header traceparent: version, trace id, span id and flags, joined by hyphens. Without it, one request shows up as two traces.",
+    "lesson": "12-production/traces~break-it"
   },
   {
     "id": "context-rot",
@@ -755,6 +776,13 @@
     "example": "Three replies of a ticket sorter: one marks a calm message urgent, one picks the wrong queue, one leaves out the order number. All three are well-formed JSON, so a format check would have passed them.",
     "loose": "In classical machine learning the phrase also means studying which examples a trained model gets wrong. The habit is the same: look at the failures, then choose the fix.",
     "lesson": "8-building/first-eval~the-idea"
+  },
+  {
+    "id": "error-budget",
+    "term": "Error budget",
+    "short": "What an SLO leaves over: 100% minus the target. It is the number of bad events you have decided to accept.",
+    "example": "A target of 99.5% and 43,200,000 requests a month: 216,000 may fail.",
+    "lesson": "12-production/alerts-worth-waking-for~the-idea"
   },
   {
     "id": "eval",
@@ -1639,6 +1667,13 @@
     "lesson": "8-building/choosing-a-model~the-slowest-of-twenty-is-not-p95"
   },
   {
+    "id": "page-alert",
+    "term": "Page (alert)",
+    "short": "An alert that interrupts a person at once, also at night. It is for damage that users feel now and that a person can do something about. A ticket waits for working hours.",
+    "example": "Half of the answers are wrong since the last release: page. A slow leak that empties the budget in ten days: ticket.",
+    "lesson": "12-production/alerts-worth-waking-for~the-idea"
+  },
+  {
     "id": "pairwise-coverage",
     "term": "Pairwise coverage",
     "short": "Choosing test cases so that every pair of values meets in at least one case, instead of testing every full combination.",
@@ -2068,6 +2103,13 @@
     "lesson": "8-building/prompt-versioning~step-3-stamp-every-reply"
   },
   {
+    "id": "root-span",
+    "term": "Root span",
+    "short": "The first span of a trace, for the whole request. It has no parent. It starts first and is recorded last, because a span is recorded when it ends.",
+    "example": "“POST /ask” is the root. The search, the two model calls and the tool are inside it.",
+    "lesson": "12-production/traces~the-idea"
+  },
+  {
     "id": "sampler",
     "term": "Sampler",
     "short": "The ordinary code that turns a model's scores into one chosen token: divide by the temperature, apply softmax, cut the tail, pick with a random number.",
@@ -2121,6 +2163,13 @@
     "lesson": "8-building/prompt-optimisation~why-the-best-of-many-is-too-high"
   },
   {
+    "id": "self-time",
+    "term": "Self time",
+    "short": "The time in which a span ran and none of its children did. It shows where the time went, where the length of a span only shows how long it was open.",
+    "example": "A request lasts 3,487 ms and its steps cover 3,465 of them. Its self time is 22 ms.",
+    "lesson": "12-production/traces~the-idea"
+  },
+  {
     "id": "self-consistency",
     "term": "Self-consistency (voting)",
     "short": "Run the same step-by-step prompt several times with sampling and take the answer that comes up most often. It costs one full run for every vote.",
@@ -2134,6 +2183,13 @@
     "example": "\"How do I rotate a partner API key?\" scores 0.86 against the stored \"Rotate the API key of a partner shop\" and gets its answer.",
     "loose": "Not the same as prompt caching, where the model still runs and still reads your question.",
     "lesson": "12-production/prompt-and-semantic-caching~the-idea"
+  },
+  {
+    "id": "semantic-conventions",
+    "term": "Semantic conventions",
+    "short": "The agreed names for spans and attributes, so that every tool can read every trace. OpenTelemetry publishes them, with a separate set for generative AI.",
+    "example": "Everyone writes gen_ai.usage.input_tokens, and nobody writes promptTokens or tokens_in.",
+    "lesson": "12-production/traces~the-idea"
   },
   {
     "id": "semantic-search",
@@ -2185,11 +2241,26 @@
     "lesson": "8-building/prompt-optimisation~the-sign-test-step-by-step"
   },
   {
+    "id": "sli",
+    "term": "SLI (service level indicator)",
+    "short": "The share of events that were good, with “good” defined by you. For an AI service you need at least two: requests that were answered, and judged answers that were right.",
+    "example": "8 of 10 requests succeeded within 10 seconds, so “answered” is 80%.",
+    "lesson": "12-production/alerts-worth-waking-for~the-idea"
+  },
+  {
     "id": "slice",
     "term": "Slice",
     "short": "A copy of part of a list or string, written a[start:stop]. The stop position is not included, and negative numbers count from the right.",
     "example": "With a = [10, 20, 30, 40], a[1:] is [20, 30, 40] and a[:-1] is [10, 20, 30].",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "slo",
+    "term": "SLO (service level objective)",
+    "short": "The share of good events you promise yourself, over a period.",
+    "example": "99.5% of requests answered within 10 seconds, over 30 days.",
+    "loose": "People also say SLA. That is a contract with a customer, with a penalty when it is missed.",
+    "lesson": "12-production/alerts-worth-waking-for~the-idea"
   },
   {
     "id": "smoothing",
@@ -2204,6 +2275,13 @@
     "short": "Turns a row of scores into probabilities: take exp of every score, then divide by the row's total. The results are positive and add up to 1.",
     "example": "Scores [2, 1, 0] become about [0.665, 0.245, 0.090].",
     "lesson": "0-start/sampling~softmax-scores-become-probabilities"
+  },
+  {
+    "id": "span",
+    "term": "Span",
+    "short": "The record of one step of a request: a name, a start, an end, and the id of the step that started it. All spans of one request form a trace.",
+    "example": "A model call that ran from 99 to 944 ms, inside a request that ran from 0 to 3,487 ms, is one span with the request as its parent.",
+    "lesson": "12-production/traces~the-idea"
   },
   {
     "id": "special-token",

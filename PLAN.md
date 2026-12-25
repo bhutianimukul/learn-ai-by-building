@@ -80,7 +80,7 @@ One project that grows: question answering over your own documents.
 - [ ] `cleaning-and-metadata` **Getting data in 4: cleaning and metadata** — build: dedupe, normalise and attach source, date and section to every chunk · source: Chip Huyen, AI Engineering (2025)
 - [ ] `keeping-an-index-in-sync` **Keeping an index in sync** — build: content hashes and an incremental upsert job that handles edits and deletions · source: LlamaIndex ingestion pipeline docs
 - [x] `chunking` **Chunking** — build: fixed, sentence, recursive and structure-aware chunkers; change the size and watch the answer change · source: Chroma, Evaluating Chunking Strategies (2024)
-- [ ] `rag-from-scratch` **RAG from scratch** — build: load, chunk, embed, retrieve, assemble the prompt and answer, in about 80 lines · source: Lewis et al., RAG (2020)
+- [x] `rag-from-scratch` **RAG from scratch** — build: load, chunk, embed, retrieve, assemble the prompt and answer, in about 80 lines · source: Lewis et al., RAG (2020)
 - [ ] `citations` **Citations** — build: answers that quote their chunk ids, and a checker that every citation exists and supports the sentence · source: Anthropic citations docs
 - [ ] `saying-i-dont-know` **Saying "I don't know"** — build: a relevance threshold and an abstain instruction; measure answered-wrong against refused-right · source: Chip Huyen, AI Engineering (2025)
 - [x] `hybrid-search` **Better RAG 1: hybrid search** — build: fuse BM25 and vector results with reciprocal rank fusion · source: Cormack et al., Reciprocal Rank Fusion (2009)

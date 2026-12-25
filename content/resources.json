@@ -3545,7 +3545,8 @@
     "adds": "Why an average hides the tail, why failed requests need their own latency, and the four signals to watch first.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/measuring-latency"
+      "12-production/measuring-latency",
+      "12-production/alerts-worth-waking-for"
     ]
   },
   {
@@ -3557,7 +3558,8 @@
     "adds": "How to turn a percentile into a target, with a chart where the average stays flat while the tail moves.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/measuring-latency"
+      "12-production/measuring-latency",
+      "12-production/alerts-worth-waking-for"
     ]
   },
   {
@@ -4129,7 +4131,8 @@
     "adds": "Weeks of worse answers without errors, and an honest section on why it was hard to detect. No circuit breaker sees this kind.",
     "date": "2025-09-17",
     "lessons": [
-      "12-production/fallbacks-and-outages"
+      "12-production/fallbacks-and-outages",
+      "12-production/alerts-worth-waking-for"
     ]
   },
   {
@@ -4480,6 +4483,102 @@
     "date": "2024-01-05, revised 2024-03-31",
     "lessons": [
       "11-evals/code-checks-first"
+    ]
+  },
+  {
+    "id": "otel-genai-semconv",
+    "title": "OpenTelemetry: GenAI semantic conventions",
+    "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The agreed names for model calls, tools and searches, what is off by default because it is sensitive, and how agent spans count tokens twice. Status: Development.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/traces"
+    ]
+  },
+  {
+    "id": "otel-traces-concept",
+    "title": "OpenTelemetry: Traces",
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Spans, kinds, status and context on one page, with three example spans as JSON.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/traces"
+    ]
+  },
+  {
+    "id": "otel-sampling",
+    "title": "OpenTelemetry: Sampling",
+    "url": "https://opentelemetry.io/docs/concepts/sampling/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "When not to sample at all, and what deciding at the end of a request costs to run.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/traces"
+    ]
+  },
+  {
+    "id": "otel-sensitive-data",
+    "title": "OpenTelemetry: Handling sensitive data",
+    "url": "https://opentelemetry.io/docs/security/handling-sensitive-data/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What counts as sensitive, and why the library cannot decide it for you.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/traces"
+    ]
+  },
+  {
+    "id": "w3c-trace-context",
+    "title": "W3C: Trace Context",
+    "url": "https://www.w3.org/TR/trace-context/",
+    "kind": "spec",
+    "cost": "free",
+    "adds": "The exact format of the traceparent header, and the rule that it must not carry personal data.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/traces"
+    ]
+  },
+  {
+    "id": "google-sre-workbook-alerting",
+    "title": "Google SRE Workbook, ch. 5: Alerting on SLOs",
+    "url": "https://sre.google/workbook/alerting-on-slos/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Six ways to alert, each with what is wrong with it, up to the two windows used in the lesson. Also quiet services and very low targets.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/alerts-worth-waking-for"
+    ]
+  },
+  {
+    "id": "google-sre-workbook-slos",
+    "title": "Google SRE Workbook, ch. 2: Implementing SLOs",
+    "url": "https://sre.google/workbook/implementing-slos/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "From the first indicator to a written policy for the day the error budget is gone, with a worked example.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/alerts-worth-waking-for"
+    ]
+  },
+  {
+    "id": "google-sre-being-on-call",
+    "title": "Google SRE Book, ch. 11: Being On-Call",
+    "url": "https://sre.google/sre-book/being-on-call/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "How many incidents a shift can take, and the reasoning behind the number.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/alerts-worth-waking-for"
     ]
   }
 ]

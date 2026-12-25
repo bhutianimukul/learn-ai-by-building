@@ -1779,9 +1779,16 @@
         {
           "id": "9-rag/rag-from-scratch",
           "title": "RAG from scratch",
-          "build": "Load, chunk, embed, retrieve, assemble the prompt and answer, in about 80 lines",
-          "status": "planned",
-          "moving": false
+          "build": "Load, chunk, embed, retrieve, build the prompt and answer, in about 40 lines. Then find out which part failed on each of 30 questions.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/citations",

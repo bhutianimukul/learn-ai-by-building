@@ -1435,5 +1435,31 @@
       "type": "company blog"
     },
     "as_of": "reported in June 2025, with the models of that time"
+  },
+  {
+    "id": "anthropic-three-bugs-quality",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "monitoring",
+      "quality",
+      "alerts"
+    ],
+    "lessons": [
+      "12-production/alerts-worth-waking-for"
+    ],
+    "problem": "Users began to report worse answers from Claude. The first reports “were difficult to distinguish from normal variation in user feedback”. The company had evaluations and still could not say what was wrong.",
+    "built": "A search for causes that found three separate bugs in the infrastructure: requests sent to the wrong kind of server, a setting that corrupted some output, and a compiler bug that affected how the next token is picked. The first began on 5 August 2025, the other two on 25 and 26 August.",
+    "happened": "The first bug touched about 0.8% of the requests to one model. A routine change to load balancing on 29 August raised that, up to 16% in the worst hour on 31 August. Fixes and rollbacks followed from 2 September.",
+    "surprise": "Their evaluations did not show it: they “simply didn't capture the degradation users were reporting, in part because Claude often recovers well from isolated mistakes”. They also wrote that they “relied too heavily on noisy evaluations”. When complaints jumped on 29 August, nobody connected them at once with the routine change of that day.",
+    "turn": "A small share of your answers has become worse, and users complain a little more than usual. What would you measure on live traffic, how many answers would you need to judge, and what would you compare on the day of a routine change?",
+    "source": {
+      "title": "A postmortem of three recent issues",
+      "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+      "date": "2025-09-17",
+      "type": "company postmortem"
+    },
+    "as_of": "published in September 2025, about August and September 2025"
   }
 ]

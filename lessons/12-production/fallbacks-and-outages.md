@@ -86,7 +86,7 @@ main answers with a 429: you are over your [[rate limit|rate-limit]] there. Is a
 
 **Yes, for this request.** The other provider counts separately. But nothing is broken: you sent too much. If it happens every day, the fix is a limiter, not a fallback.
 
-For the same reason this lesson's breaker does not count a 429 as a sign that main is down. That is a choice. Microsoft's example does the opposite, and opens its breaker on 429s from a database, to give it time to recover. One exception, in both designs: a probe that comes back with a 429 did reach a provider that answers. `run_outage` counts it as a success, because a breaker that ignored it would wait for its probe for ever.
+For the same reason this lesson's breaker does not count a 429 as a sign that main is down. That is a choice. Microsoft's example does the opposite, and opens its breaker on 429s from a database, to give it time to recover. One exception here: a probe that comes back with a 429 did reach a provider that answers. `run_outage` counts it as a success, because a breaker that ignored it would wait for its probe for ever.
 
 </div>
 </predict-q>
