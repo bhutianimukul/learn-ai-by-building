@@ -4,17 +4,19 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 ## Next step
 
-1. Collect the results of the seven background agents started on 2026-12-25 (four research files in `research/`, three shell builds). If a session restarted and they are gone, check which output files exist and re-run only what is missing.
-2. Integrate the shell in the browser (`python3 -m http.server 8800`, T3 preview browser), fix what is broken, commit.
-3. Step 1 wrap-up, remaining: verify plan sources by opening each (`research/plan-sources.md`, Sonnet agent); fill `content/curriculum.json` and `content/coverage.json` from `PLAN.md` and `PLAN-REVIEW.md` (after the core-shell agent has finished, it owns those files until then).
-4. Step 3: finish the tokenization lesson `2-language-models/tokenization-bpe` (lesson, widget, script, summary note), walk through it in the browser as a beginner, fix.
-5. Step 4: create the public repository under the personal GitHub account, enable Pages, verify the live link.
-6. Step 5: build modules in order 0, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. One lesson at a time through the six-step loop in `PROMPT.md`.
+**Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
+
+1. Finish Step 3 for `2-language-models/tokenization-bpe`: apply the beginner walk-through fixes (agent running; it also fixes the `train` stop condition that CI caught), apply `research/lesson-tokenization-check.md` (claim and link check), run the learner exam `exams/2-language-models/tokenization-bpe.md` on a fresh zero-knowledge learner (Haiku; may read only the lesson and its two catch-up cards), fix every miss, re-run until it passes. Tick the lesson in `PLAN.md`, push, confirm the "Check lessons" workflow is green and the live page works at desktop and phone width.
+2. Apply `research/plan-sources.md` (Sonnet agent running) to `PLAN.md`: correct every source marked wrong; then `python3 tools/plan_to_curriculum.py && python3 tools/index.py`.
+3. Step 5: build modules in order 0, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. Start with `0-start/run-a-tiny-model`. Module 0 needs the shared `<model-play>` component (`js/components/model-play.js`, not built yet; Transformers.js URL and model ids are in `js/versions.js`, tested patterns in `research/tech-and-viewinter.md`).
+4. After each module: push, check the live site, record in this file what was verified and what was not.
 
 ## How the work is organised
 
 - Research and the hardest writing: strongest model. Code: Opus. Verification passes: Sonnet. Mechanical checks: Haiku.
-- Per lesson: research claims → write → In the wild sources → run every cell in the browser → beginner re-read → separate claim and link check → commit → tick `PLAN.md` → update this file.
+- Per lesson: research claims (strongest model) → write lesson, script, note, catch-ups (strongest model) → widget and browser run of every cell (Opus) → In the wild sources re-opened → beginner walk-through by a fresh agent → separate claim and link check (Sonnet) → learner exam on a zero-knowledge learner (Haiku), fix, re-run → commit → tick `PLAN.md` → push → check CI → update this file.
+- Shared content files are written only through `python3 tools/add.py`, so several lesson writers can run at once.
+- A local static server runs on port 8800 (`python3 -m http.server 8800 --bind 127.0.0.1`). Subagents cannot start servers (denied by the permission check), so give them this URL.
 
 ## Done
 
@@ -30,7 +32,8 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 ## Verified
 
-- Nothing on the site yet.
+- 2026-12-25: Shell at 1280 and 390 px by real interaction (integration agent's report): Python cells in a lesson (run, fail, pass, hints, solution, Stop, NumPy, Step through, autosave), questions, break-it, recall and review, progress page, settings export and import, flow player. Not verified: a full keyboard tab-through of a lesson, clipboard copy, browsers other than the built-in one, real phones.
+- 2026-12-25: GitHub Pages build succeeded. The first "Check lessons" run failed correctly: it caught `train()` crashing on repetitive text in four cells.
 
 ## Could not do, or blocked
 

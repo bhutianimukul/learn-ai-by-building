@@ -51,4 +51,4 @@ The 53-item gap list in `research/course-outlines.md` was mapped as follows. Ite
 
 ## Result
 
-The plan went from 339 to 374 lessons. No topic from the original map was dropped.
+The plan went from 339 to 374 lessons, and then to 377 when the coverage page showed three course topics with no home (`15-interpretability/probing`, `15-interpretability/comparing-representations`, `5-training/fine-tune-an-encoder`). No topic from the original map was dropped.

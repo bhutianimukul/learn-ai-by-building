@@ -1,1 +1,3012 @@
-[]
+[
+  {
+    "topic": "Byte-pair encoding",
+    "status": "covered",
+    "where": "2-language-models/tokenization-bpe",
+    "reason": "The written lesson has the reader build a byte-pair-encoding tokenizer.",
+    "from": "original map"
+  },
+  {
+    "topic": "Byte-level tokenization",
+    "status": "covered",
+    "where": "2-language-models/tokenization-bpe",
+    "reason": "The written lesson starts the tokenizer from raw bytes.",
+    "from": "original map"
+  },
+  {
+    "topic": "UTF-8 basics",
+    "status": "covered",
+    "where": "2-language-models/tokenization-bpe",
+    "reason": "The written lesson shows how text becomes bytes before any merging.",
+    "from": "original map"
+  },
+  {
+    "topic": "Vocabulary size",
+    "status": "covered",
+    "where": "2-language-models/tokenization-bpe",
+    "reason": "The written lesson shows how the number of merges sets the vocabulary size.",
+    "from": "original map"
+  },
+  {
+    "topic": "Special tokens (introduced)",
+    "status": "covered",
+    "where": "2-language-models/tokenization-bpe",
+    "reason": "The written lesson introduces them, and later lessons go further.",
+    "from": "original map"
+  },
+  {
+    "topic": "Pre-tokenization regex (introduced)",
+    "status": "covered",
+    "where": "2-language-models/tokenization-bpe",
+    "reason": "The written lesson introduces it, and later lessons go further.",
+    "from": "original map"
+  },
+  {
+    "topic": "Local model inference in the browser and the generate loop",
+    "status": "planned",
+    "where": "0-start/run-a-tiny-model",
+    "reason": "The reader loads a small model, reads next-token probabilities and writes the loop that picks one and repeats.",
+    "from": "original map"
+  },
+  {
+    "topic": "Python constructs used by later lessons",
+    "status": "planned",
+    "where": "0-start/just-enough-python",
+    "reason": "Ten constructs are practised as fill-the-gap cells.",
+    "from": "original map"
+  },
+  {
+    "topic": "NumPy arrays, shapes and broadcasting",
+    "status": "planned",
+    "where": "0-start/just-enough-numpy",
+    "reason": "The reader rewrites loops as array operations and times both.",
+    "from": "original map"
+  },
+  {
+    "topic": "The minimal agent loop",
+    "status": "planned",
+    "where": "0-start/agent-loop-in-40-lines, 10-agents/the-loop",
+    "reason": "The reader writes the call, tool, result and stop cycle from scratch.",
+    "from": "original map"
+  },
+  {
+    "topic": "Next-word prediction",
+    "status": "planned",
+    "where": "0-start/what-an-llm-is",
+    "reason": "A count table and a neural model are run through the same loop.",
+    "from": "original map"
+  },
+  {
+    "topic": "Training compared with inference",
+    "status": "planned",
+    "where": "0-start/training-vs-inference",
+    "reason": "The reader trains a count model, freezes it and measures which step costs time.",
+    "from": "original map"
+  },
+  {
+    "topic": "Base, chat and reasoning models; open and closed weights",
+    "status": "planned",
+    "where": "0-start/kinds-of-models",
+    "reason": "The reader compares the raw text a base model and a chat-templated model receive.",
+    "from": "original map"
+  },
+  {
+    "topic": "Token counting and price arithmetic",
+    "status": "planned",
+    "where": "0-start/tokens-and-cost",
+    "reason": "The reader builds a token counter and a price calculator and checks them against a real tokenizer.",
+    "from": "original map"
+  },
+  {
+    "topic": "Context window, output limits and rate limits",
+    "status": "planned",
+    "where": "0-start/context-window-and-limits",
+    "reason": "The reader fills a simulated window and writes a token budget function.",
+    "from": "original map"
+  },
+  {
+    "topic": "Conversation messages and statelessness",
+    "status": "planned",
+    "where": "0-start/messages",
+    "reason": "A hand-built chat client resends the whole history each turn.",
+    "from": "original map"
+  },
+  {
+    "topic": "Temperature, top-k and top-p",
+    "status": "planned",
+    "where": "0-start/sampling, 7-inference/sampling-in-depth",
+    "reason": "The reader implements the samplers on live probabilities.",
+    "from": "original map"
+  },
+  {
+    "topic": "Embeddings and cosine similarity",
+    "status": "planned",
+    "where": "0-start/embeddings-map",
+    "reason": "The reader embeds sentences, computes similarity by hand and maps them in two dimensions.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reading model release announcements",
+    "status": "planned",
+    "where": "0-start/follow-an-ai-conversation",
+    "reason": "One real announcement is decoded line by line.",
+    "from": "plan review"
+  },
+  {
+    "topic": "Raw HTTP and SDK model requests",
+    "status": "planned",
+    "where": "8-building/first-api-call",
+    "reason": "The reader reads every response field, including usage and stop reason.",
+    "from": "original map"
+  },
+  {
+    "topic": "Choosing a model on your own task",
+    "status": "planned",
+    "where": "8-building/choosing-a-model",
+    "reason": "A harness compares quality, cost and latency across three models.",
+    "from": "original map"
+  },
+  {
+    "topic": "When a problem does not need an LLM",
+    "status": "planned",
+    "where": "8-building/when-not-to-use-an-llm",
+    "reason": "One task is solved with a regex, a small classifier and an LLM.",
+    "from": "original map"
+  },
+  {
+    "topic": "Writing clear instructions",
+    "status": "planned",
+    "where": "8-building/prompting-clear-instructions",
+    "reason": "A vague prompt is improved in five measured edits.",
+    "from": "original map"
+  },
+  {
+    "topic": "Few-shot examples",
+    "status": "planned",
+    "where": "8-building/prompting-examples",
+    "reason": "The reader measures the effect of adding, ordering and varying examples.",
+    "from": "original map"
+  },
+  {
+    "topic": "Chain of thought and reasoning effort",
+    "status": "planned",
+    "where": "8-building/prompting-reasoning",
+    "reason": "Three ways of getting reasoning are compared on problems where each wins.",
+    "from": "original map"
+  },
+  {
+    "topic": "Long-document prompting and lost-in-the-middle",
+    "status": "planned",
+    "where": "8-building/prompting-long-documents",
+    "reason": "A fact is moved through a long prompt and recall is measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prompt registry and versioning",
+    "status": "planned",
+    "where": "8-building/prompt-versioning",
+    "reason": "Prompts get ids, hashes and a changelog tied to an eval.",
+    "from": "original map"
+  },
+  {
+    "topic": "Automatic prompt optimisation",
+    "status": "planned",
+    "where": "8-building/prompt-optimisation",
+    "reason": "The reader builds a small optimiser and then sees what DSPy adds.",
+    "from": "original map"
+  },
+  {
+    "topic": "Structured JSON output",
+    "status": "planned",
+    "where": "8-building/structured-output",
+    "reason": "Three methods are compared by failure count over 100 runs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tool calling",
+    "status": "planned",
+    "where": "8-building/tool-calling",
+    "reason": "The reader parses tool requests, runs them and handles parallel calls and errors.",
+    "from": "original map"
+  },
+  {
+    "topic": "Server-sent event streaming",
+    "status": "planned",
+    "where": "8-building/streaming",
+    "reason": "Events are parsed by hand and time to first token is measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Timeouts, backoff with jitter and idempotency",
+    "status": "planned",
+    "where": "8-building/errors-and-retries",
+    "reason": "A client wrapper is tested against a fault-injecting fake server.",
+    "from": "original map"
+  },
+  {
+    "topic": "Images and PDFs as model input",
+    "status": "planned",
+    "where": "8-building/images-and-files",
+    "reason": "The reader sends both, sees the token count and extracts a table.",
+    "from": "original map"
+  },
+  {
+    "topic": "First eval as a gate on prompt changes",
+    "status": "planned",
+    "where": "8-building/first-eval",
+    "reason": "Twenty examples and one code check give a pass rate.",
+    "from": "original map"
+  },
+  {
+    "topic": "Document extraction to validated JSON",
+    "status": "planned",
+    "where": "8-building/project-document-extraction",
+    "reason": "The module project turns invoices into checked JSON with retries and an eval.",
+    "from": "original map"
+  },
+  {
+    "topic": "Classification at scale with batching and caching",
+    "status": "planned",
+    "where": "8-building/project-classification-at-scale",
+    "reason": "Ten thousand tickets are classified and compared with a logistic-regression baseline.",
+    "from": "original map"
+  },
+  {
+    "topic": "Summarisation: stuff, map-reduce and refine",
+    "status": "planned",
+    "where": "8-building/project-summarising",
+    "reason": "Each method is checked for missing facts.",
+    "from": "original map"
+  },
+  {
+    "topic": "Text to SQL",
+    "status": "planned",
+    "where": "8-building/project-text-to-sql",
+    "reason": "Questions become SQL with schema selection, dry runs and execution checks.",
+    "from": "original map"
+  },
+  {
+    "topic": "Voice assistant latency and barge-in",
+    "status": "planned",
+    "where": "8-building/project-voice-assistant",
+    "reason": "Speech to text, a model turn and speech output get a latency budget per stage.",
+    "from": "original map"
+  },
+  {
+    "topic": "Showing uncertainty in the interface",
+    "status": "planned",
+    "where": "8-building/ux-showing-uncertainty",
+    "reason": "Three presentations of one answer are compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Stop, edit, undo and waiting states",
+    "status": "planned",
+    "where": "8-building/ux-correction-and-undo",
+    "reason": "A streaming answer gets correction controls and an accurate waiting state.",
+    "from": "original map"
+  },
+  {
+    "topic": "Design practice: an extraction service",
+    "status": "planned",
+    "where": "8-building/system-design-building",
+    "reason": "The reader writes a design and scores it against a guide.",
+    "from": "original map"
+  },
+  {
+    "topic": "BM25 and the inverted index",
+    "status": "planned",
+    "where": "9-rag/keyword-search-bm25",
+    "reason": "Both are built from scratch.",
+    "from": "original map"
+  },
+  {
+    "topic": "Semantic search",
+    "status": "planned",
+    "where": "9-rag/semantic-search",
+    "reason": "Documents and queries are ranked by cosine similarity in NumPy.",
+    "from": "original map"
+  },
+  {
+    "topic": "Keyword search compared with semantic search",
+    "status": "planned",
+    "where": "9-rag/keyword-vs-semantic",
+    "reason": "The reader finds queries where each side wins.",
+    "from": "original map"
+  },
+  {
+    "topic": "Embedding model choice and Matryoshka truncation",
+    "status": "planned",
+    "where": "9-rag/choosing-an-embedding-model",
+    "reason": "Three models are scored on the reader's own query-document pairs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Exact k-nearest-neighbour search",
+    "status": "planned",
+    "where": "9-rag/brute-force-search",
+    "reason": "It is timed at up to a million vectors.",
+    "from": "original map"
+  },
+  {
+    "topic": "HNSW",
+    "status": "planned",
+    "where": "9-rag/hnsw-1-the-graph, 9-rag/hnsw-2-layers-and-recall",
+    "reason": "The reader builds the graph and layers and plots recall against query time.",
+    "from": "original map"
+  },
+  {
+    "topic": "IVF indexes",
+    "status": "planned",
+    "where": "9-rag/ivf",
+    "reason": "Search is limited to k-means cells controlled by nprobe.",
+    "from": "original map"
+  },
+  {
+    "topic": "Product quantization",
+    "status": "planned",
+    "where": "9-rag/product-quantization",
+    "reason": "Memory saved and recall lost are measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Filtered vector search",
+    "status": "planned",
+    "where": "9-rag/metadata-filtering",
+    "reason": "Pre-filtering, post-filtering and filtered graph search are each broken on purpose.",
+    "from": "original map"
+  },
+  {
+    "topic": "Index updates, deletes and tombstones",
+    "status": "planned",
+    "where": "9-rag/updates-and-deletes",
+    "reason": "Recall drift is measured after churn.",
+    "from": "original map"
+  },
+  {
+    "topic": "pgvector",
+    "status": "planned",
+    "where": "9-rag/pgvector",
+    "reason": "Tables, an HNSW index and a hybrid query are built in a notebook.",
+    "from": "original map"
+  },
+  {
+    "topic": "Dedicated vector databases (Qdrant)",
+    "status": "planned",
+    "where": "9-rag/a-dedicated-vector-database",
+    "reason": "The same data and queries are repeated in Qdrant.",
+    "from": "original map"
+  },
+  {
+    "topic": "Sizing: when Postgres is enough",
+    "status": "planned",
+    "where": "9-rag/when-postgres-is-enough",
+    "reason": "A calculator turns load and data size into a recommendation.",
+    "from": "original map"
+  },
+  {
+    "topic": "PDF text extraction",
+    "status": "planned",
+    "where": "9-rag/parsing-pdfs",
+    "reason": "The reader sees what layout, columns and headers do to extracted text.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tables, scans, OCR and vision models",
+    "status": "planned",
+    "where": "9-rag/tables-scans-and-ocr",
+    "reason": "OCR and a vision model are scored on cell accuracy.",
+    "from": "original map"
+  },
+  {
+    "topic": "Web page cleaning and robots.txt",
+    "status": "planned",
+    "where": "9-rag/web-pages",
+    "reason": "HTML is reduced to main text while respecting crawl rules.",
+    "from": "original map"
+  },
+  {
+    "topic": "Deduplication and chunk metadata",
+    "status": "planned",
+    "where": "9-rag/cleaning-and-metadata",
+    "reason": "Every chunk gets a source, date and section.",
+    "from": "original map"
+  },
+  {
+    "topic": "Incremental index sync with content hashes",
+    "status": "planned",
+    "where": "9-rag/keeping-an-index-in-sync",
+    "reason": "An upsert job handles edits and deletions.",
+    "from": "original map"
+  },
+  {
+    "topic": "Chunking strategies",
+    "status": "planned",
+    "where": "9-rag/chunking",
+    "reason": "Four chunkers are compared by their effect on answers.",
+    "from": "original map"
+  },
+  {
+    "topic": "The basic RAG pipeline",
+    "status": "planned",
+    "where": "9-rag/rag-from-scratch",
+    "reason": "Load, chunk, embed, retrieve and answer in about 80 lines.",
+    "from": "original map"
+  },
+  {
+    "topic": "Citations and citation checking",
+    "status": "planned",
+    "where": "9-rag/citations",
+    "reason": "A checker verifies that each cited chunk exists and supports the sentence.",
+    "from": "original map"
+  },
+  {
+    "topic": "Abstention and relevance thresholds",
+    "status": "planned",
+    "where": "9-rag/saying-i-dont-know",
+    "reason": "Wrong answers are traded off against correct refusals.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reciprocal rank fusion",
+    "status": "planned",
+    "where": "9-rag/hybrid-search",
+    "reason": "It fuses BM25 and vector results.",
+    "from": "original map"
+  },
+  {
+    "topic": "Cross-encoder reranking",
+    "status": "planned",
+    "where": "9-rag/reranking",
+    "reason": "Fifty results are reranked to five and gain and latency are measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Multi-query, HyDE and query decomposition",
+    "status": "planned",
+    "where": "9-rag/query-rewriting",
+    "reason": "The reader finds when each rewrite hurts.",
+    "from": "original map"
+  },
+  {
+    "topic": "Contextual retrieval",
+    "status": "planned",
+    "where": "9-rag/contextual-retrieval",
+    "reason": "A generated context line is added to each chunk and failures are measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Parent and child chunks",
+    "status": "planned",
+    "where": "9-rag/parent-child-chunks",
+    "reason": "Small chunks are searched and larger ones returned.",
+    "from": "original map"
+  },
+  {
+    "topic": "Fine-tuning embedding models with hard negatives",
+    "status": "planned",
+    "where": "9-rag/fine-tuning-embeddings",
+    "reason": "Recall is measured before and after.",
+    "from": "plan review"
+  },
+  {
+    "topic": "Tree and page-index retrieval",
+    "status": "planned",
+    "where": "9-rag/tree-retrieval",
+    "reason": "The model navigates a table-of-contents tree instead of a vector index.",
+    "from": "original map"
+  },
+  {
+    "topic": "Page-image retrieval (ColPali)",
+    "status": "planned",
+    "where": "9-rag/multimodal-documents",
+    "reason": "It is compared with OCR followed by text retrieval.",
+    "from": "original map"
+  },
+  {
+    "topic": "Recall@k, MRR and nDCG",
+    "status": "planned",
+    "where": "9-rag/retrieval-metrics",
+    "reason": "Each metric is implemented on a labelled set.",
+    "from": "original map"
+  },
+  {
+    "topic": "Claim-level faithfulness",
+    "status": "planned",
+    "where": "9-rag/faithfulness",
+    "reason": "Answers are split into claims and checked against retrieved text.",
+    "from": "original map"
+  },
+  {
+    "topic": "Separating retrieval failures from generation failures",
+    "status": "planned",
+    "where": "9-rag/retrieval-or-generation",
+    "reason": "A triage script labels each wrong answer.",
+    "from": "original map"
+  },
+  {
+    "topic": "LangChain",
+    "status": "planned",
+    "where": "9-rag/langchain",
+    "reason": "The assistant is rebuilt with the current API.",
+    "from": "original map"
+  },
+  {
+    "topic": "LlamaIndex",
+    "status": "planned",
+    "where": "9-rag/llamaindex",
+    "reason": "The assistant is rebuilt and the costs of the framework are listed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Agentic search",
+    "status": "planned",
+    "where": "9-rag/agentic-search",
+    "reason": "The model gets a search tool and issues several queries.",
+    "from": "original map"
+  },
+  {
+    "topic": "File search with grep instead of an index",
+    "status": "planned",
+    "where": "9-rag/file-search-with-grep",
+    "reason": "Questions are answered with list, grep and read tools only.",
+    "from": "original map"
+  },
+  {
+    "topic": "Long context with prompt caching instead of retrieval",
+    "status": "planned",
+    "where": "9-rag/long-context-and-caching",
+    "reason": "The cost per question is computed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Choosing between RAG, agentic search, grep and long context",
+    "status": "planned",
+    "where": "9-rag/rag-or-not",
+    "reason": "The same questions are run through all four.",
+    "from": "original map"
+  },
+  {
+    "topic": "Per-user access control in retrieval",
+    "status": "planned",
+    "where": "9-rag/access-control",
+    "reason": "The reader proves one user cannot retrieve another's chunk.",
+    "from": "original map"
+  },
+  {
+    "topic": "Stale documents and freshness",
+    "status": "planned",
+    "where": "9-rag/stale-documents",
+    "reason": "It adds freshness metadata, time-aware ranking and expiry.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prompt injection through documents",
+    "status": "planned",
+    "where": "9-rag/injection-through-documents",
+    "reason": "A poisoned document is used to attack the assistant and then defended.",
+    "from": "original map"
+  },
+  {
+    "topic": "Embedding, retrieval and answer caches",
+    "status": "planned",
+    "where": "9-rag/rag-caching-and-cost",
+    "reason": "Cost per question is compared before and after.",
+    "from": "original map"
+  },
+  {
+    "topic": "Design practice: company document search",
+    "status": "planned",
+    "where": "9-rag/system-design-rag",
+    "reason": "The reader writes a design and scores it.",
+    "from": "original map"
+  },
+  {
+    "topic": "Portfolio project: document assistant",
+    "status": "planned",
+    "where": "9-rag/project-document-assistant",
+    "reason": "It combines ingestion, hybrid retrieval, citations, abstention and a retrieval eval.",
+    "from": "original map"
+  },
+  {
+    "topic": "Turn limits, budgets and loop detection",
+    "status": "planned",
+    "where": "10-agents/stopping-safely",
+    "reason": "The agent ends with a clean answer when it runs out of budget.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tool names and descriptions",
+    "status": "planned",
+    "where": "10-agents/tool-design-names-and-descriptions",
+    "reason": "A bad description is fixed and the change is measured over 20 tasks.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tool schemas, result size and error messages",
+    "status": "planned",
+    "where": "10-agents/tool-design-inputs-and-errors",
+    "reason": "Errors are written to tell the model what to do next.",
+    "from": "original map"
+  },
+  {
+    "topic": "ReAct",
+    "status": "planned",
+    "where": "10-agents/react",
+    "reason": "The text trace format is built by hand and compared with native tool calling.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prompt chaining and routing",
+    "status": "planned",
+    "where": "10-agents/pattern-chaining-and-routing",
+    "reason": "A gated chain and a router are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Parallel calls and voting",
+    "status": "planned",
+    "where": "10-agents/pattern-parallel-and-voting",
+    "reason": "Cost and latency are measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reflection and evaluator-optimizer loops",
+    "status": "planned",
+    "where": "10-agents/pattern-reflection",
+    "reason": "The reader tests when critique and revision help.",
+    "from": "original map"
+  },
+  {
+    "topic": "Plan-then-execute",
+    "status": "planned",
+    "where": "10-agents/pattern-planning",
+    "reason": "It includes re-planning after failure.",
+    "from": "original map"
+  },
+  {
+    "topic": "Orchestrator and workers",
+    "status": "planned",
+    "where": "10-agents/pattern-orchestrator",
+    "reason": "A lead agent splits a task and merges worker results.",
+    "from": "original map"
+  },
+  {
+    "topic": "Human approval before risky actions",
+    "status": "planned",
+    "where": "10-agents/human-approval",
+    "reason": "The exact action is shown before it is resumed or rejected.",
+    "from": "original map"
+  },
+  {
+    "topic": "Workflow compared with agent",
+    "status": "planned",
+    "where": "10-agents/workflow-or-agent",
+    "reason": "One task is built both ways and success, cost and variance compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Why MCP exists",
+    "status": "planned",
+    "where": "10-agents/mcp-1-why",
+    "reason": "Point-to-point integrations are compared with one protocol.",
+    "from": "original map"
+  },
+  {
+    "topic": "MCP JSON-RPC messages",
+    "status": "planned",
+    "where": "10-agents/mcp-2-messages-by-hand",
+    "reason": "A server and client are written in plain Python.",
+    "from": "original map"
+  },
+  {
+    "topic": "MCP tools, resources and prompts with the SDK",
+    "status": "planned",
+    "where": "10-agents/mcp-3-a-real-server",
+    "reason": "A stdio server is built with the Python SDK.",
+    "from": "original map"
+  },
+  {
+    "topic": "MCP Inspector and connecting coding agents",
+    "status": "planned",
+    "where": "10-agents/mcp-4-inspect-and-connect",
+    "reason": "The server is tested and then connected to Claude Code and Codex.",
+    "from": "original map"
+  },
+  {
+    "topic": "Remote MCP over Streamable HTTP with authentication",
+    "status": "planned",
+    "where": "10-agents/mcp-5-remote",
+    "reason": "The server is deployed with authentication.",
+    "from": "original map"
+  },
+  {
+    "topic": "MCP server result design and paging",
+    "status": "planned",
+    "where": "10-agents/mcp-6-a-useful-one",
+    "reason": "A server with good errors, paging and small results is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "MCP tool poisoning and least privilege",
+    "status": "planned",
+    "where": "10-agents/mcp-7-security",
+    "reason": "The reader runs the attack and then limits it.",
+    "from": "original map"
+  },
+  {
+    "topic": "When not to use MCP",
+    "status": "planned",
+    "where": "10-agents/mcp-9-when-not-to",
+    "reason": "The same capability is built four ways and token counts compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Context inspection",
+    "status": "planned",
+    "where": "10-agents/context-engineering-what-fills-the-window",
+    "reason": "Every turn is broken down by token count.",
+    "from": "original map"
+  },
+  {
+    "topic": "Context trimming",
+    "status": "planned",
+    "where": "10-agents/context-engineering-trimming",
+    "reason": "Tool definitions, results and history are cut and quality compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Compaction",
+    "status": "planned",
+    "where": "10-agents/compaction-build-it",
+    "reason": "The reader writes the summarise-and-continue step.",
+    "from": "original map"
+  },
+  {
+    "topic": "Testing what compaction lost",
+    "status": "planned",
+    "where": "10-agents/compaction-what-it-forgot",
+    "reason": "Planted facts are quizzed after compaction.",
+    "from": "original map"
+  },
+  {
+    "topic": "Alternatives to compaction",
+    "status": "planned",
+    "where": "10-agents/compaction-alternatives",
+    "reason": "Result clearing, notes files and subagents are compared on one long task.",
+    "from": "original map"
+  },
+  {
+    "topic": "Agent memory across sessions",
+    "status": "planned",
+    "where": "10-agents/memory",
+    "reason": "A file-based memory is read and written by the agent.",
+    "from": "original map"
+  },
+  {
+    "topic": "Agent skills",
+    "status": "planned",
+    "where": "10-agents/skills",
+    "reason": "A skill folder is loaded only when relevant.",
+    "from": "original map"
+  },
+  {
+    "topic": "Agent hooks",
+    "status": "planned",
+    "where": "10-agents/hooks",
+    "reason": "Before-tool and after-tool hooks block, log and format.",
+    "from": "original map"
+  },
+  {
+    "topic": "Subagents",
+    "status": "planned",
+    "where": "10-agents/subagents",
+    "reason": "The context saved by returning only a summary is measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Checkpoints and resuming long runs",
+    "status": "planned",
+    "where": "10-agents/checkpoints-and-resuming",
+    "reason": "A killed run is resumed from saved state.",
+    "from": "original map"
+  },
+  {
+    "topic": "Permission rules",
+    "status": "planned",
+    "where": "10-agents/permissions",
+    "reason": "Allow, ask and deny rules are written for tools and paths.",
+    "from": "original map"
+  },
+  {
+    "topic": "Sandboxing agent-written code",
+    "status": "planned",
+    "where": "10-agents/sandboxing",
+    "reason": "Code runs with no network and a read-only filesystem.",
+    "from": "original map"
+  },
+  {
+    "topic": "Agent trace viewer",
+    "status": "planned",
+    "where": "10-agents/tracing-an-agent",
+    "reason": "Spans are recorded for every model and tool call.",
+    "from": "original map"
+  },
+  {
+    "topic": "Coding agents: specs and tests first",
+    "status": "planned",
+    "where": "10-agents/coding-agents-specs-and-tests",
+    "reason": "A failing test is written before the agent implements.",
+    "from": "original map"
+  },
+  {
+    "topic": "Coding agents: reviewing diffs",
+    "status": "planned",
+    "where": "10-agents/coding-agents-reviewing",
+    "reason": "Five diffs with planted bugs are reviewed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Coding agents in parallel and their failure patterns",
+    "status": "planned",
+    "where": "10-agents/coding-agents-in-parallel",
+    "reason": "Worktrees and task splitting are practised.",
+    "from": "original map"
+  },
+  {
+    "topic": "LangGraph state, nodes and edges",
+    "status": "planned",
+    "where": "10-agents/langgraph-state-nodes-edges",
+    "reason": "The from-scratch agent is rebuilt as a graph.",
+    "from": "original map"
+  },
+  {
+    "topic": "LangGraph checkpoints and time travel",
+    "status": "planned",
+    "where": "10-agents/langgraph-checkpoints",
+    "reason": "Runs are persisted, resumed and replayed.",
+    "from": "original map"
+  },
+  {
+    "topic": "LangGraph interrupts",
+    "status": "planned",
+    "where": "10-agents/langgraph-human-approval",
+    "reason": "The graph pauses before a tool and resumes.",
+    "from": "original map"
+  },
+  {
+    "topic": "LangSmith tracing",
+    "status": "planned",
+    "where": "10-agents/langsmith-tracing",
+    "reason": "One run is traced and its slowest step found.",
+    "from": "original map"
+  },
+  {
+    "topic": "Coding-agent capstone",
+    "status": "planned",
+    "where": "10-agents/capstone-coding-agent",
+    "reason": "The reader builds an agent that fixes a failing test.",
+    "from": "original map"
+  },
+  {
+    "topic": "Design practice: support agent",
+    "status": "planned",
+    "where": "10-agents/system-design-agents",
+    "reason": "The reader writes a design and scores it.",
+    "from": "original map"
+  },
+  {
+    "topic": "Portfolio project: assistant with tools",
+    "status": "planned",
+    "where": "10-agents/project-assistant-gets-an-agent",
+    "reason": "The assistant gains tools, approval and a trace.",
+    "from": "original map"
+  },
+  {
+    "topic": "Open coding of traces",
+    "status": "planned",
+    "where": "11-evals/error-analysis-read-the-outputs",
+    "reason": "Fifty real traces are annotated with free-text notes.",
+    "from": "original map"
+  },
+  {
+    "topic": "Failure taxonomy and prioritisation",
+    "status": "planned",
+    "where": "11-evals/error-analysis-name-and-count",
+    "reason": "Notes are grouped, counted and ranked.",
+    "from": "original map"
+  },
+  {
+    "topic": "Golden datasets",
+    "status": "planned",
+    "where": "11-evals/golden-datasets",
+    "reason": "A labelled set covers features, scenarios and personas.",
+    "from": "original map"
+  },
+  {
+    "topic": "Code-based checks",
+    "status": "planned",
+    "where": "11-evals/code-checks-first",
+    "reason": "Ten assertions catch failures before any model judge is used.",
+    "from": "original map"
+  },
+  {
+    "topic": "Binary LLM judge with a rubric",
+    "status": "planned",
+    "where": "11-evals/llm-as-judge",
+    "reason": "The reader writes the judge prompt with examples.",
+    "from": "original map"
+  },
+  {
+    "topic": "Cohen's kappa and true-positive and true-negative rates for judges",
+    "status": "planned",
+    "where": "11-evals/does-the-judge-agree",
+    "reason": "Judge agreement with human labels is measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Mean, variance and standard error",
+    "status": "planned",
+    "where": "11-evals/just-enough-statistics",
+    "reason": "Each is computed by hand or by simulation.",
+    "from": "plan review"
+  },
+  {
+    "topic": "Bootstrap and Wilson confidence intervals",
+    "status": "planned",
+    "where": "11-evals/sample-size-and-confidence",
+    "reason": "The reader finds how many examples a 5-point change needs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Repeated runs, pass@k and pass^k",
+    "status": "planned",
+    "where": "11-evals/repeated-runs",
+    "reason": "One task is run ten times and both measures computed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Paired comparison of two versions",
+    "status": "planned",
+    "where": "11-evals/comparing-two-versions",
+    "reason": "A sign test and paired bootstrap decide whether one is better.",
+    "from": "original map"
+  },
+  {
+    "topic": "End-state grading for agents",
+    "status": "planned",
+    "where": "11-evals/agent-evals-final-result",
+    "reason": "A checker grades the outcome, not the transcript.",
+    "from": "original map"
+  },
+  {
+    "topic": "Evals in CI",
+    "status": "planned",
+    "where": "11-evals/regression-gates-in-ci",
+    "reason": "A pull request fails when the pass rate drops.",
+    "from": "original map"
+  },
+  {
+    "topic": "Online judging and A/B tests",
+    "status": "planned",
+    "where": "11-evals/online-evals-and-ab-tests",
+    "reason": "Production traffic is sampled and an A/B test analysed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Public benchmarks",
+    "status": "planned",
+    "where": "11-evals/public-benchmarks",
+    "reason": "Items from three benchmarks are run by hand.",
+    "from": "original map"
+  },
+  {
+    "topic": "Benchmark saturation and leakage",
+    "status": "planned",
+    "where": "11-evals/why-benchmarks-break",
+    "reason": "A model is tested for memorised items.",
+    "from": "original map"
+  },
+  {
+    "topic": "Design practice: an eval pipeline",
+    "status": "planned",
+    "where": "11-evals/system-design-evals",
+    "reason": "The reader writes a design and scores it.",
+    "from": "original map"
+  },
+  {
+    "topic": "Portfolio project: eval suite",
+    "status": "planned",
+    "where": "11-evals/project-assistant-eval-suite",
+    "reason": "The assistant gets checks, a validated judge and a CI gate.",
+    "from": "original map"
+  },
+  {
+    "topic": "Requirements, data flow and failure modes",
+    "status": "planned",
+    "where": "12-production/ai-system-design",
+    "reason": "A one-page design for the assistant is written.",
+    "from": "original map"
+  },
+  {
+    "topic": "Cost and latency estimation",
+    "status": "planned",
+    "where": "12-production/estimating-cost-and-latency",
+    "reason": "A back-of-envelope calculator is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Containerised API service",
+    "status": "planned",
+    "where": "12-production/a-containerised-api",
+    "reason": "A FastAPI service is built and run in CI.",
+    "from": "original map"
+  },
+  {
+    "topic": "Streaming endpoints, queues and workers",
+    "status": "planned",
+    "where": "12-production/streaming-and-background-jobs",
+    "reason": "Long tasks move to a worker.",
+    "from": "original map"
+  },
+  {
+    "topic": "Model pinning and request logging",
+    "status": "planned",
+    "where": "12-production/versioning-prompts-and-models",
+    "reason": "Model and prompt versions are logged on every request.",
+    "from": "original map"
+  },
+  {
+    "topic": "Model migration and deprecations",
+    "status": "planned",
+    "where": "12-production/migrating-to-a-new-model",
+    "reason": "The reader writes a migration runbook.",
+    "from": "plan review"
+  },
+  {
+    "topic": "Canary release and rollback",
+    "status": "planned",
+    "where": "12-production/cicd-canary-and-rollback",
+    "reason": "A pipeline ships to 5% and rolls back on a bad metric.",
+    "from": "original map"
+  },
+  {
+    "topic": "Time to first token, tokens per second and percentiles",
+    "status": "planned",
+    "where": "12-production/measuring-latency",
+    "reason": "A client is instrumented for p50, p95 and p99.",
+    "from": "original map"
+  },
+  {
+    "topic": "Cost per successful task",
+    "status": "planned",
+    "where": "12-production/cost-per-successful-task",
+    "reason": "A cost ledger is joined with eval results.",
+    "from": "original map"
+  },
+  {
+    "topic": "Load testing a service",
+    "status": "planned",
+    "where": "12-production/load-testing",
+    "reason": "Concurrency is ramped to find the knee.",
+    "from": "original map"
+  },
+  {
+    "topic": "Token-bucket limits, deadlines and retry budgets",
+    "status": "planned",
+    "where": "12-production/rate-limits-and-timeouts",
+    "reason": "The reader builds each.",
+    "from": "original map"
+  },
+  {
+    "topic": "Fallback chains and circuit breakers",
+    "status": "planned",
+    "where": "12-production/fallbacks-and-outages",
+    "reason": "A provider is switched off and the route change observed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Per-user budgets and graceful failure",
+    "status": "planned",
+    "where": "12-production/budgets-and-graceful-failure",
+    "reason": "The product behaviour when a budget runs out is defined.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prompt caching and semantic caching",
+    "status": "planned",
+    "where": "12-production/prompt-and-semantic-caching",
+    "reason": "Cache hits and false hits are measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "OpenTelemetry traces",
+    "status": "planned",
+    "where": "12-production/traces",
+    "reason": "A request is traced through retrieval, model and tools.",
+    "from": "original map"
+  },
+  {
+    "topic": "Service-level objectives and alerts",
+    "status": "planned",
+    "where": "12-production/alerts-worth-waking-for",
+    "reason": "Three alerts are designed for an AI service.",
+    "from": "original map"
+  },
+  {
+    "topic": "GPU autoscaling",
+    "status": "planned",
+    "where": "12-production/gpu-serving-and-autoscaling",
+    "reason": "An autoscaling policy is simulated.",
+    "from": "original map"
+  },
+  {
+    "topic": "Red teaming your own app",
+    "status": "planned",
+    "where": "12-production/red-teaming-your-app",
+    "reason": "An attack list, runner and score are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tool poisoning and the OWASP agentic top 10",
+    "status": "planned",
+    "where": "12-production/prompt-injection-and-tool-poisoning",
+    "reason": "Three attacks and their defences are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Personal data redaction",
+    "status": "planned",
+    "where": "12-production/guardrails-and-personal-data",
+    "reason": "Filters are built and their false-positive cost measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Model and data licences; rules in India, the EU and the US",
+    "status": "planned",
+    "where": "12-production/licences-and-regulation",
+    "reason": "The reader writes a compliance checklist.",
+    "from": "original map"
+  },
+  {
+    "topic": "Incident drill and postmortem",
+    "status": "planned",
+    "where": "12-production/incident-drill",
+    "reason": "A broken service is diagnosed from its traces.",
+    "from": "original map"
+  },
+  {
+    "topic": "AI engineer interview practice",
+    "status": "planned",
+    "where": "12-production/the-ai-engineer-interview",
+    "reason": "A mock loop covers implementation, debugging, eval design and design defence.",
+    "from": "plan review"
+  },
+  {
+    "topic": "Design practice: multi-tenant AI gateway",
+    "status": "planned",
+    "where": "12-production/system-design-production",
+    "reason": "The reader writes a design and scores it.",
+    "from": "original map"
+  },
+  {
+    "topic": "Portfolio project: assistant in production",
+    "status": "planned",
+    "where": "12-production/project-assistant-in-production",
+    "reason": "The assistant is deployed and monitored with a cost report and postmortem.",
+    "from": "original map"
+  },
+  {
+    "topic": "One coding-agent request traced end to end",
+    "status": "planned",
+    "where": "13-inside-claude-codex/one-prompt-end-to-end",
+    "reason": "Tokens, context, caching and tool calls are shown for one run.",
+    "from": "original map"
+  },
+  {
+    "topic": "Context assembly in coding agents",
+    "status": "planned",
+    "where": "13-inside-claude-codex/how-context-is-assembled",
+    "reason": "The reader reconstructs the request the agent sends.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prompt caching inside the agent loop",
+    "status": "planned",
+    "where": "13-inside-claude-codex/caching-in-the-loop",
+    "reason": "Cached and uncached tokens are compared over ten turns.",
+    "from": "original map"
+  },
+  {
+    "topic": "Coding-agent tools and edit formats",
+    "status": "planned",
+    "where": "13-inside-claude-codex/tools-of-a-coding-agent",
+    "reason": "The two tool lists are compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Compaction in Claude Code and Codex",
+    "status": "planned",
+    "where": "13-inside-claude-codex/compaction-in-claude-code-and-codex",
+    "reason": "Both are triggered and what survives is compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Sandbox and approval defaults",
+    "status": "planned",
+    "where": "13-inside-claude-codex/sandbox-and-approvals-compared",
+    "reason": "Each default is checked by trying it.",
+    "from": "original map"
+  },
+  {
+    "topic": "Claude Code compared with Codex CLI",
+    "status": "planned",
+    "where": "13-inside-claude-codex/claude-code-against-codex",
+    "reason": "The same three tasks are run in both.",
+    "from": "original map"
+  },
+  {
+    "topic": "Evidence levels for claims about closed models",
+    "status": "planned",
+    "where": "13-inside-claude-codex/what-is-documented-and-what-is-not",
+    "reason": "Ten claims are sorted into documented, inferred and not public.",
+    "from": "original map"
+  },
+  {
+    "topic": "Vectors and dot products",
+    "status": "planned",
+    "where": "1-neural-networks/vectors-and-dot-products",
+    "reason": "The dot product is introduced as a measure of agreement.",
+    "from": "original map"
+  },
+  {
+    "topic": "Matrices and matrix multiplication",
+    "status": "planned",
+    "where": "1-neural-networks/matrices",
+    "reason": "A matrix is treated as a function that moves vectors.",
+    "from": "original map"
+  },
+  {
+    "topic": "Probability distributions and conditional probability",
+    "status": "planned",
+    "where": "1-neural-networks/probability",
+    "reason": "They are computed by counting and sampling.",
+    "from": "original map"
+  },
+  {
+    "topic": "Logarithms and softmax",
+    "status": "planned",
+    "where": "1-neural-networks/logarithms-and-exponents",
+    "reason": "Softmax is written and its overflow bug fixed.",
+    "from": "original map"
+  },
+  {
+    "topic": "Entropy, cross-entropy and KL divergence",
+    "status": "planned",
+    "where": "1-neural-networks/entropy-and-cross-entropy",
+    "reason": "Surprise is measured in bits and turned into a loss.",
+    "from": "original map"
+  },
+  {
+    "topic": "Derivatives and the chain rule",
+    "status": "planned",
+    "where": "1-neural-networks/derivatives-by-nudging",
+    "reason": "Slopes are found by finite difference.",
+    "from": "original map"
+  },
+  {
+    "topic": "Backpropagation",
+    "status": "planned",
+    "where": "1-neural-networks/backprop-build-micrograd-1, 1-neural-networks/backprop-build-micrograd-2",
+    "reason": "The reader builds a small autograd engine.",
+    "from": "original map"
+  },
+  {
+    "topic": "Neurons, activation functions and XOR",
+    "status": "planned",
+    "where": "1-neural-networks/a-neuron",
+    "reason": "One neuron learns AND and OR and fails at XOR.",
+    "from": "original map"
+  },
+  {
+    "topic": "Multi-layer perceptrons",
+    "status": "planned",
+    "where": "1-neural-networks/an-mlp",
+    "reason": "Layers of neurons learn XOR and a two-moons set.",
+    "from": "original map"
+  },
+  {
+    "topic": "Loss functions",
+    "status": "planned",
+    "where": "1-neural-networks/loss-functions",
+    "reason": "Mean squared error and cross-entropy are compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Gradient descent, SGD and mini-batches",
+    "status": "planned",
+    "where": "1-neural-networks/gradient-descent",
+    "reason": "The reader tries learning rates that are too small and too large.",
+    "from": "original map"
+  },
+  {
+    "topic": "Overfitting and data splits",
+    "status": "planned",
+    "where": "1-neural-networks/overfitting-and-splits",
+    "reason": "Noise is fitted on purpose and caught with held-out data.",
+    "from": "original map"
+  },
+  {
+    "topic": "PyTorch tensors, autograd and modules",
+    "status": "planned",
+    "where": "1-neural-networks/pytorch-tensors-and-shapes, 1-neural-networks/pytorch-autograd, 1-neural-networks/pytorch-modules",
+    "reason": "Earlier exercises are redone in PyTorch.",
+    "from": "original map"
+  },
+  {
+    "topic": "PyTorch data loaders and training loop",
+    "status": "planned",
+    "where": "1-neural-networks/pytorch-data-loaders, 1-neural-networks/pytorch-training-loop",
+    "reason": "The reader writes a dataset class and a full loop.",
+    "from": "original map"
+  },
+  {
+    "topic": "Checkpoints, devices and mixed precision",
+    "status": "planned",
+    "where": "1-neural-networks/pytorch-saving-and-gpu",
+    "reason": "Models are saved, loaded and moved to a GPU.",
+    "from": "original map"
+  },
+  {
+    "topic": "Linear regression",
+    "status": "planned",
+    "where": "1-neural-networks/linear-regression",
+    "reason": "A line is fitted two ways.",
+    "from": "original map"
+  },
+  {
+    "topic": "Logistic regression",
+    "status": "planned",
+    "where": "1-neural-networks/logistic-regression",
+    "reason": "A classifier and its decision boundary are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Precision, recall, ROC and PR curves",
+    "status": "planned",
+    "where": "1-neural-networks/metrics-precision-recall",
+    "reason": "Every metric is derived from four counts.",
+    "from": "original map"
+  },
+  {
+    "topic": "Decision trees",
+    "status": "planned",
+    "where": "1-neural-networks/decision-trees",
+    "reason": "A tree that splits on information gain is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Gradient boosting",
+    "status": "planned",
+    "where": "1-neural-networks/gradient-boosting",
+    "reason": "Boosting is built from small trees.",
+    "from": "original map"
+  },
+  {
+    "topic": "k-means clustering",
+    "status": "planned",
+    "where": "1-neural-networks/clustering",
+    "reason": "It is built from scratch.",
+    "from": "original map"
+  },
+  {
+    "topic": "PCA, t-SNE and UMAP",
+    "status": "planned",
+    "where": "1-neural-networks/dimensionality-reduction",
+    "reason": "PCA is built and the limits of the plots shown.",
+    "from": "original map"
+  },
+  {
+    "topic": "Recommendation systems",
+    "status": "planned",
+    "where": "1-neural-networks/recommendation-systems",
+    "reason": "Matrix factorisation is built and two-tower retrieval outlined.",
+    "from": "original map"
+  },
+  {
+    "topic": "Time-series forecasting",
+    "status": "planned",
+    "where": "1-neural-networks/time-series",
+    "reason": "Three forecasts are compared with a time-based split.",
+    "from": "original map"
+  },
+  {
+    "topic": "Anomaly detection",
+    "status": "planned",
+    "where": "1-neural-networks/anomaly-detection",
+    "reason": "Z-scores and an isolation forest run on a metrics stream.",
+    "from": "original map"
+  },
+  {
+    "topic": "Simple baselines before deep learning",
+    "status": "planned",
+    "where": "1-neural-networks/baseline-first",
+    "reason": "Three tasks are compared across three approaches.",
+    "from": "original map"
+  },
+  {
+    "topic": "Classifier project with error analysis",
+    "status": "planned",
+    "where": "1-neural-networks/project-digit-classifier",
+    "reason": "An MLP is trained on digits and debugged.",
+    "from": "original map"
+  },
+  {
+    "topic": "Bigram language models",
+    "status": "planned",
+    "where": "2-language-models/bigram-model",
+    "reason": "Character counts are used to sample names and compute loss.",
+    "from": "original map"
+  },
+  {
+    "topic": "Real tokenizers and decoding errors",
+    "status": "planned",
+    "where": "2-language-models/tokenizers-in-practice",
+    "reason": "Real tokenizers are compared on the same text.",
+    "from": "original map"
+  },
+  {
+    "topic": "Learned word embeddings (word2vec)",
+    "status": "planned",
+    "where": "2-language-models/embeddings-from-scratch",
+    "reason": "A table of vectors is trained so similar words land close.",
+    "from": "original map"
+  },
+  {
+    "topic": "MLP language model",
+    "status": "planned",
+    "where": "2-language-models/mlp-language-model",
+    "reason": "The next character is predicted from the last three.",
+    "from": "original map"
+  },
+  {
+    "topic": "Perplexity",
+    "status": "planned",
+    "where": "2-language-models/perplexity",
+    "reason": "It is computed by hand and then for the reader's models.",
+    "from": "original map"
+  },
+  {
+    "topic": "RNNs, LSTMs and the motivation for attention",
+    "status": "planned",
+    "where": "2-language-models/rnns-and-lstms",
+    "reason": "A character RNN shows the gradient vanishing over distance.",
+    "from": "original map"
+  },
+  {
+    "topic": "Name generator project",
+    "status": "planned",
+    "where": "2-language-models/project-name-generator",
+    "reason": "Tokenizer, model, sampling and perplexity report are combined.",
+    "from": "original map"
+  },
+  {
+    "topic": "Attention as a weighted average",
+    "status": "planned",
+    "where": "3-transformer/attention-the-idea",
+    "reason": "It is built three ways, ending with the matrix form.",
+    "from": "original map"
+  },
+  {
+    "topic": "Self-attention with queries, keys and values",
+    "status": "planned",
+    "where": "3-transformer/self-attention",
+    "reason": "One head is computed with numbers the reader can check.",
+    "from": "original map"
+  },
+  {
+    "topic": "Square-root scaling and the causal mask",
+    "status": "planned",
+    "where": "3-transformer/scaling-and-the-causal-mask",
+    "reason": "Each is removed to see what breaks.",
+    "from": "original map"
+  },
+  {
+    "topic": "Multi-head attention",
+    "status": "planned",
+    "where": "3-transformer/multi-head-attention",
+    "reason": "Heads are split, run, joined and inspected.",
+    "from": "original map"
+  },
+  {
+    "topic": "Sinusoidal and learned positions",
+    "status": "planned",
+    "where": "3-transformer/positional-encoding",
+    "reason": "Shuffled input shows why position is needed.",
+    "from": "original map"
+  },
+  {
+    "topic": "RoPE",
+    "status": "planned",
+    "where": "3-transformer/rope",
+    "reason": "The reader verifies that scores depend only on distance.",
+    "from": "original map"
+  },
+  {
+    "topic": "Residual connections, LayerNorm and RMSNorm",
+    "status": "planned",
+    "where": "3-transformer/residuals-and-layernorm",
+    "reason": "Gradients are compared with and without them.",
+    "from": "original map"
+  },
+  {
+    "topic": "Feed-forward block, GELU and SwiGLU",
+    "status": "planned",
+    "where": "3-transformer/the-mlp-block",
+    "reason": "The per-token block is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Assembling and training a GPT",
+    "status": "planned",
+    "where": "3-transformer/assembling-a-gpt, 3-transformer/training-microgpt",
+    "reason": "The forward pass is assembled and trained on a small text.",
+    "from": "original map"
+  },
+  {
+    "topic": "Text generation from a GPT",
+    "status": "planned",
+    "where": "3-transformer/generating-text",
+    "reason": "The sampling loop is joined to the reader's tokenizer.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reading the original transformer paper",
+    "status": "planned",
+    "where": "3-transformer/reading-attention-is-all-you-need-1, 3-transformer/reading-attention-is-all-you-need-2",
+    "reason": "Each section is matched to code and to what changed since.",
+    "from": "original map"
+  },
+  {
+    "topic": "Rebuilding a GPT from memory",
+    "status": "planned",
+    "where": "3-transformer/project-microgpt",
+    "reason": "The module project is done without the solution.",
+    "from": "original map"
+  },
+  {
+    "topic": "Quadratic cost of full attention",
+    "status": "planned",
+    "where": "4-architectures/why-attention-is-expensive",
+    "reason": "Operations and memory are counted as context grows.",
+    "from": "original map"
+  },
+  {
+    "topic": "Grouped-query attention",
+    "status": "planned",
+    "where": "4-architectures/grouped-query-attention",
+    "reason": "The KV-cache saving is measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Multi-head latent attention",
+    "status": "planned",
+    "where": "4-architectures/multi-head-latent-attention",
+    "reason": "Cache size is compared with grouped-query attention.",
+    "from": "original map"
+  },
+  {
+    "topic": "Linear attention and Gated DeltaNet",
+    "status": "planned",
+    "where": "4-architectures/linear-attention",
+    "reason": "Attention is built as a running state.",
+    "from": "original map"
+  },
+  {
+    "topic": "Mamba-2 and state-space layers",
+    "status": "planned",
+    "where": "4-architectures/state-space-layers",
+    "reason": "A selective state update is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Hybrid attention stacks",
+    "status": "planned",
+    "where": "4-architectures/hybrids",
+    "reason": "Linear and full layers are mixed and cost and loss compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "Mixture of experts",
+    "status": "planned",
+    "where": "4-architectures/mixture-of-experts",
+    "reason": "A router and four experts are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Looped and recursive transformers",
+    "status": "planned",
+    "where": "4-architectures/looped-transformers",
+    "reason": "One block is reused and compared with a deep stack.",
+    "from": "original map"
+  },
+  {
+    "topic": "Benchmarking attention variants",
+    "status": "planned",
+    "where": "4-architectures/two-attention-variants-compared",
+    "reason": "Two variants are timed against context length.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reading a model config",
+    "status": "planned",
+    "where": "4-architectures/reading-a-model-config",
+    "reason": "A current config file is turned into a diagram.",
+    "from": "original map"
+  },
+  {
+    "topic": "Architecture card for a new model",
+    "status": "planned",
+    "where": "4-architectures/project-architecture-card",
+    "reason": "The module project explains one recent model on a page.",
+    "from": "original map"
+  },
+  {
+    "topic": "Inspecting training data by hand",
+    "status": "planned",
+    "where": "5-training/look-at-the-data",
+    "reason": "A hundred rows are read and tagged.",
+    "from": "original map"
+  },
+  {
+    "topic": "MinHash near-duplicate removal and quality filters",
+    "status": "planned",
+    "where": "5-training/dedupe-clean-filter",
+    "reason": "Exact and near duplicates are detected.",
+    "from": "original map"
+  },
+  {
+    "topic": "Dataset formatting and coverage",
+    "status": "planned",
+    "where": "5-training/format-and-coverage",
+    "reason": "A coverage table shows the gaps.",
+    "from": "original map"
+  },
+  {
+    "topic": "Test-set leakage",
+    "status": "planned",
+    "where": "5-training/test-set-leakage",
+    "reason": "Leakage is found and its effect on the score measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Synthetic training data",
+    "status": "planned",
+    "where": "5-training/synthetic-data",
+    "reason": "Examples are generated, filtered and checked for lost diversity.",
+    "from": "original map"
+  },
+  {
+    "topic": "AdamW",
+    "status": "planned",
+    "where": "5-training/adamw",
+    "reason": "Momentum, scaling and decoupled weight decay are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Muon optimizer",
+    "status": "planned",
+    "where": "5-training/newer-optimizers",
+    "reason": "Orthogonalised updates are tried on a small matrix.",
+    "from": "original map"
+  },
+  {
+    "topic": "Scaling laws and Chinchilla",
+    "status": "planned",
+    "where": "5-training/scaling-laws",
+    "reason": "Curves are fitted on small runs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Gradient accumulation and large pretraining loops",
+    "status": "planned",
+    "where": "5-training/the-pretraining-loop",
+    "reason": "It adds accumulation, mixed precision, checkpoints and logging.",
+    "from": "original map"
+  },
+  {
+    "topic": "Data-parallel training, DDP and FSDP",
+    "status": "planned",
+    "where": "5-training/multi-gpu-training",
+    "reason": "Data parallelism is simulated with processes.",
+    "from": "original map"
+  },
+  {
+    "topic": "Supervised fine-tuning",
+    "status": "planned",
+    "where": "5-training/sft",
+    "reason": "A small model is fine-tuned on instruction pairs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Chat templates",
+    "status": "planned",
+    "where": "5-training/chat-templates-and-special-tokens",
+    "reason": "A mismatched template is shown to break a model.",
+    "from": "original map"
+  },
+  {
+    "topic": "LoRA",
+    "status": "planned",
+    "where": "5-training/lora",
+    "reason": "A low-rank adapter is built from scratch.",
+    "from": "original map"
+  },
+  {
+    "topic": "QLoRA",
+    "status": "planned",
+    "where": "5-training/qlora",
+    "reason": "A 4-bit model is fine-tuned with adapters.",
+    "from": "original map"
+  },
+  {
+    "topic": "Distillation",
+    "status": "planned",
+    "where": "5-training/distillation",
+    "reason": "A student learns from a teacher's soft outputs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Catastrophic forgetting from fine-tuning",
+    "status": "planned",
+    "where": "5-training/when-fine-tuning-hurts",
+    "reason": "Forgetting is caused on purpose and detected.",
+    "from": "original map"
+  },
+  {
+    "topic": "Fine-tuning project with a before and after eval",
+    "status": "planned",
+    "where": "5-training/project-fine-tune-and-prove-it",
+    "reason": "The module project includes a data card and an eval.",
+    "from": "original map"
+  },
+  {
+    "topic": "Bandits, rewards and policies",
+    "status": "planned",
+    "where": "6-post-training/rl-rewards-and-policies",
+    "reason": "A multi-armed bandit is solved by trial.",
+    "from": "original map"
+  },
+  {
+    "topic": "Q-learning",
+    "status": "planned",
+    "where": "6-post-training/rl-a-small-game",
+    "reason": "It is run on a grid world.",
+    "from": "original map"
+  },
+  {
+    "topic": "Policy gradients (REINFORCE)",
+    "status": "planned",
+    "where": "6-post-training/policy-gradients",
+    "reason": "It is built with a baseline.",
+    "from": "original map"
+  },
+  {
+    "topic": "RLHF and reward models",
+    "status": "planned",
+    "where": "6-post-training/rlhf",
+    "reason": "A reward model is trained from preference pairs.",
+    "from": "original map"
+  },
+  {
+    "topic": "PPO",
+    "status": "planned",
+    "where": "6-post-training/ppo",
+    "reason": "The clipped objective is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "DPO",
+    "status": "planned",
+    "where": "6-post-training/dpo",
+    "reason": "The loss is built from preference pairs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reasoning models and thinking budgets",
+    "status": "planned",
+    "where": "6-post-training/reasoning-models",
+    "reason": "Accuracy is measured against thinking tokens.",
+    "from": "original map"
+  },
+  {
+    "topic": "GRPO and variants",
+    "status": "planned",
+    "where": "6-post-training/grpo",
+    "reason": "Group-relative advantages are built on a toy task.",
+    "from": "original map"
+  },
+  {
+    "topic": "Rubric rewards",
+    "status": "planned",
+    "where": "6-post-training/rubric-rewards",
+    "reason": "A judge is used as a reward and then gamed.",
+    "from": "original map"
+  },
+  {
+    "topic": "On-policy distillation",
+    "status": "planned",
+    "where": "6-post-training/on-policy-distillation",
+    "reason": "A teacher corrects a student on its own outputs.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reward hacking",
+    "status": "planned",
+    "where": "6-post-training/reward-hacking",
+    "reason": "An agent that games a test is built and then caught.",
+    "from": "original map"
+  },
+  {
+    "topic": "Teaching a small model one skill with rewards",
+    "status": "planned",
+    "where": "6-post-training/project-train-a-reasoner",
+    "reason": "The module project runs GRPO on a checkable task.",
+    "from": "original map"
+  },
+  {
+    "topic": "Min-p, repetition penalties and seeds",
+    "status": "planned",
+    "where": "7-inference/sampling-in-depth",
+    "reason": "The reader places each in a serving stack.",
+    "from": "original map"
+  },
+  {
+    "topic": "Constrained decoding",
+    "status": "planned",
+    "where": "7-inference/constrained-decoding",
+    "reason": "Logits are masked so only valid JSON can be produced.",
+    "from": "plan review"
+  },
+  {
+    "topic": "Prefill and decode phases",
+    "status": "planned",
+    "where": "7-inference/prefill-and-decode",
+    "reason": "Both are timed and their scaling compared.",
+    "from": "original map"
+  },
+  {
+    "topic": "KV cache",
+    "status": "planned",
+    "where": "7-inference/kv-cache",
+    "reason": "A cache is added to the reader's GPT.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prefix caching in the serving layer",
+    "status": "planned",
+    "where": "7-inference/prompt-caching",
+    "reason": "A cache keyed by token ids is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "GPU memory and bandwidth",
+    "status": "planned",
+    "where": "7-inference/gpu-basics",
+    "reason": "A calculator says whether a model fits and how fast it decodes.",
+    "from": "original map"
+  },
+  {
+    "topic": "8-bit and 4-bit quantization",
+    "status": "planned",
+    "where": "7-inference/quantization",
+    "reason": "Weights are quantized and error and size measured.",
+    "from": "original map"
+  },
+  {
+    "topic": "Continuous batching",
+    "status": "planned",
+    "where": "7-inference/continuous-batching",
+    "reason": "Static and continuous schedulers are simulated.",
+    "from": "original map"
+  },
+  {
+    "topic": "Paged attention",
+    "status": "planned",
+    "where": "7-inference/paged-attention",
+    "reason": "A block allocator for KV memory is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "FlashAttention",
+    "status": "planned",
+    "where": "7-inference/flash-attention",
+    "reason": "Tiled attention is matched against the naive result.",
+    "from": "original map"
+  },
+  {
+    "topic": "Speculative decoding",
+    "status": "planned",
+    "where": "7-inference/speculative-decoding",
+    "reason": "The accept and reject rule is implemented.",
+    "from": "original map"
+  },
+  {
+    "topic": "Prefill/decode disaggregation",
+    "status": "planned",
+    "where": "7-inference/prefill-decode-disaggregation",
+    "reason": "A two-pool simulator shows when splitting helps.",
+    "from": "original map"
+  },
+  {
+    "topic": "KV offloading",
+    "status": "planned",
+    "where": "7-inference/kv-offloading",
+    "reason": "Moving cold blocks to cheaper storage is modelled.",
+    "from": "original map"
+  },
+  {
+    "topic": "Local runtimes and GGUF",
+    "status": "planned",
+    "where": "7-inference/running-models-locally",
+    "reason": "A GGUF model is run and its load log read.",
+    "from": "original map"
+  },
+  {
+    "topic": "WebGPU and on-device models",
+    "status": "planned",
+    "where": "7-inference/phones-and-browsers",
+    "reason": "Inference runs in the page and memory limits are shown.",
+    "from": "original map"
+  },
+  {
+    "topic": "Serving with vLLM",
+    "status": "planned",
+    "where": "7-inference/serving-with-vllm",
+    "reason": "A server is started and called.",
+    "from": "original map"
+  },
+  {
+    "topic": "Model server throughput and latency curves",
+    "status": "planned",
+    "where": "7-inference/load-testing-a-model-server",
+    "reason": "Concurrency is raised and both are plotted.",
+    "from": "original map"
+  },
+  {
+    "topic": "Self-hosting cost compared with an API",
+    "status": "planned",
+    "where": "7-inference/self-hosting-against-an-api, 12-production/build-or-buy",
+    "reason": "Break-even is computed from GPU price and throughput.",
+    "from": "original map"
+  },
+  {
+    "topic": "Speeding up your own GPT",
+    "status": "planned",
+    "where": "7-inference/project-fast-gpt",
+    "reason": "The module project adds caching, quantization and batching.",
+    "from": "original map"
+  },
+  {
+    "topic": "Convolutional neural networks",
+    "status": "planned",
+    "where": "14-beyond-text/convolutions",
+    "reason": "A convolution is done by hand and a small CNN trained.",
+    "from": "original map"
+  },
+  {
+    "topic": "Vision transformers",
+    "status": "planned",
+    "where": "14-beyond-text/vision-transformers",
+    "reason": "Image patches are fed to the reader's transformer.",
+    "from": "original map"
+  },
+  {
+    "topic": "CLIP and contrastive loss",
+    "status": "planned",
+    "where": "14-beyond-text/clip",
+    "reason": "The loss is built and zero-shot classification run.",
+    "from": "original map"
+  },
+  {
+    "topic": "Diffusion models",
+    "status": "planned",
+    "where": "14-beyond-text/diffusion-build-a-tiny-one",
+    "reason": "A tiny denoiser samples 2-D points.",
+    "from": "original map"
+  },
+  {
+    "topic": "Latent diffusion, guidance and flow matching",
+    "status": "planned",
+    "where": "14-beyond-text/diffusion-guidance-and-latents",
+    "reason": "Classifier-free guidance is added to the toy model.",
+    "from": "original map"
+  },
+  {
+    "topic": "Image and video generation models",
+    "status": "planned",
+    "where": "14-beyond-text/image-and-video-generation",
+    "reason": "A current model card is mapped to earlier pieces.",
+    "from": "original map"
+  },
+  {
+    "topic": "Speech recognition",
+    "status": "planned",
+    "where": "14-beyond-text/speech-recognition",
+    "reason": "Audio is turned into a spectrogram and then text.",
+    "from": "original map"
+  },
+  {
+    "topic": "Speech synthesis and realtime voice",
+    "status": "planned",
+    "where": "14-beyond-text/speech-and-realtime-voice",
+    "reason": "A speech-to-speech latency budget is written.",
+    "from": "original map"
+  },
+  {
+    "topic": "Image tokens in multimodal models",
+    "status": "planned",
+    "where": "14-beyond-text/multimodal-models",
+    "reason": "The reader counts them.",
+    "from": "original map"
+  },
+  {
+    "topic": "World models",
+    "status": "planned",
+    "where": "14-beyond-text/world-models",
+    "reason": "A tiny learned simulator is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Vision-language-action models",
+    "status": "planned",
+    "where": "14-beyond-text/vision-language-action",
+    "reason": "Action tokens and a toy policy are built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Photo search by text",
+    "status": "planned",
+    "where": "14-beyond-text/project-image-search",
+    "reason": "The module project joins CLIP to the vector index.",
+    "from": "original map"
+  },
+  {
+    "topic": "Activation hooks",
+    "status": "planned",
+    "where": "15-interpretability/reading-activations-with-hooks",
+    "reason": "Layer outputs are captured from two models.",
+    "from": "original map"
+  },
+  {
+    "topic": "Logit lens",
+    "status": "planned",
+    "where": "15-interpretability/logit-lens",
+    "reason": "The residual stream is decoded at every layer.",
+    "from": "original map"
+  },
+  {
+    "topic": "Copying and position heads",
+    "status": "planned",
+    "where": "15-interpretability/attention-heads",
+    "reason": "The reader finds one of each.",
+    "from": "original map"
+  },
+  {
+    "topic": "Activation patching",
+    "status": "planned",
+    "where": "15-interpretability/activation-patching",
+    "reason": "Activations are swapped to locate a fact.",
+    "from": "original map"
+  },
+  {
+    "topic": "Superposition",
+    "status": "planned",
+    "where": "15-interpretability/superposition",
+    "reason": "A toy model stores more features than dimensions.",
+    "from": "original map"
+  },
+  {
+    "topic": "Sparse autoencoders",
+    "status": "planned",
+    "where": "15-interpretability/sparse-autoencoders",
+    "reason": "One is trained and its features read.",
+    "from": "original map"
+  },
+  {
+    "topic": "Attribution graphs",
+    "status": "planned",
+    "where": "15-interpretability/attribution-graphs",
+    "reason": "One edge of a published graph is reproduced.",
+    "from": "original map"
+  },
+  {
+    "topic": "Criticisms of interpretability",
+    "status": "planned",
+    "where": "15-interpretability/criticisms-of-interpretability",
+    "reason": "A feature is tested for cause against correlation.",
+    "from": "original map"
+  },
+  {
+    "topic": "Circuit-finding project",
+    "status": "planned",
+    "where": "15-interpretability/project-find-a-circuit",
+    "reason": "The module project writes up one circuit with evidence.",
+    "from": "original map"
+  },
+  {
+    "topic": "How to read a paper",
+    "status": "planned",
+    "where": "16-frontier/how-to-read-a-paper",
+    "reason": "One paper gets three passes, a claims table and a reproduction plan.",
+    "from": "original map"
+  },
+  {
+    "topic": "Diffusion language models",
+    "status": "planned",
+    "where": "16-frontier/diffusion-language-models",
+    "reason": "Masked-token denoising is built on tiny text.",
+    "from": "original map"
+  },
+  {
+    "topic": "Latent reasoning",
+    "status": "planned",
+    "where": "16-frontier/latent-reasoning",
+    "reason": "Hidden states are fed back instead of tokens.",
+    "from": "original map"
+  },
+  {
+    "topic": "Test-time training",
+    "status": "planned",
+    "where": "16-frontier/test-time-training",
+    "reason": "Gradient steps are taken on the test input.",
+    "from": "original map"
+  },
+  {
+    "topic": "Continual learning",
+    "status": "planned",
+    "where": "16-frontier/continual-learning",
+    "reason": "Forgetting is measured and two fixes tried.",
+    "from": "original map"
+  },
+  {
+    "topic": "Agents that run ML experiments",
+    "status": "planned",
+    "where": "16-frontier/agents-that-run-experiments",
+    "reason": "A propose, train and decide loop is built.",
+    "from": "original map"
+  },
+  {
+    "topic": "Reproducing a paper result",
+    "status": "planned",
+    "where": "16-frontier/project-reproduce-a-result",
+    "reason": "The module project is a small reproduction with an honest report.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tiny assistant project",
+    "status": "planned",
+    "where": "0-start/project-tiny-assistant",
+    "reason": "The module project combines the loop, messages, a token budget and sampling settings.",
+    "from": "original map"
+  },
+  {
+    "topic": "Tokenization across languages and between tokenizers",
+    "status": "planned",
+    "where": "2-language-models/tokenizers-in-practice",
+    "reason": "Real tokenizers are compared on the same text.",
+    "from": "Mike X Cohen, LLM mechanisms (Udemy)"
+  },
+  {
+    "topic": "Fine-tuning a model for text classification",
+    "status": "planned",
+    "where": "5-training/fine-tune-an-encoder",
+    "reason": "Fine-tune a small encoder as a classifier and compare it with prompting a large model.",
+    "from": "Raschka, Build a Large Language Model (From Scratch) ch. 6"
+  },
+  {
+    "topic": "FAISS indexes",
+    "status": "planned",
+    "where": "9-rag/brute-force-search, 9-rag/ivf",
+    "reason": "The reader builds the same index ideas by hand, with FAISS documentation as the source.",
+    "from": "Hugging Face LLM Course ch. 5"
+  },
+  {
+    "topic": "Chroma",
+    "status": "planned",
+    "where": "9-rag/a-dedicated-vector-database",
+    "reason": "Qdrant is the worked example; Chroma gets a dated comparison row and the same queries in the notebook.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "GAIA agent benchmark",
+    "status": "planned",
+    "where": "11-evals/public-benchmarks",
+    "reason": "The lesson teaches how to read benchmark items and scores; which benchmarks it samples is set when it is written.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "Bits per byte",
+    "status": "planned",
+    "where": "2-language-models/perplexity",
+    "reason": "It is the same average-surprise measure in another unit.",
+    "from": "Chip Huyen, AI Engineering ch. 3"
+  },
+  {
+    "topic": "Activation and gradient statistics, BatchNorm",
+    "status": "planned",
+    "where": "2-language-models/batchnorm-and-activations",
+    "reason": "Histograms are used to diagnose a sick network.",
+    "from": "Karpathy, Neural Networks: Zero to Hero"
+  },
+  {
+    "topic": "Hand-written backpropagation checked against numerical gradients",
+    "status": "planned",
+    "where": "1-neural-networks/backprop-build-micrograd-2",
+    "reason": "Gradient checking is a named section of the backpropagation lesson.",
+    "from": "Coursera Deep Learning Specialization"
+  },
+  {
+    "topic": "Weight initialisation, dropout, weight decay, schedules and clipping",
+    "status": "planned",
+    "where": "1-neural-networks/weight-initialisation, 1-neural-networks/regularisation-and-dropout, 1-neural-networks/learning-rate-schedules, 1-neural-networks/gradient-clipping",
+    "reason": "Each gets its own lesson.",
+    "from": "Coursera Deep Learning Specialization"
+  },
+  {
+    "topic": "WordPiece, Unigram and normalisation",
+    "status": "planned",
+    "where": "2-language-models/wordpiece-unigram-and-normalisation",
+    "reason": "The three subword algorithms are run on the same text.",
+    "from": "Hugging Face LLM Course ch. 6"
+  },
+  {
+    "topic": "Negative sampling and GloVe",
+    "status": "planned",
+    "where": "2-language-models/embeddings-from-scratch",
+    "reason": "Both are a named section in Go deeper.",
+    "from": "Coursera Deep Learning Specialization"
+  },
+  {
+    "topic": "Debiasing word embeddings",
+    "status": "planned",
+    "where": "12-production/bias-and-fairness",
+    "reason": "A Go deeper section: measure a bias direction in word vectors and what removing it does and does not fix.",
+    "from": "Coursera Deep Learning Specialization"
+  },
+  {
+    "topic": "BERT and masked language models",
+    "status": "planned",
+    "where": "3-transformer/encoders-and-bert",
+    "reason": "The mask is flipped to see both directions and a blank is filled.",
+    "from": "Hugging Face LLM Course ch. 1 and 7"
+  },
+  {
+    "topic": "Encoder-decoder, cross-attention, translation and beam search",
+    "status": "planned",
+    "where": "3-transformer/encoder-decoder-and-beam-search",
+    "reason": "Toy sequences are translated with greedy and beam search.",
+    "from": "Coursera Deep Learning Specialization"
+  },
+  {
+    "topic": "Token classification and extractive question answering",
+    "status": "planned",
+    "where": "5-training/fine-tune-an-encoder",
+    "reason": "Two more task shapes for the same fine-tuned encoder.",
+    "from": "Hugging Face LLM Course ch. 7"
+  },
+  {
+    "topic": "Hugging Face Hub, Datasets, pipelines, model cards and demos",
+    "status": "planned",
+    "where": "5-training/the-hugging-face-stack",
+    "reason": "The stack is used end to end, including a small demo.",
+    "from": "Hugging Face LLM Course ch. 2 to 5 and 9"
+  },
+  {
+    "topic": "FLOPs, memory and arithmetic intensity",
+    "status": "planned",
+    "where": "5-training/counting-flops-and-memory",
+    "reason": "Every tensor in the reader's GPT is accounted for.",
+    "from": "Stanford CS336"
+  },
+  {
+    "topic": "Debugging the training pipeline",
+    "status": "planned",
+    "where": "1-neural-networks/pytorch-debugging",
+    "reason": "Six planted bugs are fixed.",
+    "from": "Hugging Face LLM Course ch. 8"
+  },
+  {
+    "topic": "Asking for help and writing a good issue",
+    "status": "left out",
+    "where": "",
+    "reason": "General forum practice with no AI engineering mechanism to build.",
+    "from": "Hugging Face LLM Course ch. 8"
+  },
+  {
+    "topic": "Sliding-window attention, DeepSeek Sparse Attention and cross-layer KV sharing",
+    "status": "planned",
+    "where": "4-architectures/sliding-window-and-sparse-attention",
+    "reason": "A local window is built and the other two are named sections.",
+    "from": "Raschka, Build a Large Language Model (From Scratch)"
+  },
+  {
+    "topic": "Turning a GPT into a current open model",
+    "status": "planned",
+    "where": "4-architectures/rebuild-a-current-open-model",
+    "reason": "The differences are applied one at a time and real weights loaded.",
+    "from": "Raschka, Build a Large Language Model (From Scratch)"
+  },
+  {
+    "topic": "Profiling and GPU kernels",
+    "status": "planned",
+    "where": "7-inference/profiling-and-gpu-kernels",
+    "reason": "The reader profiles their GPT and reads what a fused kernel replaces.",
+    "from": "Stanford CS336"
+  },
+  {
+    "topic": "Data sources, acquisition and annotation",
+    "status": "planned",
+    "where": "5-training/data-sources-and-annotation",
+    "reason": "A guideline, two annotators and an agreement score.",
+    "from": "Chip Huyen, AI Engineering ch. 8"
+  },
+  {
+    "topic": "Model merging, soft prompts and layer freezing",
+    "status": "planned",
+    "where": "5-training/adapters-beyond-lora",
+    "reason": "Each is tried and compared with LoRA.",
+    "from": "Chip Huyen, AI Engineering ch. 7"
+  },
+  {
+    "topic": "Whether to fine-tune, and fine-tuning compared with RAG",
+    "status": "planned",
+    "where": "5-training/should-you-fine-tune",
+    "reason": "A checklist is run on three scenarios.",
+    "from": "Chip Huyen, AI Engineering ch. 7"
+  },
+  {
+    "topic": "Fine-tuning hosted models and for function calling",
+    "status": "planned",
+    "where": "5-training/hosted-fine-tuning",
+    "reason": "A file is prepared, job metrics read and the price weighed.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "Domain-adaptive pretraining",
+    "status": "planned",
+    "where": "5-training/should-you-fine-tune",
+    "reason": "One of the options in the decision checklist, with when continued pretraining on domain text pays.",
+    "from": "Coursera Generative AI with LLMs"
+  },
+  {
+    "topic": "Experiment tracking and model registry",
+    "status": "planned",
+    "where": "5-training/experiment-tracking",
+    "reason": "Runs are logged and one promoted, first with a CSV and then a tracker.",
+    "from": "DataTalksClub MLOps Zoomcamp"
+  },
+  {
+    "topic": "One chat model from tokenizer to chat interface",
+    "status": "planned",
+    "where": "5-training/one-model-end-to-end",
+    "reason": "A small model is followed through every stage with its cost.",
+    "from": "Karpathy, nanochat"
+  },
+  {
+    "topic": "Reinforcement learning from verifiable rewards (RLVR)",
+    "status": "planned",
+    "where": "6-post-training/verifiable-rewards",
+    "reason": "Reward functions that run a checker are written.",
+    "from": "Stanford CS336"
+  },
+  {
+    "topic": "RLAIF, constitutions and safety post-training",
+    "status": "planned",
+    "where": "6-post-training/rlaif-and-constitutions",
+    "reason": "A written principle produces preference labels and drift is examined.",
+    "from": "Sharon Zhou, Fine-tuning and RL for LLMs"
+  },
+  {
+    "topic": "RL environments for agents",
+    "status": "planned",
+    "where": "6-post-training/rl-environments",
+    "reason": "A tool-use environment with reset, step and reward is built.",
+    "from": "Berkeley Agentic AI MOOC"
+  },
+  {
+    "topic": "Turning production logs into training data",
+    "status": "planned",
+    "where": "6-post-training/logs-to-training-data",
+    "reason": "Traces are filtered, labelled and formatted.",
+    "from": "Sharon Zhou, Fine-tuning and RL for LLMs"
+  },
+  {
+    "topic": "Go or no-go rules for a tuned model",
+    "status": "planned",
+    "where": "6-post-training/good-enough-to-ship",
+    "reason": "A ship checklist covers eval deltas, cost and rollback.",
+    "from": "Sharon Zhou, Fine-tuning and RL for LLMs"
+  },
+  {
+    "topic": "Self-consistency, best-of-n and verifiers",
+    "status": "planned",
+    "where": "6-post-training/test-time-compute",
+    "reason": "Each is run and the cost curve drawn.",
+    "from": "Raschka, Build a Reasoning Model (From Scratch)"
+  },
+  {
+    "topic": "Pruning and compression",
+    "status": "planned",
+    "where": "7-inference/pruning-and-sparsity",
+    "reason": "Small weights are removed and loss measured against sparsity.",
+    "from": "Chip Huyen, AI Engineering ch. 9"
+  },
+  {
+    "topic": "Inference metrics, accelerators and serving choices",
+    "status": "planned",
+    "where": "12-production/measuring-latency, 7-inference/gpu-basics, 7-inference/continuous-batching",
+    "reason": "Metrics, hardware limits and scheduling are each built.",
+    "from": "Chip Huyen, AI Engineering ch. 9"
+  },
+  {
+    "topic": "Serverless GPU deployment",
+    "status": "planned",
+    "where": "12-production/queues-serverless-and-always-on",
+    "reason": "Cost and cold start are modelled against always-on serving.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "Use-case evaluation, milestones and business value",
+    "status": "planned",
+    "where": "8-building/is-this-worth-building",
+    "reason": "Three product ideas are scored and one case written.",
+    "from": "Chip Huyen, AI Engineering ch. 1 and 4"
+  },
+  {
+    "topic": "Prompt extraction, jailbreaks and injection",
+    "status": "planned",
+    "where": "8-building/prompt-attacks",
+    "reason": "The reader attacks their own app and adds first defences.",
+    "from": "Chip Huyen, AI Engineering ch. 5"
+  },
+  {
+    "topic": "Files, citations, batch, extended thinking and memory features of provider APIs",
+    "status": "planned",
+    "where": "8-building/images-and-files, 9-rag/citations, 12-production/batching-for-cost, 8-building/prompting-reasoning, 10-agents/memory",
+    "reason": "Each feature is taught in the lesson where it is needed.",
+    "from": "Claude Academy, Building with the Claude API"
+  },
+  {
+    "topic": "One client for many providers and model gateways",
+    "status": "planned",
+    "where": "12-production/a-model-gateway",
+    "reason": "One internal endpoint handles keys, budgets, logging and routing.",
+    "from": "Chip Huyen, AI Engineering ch. 10"
+  },
+  {
+    "topic": "Image generation and speech inside an app",
+    "status": "planned",
+    "where": "8-building/project-voice-assistant, 14-beyond-text/image-and-video-generation",
+    "reason": "Speech is built into a project; image generation is taught at the model level.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "Testing code that calls a model",
+    "status": "planned",
+    "where": "8-building/testing-code-that-calls-a-model",
+    "reason": "It uses a fake model and record and replay, and separates tests from evals.",
+    "from": "Full Stack Deep Learning 2022"
+  },
+  {
+    "topic": "GraphRAG",
+    "status": "planned",
+    "where": "9-rag/graphrag",
+    "reason": "A small entity graph answers a question no single chunk can.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "Semantic chunking",
+    "status": "planned",
+    "where": "9-rag/chunking",
+    "reason": "It is a named section of the chunking lesson.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "Multi-index routing",
+    "status": "planned",
+    "where": "9-rag/query-rewriting",
+    "reason": "It is a named section of the query rewriting lesson.",
+    "from": "Claude Academy, Building with the Claude API"
+  },
+  {
+    "topic": "Ingestion pipeline orchestration",
+    "status": "planned",
+    "where": "9-rag/keeping-an-index-in-sync",
+    "reason": "It is a named section of the index sync lesson.",
+    "from": "DataTalksClub LLM Zoomcamp"
+  },
+  {
+    "topic": "DSPy and compound AI systems",
+    "status": "planned",
+    "where": "8-building/prompt-optimisation",
+    "reason": "It is a named section of the prompt optimisation lesson.",
+    "from": "Berkeley LLM Agents MOOC"
+  },
+  {
+    "topic": "Multi-agent handoffs and communication patterns",
+    "status": "planned",
+    "where": "10-agents/multi-agent-handoffs",
+    "reason": "A triage agent hands a conversation to a specialist and the failures are shown.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Code as the agent's action",
+    "status": "planned",
+    "where": "10-agents/code-as-action",
+    "reason": "Writing a program is compared with ten tool calls.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "OpenAI Agents SDK and Claude Agent SDK",
+    "status": "planned",
+    "where": "10-agents/agent-sdks-compared",
+    "reason": "The same agent is built in three SDKs.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "CrewAI",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Google ADK",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Pydantic AI",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Strands Agents",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Microsoft Agent Framework (with AutoGen and Semantic Kernel)",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Agno",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Mastra",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "smolagents",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "LangChain Deep Agents",
+    "status": "planned",
+    "where": "10-agents/the-framework-landscape",
+    "reason": "It gets a dated comparison row, not a full lesson.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "n8n no-code agents",
+    "status": "left out",
+    "where": "",
+    "reason": "A no-code tool demo; the course builds agents in code.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "A2A protocol and agent cards",
+    "status": "planned",
+    "where": "10-agents/agent-to-agent-protocols",
+    "reason": "Two agents exchange a task and the protocol is compared with MCP.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Browser, vision and computer-use agents",
+    "status": "planned",
+    "where": "10-agents/computer-use",
+    "reason": "The screenshot and action loop is built; browser agents are a named section.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "Guardrails and hooks as approval gates",
+    "status": "planned",
+    "where": "12-production/guardrails-and-personal-data, 10-agents/hooks, 10-agents/human-approval",
+    "reason": "Filters, hooks and approval pauses are each built.",
+    "from": "Harness Engineering Masterclass (Udemy)"
+  },
+  {
+    "topic": "Gemini CLI and other harnesses",
+    "status": "planned",
+    "where": "13-inside-claude-codex/other-harnesses",
+    "reason": "One task is run in another harness and mapped to what the reader built.",
+    "from": "Harness Engineering Masterclass (Udemy)"
+  },
+  {
+    "topic": "Plan mode, project instruction files and AI review in pull requests",
+    "status": "planned",
+    "where": "10-agents/coding-agents-specs-and-tests, 10-agents/coding-agents-reviewing, 13-inside-claude-codex/how-context-is-assembled",
+    "reason": "They are taught as parts of working with coding agents.",
+    "from": "Claude Academy, AI-native SDLC playbook"
+  },
+  {
+    "topic": "MCP 2026-07-28 changes and spotting outdated tutorials",
+    "status": "planned",
+    "where": "10-agents/mcp-8-old-against-new",
+    "reason": "A 2025 server is migrated and a checklist written.",
+    "from": "Hugging Face MCP Course, issue 225"
+  },
+  {
+    "topic": "Writing MCP clients",
+    "status": "planned",
+    "where": "10-agents/mcp-2-messages-by-hand",
+    "reason": "The reader writes a client alongside the server.",
+    "from": "Hugging Face MCP Course"
+  },
+  {
+    "topic": "Progressive disclosure of tools",
+    "status": "planned",
+    "where": "10-agents/context-engineering-trimming, 10-agents/skills",
+    "reason": "Definitions are cut or loaded only when relevant.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "MCP server marketplaces",
+    "status": "left out",
+    "where": "",
+    "reason": "A list of third-party servers changes quickly and teaches no mechanism.",
+    "from": "Ed Donner, Agentic AI Engineering (Udemy)"
+  },
+  {
+    "topic": "Inter-annotator agreement and alignment sessions",
+    "status": "planned",
+    "where": "11-evals/does-the-judge-agree, 5-training/data-sources-and-annotation",
+    "reason": "Agreement scores are computed between labellers and judge.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 4"
+  },
+  {
+    "topic": "Correcting pass rates for judge error",
+    "status": "planned",
+    "where": "11-evals/does-the-judge-agree",
+    "reason": "The observed pass rate is corrected using the judge's error rates.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 5"
+  },
+  {
+    "topic": "Judge drift",
+    "status": "planned",
+    "where": "11-evals/online-evals-and-ab-tests",
+    "reason": "It is a named section of the online evals lesson.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 9"
+  },
+  {
+    "topic": "Multi-turn evals and user simulators",
+    "status": "planned",
+    "where": "11-evals/multi-turn-evals",
+    "reason": "A simulated user and a session-level grader are built.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 6"
+  },
+  {
+    "topic": "Synthetic test inputs from dimensions",
+    "status": "planned",
+    "where": "11-evals/synthetic-eval-data",
+    "reason": "Inputs are generated along dimensions and reviewed.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 3"
+  },
+  {
+    "topic": "Tool-call evaluation and transition failure heatmaps",
+    "status": "planned",
+    "where": "11-evals/agent-evals-path-and-tools",
+    "reason": "Tool choice, arguments and order are checked, with the heatmap as a named section.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 8"
+  },
+  {
+    "topic": "Trace clustering",
+    "status": "planned",
+    "where": "11-evals/error-analysis-name-and-count",
+    "reason": "It is a named section of the grouping lesson.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 11"
+  },
+  {
+    "topic": "Custom trace review interfaces",
+    "status": "planned",
+    "where": "11-evals/a-review-interface",
+    "reason": "A one-file viewer with keyboard labels is built.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 10"
+  },
+  {
+    "topic": "Safety and adversarial evaluation",
+    "status": "planned",
+    "where": "12-production/red-teaming-your-app",
+    "reason": "Attacks are run and scored.",
+    "from": "Maven, AI Evals For Engineers & PMs"
+  },
+  {
+    "topic": "Exact match, BLEU, ROUGE and embedding similarity",
+    "status": "planned",
+    "where": "11-evals/reference-metrics",
+    "reason": "Each is built and shown misleading.",
+    "from": "Chip Huyen, AI Engineering ch. 3"
+  },
+  {
+    "topic": "Comparative evaluation and Elo arenas",
+    "status": "planned",
+    "where": "11-evals/arenas-and-elo",
+    "reason": "Elo is computed from pairwise votes.",
+    "from": "Chip Huyen, AI Engineering ch. 3"
+  },
+  {
+    "topic": "MAUVE, HellaSwag and SuperGLUE",
+    "status": "left out",
+    "where": "",
+    "reason": "Older metrics and benchmarks; the benchmark lessons use current ones.",
+    "from": "Mike X Cohen, LLM mechanisms (Udemy)"
+  },
+  {
+    "topic": "Model cascades, routing and joint cost-accuracy optimisation",
+    "status": "planned",
+    "where": "12-production/routing-cheap-and-strong",
+    "reason": "A router with an escalation rule is scored on quality and money.",
+    "from": "Husain and Shankar, Evals for AI Engineers ch. 12"
+  },
+  {
+    "topic": "Batch APIs for offline work",
+    "status": "planned",
+    "where": "12-production/batching-for-cost",
+    "reason": "Offline work is moved to a batch API and the saving computed.",
+    "from": "Maven, AI Evals For Engineers & PMs"
+  },
+  {
+    "topic": "Drift monitoring and dashboards",
+    "status": "planned",
+    "where": "12-production/quality-monitoring-and-drift",
+    "reason": "A judged daily sample and drift detection feed a dashboard.",
+    "from": "DataTalksClub MLOps Zoomcamp"
+  },
+  {
+    "topic": "Infrastructure as code and Kubernetes",
+    "status": "planned",
+    "where": "12-production/kubernetes-for-model-servers",
+    "reason": "Manifests are explained line by line, with infrastructure as code as a named section.",
+    "from": "DataTalksClub MLOps Zoomcamp"
+  },
+  {
+    "topic": "User feedback design",
+    "status": "planned",
+    "where": "12-production/the-feedback-loop",
+    "reason": "Edits, ratings and silent failures become eval cases.",
+    "from": "Chip Huyen, AI Engineering ch. 10"
+  },
+  {
+    "topic": "AI team roles, lifecycle and why projects fail",
+    "status": "planned",
+    "where": "12-production/working-on-an-ai-team",
+    "reason": "A weekly rhythm is built around error analysis.",
+    "from": "Full Stack Deep Learning 2022"
+  },
+  {
+    "topic": "Orthogonalisation and other 2021 machine learning strategy heuristics",
+    "status": "left out",
+    "where": "",
+    "reason": "Error analysis on real outputs is taught instead.",
+    "from": "Coursera Deep Learning Specialization course 3"
+  },
+  {
+    "topic": "ResNets, object detection and segmentation",
+    "status": "planned",
+    "where": "14-beyond-text/resnets-detection-segmentation",
+    "reason": "A residual block, boxes, masks and overlap scores are built.",
+    "from": "Coursera Deep Learning Specialization course 4"
+  },
+  {
+    "topic": "Inception, MobileNet and EfficientNet architectures",
+    "status": "left out",
+    "where": "",
+    "reason": "Individual older vision architectures are not needed beyond the residual block.",
+    "from": "Coursera Deep Learning Specialization course 4"
+  },
+  {
+    "topic": "Face recognition, neural style transfer and WaveNet",
+    "status": "left out",
+    "where": "",
+    "reason": "Narrow applications outside the focus of the course.",
+    "from": "Coursera Deep Learning Specialization course 4"
+  },
+  {
+    "topic": "Bias and fairness",
+    "status": "planned",
+    "where": "12-production/bias-and-fairness",
+    "reason": "Error rates are compared across groups.",
+    "from": "Full Stack Deep Learning 2022"
+  },
+  {
+    "topic": "AI safety and alignment as a field",
+    "status": "planned",
+    "where": "16-frontier/ai-safety-and-alignment",
+    "reason": "Behavioural tests are run and a system card read critically.",
+    "from": "Berkeley Agentic AI MOOC"
+  },
+  {
+    "topic": "Linear and sparse probing",
+    "status": "planned",
+    "where": "15-interpretability/probing",
+    "reason": "Train probes on activations, with control tasks.",
+    "from": "Mike X Cohen, LLM mechanisms (Udemy)"
+  },
+  {
+    "topic": "Activation maximisation, representational similarity, effective dimensionality and mutual information",
+    "status": "planned",
+    "where": "15-interpretability/comparing-representations",
+    "reason": "Measure and compare what layers represent.",
+    "from": "Mike X Cohen, LLM mechanisms (Udemy)"
+  },
+  {
+    "topic": "Head ablation and MLP lesioning",
+    "status": "planned",
+    "where": "15-interpretability/activation-patching, 15-interpretability/attention-heads",
+    "reason": "They are taught as interventions on activations and heads.",
+    "from": "Mike X Cohen, LLM mechanisms (Udemy)"
+  },
+  {
+    "topic": "Agents for maths proofs and scientific discovery",
+    "status": "planned",
+    "where": "16-frontier/agents-for-maths-and-science",
+    "reason": "A propose and verify loop is built against a checker.",
+    "from": "Berkeley Agentic AI MOOC"
+  },
+  {
+    "topic": "AI fluency courses for non-engineers",
+    "status": "left out",
+    "where": "",
+    "reason": "The course is for people who build software.",
+    "from": "Claude Academy"
+  },
+  {
+    "topic": "Cloud platform variants (Bedrock, Google Cloud, SageMaker)",
+    "status": "left out",
+    "where": "",
+    "reason": "Vendor platform material; the underlying API skills are taught directly.",
+    "from": "Claude Academy"
+  },
+  {
+    "topic": "Game-playing agents",
+    "status": "left out",
+    "where": "",
+    "reason": "A themed exercise with no mechanism beyond the agent lessons.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "Tool installation and setup videos (Ollama, Cursor, uv, Colab)",
+    "status": "left out",
+    "where": "",
+    "reason": "Setup steps change often; lessons link to the current official install page instead.",
+    "from": "Ed Donner, LLM Engineering (Udemy)"
+  },
+  {
+    "topic": "Coding tool tours and product comparisons by video",
+    "status": "left out",
+    "where": "",
+    "reason": "Tours go out of date; the course compares tools by running tasks in them.",
+    "from": "Harness Engineering Masterclass (Udemy)"
+  },
+  {
+    "topic": "Course onboarding and community server walkthroughs",
+    "status": "left out",
+    "where": "",
+    "reason": "Specific to another course's community.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "Product courses for Claude apps and Claude Enterprise deployment",
+    "status": "left out",
+    "where": "",
+    "reason": "Vendor product training rather than engineering.",
+    "from": "Claude Academy"
+  },
+  {
+    "topic": "Vendor certificates and final certification units",
+    "status": "left out",
+    "where": "",
+    "reason": "The course ends in a portfolio project, not a certificate.",
+    "from": "Hugging Face Agents Course"
+  },
+  {
+    "topic": "PyTorch Lightning pre-labs",
+    "status": "left out",
+    "where": "",
+    "reason": "2022 lab material; the PyTorch lessons use the plain training loop.",
+    "from": "Full Stack Deep Learning 2022"
+  },
+  {
+    "topic": "2022 experiment management, data annotation, web deployment and monitoring labs",
+    "status": "left out",
+    "where": "",
+    "reason": "Their tool-specific steps are replaced by current lessons on the same skills.",
+    "from": "Full Stack Deep Learning 2022"
+  },
+  {
+    "topic": "One-hour app launch and askFSDL walkthrough",
+    "status": "left out",
+    "where": "",
+    "reason": "2023 bootcamp material that newer API and framework practice replaced.",
+    "from": "Full Stack Deep Learning LLM Bootcamp 2023"
+  },
+  {
+    "topic": "TensorFlow programming",
+    "status": "left out",
+    "where": "",
+    "reason": "The course uses PyTorch.",
+    "from": "Coursera Deep Learning Specialization course 2"
+  },
+  {
+    "topic": "Pre-1.0 LangChain chains, initialize_agent, AgentExecutor and ConversationBufferMemory",
+    "status": "planned",
+    "where": "9-rag/langchain",
+    "reason": "Shown as the old way beside the current API, so an outdated tutorial is easy to recognise.",
+    "from": "LangChain v1 migration guide"
+  },
+  {
+    "topic": "LlamaIndex ServiceContext and deprecated query engine APIs",
+    "status": "planned",
+    "where": "9-rag/llamaindex",
+    "reason": "Shown as the old way beside the current API.",
+    "from": "LlamaIndex docs"
+  },
+  {
+    "topic": "OpenAI Assistants API",
+    "status": "planned",
+    "where": "8-building/first-api-call",
+    "reason": "Shown as a retired API beside what replaced it.",
+    "from": "OpenAI migration guide"
+  },
+  {
+    "topic": "HTTP+SSE MCP transport",
+    "status": "planned",
+    "where": "10-agents/mcp-8-old-against-new",
+    "reason": "Taught as the old transport, beside Streamable HTTP.",
+    "from": "MCP specification 2026-07-28"
+  },
+  {
+    "topic": "MCP initialize handshake and protocol sessions",
+    "status": "planned",
+    "where": "10-agents/mcp-8-old-against-new",
+    "reason": "Taught as the old lifecycle, beside the self-contained requests that replaced it.",
+    "from": "Hugging Face MCP Course, issue 225"
+  },
+  {
+    "topic": "MCP Sampling, Roots and Logging features",
+    "status": "planned",
+    "where": "10-agents/mcp-8-old-against-new",
+    "reason": "Taught as deprecated features, with what to use instead.",
+    "from": "Claude Academy, Model Context Protocol: Advanced topics"
+  }
+]

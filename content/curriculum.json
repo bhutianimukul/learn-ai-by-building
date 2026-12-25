@@ -788,6 +788,13 @@
           "moving": false
         },
         {
+          "id": "5-training/fine-tune-an-encoder",
+          "title": "Fine-tune an encoder: classification, token tagging and extractive answers",
+          "build": "Fine-tune a small BERT-style model for three task shapes and compare with prompting a large model (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
           "id": "5-training/chat-templates-and-special-tokens",
           "title": "Chat templates and special tokens",
           "build": "Render a conversation with three templates and see a mismatched template break a model",
@@ -2656,6 +2663,13 @@
           "moving": false
         },
         {
+          "id": "15-interpretability/probing",
+          "title": "Probing: linear and sparse probes",
+          "build": "Train a small classifier on activations to test whether a layer encodes a property, with the control that shows when a probe is fooling you",
+          "status": "planned",
+          "moving": false
+        },
+        {
           "id": "15-interpretability/attention-heads",
           "title": "Attention heads",
           "build": "Find a head that copies and one that tracks position",
@@ -2673,6 +2687,13 @@
           "id": "15-interpretability/superposition",
           "title": "Superposition",
           "build": "A toy model that stores more features than it has dimensions",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/comparing-representations",
+          "title": "Comparing representations",
+          "build": "Effective dimensionality and representational similarity between two layers and two models, and activation maximisation on your GPT",
           "status": "planned",
           "moving": false
         },

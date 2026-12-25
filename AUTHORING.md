@@ -320,4 +320,5 @@ Tokens (in `css/site.css`): `--bg #0c0c0d`, `--surface #151516`, `--line #262628
 1. Write `lessons/<module>/<slug>.md`, `code/<module>/<slug>.py`, the summary note in `content/notes/<module>/<slug>.html`, and at most one `widgets/<name>.js`.
 2. Add shared entries with `python3 tools/add.py glossary|wild|resources|whatsnew entries.json`. It locks the file, so several writers can run at once. Write catch-up cards as their own files in `content/catchups/`.
 3. If `PLAN.md` changed, run `python3 tools/plan_to_curriculum.py`. Then always run `python3 tools/index.py`. Until then the lesson shows as "not written yet".
-4. The reference lesson is `lessons/2-language-models/tokenization-bpe.md`. Match its depth and its density of things to do.
+4. Write the lesson's exam in `exams/<module>/<slug>.md` (see `exams/README.md`): about twelve situation questions with a rubric, including one cumulative trace question and one question the lesson cannot answer. A learner agent that may read only the lesson takes it. Every miss is fixed in the lesson, and the exam is run again on a fresh learner until it passes.
+5. The reference lesson is `lessons/2-language-models/tokenization-bpe.md`. Match its depth and its density of things to do.

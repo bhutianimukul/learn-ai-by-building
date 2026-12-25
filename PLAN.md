@@ -341,6 +341,7 @@ One project that grows: question answering over your own documents.
 - [ ] `experiment-tracking` **Experiment tracking and a model registry** — build: log runs, compare them and promote one, first with a CSV and then with a tracker (Colab) · source: MLflow docs; Weights & Biases docs
 - [ ] `multi-gpu-training` **Multi-GPU training** — build: data-parallel training simulated with processes; what DDP and FSDP do · source: PyTorch distributed docs
 - [ ] `sft` **Supervised fine-tuning** — build: fine-tune a small model on instruction pairs (Colab) · source: Ouyang et al., InstructGPT (2022)
+- [ ] `fine-tune-an-encoder` **Fine-tune an encoder: classification, token tagging and extractive answers** — build: fine-tune a small BERT-style model for three task shapes and compare with prompting a large model (Colab) · source: Hugging Face LLM Course ch. 3 and 7
 - [ ] `chat-templates-and-special-tokens` **Chat templates and special tokens** — build: render a conversation with three templates and see a mismatched template break a model · source: Hugging Face chat templates docs
 - [ ] `should-you-fine-tune` **Should you fine-tune at all?** — build: a decision checklist run on three scenarios · source: Chip Huyen, AI Engineering ch. 7 (2025)
 - [ ] `lora` **LoRA** — build: a low-rank adapter on a linear layer from scratch; count trainable parameters · source: Hu et al., LoRA (2021)
@@ -417,9 +418,11 @@ One project that grows: question answering over your own documents.
 
 - [ ] `reading-activations-with-hooks` **Read activations with hooks** — build: capture every layer's output from your GPT and from a small open model · source: TransformerLens docs
 - [ ] `logit-lens` **Logit lens** — build: decode the residual stream at every layer into tokens · source: nostalgebraist, logit lens (2020)
+- [ ] `probing` **Probing: linear and sparse probes** — build: train a small classifier on activations to test whether a layer encodes a property, with the control that shows when a probe is fooling you · source: Hewitt and Liang, Designing and Interpreting Probes with Control Tasks (2019)
 - [ ] `attention-heads` **Attention heads** — build: find a head that copies and one that tracks position · source: Elhage et al., A Mathematical Framework for Transformer Circuits (2021)
 - [ ] `activation-patching` **Activation patching** — build: swap one activation between two runs to find where a fact lives · source: Meng et al., ROME (2022)
 - [ ] `superposition` **Superposition** — build: a toy model that stores more features than it has dimensions · source: Elhage et al., Toy Models of Superposition (2022)
+- [ ] `comparing-representations` **Comparing representations** — build: effective dimensionality and representational similarity between two layers and two models, and activation maximisation on your GPT · source: Kornblith et al., Similarity of Neural Network Representations Revisited (2019)
 - [ ] `sparse-autoencoders` **Sparse autoencoders** — build: train an SAE on activations and read its features · source: Bricken et al., Towards Monosemanticity (2023)
 - [ ] `attribution-graphs` **(m) Attribution graphs** — build: read a published graph and reproduce one edge on a small model · source: Anthropic, On the Biology of a Large Language Model (2025)
 - [ ] `criticisms-of-interpretability` **(m) The criticisms** — build: test whether an SAE feature is causal or only correlated · source: published critiques chosen on the day of writing
