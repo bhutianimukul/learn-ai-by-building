@@ -14,6 +14,21 @@ The standing briefs for the agents that build this course. An orchestrator start
 - Write plainly: short sentences, concrete words, no hype, no filler. Explain each ML or maths term the first time it appears.
 - Do the work yourself. Start no subagents.
 
+## What module 0 taught us
+
+Ten lessons went through every stage. The same problems came back each time, so avoid them from the start.
+
+- **Length.** Every draft ran 22 to 30 minutes and was cut to 20. Aim for about 1,500 words of core prose, three or four Code along cells, two Break it experiments and at most five questions. Put the rest in Go deeper on the first draft.
+- **"Uncomment this and run again" that changes nothing**, because the line sat after the print. Run both versions and compare the output.
+- **Checks that pass a wrong answer or never fire on the likely one.** Try the three or four likeliest wrong answers against every check. A random check needs a fixed seed and an answer that cannot pass by luck.
+- **Raw Python errors** from the reader's own demo line, before the check can explain. Decode them in a hint, or restructure.
+- **Words that fit only a wide screen**, such as "on the left". On a phone the panels stack.
+- **Absolute statements about vendors.** "Every model", "always", "never", "vendors say" were wrong again and again. Name the vendor, the model and the date.
+- **Computed numbers presented as the vendor's.** Say who computed it.
+- **A flow that waits for input** throws an error with `notReady: true`, or stays hidden until there is a result.
+- **Timings** are noisy. Never quote one, and never say a time "does not change".
+- **The learner exam** is the last gate. A learner who read only the lesson must be able to answer it, so do not put in a question whose answer sits in another lesson.
+
 ## Stage 1 · Author (strongest model)
 
 Owns: `lessons/<id>.md`, `code/<id>.py`, `content/notes/<id>.html`, `exams/<id>.md`, new files in `content/catchups/`, `research/lessons/<module>--<slug>.md` (the claims sheet), and entries added through `tools/add.py`.

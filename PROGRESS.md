@@ -7,8 +7,9 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 **Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
 
 1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 13:15 IST:
-   - **Live (8 of 14):** `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `messages`, `embeddings-map`. Exam scores are in `exams/results/`.
-   - `sampling`, `tokens-and-cost`: Stages 1, 2, 4 done; Stage 3 running.
+   - **Live (9 of 14):** `tokens-and-cost`, `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `messages`, `embeddings-map`. Exam scores are in `exams/results/`.
+   - `sampling`: Stages 1, 2, 4 done; Stage 3 running.
+   - Module 8 has started: `8-building/first-api-call` and `8-building/choosing-a-model` are at Stage 1.
    - `kinds-of-models`, `context-window-and-limits`, `follow-an-ai-conversation`: Stage 1 running.
    - Not started: `project-tiny-assistant` (write it last: it uses the other thirteen).
    - Publish with `sh tools/publish.sh <id> "<Title>"`. It needs `.private-words`, a local uncommitted list of strings that must never be published.
