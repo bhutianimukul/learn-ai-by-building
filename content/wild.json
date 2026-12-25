@@ -12,11 +12,11 @@
     "lessons": [
       "2-language-models/tokenization-bpe"
     ],
-    "problem": "They report that existing multilingual models needed 4 to 8 tokens per word for Indic scripts, against 1.4 for English. Every Hindi or Tamil sentence cost several times more and filled the context window sooner.",
+    "problem": "They report that existing multilingual models needed 4 to 8 tokens per word for Indic scripts, against 1.4 for English. Our reading: more tokens per word means a higher bill and a context window that fills sooner for the same Hindi or Tamil text.",
     "built": "Their own tokenizer for the Sarvam-1 model, trained for Indian languages, with a vocabulary of 68,096 tokens (4,096 of them reserved for later).",
     "happened": "They report 1.4 to 2.1 tokens per word across all the languages it supports (October 2024).",
-    "surprise": "The vocabulary is about a third the size of GPT-4o's. The gain came from what the tokenizer was trained on, not from making it bigger. An independent preprint from November 2026 found a later Sarvam tokenizer was the only third-party one it tested that stayed under 2.6 times English on every Indian language.",
-    "turn": "You are building a Hindi support bot on a general-purpose model. The same message costs about 1.6 times the tokens it would in English. You cannot change the vendor's tokenizer. What can you change?",
+    "surprise": "The vocabulary is about a third the size of GPT-4o's. Sarvam says only that the tokenizer was optimised for Indic languages. Our reading is that the gain came from what it was trained on, not from making it bigger. An independent preprint from November 2026 found a later Sarvam tokenizer was the only third-party one it tested that stayed under 2.6 times GPT-4o's English token count on every Indian language.",
+    "turn": "You are building a Hindi support bot on a general-purpose model. A November 2026 preprint measured Hindi at about 1.57 times the tokens of English on GPT-4o's tokenizer. You cannot change the vendor's tokenizer. What can you change?",
     "source": {
       "title": "Sarvam-1",
       "url": "https://www.sarvam.ai/blogs/sarvam-1",
@@ -40,10 +40,10 @@
     ],
     "problem": "A tokenizer is frozen together with its model. Improving it means shipping a new model, and every customer's token counts move with it.",
     "built": "A newer tokenizer, used by Claude Opus 4.7 and later models. Older models keep the previous one.",
-    "happened": "Their documentation says the same input text produces approximately 30 percent more tokens than on earlier models, and that the tokenizer contributes to the newer models' improved performance.",
+    "happened": "Their token-counting page says the same input text produces approximately 30 percent more tokens than on earlier models. Their pricing page says the newer tokenizer contributes to the models' improved performance on a wide range of tasks.",
     "surprise": "They chose more tokens, not fewer: the same text costs more and less of it fits in the window, in exchange for quality. Their own advice is not to reuse token counts measured on an older model to estimate cost or context fit.",
     "source": {
-      "title": "Token counting (Claude docs)",
+      "title": "Token counting (Claude docs). The sentence about performance is on the Pricing page of the same docs.",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "date": "opened 2026-12-25",
       "type": "vendor documentation"

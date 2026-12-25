@@ -151,7 +151,8 @@ function beforeYouStart(lessonId, needs) {
       const open = async () => {
         if (!more.hidden) return;
         more.hidden = false;
-        more.append(await renderMarkdown(n.body), h('p', {}, await lessonLink(n.lesson, null, row)));
+        more.append(await renderMarkdown(n.body));
+        if (base !== lessonId) more.append(h('p', {}, await lessonLink(n.lesson, null, row))); // no link to the lesson on screen
       };
       row.append(h('form', { onsubmit: (e) => {
         e.preventDefault();

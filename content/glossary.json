@@ -1,17 +1,24 @@
 [
   {
-    "id": "token",
-    "term": "Token",
-    "short": "A small piece of text, often a word or part of a word, that a language model reads and writes as one unit.",
-    "example": "A tokenizer may split \"unhappiness\" into pieces such as \"un\", \"happiness\". Different models split it differently.",
-    "lesson": "2-language-models/tokenization-bpe"
+    "id": "attention",
+    "term": "Attention",
+    "short": "The step inside a language model where every token is compared with every other token in the text. Its work grows with the square of the number of tokens.",
+    "example": "For 4 tokens that is 16 pairs. For 8 tokens it is 64.",
+    "lesson": ""
   },
   {
-    "id": "tokenizer",
-    "term": "Tokenizer",
-    "short": "The program that turns text into token ids before a model reads it, and turns ids back into text afterwards.",
-    "example": "One tokenizer may turn \"hello world\" into the two ids 15339 and 1917. Another gives different ids for the same text.",
-    "lesson": "2-language-models/tokenization-bpe"
+    "id": "bpe",
+    "term": "Byte-pair encoding (BPE)",
+    "short": "A way to build a tokenizer: start with one token per byte, then again and again glue the most frequent neighbouring pair into one new token.",
+    "example": "On \"aaabdaaabac\" the pair (a, a) is the most frequent, so it becomes token 256 first.",
+    "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "code-point",
+    "term": "Code point",
+    "short": "The number Unicode gives to one character. Python's len() counts code points. One shape on screen can be built from several of them.",
+    "example": "\"नमस्ते\" is 6 code points and 18 bytes, and on screen it joins into fewer shapes.",
+    "lesson": "2-language-models/tokenization-bpe~play"
   },
   {
     "id": "context-window",
@@ -22,11 +29,76 @@
     "lesson": ""
   },
   {
+    "id": "embedding",
+    "term": "Embedding",
+    "short": "The list of numbers a model stores for one token id. It is the form in which the model works with that token.",
+    "example": "A model with 259 token ids stores 259 such lists, one per id, in a table.",
+    "loose": "Also used for a list of numbers that stands for a whole sentence or document, as in search.",
+    "lesson": ""
+  },
+  {
+    "id": "hyperparameter",
+    "term": "Hyperparameter",
+    "short": "A setting you choose before training starts. Training does not learn it.",
+    "example": "For BPE the only one is the number of merges.",
+    "lesson": "2-language-models/tokenization-bpe~choosing-the-vocabulary-size"
+  },
+  {
     "id": "llm",
     "term": "LLM",
     "short": "Large language model: a neural network trained on a lot of text to predict the next token, then run in a loop to write.",
     "example": "Given \"The sky is\", it gives every token a probability, picks one such as \" blue\", adds it, and repeats.",
     "loose": "Often used for a whole product such as a chat app, which is a model plus prompts, tools and other software.",
     "lesson": ""
+  },
+  {
+    "id": "merge",
+    "term": "Merge",
+    "short": "One learned BPE rule: this pair of tokens, side by side, becomes this one new token. The ordered list of merges is the tokenizer.",
+    "example": "(97, 97) → 256 means: wherever two a's are neighbours, replace them with token 256.",
+    "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "special-token",
+    "term": "Special token",
+    "short": "A token added by hand for control, such as \"end of text\". Encoding ordinary text never produces it.",
+    "example": "GPT-2 has one special token, <|endoftext|>, with id 50256.",
+    "lesson": "2-language-models/tokenization-bpe~special-tokens"
+  },
+  {
+    "id": "token",
+    "term": "Token",
+    "short": "A piece of text that a language model reads and writes as one unit. It can be a word, part of a word, one character, or part of a character.",
+    "example": "GPT-4o's tokenizer cuts \"strawberry\" into three tokens: \"st\", \"raw\", \"berry\". Different models cut the same text differently.",
+    "loose": "People say “1 token is about 1 word”. It is not: a token is whatever chunk of bytes the tokenizer learned.",
+    "lesson": "2-language-models/tokenization-bpe"
+  },
+  {
+    "id": "token-id",
+    "term": "Token id",
+    "short": "The whole number that stands for one token. A model never sees text, only a list of these numbers.",
+    "example": "In a byte-level tokenizer the letter \"a\" has id 97. The first merged token gets id 256.",
+    "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "tokenizer",
+    "term": "Tokenizer",
+    "short": "The program that turns text into token ids before a model reads it, and turns ids back into text afterwards.",
+    "example": "One tokenizer may turn \"hello world\" into the two ids 15339 and 1917. Another gives different ids for the same text.",
+    "lesson": "2-language-models/tokenization-bpe"
+  },
+  {
+    "id": "utf-8",
+    "term": "UTF-8",
+    "short": "The usual way to store text as bytes. Each character takes 1 to 4 bytes.",
+    "example": "\"a\" is 1 byte (97), \"न\" is 3 bytes (224 164 168) and \"🙂\" is 4 bytes.",
+    "lesson": "2-language-models/tokenization-bpe~step-1-text-becomes-bytes"
+  },
+  {
+    "id": "vocabulary",
+    "term": "Vocabulary",
+    "short": "The full list of tokens a tokenizer knows, each with its id. Its length is the vocabulary size.",
+    "example": "A byte-level BPE tokenizer with 3 merges has a vocabulary of 259: ids 0 to 255 for the bytes, then 256, 257 and 258.",
+    "lesson": "2-language-models/tokenization-bpe~the-idea"
   }
 ]

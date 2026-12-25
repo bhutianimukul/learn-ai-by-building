@@ -80,7 +80,7 @@ li { margin-bottom: .35rem; }
 blockquote { padding-left: 1.25rem; border-left: 1px solid var(--control); color: var(--muted); }
 hr { height: 1px; margin: 3rem 0; border: 0; background: var(--line); }
 code, pre, kbd { font-family: var(--mono); font-variant-ligatures: none; }
-:not(pre) > code, kbd { padding: .12em .35em; border-radius: 4px; background: #1d1d1f; font-size: .88em; overflow-wrap: anywhere; }
+:not(pre) > code, kbd { padding: .12em .35em; border-radius: 4px; background: #1d1d1f; font-size: .88em; overflow-wrap: anywhere; white-space: pre-wrap; /* a leading space in ` the` must show */ }
 pre { padding: 1rem 1.15rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .875rem; line-height: 1.6; tab-size: 4; }
 .table-wrap { margin: 0 0 var(--gap); overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
@@ -194,7 +194,8 @@ main:has(> .lesson) { padding-top: 2.25rem; }
 .part::after, .deeper-body::after { content: ''; display: block; clear: both; }
 .part .wide, .part > details.deeper, py-cell, flow-player, break-it, step-through, model-play, design-canvas, figure.wide, .full-script { max-width: var(--wide) !important; }
 .part > pre, .deeper-body > pre { max-width: min(100%, var(--wide)); width: fit-content; min-width: min(100%, var(--col)); }
-.wide, py-cell, flow-player, break-it, step-through, model-play, design-canvas, .part pre { clear: right; }
+/* A pre is its own block formatting context: it stays beside a margin note when it fits and drops below it when it does not. */
+.wide, py-cell, flow-player, break-it, step-through, model-play, design-canvas { clear: right; }
 .end-mark { display: block; height: 1px; }
 .lesson-end { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
 
@@ -263,7 +264,8 @@ api-key input { flex: 1 1 14rem; }
 .hand-note svg { display: block; width: 100%; max-width: 28rem; height: auto; overflow: visible; }
 .hand-note.wide svg { max-width: 100%; }
 .hand-note text, .note text, summary-note text { fill: var(--ink); font-family: var(--hand); }
-.hand-note text, .note svg, summary-note svg { font-size: 18px; }
+/* The default size sits on the svg, so a font-size attribute on one <text> still wins. */
+.hand-note svg, .note svg, summary-note svg { font-size: 18px; }
 .hand-note text.soft, .note text.soft, summary-note text.soft { fill: var(--muted); }
 .ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ink.hl { stroke: var(--accent); }

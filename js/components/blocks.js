@@ -57,7 +57,8 @@ define('catch-up', class extends Block {
     this.append(box);
     body.append(await renderMarkdown(cu.body));
     if (here.textContent.trim() || here.querySelector?.('*')) body.append(h('div', { class: 'here' }, here));
-    if (cu.lesson) body.append(h('p', { class: 'more' }, await lessonLink(cu.lesson, null, this)));
+    // A card that belongs to the lesson on screen does not link to it.
+    if (cu.lesson && lessonOf(cu.lesson) !== LA.lesson?.id) body.append(h('p', { class: 'more' }, await lessonLink(cu.lesson, null, this)));
     box.open = !isKnown(cu);
   }
 });

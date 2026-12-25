@@ -278,7 +278,7 @@ Be careful here. The link to tokenization is widely asserted and only partly sho
 - **Documented in code.** `cl100k_base` and `o200k_base` cut digit runs into pieces of at most three digits, left to right: `\p{N}{1,3}`. DeepSeek-V3 uses the same split (`\p{N}{1,3}` in its `tokenizer.json`). Qwen splits every digit on its own (`\p{N}`). Gemma 3 uses "split digits".
 - **Measured effect.** Singh and Strouse, "Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs". https://arxiv.org/abs/2402.14903 (22 Feb 2024)
   - "popular models like LLaMa and PaLM opting for single-digit tokenization while GPT-3.5 and GPT-4 have separate tokens for each 1-, 2-, and 3-digit numbers."
-  - "right-to-left tokenization (enforced by comma separating numbers at inference time) leads to largely improved performance." and "model accuracy is up to 20% higher when using R2L tokenization". The paper's figure shows 75.6% against 84.4%.
+  - "right-to-left tokenization (enforced by comma separating numbers at inference time) leads to largely improved performance." and "model accuracy is up to 20% higher when using R2L tokenization". Figure 1: with normal left-to-right input GPT-3.5 scores 75.6% and GPT-4 84.4%; with right-to-left comma grouping GPT-3.5 scores 97.8% and GPT-4 98.9%. (Corrected 25 Dec 2026: 75.6% and 84.4% are the two models without commas, not before and after.)
   - Scope: GPT-3.5 and GPT-4 as of March 2023. The authors add that "larger models are better able to override the tokenization-induced effects".
 
 ### 6.6 Code and whitespace

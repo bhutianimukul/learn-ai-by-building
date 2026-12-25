@@ -102,7 +102,8 @@ class PredictQ extends HTMLElement {
     this.note = el('p', { class: 'q-note', role: 'alert' });
     if (this.kind === 'choice' && list && !inReveal) {
       const items = [...list.children];
-      this.correctIndex = items.findIndex((li) => li.hasAttribute('data-correct'));
+      // In Markdown the mark sits on a span inside the item: - <span data-correct>…</span>
+      this.correctIndex = items.findIndex((li) => li.hasAttribute('data-correct') || li.querySelector('[data-correct]'));
       this.rows = choiceRows(items, name);
       this.group = el('div', { class: 'q-choices', role: 'radiogroup', 'aria-label': 'Choose one' }, ...this.rows);
       list.replaceWith(this.group);

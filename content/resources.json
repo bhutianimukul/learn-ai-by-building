@@ -29,7 +29,7 @@
     "url": "https://arxiv.org/abs/1508.07909",
     "kind": "paper",
     "cost": "free",
-    "adds": "The paper that brought BPE into language processing. Short, and Algorithm 1 is ten lines of Python.",
+    "adds": "The paper that brought BPE into language processing. Short, and Algorithm 1 is a short Python program you can read in a minute.",
     "date": "2015-08-31",
     "lessons": [
       "2-language-models/tokenization-bpe"
@@ -41,7 +41,7 @@
     "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
     "kind": "paper",
     "cost": "free",
-    "adds": "Section 2.2 is where byte-level BPE and the split-first rule are introduced, in half a page.",
+    "adds": "Section 2.2 describes byte-level BPE and the rule against merging across character categories, in half a page.",
     "date": "2019",
     "lessons": [
       "2-language-models/tokenization-bpe"

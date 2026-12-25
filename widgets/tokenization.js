@@ -56,7 +56,6 @@ export function train(text, numMerges) {
 
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 const codePoint = (c) => `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`;
-const hex = (bytes) => bytes.map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
 const decode = (bytes) => { try { return strict.decode(new Uint8Array(bytes)); } catch { return null; } };
 const NAMES = { ' ': '␣', '\n': '⏎', '\r': '␍', '\t': '⇥', '\u200d': 'ZWJ', '\ufe0f': 'VS16' };
 
@@ -263,14 +262,16 @@ class TokPlay extends HTMLElement {
   fillChips(list, tokens) {
     list.replaceChildren(...tokens.slice(0, MAX_CHIPS).map(({ id, bytes }, i) => {
       const text = decode(bytes);
-      const chip = h('button', { type: 'button', class: text == null ? 'tk-chip part-char' : 'tk-chip', tabindex: i ? -1 : 0 }, text == null ? hex(bytes) : visible(text));
-      chip.setAttribute('aria-label', `${text == null ? `part of a character, ${hex(bytes)}` : visible(text)}, id ${id}`);
+      const chip = h('button', { type: 'button', class: text == null ? 'tk-chip part-char' : 'tk-chip', tabindex: i ? -1 : 0 }, text == null ? bytes.join(' ') : visible(text));
+      chip.setAttribute('aria-label', `${text == null ? `part of a character, ${plural(bytes.length, 'byte')} ${bytes.join(' ')}` : visible(text)}, id ${id}`);
       chip.token = { id, bytes };
       return chip;
     }));
     if (tokens.length > MAX_CHIPS) list.append(h('span', { class: 'tk-note' }, `+${tokens.length - MAX_CHIPS} more`));
     list.detail.hidden = !tokens.length;
-    list.detail.textContent = 'Point at a piece, or tap it, to see its id and bytes.';
+    list.detail.textContent = tokens.some((t) => decode(t.bytes) == null)
+      ? 'A piece shown as numbers is part of a character: those are its bytes. Point at a piece, or tap it, to see its id.'
+      : 'Point at a piece, or tap it, to see its id and bytes.';
   }
 
   render() {
@@ -283,7 +284,7 @@ class TokPlay extends HTMLElement {
     this.limit.style.marginBottom = '.75rem';
 
     this.chars.replaceChildren(...bold(seen != null && seen !== chars.length
-      ? `**${chars.length}** code points, which you see as **${seen}** ${seen === 1 ? 'character' : 'characters'}`
+      ? `**${chars.length}** characters, as Python's len() counts them. Some join on screen, so you see **${seen}**.`
       : `**${chars.length}** ${chars.length === 1 ? 'character' : 'characters'}`));
     this.bytes.replaceChildren(...bold(`**${total}** ${total === 1 ? 'byte' : 'bytes'}`));
 
@@ -361,6 +362,8 @@ const CODE = `def train(text, num_merges):
     merges = {}                           # (left, right) -> new id
     for step in range(num_merges):
         counts = count_pairs(ids)
+        if not counts or max(counts.values()) < 2:
+            break                         # no pair repeats any more: nothing worth merging
         pair = max(counts, key=counts.get)    # the pair with the highest count
         new_id = 256 + step                   # 256 for the first merge, then 257, ...
         ids = merge(ids, pair, new_id)        # replace that pair everywhere
@@ -552,7 +555,7 @@ function bpeFlow(input) {
         steps.push({
           caption: 'No pair appears twice, so there is nothing worth merging. Try `banana bandana` in the box.'.replaceAll('`', '"'),
           why: 'A merge only helps when the same pair comes back. Longer text repeats itself more.',
-          line: [5, 6],
+          line: [5, 7],
           data: dataFor(before, had, tally),
           render: (svg, api) => { drawCount(api, drawTokens(api, before)); if (tally.length) drawTally(api, tally); },
         });
@@ -572,7 +575,7 @@ function bpeFlow(input) {
     if (merges.length === 1) {
       // The checker ignores case and brackets, so a wrong choice must differ in more than that.
       const used = new Set([normalise(name)]);
-      const others = tally.slice(1).map((t) => pairName(t.pair)).filter((n) => !used.has(normalise(n)) && used.add(normalise(n))).slice(0, 2);
+      const others = tally.filter((t) => t.n < best.n).map((t) => pairName(t.pair)).filter((n) => !used.has(normalise(n)) && used.add(normalise(n))).slice(0, 2);
       const choices = [name, ...others];
       const turn = (best.pair[0] + best.pair[1] + best.n) % choices.length;
       if (others.length) {
@@ -587,7 +590,7 @@ function bpeFlow(input) {
     steps.push({
       caption: `Count the pairs. ${name} appears ${best.n} times${ties ? '.' : ', more than any other pair.'}`,
       why: ask ? 'The same count runs again on the new, shorter list.' : tie || 'Merging the most common pair shortens the list the most.',
-      line: [5, 6],
+      line: [5, 8],
       ask,
       data: dataFor(before, had, tally),
       render: (svg, api) => {
@@ -611,7 +614,7 @@ function bpeFlow(input) {
       why: copies < best.n
         ? `The pair was counted ${best.n} times, but some copies share a box. A box can only be used once, so ${plural(copies, 'copy', 'copies')} merged.`
         : 'Every copy is replaced, and the rule goes into the merges list.',
-      line: [7, 9],
+      line: [9, 11],
       data: dataFor(after, now),
       render: (svg, api) => {
         drawCount(api, drawTokens(api, after, { on: fresh }));
@@ -626,8 +629,8 @@ function bpeFlow(input) {
     steps.push({
       caption: `${plural(all.length, 'byte')} became ${plural(last.length, 'token')} with ${plural(merges.length, 'merge')}. The merges list is the whole tokenizer.`,
       why: more ? `The picture stops at ${FLOW_MERGES} merges. Real training makes many thousands.`
-        : `No pair appears twice any more, so training stops here.${merges.length < 3 ? ' For more merges, try "banana bandana" in the box.' : ''}`,
-      line: 10,
+        : `No pair appears twice any more, so the if line stops training here.${merges.length < 3 ? ' For more merges, try "banana bandana" in the box.' : ''}`,
+      line: more ? 12 : [6, 7],
       data: dataFor(last, merges),
       render: (svg, api) => {
         const spots = drawTokens(api, last);

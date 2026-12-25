@@ -41,13 +41,13 @@ def train(text, num_merges):
     merges = {}  # (left, right) -> new id, in the order they were learned
     for step in range(num_merges):
         counts = count_pairs(ids)
-        if not counts:
-            break  # the text has collapsed into one token
+        if not counts or max(counts.values()) < 2:
+            # No pair repeats any more. A pair seen once saves nothing, and
+            # very repetitive text can shrink to one token with no pairs.
+            break
         # max() keeps the first pair it saw when counts tie. Any fixed rule
         # works, but encoder and trainer must agree on it forever.
         pair = max(counts, key=counts.get)
-        if counts[pair] < 2:
-            break  # merging a pair seen once saves nothing
         new_id = 256 + step
         ids = merge(ids, pair, new_id)
         merges[pair] = new_id

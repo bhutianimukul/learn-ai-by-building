@@ -30,8 +30,8 @@ def train(text, num_merges):
     merges = {}
     for step in range(num_merges):
         counts = count_pairs(ids)
-        if not counts:
-            break
+        if not counts or max(counts.values()) < 2:
+            break  # no pair repeats any more: nothing worth merging
         pair = max(counts, key=counts.get)
         new_id = 256 + step
         ids = merge(ids, pair, new_id)

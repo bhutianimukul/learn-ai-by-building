@@ -131,7 +131,7 @@ It is 3 … explanation in Markdown.
 </div>
 </predict-q>
 ```
-`kind`: `number`, `text` or `choice` (then `<li data-correct>` marks the right option in a list). The reader must commit an answer before the reveal opens. The answer is stored. Marks part `predict`.
+`kind`: `number`, `text` or `choice` (then `<li data-correct>` marks the right option in a list; in a Markdown list write `- <span data-correct>the right option</span>`). The reader must commit an answer before the reveal opens. The answer is stored. Marks part `predict`.
 
 ### `<py-cell>` — runnable, editable Python
 
@@ -165,7 +165,7 @@ assert got == {(1, 2): 2, (2, 1): 1, (2, 3): 1}, f"Expected (1, 2) twice. You re
 - `needs="other-cell-id"` runs that cell's current code first. `uses="tokenizer"` loads a supplied working version from `code/_lib/<name>.py`, with a toggle "use mine" when the reader finished the lesson that builds it. Code never depends on skipped work.
 - `packages="numpy"` loads Pyodide packages. Pure Python and NumPy only; PyTorch does not run in Pyodide.
 - A cell without `check` is a plain runnable example. `readonly` makes a display-only cell that still runs.
-- `trace` adds "Step through": the cell is run under `sys.settrace`, and the recorded lines and variables are shown in a flow player.
+- `trace` adds "Step through": the cell is run under `sys.settrace`, and the recorded lines and variables are shown in a stepper (First, Previous, Next, Last and a slider).
 - Checks must explain what went wrong. CI verifies that solution passes and starter fails.
 
 ### `<break-it>` — part 5
