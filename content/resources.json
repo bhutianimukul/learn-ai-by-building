@@ -3236,7 +3236,8 @@
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/golden-datasets",
       "11-evals/code-checks-first",
-      "10-agents/workflow-or-agent"
+      "10-agents/workflow-or-agent",
+      "11-evals/repeated-runs"
     ]
   },
   {
@@ -3275,7 +3276,9 @@
     "lessons": [
       "8-building/first-eval",
       "11-evals/just-enough-statistics",
-      "11-evals/sample-size-and-confidence"
+      "11-evals/sample-size-and-confidence",
+      "11-evals/comparing-two-versions",
+      "11-evals/repeated-runs"
     ]
   },
   {
@@ -4643,6 +4646,54 @@
     "date": "2025-12-09",
     "lessons": [
       "10-agents/mcp-7-security"
+    ]
+  },
+  {
+    "id": "scipy-permutation-test",
+    "title": "SciPy: permutation_test",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The library version of the shuffled-signs exercise. Read what permutation_type means: 'samples' keeps the pairs, and the default does not.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/comparing-two-versions"
+    ]
+  },
+  {
+    "id": "scipy-binomtest",
+    "title": "SciPy: binomtest",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The sign test in one call: the number of wins and the number of disagreements. Two-sided by default.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/comparing-two-versions"
+    ]
+  },
+  {
+    "id": "statsmodels-mcnemar",
+    "title": "statsmodels: mcnemar",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same test from the 2 by 2 paired table. This is the name you will meet in papers.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/comparing-two-versions"
+    ]
+  },
+  {
+    "id": "tau-bench-paper",
+    "title": "Yao et al.: τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "url": "https://arxiv.org/abs/2406.12045",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that introduced pass^k, with the counting formulas of step 3. Read section 3 for the metric and figure 4 for how pass^k falls and pass@k rises. The models are from 2024.",
+    "date": "2024-06-17",
+    "lessons": [
+      "11-evals/repeated-runs"
     ]
   }
 ]

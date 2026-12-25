@@ -2817,10 +2817,17 @@
         },
         {
           "id": "12-production/alerts-worth-waking-for",
-          "title": "Observe 3: alerts worth waking up for",
-          "build": "Service-level objectives for an AI service and three alerts that pass the 3 a.m. test",
-          "status": "planned",
-          "moving": false
+          "title": "Alerts worth waking up for",
+          "build": "Targets for an AI service, a burn rate that says how fast the target is being missed, and three alerts tested on four simulated nights. One of them catches wrong answers that return status 200.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "latency-percentile",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/the-feedback-loop",

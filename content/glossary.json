@@ -1612,6 +1612,13 @@
     "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
   },
   {
+    "id": "null-hypothesis",
+    "term": "Null hypothesis",
+    "short": "The assumption that a test starts from: nothing is going on, and what you see is luck.",
+    "example": "Prompts A and B are equally good, so each disagreement is a fair coin.",
+    "lesson": "11-evals/comparing-two-versions~what-the-11-5-is-and-what-it-is-not"
+  },
+  {
     "id": "ocr",
     "term": "OCR",
     "short": "Optical character recognition: working out which characters a picture of text shows.",
@@ -1681,6 +1688,14 @@
     "lesson": "8-building/prompting-reasoning~predict"
   },
   {
+    "id": "p-value",
+    "term": "p-value",
+    "short": "How often a world without any difference would give a result at least as extreme as yours. Small means that luck is a poor explanation.",
+    "example": "20 fair coins split 14 to 6 or worse in 11.5% of tries, so p = 0.115.",
+    "loose": "Often read as \"the chance that there is no difference\". It is not: it is computed inside a world where there is none.",
+    "lesson": "11-evals/comparing-two-versions~what-the-11-5-is-and-what-it-is-not"
+  },
+  {
     "id": "p95",
     "term": "p95",
     "short": "The time that 95 of every 100 requests finish within. One request in twenty is slower.",
@@ -1694,6 +1709,13 @@
     "short": "An alert that interrupts a person at once, also at night. It is for damage that users feel now and that a person can do something about. A ticket waits for working hours.",
     "example": "Half of the answers are wrong since the last release: page. A slow leak that empties the budget in ten days: ticket.",
     "lesson": "12-production/alerts-worth-waking-for~the-idea"
+  },
+  {
+    "id": "paired-comparison",
+    "term": "Paired comparison",
+    "short": "Comparing two versions on the same examples, one example at a time. Only the examples where they differ say which is better.",
+    "example": "Prompts A and B answered the same 100 messages: B alone was right on 14, A alone on 6, and they agreed on 80.",
+    "lesson": "11-evals/comparing-two-versions~the-idea"
   },
   {
     "id": "pairwise-coverage",
@@ -1733,12 +1755,26 @@
     "lesson": "8-building/first-eval~the-idea"
   },
   {
+    "id": "pass-at-k",
+    "term": "pass@k",
+    "short": "The chance that at least one of k attempts at a task passes, averaged over tasks. It rises with k.",
+    "example": "If one attempt passes 75% of the time, pass@3 is 1 − 0.25³ = 98%.",
+    "lesson": "11-evals/repeated-runs~the-idea"
+  },
+  {
     "id": "pass-power-k",
     "term": "pass^k",
     "short": "The share of tasks that a system solves in every one of k tries. It measures how dependable the system is.",
     "example": "With 75% for each try, all three of three tries succeed about 42% of the time.",
     "loose": "Not the same as pass@k, which asks for at least one success in k tries.",
     "lesson": "10-agents/workflow-or-agent~right-every-time"
+  },
+  {
+    "id": "pass-hat-k",
+    "term": "pass^k (pass hat k)",
+    "short": "The chance that all k attempts at a task pass, averaged over tasks. It falls with k, and it shows how reliable an agent is.",
+    "example": "If one attempt passes 75% of the time, pass^3 is 0.75³ = 42%.",
+    "lesson": "11-evals/repeated-runs~the-idea"
   },
   {
     "id": "image-patch",
@@ -1776,6 +1812,13 @@
     "example": "deny read_file .env. The agent can ask for the file in any spelling, and the guard refuses.",
     "loose": "People also call an instruction in the prompt a rule. The model may ignore that one. A permission rule is enforced by code.",
     "lesson": "10-agents/permissions~the-idea"
+  },
+  {
+    "id": "permutation-test",
+    "term": "Permutation test",
+    "short": "A test that shuffles the labels many times. If A and B were equal, swapping their scores on an example would change nothing, so see how often a shuffled result is as extreme as yours.",
+    "example": "Flip the sign of each question's difference with a coin, add them up, and repeat 5,000 times.",
+    "lesson": "11-evals/comparing-two-versions~exercise-scores-that-are-not-0-or-1"
   },
   {
     "id": "persona",
@@ -2670,6 +2713,13 @@
     "lesson": "0-start/training-vs-inference~life-one-training-writes-the-numbers"
   },
   {
+    "id": "trial",
+    "term": "Trial",
+    "short": "One attempt at one task in an eval. Several trials per task show how much the result varies.",
+    "example": "Ten trials of \"refund two items\" from a clean start: 6 passed.",
+    "lesson": "11-evals/repeated-runs~the-idea"
+  },
+  {
     "id": "truthiness",
     "term": "Truthiness",
     "short": "The rule for what counts as true or false in an if. In Python, None, 0, an empty string, an empty list and an empty dict all count as false.",
@@ -2706,6 +2756,13 @@
     "example": "def scale(x: float) -> float says x and the result should be decimal numbers.",
     "loose": "Also called a type annotation.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "unbiased-estimator",
+    "term": "Unbiased estimator",
+    "short": "A way to estimate a number that is right on average over many repetitions. A single estimate can still be far off.",
+    "example": "With ten attempts at 75%, counting picks gives pass^8 = 0.100 on average, the truth. Raising the measured rate to the 8th power gives 0.201.",
+    "lesson": "11-evals/repeated-runs~why-0-7-to-the-power-k-is-too-high"
   },
   {
     "id": "unit-economics",
