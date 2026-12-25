@@ -1342,9 +1342,17 @@
         {
           "id": "8-building/prompting-examples",
           "title": "Prompting 2: examples",
-          "build": "Add, order and vary few-shot examples and measure the change on a labelled set",
-          "status": "planned",
-          "moving": false
+          "build": "A sorting prompt with zero to eight solved examples, scored on 40 labelled inputs, then the same examples reordered, unbalanced and mislabelled, to see what a model takes from them.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "messages-list",
+            "eval-basics",
+            "next-token-prediction"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/prompting-reasoning",
