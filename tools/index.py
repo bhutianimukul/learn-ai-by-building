@@ -38,11 +38,26 @@ def front_matter(path):
     return meta
 
 
+def ticked_in_plan():
+    """Lesson ids marked [x] in PLAN.md: the only lessons the map shows as written."""
+    import re
+    ticked, module = set(), None
+    for line in (ROOT / "PLAN.md").read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"## .*`([\w-]+)`\s*$", line)
+        if heading:
+            module = heading.group(1)
+        lesson = re.match(r"- \[x\] `([^`]+)`", line)
+        if lesson and module:
+            ticked.add(f"{module}/{lesson.group(1)}")
+    return ticked
+
+
 def main():
     data = json.loads(CURRICULUM.read_text(encoding="utf-8"))
     before = json.dumps(data, sort_keys=True)
     modules = {m["id"]: m for m in data["modules"]}
     problems, seen = [], set()
+    ticked = ticked_in_plan()
 
     for path in sorted((ROOT / "lessons").rglob("*.md")):
         rel = path.relative_to(ROOT / "lessons").with_suffix("").as_posix()
@@ -61,6 +76,11 @@ def main():
             problems.append(f"{rel}: no such module in curriculum.json")
             continue
         seen.add(rel)
+        if rel not in ticked:
+            # A draft: its file exists, but it has not passed every stage. It stays
+            # "not written yet" on the map; a local server still opens it by address.
+            print(f"draft    {rel} (not ticked in PLAN.md)")
+            continue
         lessons = module.setdefault("lessons", [])
         entry = next((x for x in lessons if x["id"] == rel), None)
         if entry is None:
