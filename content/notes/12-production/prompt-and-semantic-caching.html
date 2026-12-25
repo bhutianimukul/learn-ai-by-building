@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of Prompt caching and semantic caching. A prompt cache reuses the start of a prompt up to the first difference: order by how often things change, mark the last fixed part. 100 requests cost 1.82 dollars without a cache, 2.27 with the clock first, 0.19 when ordered. Writing costs 1.25 times input, reading 0.05 times on the priced model, and a start lives 5 minutes. A semantic cache returns a stored answer when a question is near enough. BX-200 and BX-210 score 0.96 and need different answers, while the best right pair scored 0.91, so no threshold separates them. Guard on codes, count false hits on labelled pairs, and compare the saving per hit with the cost of a wrong answer.">
+  <text x="20" y="42" font-size="30">Two caches, one name</text>
+  <path class="ink hl" d="M18 52 C110 58 240 48 330 54"/>
+
+  <text x="20" y="96" font-size="22">Prompt cache: the same start</text>
+  <path class="ink hl" d="M38 114 L290 114 L290 144 L38 144 Z"/>
+  <path class="ink" d="M290 114 L440 114 L440 144 L290 144"/>
+  <text x="60" y="135" font-size="16">tools, rules, handbook</text>
+  <text x="302" y="135" font-size="16">clock, question</text>
+  <text x="250" y="168" font-size="16">mark here ↑</text>
+  <text x="38" y="168" font-size="16" class="soft">changes least, first</text>
+  <text x="38" y="200" font-size="17">it stops at the first difference</text>
+
+  <text x="38" y="236" font-size="17">100 requests, no cache</text>
+  <text x="330" y="236" font-size="17">$1.82</text>
+  <text x="38" y="262" font-size="17">clock at the top</text>
+  <text x="330" y="262" font-size="17">$2.27</text>
+  <path class="ink no" d="M324 258 L380 254"/>
+  <text x="38" y="288" font-size="17">ordered and marked</text>
+  <text x="330" y="288" font-size="17">$0.19</text>
+  <path class="ink hl" d="M326 296 L378 294"/>
+
+  <text x="38" y="328" font-size="17">write dearer, read cheap, lives 5 minutes</text>
+  <text x="38" y="352" font-size="16" class="soft">6 minutes apart: never read, $2.25</text>
+  <text x="38" y="376" font-size="16" class="soft">20 at once: 20 writes. send one first.</text>
+
+  <text x="20" y="426" font-size="22">Semantic cache: near enough</text>
+  <text x="38" y="456" font-size="17">nearest stored question ≥ threshold?</text>
+  <text x="38" y="480" font-size="17">then its answer, and no model runs</text>
+
+  <path class="ink" d="M38 536 L440 536"/>
+  <path class="ink hl" d="M300 524 L300 548"/>
+  <path class="ink no" d="M376 528 L390 544 M390 528 L376 544"/>
+  <text x="226" y="514" font-size="16">best right pair 0.91</text>
+  <text x="300" y="570" font-size="16">BX-200 / BX-210 0.96</text>
+  <text x="38" y="570" font-size="16" class="soft">no cut separates them</text>
+
+  <text x="20" y="616" font-size="21">So</text>
+  <text x="56" y="616" font-size="18">guard on codes, numbers, names</text>
+  <text x="56" y="642" font-size="18">key on user, prompt version, documents</text>
+  <text x="56" y="668" font-size="18">count false hits, not only hits</text>
+
+  <text x="38" y="708" font-size="17">a hit saves half a cent</text>
+  <text x="38" y="732" font-size="17">what does a wrong answer cost?</text>
+  <path class="ink hl" d="M36 740 Q150 746 276 739"/>
+</svg>

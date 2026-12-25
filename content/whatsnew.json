@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "OpenAI prompt caching: 12-hour lifetime, and instructions placed after the input",
+    "what": "GPT-5.6 and later can keep a cached start for at least 12 hours at 2.5x the input price. From GPT-6.2, top-level instructions are added after the input and billed uncached. The page is undated, so this date is when it was read.",
+    "why": "Reusable text belongs in the first developer message.",
+    "solidity": "Shipped",
+    "lessons": [
+      "12-production/prompt-and-semantic-caching"
+    ],
+    "source": {
+      "title": "OpenAI: Prompt caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "Current Claude family: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5",
     "what": "All four list a 1M-token context and 128K maximum output; Haiku 5.5 is priced higher for prompts above 100K tokens. The docs page is undated, so this date is when it was read.",

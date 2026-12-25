@@ -2797,10 +2797,18 @@
         },
         {
           "id": "12-production/prompt-and-semantic-caching",
-          "title": "Save 2: prompt caching and semantic caching",
-          "build": "Order a prompt for cache hits; a semantic cache with a threshold and its false-hit rate",
-          "status": "planned",
-          "moving": true
+          "title": "Prompt caching and semantic caching",
+          "build": "A prompt ordered so that the provider can reuse its start, with the bill for 100 requests before and after. And a semantic cache that returns stored answers by meaning, with a threshold and a count of the wrong answers it gives.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "token-pricing",
+            "embedding",
+            "cosine-similarity"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/batching-for-cost",
