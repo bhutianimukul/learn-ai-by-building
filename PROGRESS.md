@@ -6,18 +6,17 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 **Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
 
-1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 12:50 IST:
-   - **Live (6 of 14):** `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `what-an-llm-is`, `training-vs-inference`, `messages`. Exam scores are in `exams/results/`.
-   - `embeddings-map`, `agent-loop-in-40-lines`, `sampling`: Stages 1, 2, 4 done; Stage 3 running. `agent-loop-in-40-lines` has no `--build.md`: the builder's write was denied, and its findings were passed to the walk-through directly.
-   - `tokens-and-cost`: Stage 1 done; Stages 2 and 4 running.
-   - Publish with `sh tools/publish.sh <id> "<Title>"`. It needs `.private-words`, a local uncommitted list of strings that must never be published (the employer's name and local paths).
-   - Not started: `kinds-of-models`, `context-window-and-limits`, `follow-an-ai-conversation`, `project-tiny-assistant`.
-   - Stage 6 for a lesson: tick it `[x]` in `PLAN.md`, run `python3 tools/index.py` (only ticked lessons become "written"; the rest print as drafts), commit that lesson's files plus shared files, push, check the "Check lessons" workflow, open the live page at desktop and phone width.
-   - **Pacing.** One lesson costs about 1.6 million subagent tokens across its stages. With about 14 agents at once the 5-hour usage window lasted about 50 minutes (06:18 to 07:10 IST), and twelve agents were cut off mid-stage. Finish lessons that are close to publishing before starting new authors, and keep to about six agents at once.
-   - The local server and `caffeinate` are background commands with a two-hour limit. If a browser check fails to connect, start them again (`python3 -m http.server 8800 --bind 127.0.0.1`, `caffeinate -ims`).
+1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 13:15 IST:
+   - **Live (8 of 14):** `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `messages`, `embeddings-map`. Exam scores are in `exams/results/`.
+   - `sampling`, `tokens-and-cost`: Stages 1, 2, 4 done; Stage 3 running.
+   - `kinds-of-models`, `context-window-and-limits`, `follow-an-ai-conversation`: Stage 1 running.
+   - Not started: `project-tiny-assistant` (write it last: it uses the other thirteen).
+   - Publish with `sh tools/publish.sh <id> "<Title>"`. It needs `.private-words`, a local uncommitted list of strings that must never be published.
+   - **Pacing.** One lesson costs about 1.6 million subagent tokens. Fourteen agents at once used up a 5-hour window in 50 minutes; about six at a time has been safe.
+   - The local server (port 8800) and `caffeinate` are background commands with a two-hour limit. Start them again when a browser check cannot connect.
 2. Then the rest of module 0 in `PLAN.md` order: `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `kinds-of-models`, `tokens-and-cost`, `context-window-and-limits`, `messages`, `sampling`, `embeddings-map`, `follow-an-ai-conversation`, `project-tiny-assistant`. Up to three lessons in flight at once.
 3. Then modules 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. After each module: push, check the live site at desktop and phone width, and record here what was verified and what was not.
-4. Open small items: re-run the tokenization exam on a fresh learner now that its two gaps are fixed; the flow's code panel cuts long lines at 1280 px; a passing cell says only "Passed"; the tokenization core measured 22 to 27 minutes before one cell moved to Go deeper (re-time it); a full keyboard tab-through of a lesson has not been done.
+4. Open small items: re-run the tokenization exam on a fresh learner now that its two gaps are fixed; a passing cell says only "Passed"; the tokenization core measured 22 to 27 minutes before one cell moved to Go deeper (re-time it); a full keyboard tab-through of a lesson has not been done.
 
 ## How the work is organised
 

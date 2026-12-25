@@ -416,7 +416,10 @@ class FlowPlayer extends HTMLElement {
     const { code } = this.ui;
     const src = this.flow.code?.replace(/^\s*\n|\s+$/g, '');
     code.hidden = !src;
-    this.ui.root.classList.toggle('has-code', !!src);
+    // Beside the drawing there is room for about 34 characters. Longer code goes under it, at full width.
+    const beside = !!src && src.split('\n').every((line) => line.length <= 34);
+    this.ui.root.classList.toggle('has-code', beside);
+    this.ui.root.classList.toggle('code-below', !!src && !beside);
     if (!src || code.source === src) return;
     code.source = src;
     code.replaceChildren(...src.split('\n').map((line) => {
