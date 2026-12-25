@@ -154,6 +154,7 @@ async function route() {
   syncBack();
 
   const key = `${page}/${id}`;
+  if (key === shown && restore?.same) { const r = restore; restore = null; returnTo(r); return; } // same page: keep what the reader has run
   if (key === shown && !restore) {
     if (anchor) scrollToAnchor(anchor); else if (clicked) scrollTo({ top: 0, behavior: 'instant' });
     else if (positions.has(location.hash)) scrollTo({ top: positions.get(location.hash), behavior: 'instant' });
@@ -203,6 +204,9 @@ document.addEventListener('click', (e) => {
   if (href.startsWith('#/')) {
     viaLink = true;
     leavingY = scrollY;
+    const to = parseRoute(href), from = parseRoute();
+    // A link in the text to another section of the same page: offer the way back.
+    if (to.anchor && to.page === from.page && to.id === from.id && href !== location.hash && a.closest('p, li') && !a.closest('nav')) saveBack({ hash: location.hash, y: scrollY, same: true });
     if (href === location.hash) { e.preventDefault(); route(); } // same address: no hashchange fires
     return;
   }
@@ -219,7 +223,8 @@ const saveBack = (v) => {
   try { if (v) sessionStorage.setItem(BACK, JSON.stringify(v)); else sessionStorage.removeItem(BACK); } catch { /* memory only */ }
 };
 function syncBack() {
-  backButton.hidden = !back || parseRoute(back.hash).id === parseRoute().id && parseRoute(back.hash).page === parseRoute().page;
+  const from = back && parseRoute(back.hash), at = parseRoute();
+  backButton.hidden = !back || (back.same ? back.hash === location.hash : from.id === at.id && from.page === at.page);
 }
 /* remember(el): el is what the reader was looking at. Its place on the screen survives layout changes. */
 LA.goBack = {
