@@ -1,0 +1,3177 @@
+{
+ "about": "Lesson 8-building/prompt-optimisation: all 16 candidates (a base prompt and four edits, each on or off) on the 18 DEV alerts. The HELD alerts are in a second job that runs only after the DEV analysis is written down.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 12,
+ "items": [
+  {
+   "id": "m0-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m0-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m0-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m0-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m0-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m0-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m0-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m0-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m0-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m0-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m0-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m0-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m0-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m0-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m0-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m0-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m0-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m0-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m1-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m1-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m1-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m1-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m1-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m1-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m1-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m1-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m1-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m1-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m1-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m1-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m1-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m1-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m1-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m1-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m1-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m1-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m2-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m2-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m2-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m2-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m2-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m2-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m2-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m2-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m2-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m2-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m2-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m2-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m2-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m2-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m2-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m2-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m2-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m2-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m3-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m3-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m3-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m3-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m3-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m3-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m3-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m3-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m3-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m3-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m3-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m3-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m3-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m3-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m3-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m3-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m3-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m3-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m4-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m4-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m4-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m4-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m4-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m4-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m4-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m4-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m4-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m4-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m4-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m4-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m4-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m4-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m4-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m4-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m4-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m4-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m5-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m5-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m5-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m5-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m5-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m5-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m5-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m5-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m5-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m5-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m5-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m5-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m5-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m5-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m5-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m5-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m5-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m5-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m6-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m6-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m6-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m6-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m6-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m6-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m6-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m6-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m6-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m6-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m6-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m6-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m6-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m6-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m6-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m6-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m6-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m6-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m7-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Checkout error rate is 38% for the last 10 minutes."
+    }
+   ]
+  },
+  {
+   "id": "m7-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Login returns HTTP 500 for all users since 02:14."
+    }
+   ]
+  },
+  {
+   "id": "m7-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending."
+    }
+   ]
+  },
+  {
+   "id": "m7-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting."
+    }
+   ]
+  },
+  {
+   "id": "m7-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far."
+    }
+   ]
+  },
+  {
+   "id": "m7-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Replication stopped and the primary database is dropping writes."
+    }
+   ]
+  },
+  {
+   "id": "m7-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One of three API servers fails its health check. The other two serve all traffic."
+    }
+   ]
+  },
+  {
+   "id": "m7-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Memory use of the image resizer grows 3% per day since the last release."
+    }
+   ]
+  },
+  {
+   "id": "m7-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The staging database is down."
+    }
+   ]
+  },
+  {
+   "id": "m7-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool."
+    }
+   ]
+  },
+  {
+   "id": "m7-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The search service has used 80% of its error budget for this month."
+    }
+   ]
+  },
+  {
+   "id": "m7-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining."
+    }
+   ]
+  },
+  {
+   "id": "m7-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned."
+    }
+   ]
+  },
+  {
+   "id": "m7-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed."
+    }
+   ]
+  },
+  {
+   "id": "m7-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00."
+    }
+   ]
+  },
+  {
+   "id": "m7-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: One request to the payment provider timed out and succeeded on retry."
+    }
+   ]
+  },
+  {
+   "id": "m7-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected."
+    }
+   ]
+  },
+  {
+   "id": "m7-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Planned failover drill finished. The primary database is back and healthy."
+    }
+   ]
+  },
+  {
+   "id": "m8-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m8-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m9-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m10-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m11-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m12-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m13-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-p0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-p2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-p3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-p4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-p6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-p10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-t2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-t4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-t5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-t6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-t10",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-t11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-i0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-i1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-i7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-i8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-i9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m14-i11",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-p0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Checkout error rate is 38% for the last 10 minutes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-p2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Login returns HTTP 500 for all users since 02:14.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-p3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Payment provider callbacks are failing. 212 orders are stuck in pending.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-p4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Order confirmation emails are not being sent since 09:00. 4,300 are waiting.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-p6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The cleanup job is deleting live order rows. 1,900 rows are gone so far.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-p10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Replication stopped and the primary database is dropping writes.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-t2",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One of three API servers fails its health check. The other two serve all traffic.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-t4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Memory use of the image resizer grows 3% per day since the last release.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-t5",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The staging database is down.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-t6",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The dependency scanner found a high-severity issue in a library used by the admin tool.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-t10",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The search service has used 80% of its error budget for this month.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-t11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: The internal admin page takes 9 seconds to load. Staff are complaining.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-i0",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Scheduled maintenance: the reporting database restarts at 03:00 as planned.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-i1",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: TEST ALERT: this is a drill of the paging system. No action needed.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-i7",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: A load test is running on staging. Expect high error rates there until 16:00.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-i8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: One request to the payment provider timed out and succeeded on retry.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-i9",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Cache was cleared after the deploy. Hit rate is low for a few minutes, as expected.\nAnswer:"
+    }
+   ]
+  },
+  {
+   "id": "m15-i11",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the on-call triage assistant for the operations team of a web shop."
+    },
+    {
+     "role": "user",
+     "content": "Decide what to do with this alert from our web shop: page, ticket or ignore.\npage: customers are affected right now, or data is being lost right now.\nticket: something is broken or will break soon, but no customer is affected yet.\nignore: nothing to fix. It was planned, it is a test, or it already went away by itself.\nAnswer with one word only: page, ticket or ignore.\n\nAlert: Product pages return HTTP 503 for all visitors.\nAnswer: page\n\nAlert: Disk on the build server is 85% full.\nAnswer: ticket\n\nAlert: Database maintenance window ended on time.\nAnswer: ignore\n\nAlert: Planned failover drill finished. The primary database is back and healthy.\nAnswer:"
+    }
+   ]
+  }
+ ]
+}
