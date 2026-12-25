@@ -1365,9 +1365,17 @@
         {
           "id": "8-building/prompting-long-documents",
           "title": "Prompting 4: long documents",
-          "build": "Place a fact at the start, middle and end of a long prompt and measure recall; then fix it with structure and quoting",
-          "status": "planned",
-          "moving": false
+          "build": "A position test for long prompts. One note is moved through 20, recall is scored at five positions, the wrong answers are traced to the note they came from, and five layouts are compared.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "context-window",
+            "eval-basics",
+            "token"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/prompt-versioning",
