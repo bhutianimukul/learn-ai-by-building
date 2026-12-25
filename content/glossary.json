@@ -875,7 +875,7 @@
   {
     "id": "reasoning-tokens",
     "term": "Reasoning tokens",
-    "short": "Tokens a model writes to think before it answers. You see none of them, or only a summary, and they are billed as output.",
+    "short": "Tokens a model writes to think before it answers. They are billed as output. With a closed model you see none of them, or only a summary.",
     "example": "A 500-token answer with 3,000 reasoning tokens is billed as 3,500 output tokens.",
     "loose": "Anthropic and Google call them thinking tokens. OpenAI calls them reasoning tokens.",
     "lesson": "0-start/tokens-and-cost~break-it"

@@ -167,9 +167,16 @@
         {
           "id": "0-start/follow-an-ai-conversation",
           "title": "Follow an AI conversation",
-          "build": "Decode a real model release announcement line by line: parameters, context length, benchmark names, quantization labels, prices",
-          "status": "planned",
-          "moving": true
+          "build": "Decode a real model release line by line. Turn its name into gigabytes, a gap between two scores into a count of tasks, and each claim into the list of things it leaves out.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "parameters",
+            "token"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "0-start/project-tiny-assistant",

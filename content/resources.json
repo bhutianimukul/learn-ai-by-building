@@ -1481,7 +1481,7 @@
     "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
     "kind": "model card",
     "cost": "free",
-    "adds": "The chat model you ran in Play. The card says how it was made from the base model, and puts the two models' scores side by side.",
+    "adds": "The chat model you ran in Play. The card says how it was made from the base model, and gives score tables for the chat model and for a base version.",
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/kinds-of-models"
@@ -1517,7 +1517,7 @@
     "url": "https://aistudio.google.com/docs/thinking",
     "kind": "docs",
     "cost": "free",
-    "adds": "A table of every Gemini model's default thinking level and the levels it accepts, plus thought summaries and how thinking is priced.",
+    "adds": "A table of Gemini models with each one's default thinking level and the levels it accepts, plus thought summaries and how thinking is priced.",
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/kinds-of-models"
