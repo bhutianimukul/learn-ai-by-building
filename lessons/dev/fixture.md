@@ -7,6 +7,7 @@ moving: true
 checked: 2026-01-01
 review_after: 2026-01-31
 needs: ["bytes-and-unicode"]
+widget: dev-fixture
 sources:
   - The Unicode Standard | https://www.unicode.org/standard/standard.html | 2026
 ---
@@ -30,7 +31,9 @@ It is **3**: `224 164 168`.
 
 Type in the box; any interaction here marks Play as done.
 
-<div><label>Try me <input type="text"></label></div>
+<div><label for="fx-text">Try me</label> <input id="fx-text" type="text" value="né" autocomplete="off"></div>
+
+<flow-player flow="fixture-bytes" input-from="#fx-text" title="Counting bytes, one character at a time"></flow-player>
 
 ## The idea
 
@@ -44,10 +47,20 @@ A [[token]] is a piece of text. Two [[tokens|token]] sit in a [[context window]]
   <text x="70" y="90">only this part learns</text>
   <path class="ink no" d="M70 120 L230 150"/>
   <text x="80" y="140">1 char = 1 byte</text>
+  <text class="soft" x="10" y="172">soft text: a quiet label</text>
 </svg>
 </figure>
 
 $$\text{softmax}(x)_i = \frac{e^{x_i}}{\sum_j e^{x_j}}$$
+
+<predict-q id="fx-idea" kind="choice">
+
+A question inside The idea. It must **not** tick Predict. Which of these is one byte?
+
+<ul><li><code>é</code></li><li data-correct><code>a</code></li><li><code>न</code></li></ul>
+
+<div slot="reveal">Only the first 128 characters take one byte.</div>
+</predict-q>
 
 ### The merge loop
 
@@ -98,6 +111,51 @@ assert got == 2, f"Expected 2 bytes for é. You returned {got}."
 </script>
 <div data-hint>Turn the text into bytes with `encode` first.</div>
 <div data-hint>Then take the `len`.</div>
+</py-cell>
+
+<py-cell id="fx-needs" title="Step 2: total bytes" needs="fx-cell">
+<script type="text/x-python" data-part="starter">
+def total_bytes(words):
+    return 0  # your line
+</script>
+<script type="text/x-python" data-part="solution">
+def total_bytes(words):
+    return sum(count_bytes(w) for w in words)
+</script>
+<script type="text/x-python" data-part="check">
+got = total_bytes(["a", "é"])
+assert got == 3, f"Expected 3 bytes for a and é. You returned {got}."
+</script>
+</py-cell>
+
+<py-cell id="fx-loop" title="Stop: a loop that never ends">
+<script type="text/x-python" data-part="starter">
+n = 0
+while True:
+    n += 1
+</script>
+</py-cell>
+
+<py-cell id="fx-numpy" title="NumPy" packages="numpy">
+<script type="text/x-python" data-part="starter">
+import numpy as np
+print(np.arange(6).reshape(2, 3) @ np.array([1, 0, 2]))
+</script>
+</py-cell>
+
+<py-cell id="fx-trace" title="Step through" trace>
+<script type="text/x-python" data-part="starter">
+total = 0
+for size in [1, 2, 3]:
+    total += size
+print("total", total)
+</script>
+</py-cell>
+
+<py-cell id="fx-readonly" title="Read-only, and it raises on purpose" readonly expect-error>
+<script type="text/x-python" data-part="starter">
+print({"a": 1}["b"])
+</script>
 </py-cell>
 
 ## Break it

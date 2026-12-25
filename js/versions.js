@@ -8,8 +8,15 @@ export const cdn = {
   // Directory URL. The worker loads `${pyodideIndex}pyodide.mjs`.
   pyodideIndex: `${J}/pyodide/v314.0.8/full/`,
 
-  // ES module, about 450 KB before any model is downloaded.
-  transformers: `${J}/npm/@huggingface/transformers@4.3.2/dist/transformers.web.min.js`,
+  // The package entry, not a file in dist/: those have bare imports, which fail from a CDN.
+  transformers: `${J}/npm/@huggingface/transformers@4.3.2`,
+
+  // Hugging Face model ids for the local-model lessons.
+  models: {
+    tinyLm: 'onnx-community/TinyStories-3M-ONNX',    // about 17 MB, dtype q8
+    smallLm: 'onnx-community/SmolLM2-135M-ONNX',     // about 117.5 MB, dtype q4f16
+    embed: 'Xenova/all-MiniLM-L6-v2',                // about 23 MB, dtype q8, 384 dimensions
+  },
 
   katexJs: `${J}/npm/katex@0.19.1/dist/katex.mjs`,
   katexCss: `${J}/npm/katex@0.19.1/dist/katex.min.css`,

@@ -4,9 +4,108 @@
       "id": "0-start",
       "n": 0,
       "title": "See the whole thing",
-      "blurb": "",
+      "blurb": "By the end you have run a model, built an agent loop, and can use every basic word correctly.",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "0-start/run-a-tiny-model",
+          "title": "Run a tiny model",
+          "build": "Load a small open model in the browser, type a prompt, see the top next-token probabilities, and write the generate loop that picks one and repeats",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/just-enough-python",
+          "title": "Just enough Python",
+          "build": "The ten Python constructs every later lesson uses (lists, dicts, comprehensions, functions, classes, f-strings, slicing), each as a fill-the-gap cell",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/just-enough-numpy",
+          "title": "Just enough NumPy",
+          "build": "Arrays, shapes, broadcasting and @, by rewriting three loops as one-line array operations and timing both",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/agent-loop-in-40-lines",
+          "title": "An agent in 40 lines",
+          "build": "A loop that calls a model, runs the tool it asks for, returns the result and stops; runs on the local model or a real API with a key",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/what-an-llm-is",
+          "title": "What an LLM is",
+          "build": "A next-word predictor from a count table, then the same loop around the neural model from lesson 1, to see that the loop is identical",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/training-vs-inference",
+          "title": "Training against inference",
+          "build": "Train the count model on a paragraph (training), then freeze it and generate (inference); measure which one costs time",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/kinds-of-models",
+          "title": "Base, chat and reasoning models; open and closed",
+          "build": "Send one prompt to a base model and a chat-templated model and see the raw text each one actually receives",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "0-start/tokens-and-cost",
+          "title": "Tokens and cost",
+          "build": "A token counter and a price calculator for your own text, checked against a real tokenizer",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/context-window-and-limits",
+          "title": "Context window and token limits",
+          "build": "Fill a simulated window until it overflows; a budget function for input, output and reasoning tokens; a rate-limit simulator",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "0-start/messages",
+          "title": "Messages",
+          "build": "A chat client by hand that resends the whole conversation each turn; delete the history and watch the model \"forget\"",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/sampling",
+          "title": "Sampling: temperature and top-p",
+          "build": "Temperature, top-k and top-p from scratch on live probabilities from the local model",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/embeddings-map",
+          "title": "Embeddings",
+          "build": "Embed your own sentences with a small local model, compute cosine similarity by hand, and place them on a 2-D map",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "0-start/follow-an-ai-conversation",
+          "title": "Follow an AI conversation",
+          "build": "Decode a real model release announcement line by line: parameters, context length, benchmark names, quantization labels, prices",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "0-start/project-tiny-assistant",
+          "title": "Project: a tiny assistant",
+          "build": "Combine the loop, messages, a token budget and sampling settings into one command-line chat script",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "1-neural-networks",
@@ -14,7 +113,260 @@
       "title": "Neural networks",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "1-neural-networks/vectors-and-dot-products",
+          "title": "Vectors and dot products",
+          "build": "A vector as a list, length, and the dot product as \"how much do these agree\"",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/matrices",
+          "title": "Matrices",
+          "build": "A matrix as a function that moves vectors; matrix multiply by hand and in NumPy; shapes",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/probability",
+          "title": "Probability",
+          "build": "A distribution as a list that sums to 1; sampling; expected value; conditional probability by counting",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/logarithms-and-exponents",
+          "title": "Logarithms and exponents",
+          "build": "Why we add logs instead of multiplying probabilities; softmax from scratch and its overflow bug",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/entropy-and-cross-entropy",
+          "title": "Entropy and cross-entropy",
+          "build": "Surprise in bits; cross-entropy as the loss; KL divergence",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/derivatives-by-nudging",
+          "title": "Derivatives by nudging numbers",
+          "build": "Slope by finite difference; the chain rule on a two-step function",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/backprop-build-micrograd-1",
+          "title": "Backpropagation 1: a value that remembers",
+          "build": "A Value class that records how it was made",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/backprop-build-micrograd-2",
+          "title": "Backpropagation 2: gradients flow back",
+          "build": "Backward() with topological order, checked against nudging",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/a-neuron",
+          "title": "A neuron",
+          "build": "Weights, bias and an activation, trained to act as AND and OR; why XOR fails",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/an-mlp",
+          "title": "A multi-layer perceptron",
+          "build": "Layers of neurons that learn XOR and a two-moons dataset",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/loss-functions",
+          "title": "Loss",
+          "build": "Mean squared error and cross-entropy, and what each punishes",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/gradient-descent",
+          "title": "Gradient descent",
+          "build": "The update rule; a learning rate that is too small, right and too large; SGD and mini-batches",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/overfitting-and-splits",
+          "title": "Overfitting, and train/validation/test splits",
+          "build": "Fit noise on purpose, then catch it with a held-out set",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/weight-initialisation",
+          "title": "Weight initialisation",
+          "build": "Watch activations die or explode by layer, then fix them with Xavier and Kaiming",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/regularisation-and-dropout",
+          "title": "Dropout and weight decay",
+          "build": "Both from scratch, and their effect on the train/validation gap",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/learning-rate-schedules",
+          "title": "Learning-rate schedules",
+          "build": "Warmup and cosine decay; a learning-rate finder",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/gradient-clipping",
+          "title": "Gradient clipping",
+          "build": "An exploding gradient and the one line that contains it",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-tensors-and-shapes",
+          "title": "PyTorch 1: tensors and shapes",
+          "build": "The NumPy lessons again in PyTorch; view, reshape, broadcasting bugs (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-autograd",
+          "title": "PyTorch 2: autograd",
+          "build": "Your micrograd examples in PyTorch, with matching gradients (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-modules",
+          "title": "PyTorch 3: modules",
+          "build": "Nn.Module, parameters and your MLP as a module (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-data-loaders",
+          "title": "PyTorch 4: datasets and data loaders",
+          "build": "A dataset class, batching and shuffling (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-training-loop",
+          "title": "PyTorch 5: the training loop",
+          "build": "The five lines every loop has, with evaluation mode and logging (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-debugging",
+          "title": "PyTorch 6: debugging",
+          "build": "Fix six planted bugs: shape, device, forgotten zero_grad, train/eval mode, detached graph, NaN (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/pytorch-saving-and-gpu",
+          "title": "PyTorch 7: saving, loading and using a GPU",
+          "build": "Checkpoints, state dicts, device moves, mixed precision (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/linear-regression",
+          "title": "Classical ML 1: linear regression",
+          "build": "Fit a line by gradient descent and by the closed form",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/logistic-regression",
+          "title": "Classical ML 2: logistic regression",
+          "build": "A classifier from scratch; the decision boundary",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/metrics-precision-recall",
+          "title": "Classical ML 3: precision, recall and the confusion matrix",
+          "build": "Every metric from four counts; move the threshold; ROC and PR curves",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/decision-trees",
+          "title": "Classical ML 4: decision trees",
+          "build": "A tree that splits on information gain",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/gradient-boosting",
+          "title": "Classical ML 5: gradient boosting",
+          "build": "Boosting from small trees; why it wins on tables",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/clustering",
+          "title": "Classical ML 6: clustering",
+          "build": "K-means from scratch; choosing k",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/dimensionality-reduction",
+          "title": "Classical ML 7: dimensionality reduction",
+          "build": "PCA from scratch; what t-SNE and UMAP plots can and cannot tell you",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/recommendation-systems",
+          "title": "Classical ML 8: recommendation systems",
+          "build": "Matrix factorisation on a small ratings table; two-tower retrieval in outline",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/time-series",
+          "title": "Classical ML 9: time series",
+          "build": "A naive, a seasonal and a regression forecast, with a correct time-based split",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/anomaly-detection",
+          "title": "Classical ML 10: anomaly detection",
+          "build": "Z-scores and an isolation forest on a metrics stream",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/baseline-first",
+          "title": "When a simple baseline beats a neural network or an LLM",
+          "build": "Three tasks, three approaches each, one honest table",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "1-neural-networks/project-digit-classifier",
+          "title": "Project: a classifier, trained and debugged",
+          "build": "An MLP on digits with a proper split, a learning curve and an error analysis",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "2-language-models",
@@ -24,17 +376,81 @@
       "project": "",
       "lessons": [
         {
+          "id": "2-language-models/bigram-model",
+          "title": "A bigram model",
+          "build": "Count which character follows which, sample names, compute the loss",
+          "status": "planned",
+          "moving": false
+        },
+        {
           "id": "2-language-models/tokenization-bpe",
           "title": "Tokenization: build BPE",
           "build": "A byte-pair-encoding tokenizer, trained on your own text.",
-          "status": "planned",
+          "status": "written",
           "moving": false,
           "minutes": 20,
           "needs": [
-            "bytes-and-unicode"
+            "bytes-and-unicode",
+            "next-token-prediction"
           ],
-          "checked": "",
-          "review_after": ""
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
+        },
+        {
+          "id": "2-language-models/tokenizers-in-practice",
+          "title": "Tokenizers in practice",
+          "build": "Special tokens, regex pre-splitting, decoding errors; compare real tokenizers on the same text",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "2-language-models/wordpiece-unigram-and-normalisation",
+          "title": "WordPiece, Unigram, normalisation and pre-tokenization",
+          "build": "The three subword algorithms on the same text, and what normalisation silently changes",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "2-language-models/embeddings-from-scratch",
+          "title": "Embeddings and cosine similarity",
+          "build": "A lookup table of vectors, trained so that similar words land close",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "2-language-models/mlp-language-model",
+          "title": "An MLP language model",
+          "build": "Predict the next character from the last three through an embedding and a hidden layer",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "2-language-models/perplexity",
+          "title": "Perplexity",
+          "build": "The model's average surprise, computed by hand for a tiny example and then for your models",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "2-language-models/batchnorm-and-activations",
+          "title": "Activations, gradients and normalisation",
+          "build": "Read activation histograms to diagnose a sick network",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "2-language-models/rnns-and-lstms",
+          "title": "RNNs and LSTMs, and the problem attention solved",
+          "build": "A character RNN in NumPy; watch the gradient vanish over distance",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "2-language-models/project-name-generator",
+          "title": "Project: a name generator with your tokenizer",
+          "build": "Tokenizer, model, sampling and a perplexity report in one folder",
+          "status": "planned",
+          "moving": false
         }
       ]
     },
@@ -44,7 +460,120 @@
       "title": "The transformer",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "3-transformer/attention-the-idea",
+          "title": "Attention: every token looks at the others",
+          "build": "Weighted averages of earlier tokens, three ways, ending with the matrix trick",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/self-attention",
+          "title": "Self-attention: queries, keys and values",
+          "build": "One attention head in NumPy with real numbers you can check",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/scaling-and-the-causal-mask",
+          "title": "Scaling by √d and the causal mask",
+          "build": "Remove each and watch what breaks",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/multi-head-attention",
+          "title": "Multiple heads",
+          "build": "Split, attend, concatenate; inspect what different heads look at",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/positional-encoding",
+          "title": "Position 1: why order is invisible, and sinusoidal and learned positions",
+          "build": "Shuffle the input and see the same output; then fix it",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/rope",
+          "title": "Position 2: RoPE",
+          "build": "Rotate query and key pairs by position and verify the score depends only on distance",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/residuals-and-layernorm",
+          "title": "Residual connections and normalisation",
+          "build": "Stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/the-mlp-block",
+          "title": "The feed-forward block",
+          "build": "The per-token MLP, GELU and SwiGLU",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/assembling-a-gpt",
+          "title": "Assembling a GPT",
+          "build": "Embeddings, blocks and the output head as one forward pass, with a shape printed at every step",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/training-microgpt",
+          "title": "Training microgpt",
+          "build": "Train your GPT on a small text in the browser and in Colab; read the loss curve",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/generating-text",
+          "title": "Generating text from your GPT",
+          "build": "The sampling loop with your tokenizer, temperature and top-p",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/encoders-and-bert",
+          "title": "Encoders: BERT and masked language models",
+          "build": "Flip the mask to see both directions; fill in a blank; when an encoder still beats a GPT",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/encoder-decoder-and-beam-search",
+          "title": "Encoder-decoder, cross-attention and beam search",
+          "build": "Add cross-attention to translate toy sequences; greedy against beam search",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/reading-attention-is-all-you-need-1",
+          "title": "Reading the paper 1: the model",
+          "build": "Match sections 1 to 3 and each equation and figure to code you wrote",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/reading-attention-is-all-you-need-2",
+          "title": "Reading the paper 2: training, results, and what changed since",
+          "build": "A kept, changed, dropped table against a 2026 model",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "3-transformer/project-microgpt",
+          "title": "Project: your GPT, from memory",
+          "build": "Rebuild the whole model without looking at the solution",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "4-architectures",
@@ -52,7 +581,99 @@
       "title": "Modern architectures",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "4-architectures/why-attention-is-expensive",
+          "title": "Why full attention is expensive",
+          "build": "Count operations and memory as context grows; the quadratic wall",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/grouped-query-attention",
+          "title": "Grouped-query attention",
+          "build": "Share keys and values across heads; measure the KV-cache saving",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/multi-head-latent-attention",
+          "title": "Multi-head latent attention",
+          "build": "Compress keys and values into a small latent and compare cache size with GQA",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/sliding-window-and-sparse-attention",
+          "title": "Sliding-window and sparse attention",
+          "build": "A local window mask and its receptive field over layers",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/linear-attention",
+          "title": "Linear attention and the delta rule",
+          "build": "Attention as a running state updated per token; Gated DeltaNet in small",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/state-space-layers",
+          "title": "State-space layers: Mamba-2",
+          "build": "A selective state update and how it differs from attention",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/hybrids",
+          "title": "Hybrid stacks",
+          "build": "Mix linear and full-attention layers in your GPT and compare cost and loss",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/mixture-of-experts",
+          "title": "Mixture of experts",
+          "build": "A router and four expert MLPs; load balancing; why parameters and compute separate",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/looped-transformers",
+          "title": "Looped and recursive transformers",
+          "build": "Reuse one block many times and compare with a deep stack",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/two-attention-variants-compared",
+          "title": "Two attention variants, measured",
+          "build": "Implement two variants and benchmark memory and time against context length",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/reading-a-model-config",
+          "title": "Read a current model's config and draw it",
+          "build": "From a real config.json to an architecture diagram",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/rebuild-a-current-open-model",
+          "title": "Turn your GPT into a current open model",
+          "build": "Apply the diffs one by one (RMSNorm, RoPE, SwiGLU, GQA) and load real weights (Colab)",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "4-architectures/project-architecture-card",
+          "title": "Project: an architecture card for a new model",
+          "build": "A one-page explanation of a model released this quarter",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "5-training",
@@ -60,7 +681,183 @@
       "title": "Training",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "5-training/look-at-the-data",
+          "title": "Dataset engineering 1: look at the data by hand",
+          "build": "Sample, read and tag 100 rows; write down what is wrong",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/dedupe-clean-filter",
+          "title": "Dataset engineering 2: remove duplicates, clean, filter",
+          "build": "Exact and near-duplicate detection with MinHash, and quality filters",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/format-and-coverage",
+          "title": "Dataset engineering 3: format and check coverage",
+          "build": "A coverage table over topics and lengths, and the gaps it shows",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/test-set-leakage",
+          "title": "Dataset engineering 4: do not leak the test set",
+          "build": "Find leakage between splits and measure how much it inflates the score",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/data-sources-and-annotation",
+          "title": "Dataset engineering 5: sources and annotation",
+          "build": "An annotation guideline, two annotators and an agreement score; where training data comes from and what its licence allows",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/synthetic-data",
+          "title": "Synthetic data",
+          "build": "Generate, filter and verify training examples; measure diversity collapse",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/the-hugging-face-stack",
+          "title": "The Hugging Face stack",
+          "build": "Hub, Datasets, Transformers pipelines, a model card and a small demo (Colab)",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "5-training/adamw",
+          "title": "AdamW",
+          "build": "Momentum, RMS scaling and decoupled weight decay from scratch",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/newer-optimizers",
+          "title": "Newer optimizers: Muon",
+          "build": "Orthogonalised updates on a small matrix and where Muon is used",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "5-training/counting-flops-and-memory",
+          "title": "Counting FLOPs, parameters and memory",
+          "build": "Account for every tensor in your GPT's forward and backward pass and predict its training time",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/scaling-laws",
+          "title": "Scaling laws",
+          "build": "Fit loss against parameters and data on your own small runs; what Chinchilla changed",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/the-pretraining-loop",
+          "title": "The pretraining loop at scale",
+          "build": "Gradient accumulation, mixed precision, checkpointing and logging (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/experiment-tracking",
+          "title": "Experiment tracking and a model registry",
+          "build": "Log runs, compare them and promote one, first with a CSV and then with a tracker (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/multi-gpu-training",
+          "title": "Multi-GPU training",
+          "build": "Data-parallel training simulated with processes; what DDP and FSDP do",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/sft",
+          "title": "Supervised fine-tuning",
+          "build": "Fine-tune a small model on instruction pairs (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/chat-templates-and-special-tokens",
+          "title": "Chat templates and special tokens",
+          "build": "Render a conversation with three templates and see a mismatched template break a model",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/should-you-fine-tune",
+          "title": "Should you fine-tune at all?",
+          "build": "A decision checklist run on three scenarios",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/lora",
+          "title": "LoRA",
+          "build": "A low-rank adapter on a linear layer from scratch; count trainable parameters",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/qlora",
+          "title": "QLoRA",
+          "build": "Fine-tune a 4-bit model with adapters (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/adapters-beyond-lora",
+          "title": "Other ways to adapt a model: freezing, soft prompts, merging",
+          "build": "Freeze layers, train a soft prompt and merge two fine-tunes; compare with LoRA",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/hosted-fine-tuning",
+          "title": "Fine-tuning a hosted model, and fine-tuning for tool calls",
+          "build": "Prepare a file, read a hosted job's metrics, and decide from the price whether it pays",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "5-training/distillation",
+          "title": "Distillation",
+          "build": "Train a small student on a teacher's soft outputs",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/when-fine-tuning-hurts",
+          "title": "When fine-tuning makes the model worse",
+          "build": "Cause catastrophic forgetting and overfitting on purpose, then detect both",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/one-model-end-to-end",
+          "title": "One chat model, end to end",
+          "build": "Follow a small model from tokenizer to pretraining, SFT and a chat UI, with the cost of each stage",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "5-training/project-fine-tune-and-prove-it",
+          "title": "Project: fine-tune a small model and prove it helped",
+          "build": "Data card, training run, before and after eval (Colab)",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "6-post-training",
@@ -68,7 +865,134 @@
       "title": "Post-training and reasoning",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "6-post-training/rl-rewards-and-policies",
+          "title": "RL basics 1: rewards and policies",
+          "build": "A multi-armed bandit solved by trial",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "6-post-training/rl-a-small-game",
+          "title": "RL basics 2: a small game solved by code",
+          "build": "Q-learning on a grid world",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "6-post-training/policy-gradients",
+          "title": "RL basics 3: policy gradients",
+          "build": "REINFORCE on the bandit and the grid, with a baseline",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "6-post-training/rlhf",
+          "title": "RLHF",
+          "build": "A reward model from pairwise preferences on toy text",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/ppo",
+          "title": "PPO",
+          "build": "The clipped objective on the grid world",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/dpo",
+          "title": "DPO",
+          "build": "The DPO loss from preference pairs, no reward model",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/rlaif-and-constitutions",
+          "title": "RLAIF and constitutions",
+          "build": "Use a model and a written principle to produce the preference labels; see where it drifts",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/reasoning-models",
+          "title": "Reasoning models",
+          "build": "Measure accuracy against thinking tokens on a puzzle set",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/grpo",
+          "title": "GRPO and its variants",
+          "build": "Group-relative advantages on a toy task",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/verifiable-rewards",
+          "title": "Verifiable rewards",
+          "build": "Reward functions for maths and code that run a checker",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/rubric-rewards",
+          "title": "Rubric rewards",
+          "build": "A rubric judge as a reward, and how it gets gamed",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/on-policy-distillation",
+          "title": "On-policy distillation",
+          "build": "A student corrected by a teacher on its own outputs",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/rl-environments",
+          "title": "RL environments and agentic RL",
+          "build": "A small tool-use environment with a reset, a step and a reward",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/reward-hacking",
+          "title": "Detecting reward hacking",
+          "build": "An agent that passes the test without solving the task, and the checks that catch it",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/logs-to-training-data",
+          "title": "Production logs become training data",
+          "build": "Filter, label and format traces into a fine-tuning set",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/good-enough-to-ship",
+          "title": "Is the tuned model good enough to ship?",
+          "build": "A ship checklist: eval deltas, regressions, cost, rollback",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/test-time-compute",
+          "title": "Test-time compute",
+          "build": "Self-consistency, best-of-n with a verifier, and the cost curve",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "6-post-training/project-train-a-reasoner",
+          "title": "Project: teach a small model one skill with rewards",
+          "build": "A GRPO run on a verifiable task (Colab)",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "7-inference",
@@ -76,7 +1000,155 @@
       "title": "Inference",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "7-inference/sampling-in-depth",
+          "title": "Sampling in depth",
+          "build": "Top-k, top-p, min-p, repetition penalties and seeds; where each lives in a serving stack",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/constrained-decoding",
+          "title": "Constrained decoding",
+          "build": "Mask the logits so your GPT can only emit valid JSON; the cost and the quality trap",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/prefill-and-decode",
+          "title": "Prefill and decode",
+          "build": "Time both phases of your GPT and see why they scale differently",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/kv-cache",
+          "title": "The KV cache",
+          "build": "Add a KV cache to your GPT and run it beside the uncached version",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/prompt-caching",
+          "title": "Prompt caching",
+          "build": "A prefix cache keyed by token ids; what breaks a hit; the price arithmetic",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/gpu-basics",
+          "title": "GPU basics: memory and bandwidth",
+          "build": "A calculator for whether a model fits and how fast it can decode",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/quantization",
+          "title": "Quantization",
+          "build": "8-bit and 4-bit weights from scratch; measure error and size",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/pruning-and-sparsity",
+          "title": "Pruning",
+          "build": "Remove small weights from your GPT, measure loss against sparsity, and see why quantization won in practice",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/continuous-batching",
+          "title": "Continuous batching",
+          "build": "A scheduler simulator: static batches against continuous",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/paged-attention",
+          "title": "Paged attention",
+          "build": "A block allocator for KV memory and the fragmentation it removes",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/flash-attention",
+          "title": "FlashAttention",
+          "build": "Attention computed in tiles with an online softmax, matching the naive result",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/profiling-and-gpu-kernels",
+          "title": "Profiling, and what a GPU kernel is",
+          "build": "Profile your GPT, find the hot spot, and read what a fused kernel replaces",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/speculative-decoding",
+          "title": "Speculative decoding",
+          "build": "A small draft model, a large verifier and the accept/reject rule that keeps the output distribution exact",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "7-inference/prefill-decode-disaggregation",
+          "title": "Prefill/decode disaggregation",
+          "build": "A two-pool simulator and when splitting helps",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/kv-offloading",
+          "title": "KV offloading",
+          "build": "Move cold cache blocks to cheaper storage and model the latency",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/running-models-locally",
+          "title": "Running models on your own machine",
+          "build": "Run a GGUF model and read its load log",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/phones-and-browsers",
+          "title": "Models on phones and in the browser",
+          "build": "WebGPU inference in this page; memory limits",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/serving-with-vllm",
+          "title": "Serving an open model with vLLM",
+          "build": "Start a server and call its OpenAI-compatible endpoint (Colab)",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/load-testing-a-model-server",
+          "title": "Load testing a model server",
+          "build": "Throughput against latency curves at rising concurrency (Colab)",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/self-hosting-against-an-api",
+          "title": "Self-hosting against an API: the cost",
+          "build": "Cost per million tokens from GPU price and measured throughput",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "7-inference/project-fast-gpt",
+          "title": "Project: your GPT, made fast",
+          "build": "KV cache, quantization and batching on your model, with a before and after report",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "8-building",
@@ -84,15 +1156,528 @@
       "title": "Building with models",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "8-building/first-api-call",
+          "title": "Your first API call",
+          "build": "One request by raw HTTP, then with the SDK; read every field of the response, including usage and stop reason",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/choosing-a-model",
+          "title": "Choosing a model on your own task",
+          "build": "A harness that runs 20 of your own examples through three models and reports quality, cost and latency side by side",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/when-not-to-use-an-llm",
+          "title": "When a problem does not need an LLM",
+          "build": "Solve one task three ways (regex, a small classifier, an LLM) and compare accuracy, cost and latency",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/is-this-worth-building",
+          "title": "Is this worth building?",
+          "build": "Score three product ideas on value, risk, data and a first milestone; write the one-paragraph case a non-engineer can follow",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/prompting-clear-instructions",
+          "title": "Prompting 1: say exactly what you want",
+          "build": "Turn a vague prompt into a specific one in five measured edits",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/prompting-examples",
+          "title": "Prompting 2: examples",
+          "build": "Add, order and vary few-shot examples and measure the change on a labelled set",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/prompting-reasoning",
+          "title": "Prompting 3: reasoning",
+          "build": "Compare no reasoning, written step-by-step reasoning and a reasoning model on problems where each wins",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/prompting-long-documents",
+          "title": "Prompting 4: long documents",
+          "build": "Place a fact at the start, middle and end of a long prompt and measure recall; then fix it with structure and quoting",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/prompt-versioning",
+          "title": "Prompts are code: versioning",
+          "build": "A prompt registry with ids, hashes, templates and a changelog, wired to the eval from this module",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/prompt-optimisation",
+          "title": "Automatic prompt optimisation",
+          "build": "A small optimiser that proposes prompt edits, scores them on a dev set and keeps the best; then see what DSPy adds",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/structured-output",
+          "title": "Structured output",
+          "build": "Get JSON three ways (ask nicely, validate and retry, schema-constrained) and count failures in 100 runs",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/tool-calling",
+          "title": "Tool calling",
+          "build": "Define two tools, parse the model's tool request, run it, return the result; handle parallel calls and a tool error",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/streaming",
+          "title": "Streaming",
+          "build": "Parse server-sent events by hand, render tokens as they arrive, and measure time to first token against total time",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/errors-and-retries",
+          "title": "Errors, timeouts and retries",
+          "build": "A client wrapper with timeouts, exponential backoff with jitter and idempotency, tested against a fault-injecting fake server",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/testing-code-that-calls-a-model",
+          "title": "Testing code that calls a model",
+          "build": "Unit tests with a fake model, record and replay, and the line between a test and an eval",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/prompt-attacks",
+          "title": "Prompt attacks: extraction, jailbreaks, injection",
+          "build": "Extract a system prompt and inject an instruction into your own app, then add the first defences and measure them",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/images-and-files",
+          "title": "Images, PDFs and files as input",
+          "build": "Send an image and a PDF, see how they are counted in tokens, and extract a table from each",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/first-eval",
+          "title": "Your first eval",
+          "build": "20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/project-document-extraction",
+          "title": "Project: document extraction",
+          "build": "Invoices to validated JSON, with a schema, retries and an eval",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/project-classification-at-scale",
+          "title": "Project: classification at scale",
+          "build": "Classify 10,000 support tickets with batching, caching and a confusion matrix; compare with a logistic-regression baseline",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/project-summarising",
+          "title": "Project: summarising",
+          "build": "Summarise a long document with stuff, map-reduce and refine, and check each for missing facts",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/project-text-to-sql",
+          "title": "Project: text to SQL",
+          "build": "A question becomes SQL over SQLite, with schema selection, a dry run and execution checks",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/project-voice-assistant",
+          "title": "Project: a voice assistant",
+          "build": "Speech to text, a model turn and text to speech, with a latency budget for each stage and barge-in",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "8-building/ux-showing-uncertainty",
+          "title": "Design: showing uncertainty",
+          "build": "Three interfaces for the same answer (bare, with sources, with confidence) and decide which misleads least",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/ux-correction-and-undo",
+          "title": "Design: correction, waiting and undo",
+          "build": "A streaming answer with stop, edit, regenerate, undo and a waiting state that tells the truth",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "8-building/system-design-building",
+          "title": "System design: an extraction service",
+          "build": "Your own design on a blank canvas, then a scoring guide",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "9-rag",
       "n": 9,
       "title": "Search, vector databases and RAG",
-      "blurb": "",
+      "blurb": "One project that grows: question answering over your own documents.",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "9-rag/keyword-search-bm25",
+          "title": "Keyword search: build BM25",
+          "build": "An inverted index and BM25 scoring from scratch over a small document set",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/semantic-search",
+          "title": "Semantic search with embeddings",
+          "build": "Embed documents and a query, rank by cosine similarity in NumPy",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/keyword-vs-semantic",
+          "title": "Keyword against semantic, side by side",
+          "build": "One query box, two result lists; find five queries where each side wins",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/choosing-an-embedding-model",
+          "title": "Choosing an embedding model",
+          "build": "Score three embedding models on your own 30 query-document pairs; dimensions, Matryoshka truncation, cost",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/brute-force-search",
+          "title": "Vector search by brute force",
+          "build": "Exact k-nearest-neighbour in NumPy, timed at 1k, 100k and 1M vectors",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/hnsw-1-the-graph",
+          "title": "HNSW 1: a graph you can walk",
+          "build": "A single-layer navigable graph with greedy search",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/hnsw-2-layers-and-recall",
+          "title": "HNSW 2: layers, and speed against recall",
+          "build": "The full layered index; turn M and ef and plot recall against query time",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/ivf",
+          "title": "IVF: search only the nearby clusters",
+          "build": "K-means cells and nprobe",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/product-quantization",
+          "title": "Product quantization: shrink the vectors",
+          "build": "PQ codes and asymmetric distance; measure memory saved and recall lost",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/metadata-filtering",
+          "title": "Metadata filtering",
+          "build": "Pre-filter, post-filter and filtered graph search, and the query where each breaks",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/updates-and-deletes",
+          "title": "Updates and deletes",
+          "build": "Tombstones and rebuilds in your HNSW; measure recall drift after churn",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/pgvector",
+          "title": "pgvector: vectors in Postgres",
+          "build": "Tables, an HNSW index, a hybrid SQL query, in a Colab notebook",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/a-dedicated-vector-database",
+          "title": "A dedicated database: Qdrant",
+          "build": "The same data and queries in Qdrant; collections, payloads, quantization",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/when-postgres-is-enough",
+          "title": "When plain Postgres is enough",
+          "build": "A sizing calculator from vector count, dimension, queries per second and filter needs to a recommendation",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/parsing-pdfs",
+          "title": "Getting data in 1: PDFs",
+          "build": "Extract text from a real PDF and see what layout, columns and headers do to it",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/tables-scans-and-ocr",
+          "title": "Getting data in 2: tables, scans, OCR and vision models",
+          "build": "Compare OCR and a vision model on a scanned table and score cell accuracy",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/web-pages",
+          "title": "Getting data in 3: web pages",
+          "build": "HTML to clean main text; boilerplate removal; respecting robots.txt",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/cleaning-and-metadata",
+          "title": "Getting data in 4: cleaning and metadata",
+          "build": "Dedupe, normalise and attach source, date and section to every chunk",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/keeping-an-index-in-sync",
+          "title": "Keeping an index in sync",
+          "build": "Content hashes and an incremental upsert job that handles edits and deletions",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/chunking",
+          "title": "Chunking",
+          "build": "Fixed, sentence, recursive and structure-aware chunkers; change the size and watch the answer change",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/rag-from-scratch",
+          "title": "RAG from scratch",
+          "build": "Load, chunk, embed, retrieve, assemble the prompt and answer, in about 80 lines",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/citations",
+          "title": "Citations",
+          "build": "Answers that quote their chunk ids, and a checker that every citation exists and supports the sentence",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/saying-i-dont-know",
+          "title": "Saying \"I don't know\"",
+          "build": "A relevance threshold and an abstain instruction; measure answered-wrong against refused-right",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/hybrid-search",
+          "title": "Better RAG 1: hybrid search",
+          "build": "Fuse BM25 and vector results with reciprocal rank fusion",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/reranking",
+          "title": "Better RAG 2: reranking",
+          "build": "Retrieve 50, rerank to 5 with a cross-encoder, measure the gain and the latency",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/query-rewriting",
+          "title": "Better RAG 3: query rewriting",
+          "build": "Multi-query, HyDE and decomposition; find when each hurts",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/contextual-retrieval",
+          "title": "Better RAG 4: contextual retrieval",
+          "build": "Prepend a generated context line to each chunk before indexing and measure failed retrievals",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/parent-child-chunks",
+          "title": "Better RAG 5: parent and child chunks",
+          "build": "Search small, return large",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/fine-tuning-embeddings",
+          "title": "Better RAG 5b: fine-tune the embedding model",
+          "build": "Mine hard negatives from your own queries and measure recall before and after (Colab)",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/graphrag",
+          "title": "Better RAG 6: GraphRAG",
+          "build": "Extract entities and relations into a small graph and answer a question no single chunk can",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/tree-retrieval",
+          "title": "Better RAG 7: tree and page-index retrieval",
+          "build": "A table-of-contents tree the model navigates instead of a vector index",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/multimodal-documents",
+          "title": "Better RAG 8: multimodal documents",
+          "build": "Retrieve page images directly and compare with OCR-then-text",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/retrieval-metrics",
+          "title": "Measuring 1: recall@k, MRR, nDCG",
+          "build": "Each metric from scratch on a labelled set",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/faithfulness",
+          "title": "Measuring 2: faithfulness",
+          "build": "Split an answer into claims and check each against the retrieved text",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/retrieval-or-generation",
+          "title": "Measuring 3: did retrieval or generation fail?",
+          "build": "A triage script that labels every wrong answer as retrieval miss, ranking miss or generation error",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/langchain",
+          "title": "The same project in LangChain",
+          "build": "Rebuild the assistant with the current API and line it up against your version",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/llamaindex",
+          "title": "The same project in LlamaIndex",
+          "build": "Rebuild it again; what each framework hides, saves and costs",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/agentic-search",
+          "title": "RAG today 1: agentic search",
+          "build": "Give the model a search tool and let it issue several queries",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/file-search-with-grep",
+          "title": "RAG today 2: file search with grep",
+          "build": "Answer questions over a folder with only list, grep and read tools",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/long-context-and-caching",
+          "title": "RAG today 3: long context and prompt caching",
+          "build": "Put the whole corpus in the prompt with caching and compute cost per question",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/rag-or-not",
+          "title": "RAG today 4: which one, when",
+          "build": "Run the same 30 questions through RAG, agentic search, grep and long context; compare quality, cost and speed",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "9-rag/access-control",
+          "title": "Production 1: access control per user",
+          "build": "Filter by permission at query time and prove a user cannot retrieve another user's chunk",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/stale-documents",
+          "title": "Production 2: stale documents",
+          "build": "Freshness metadata, time-aware ranking and an expiry job",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/injection-through-documents",
+          "title": "Production 3: prompt injection through documents",
+          "build": "Poison one document, watch the assistant obey it, then defend and measure",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/rag-caching-and-cost",
+          "title": "Production 4: caching and cost",
+          "build": "Embedding cache, retrieval cache, answer cache, and the cost of a question before and after",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/system-design-rag",
+          "title": "System design: search over a company's documents",
+          "build": "Your design, then a scoring guide",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "9-rag/project-document-assistant",
+          "title": "Project: the document assistant",
+          "build": "The portfolio service, version 1: ingestion, hybrid retrieval, citations, abstention and a retrieval eval",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "10-agents",
@@ -100,7 +1685,358 @@
       "title": "Agents and harnesses",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "10-agents/the-loop",
+          "title": "The loop",
+          "build": "An agent from scratch: call the model, run the tool, return the result, repeat",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/stopping-safely",
+          "title": "Stopping safely",
+          "build": "Turn limits, token budgets, loop detection and a clean final answer when the budget runs out",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/tool-design-names-and-descriptions",
+          "title": "Tools 1: names and descriptions",
+          "build": "Fix a bad tool description and watch the agent start choosing correctly, measured over 20 tasks",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/tool-design-inputs-and-errors",
+          "title": "Tools 2: inputs, outputs and error messages",
+          "build": "Schemas that prevent mistakes, small results, and errors that tell the model what to do next",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/react",
+          "title": "ReAct: reason, act, observe",
+          "build": "The ReAct trace format by hand, and why native tool calling replaced the text format",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/pattern-chaining-and-routing",
+          "title": "Patterns 1: chaining and routing",
+          "build": "A prompt chain with a gate, and a router that sends easy and hard requests to different prompts",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/pattern-parallel-and-voting",
+          "title": "Patterns 2: parallel calls and voting",
+          "build": "Sectioning and voting, with cost and latency measured",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/pattern-reflection",
+          "title": "Patterns 3: reflection and evaluator-optimizer",
+          "build": "A generate, critique, revise loop and a test of when it helps",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/pattern-planning",
+          "title": "Patterns 4: planning",
+          "build": "Plan first, then execute, with re-planning on failure",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/pattern-orchestrator",
+          "title": "Patterns 5: orchestrator and workers",
+          "build": "A lead agent that splits a task, runs workers and merges results",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/multi-agent-handoffs",
+          "title": "Patterns 5b: handoffs between agents",
+          "build": "A triage agent that hands a conversation to a specialist with the right context, and the ways that fails",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/code-as-action",
+          "title": "Patterns 5c: code as the action",
+          "build": "Let the agent write and run a short program instead of ten tool calls; compare tokens and success rate",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/human-approval",
+          "title": "Patterns 6: human approval",
+          "build": "Pause before a risky tool call, show the exact action, resume or reject",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/workflow-or-agent",
+          "title": "When a plain workflow beats an agent",
+          "build": "The same task as fixed code and as an agent; compare success rate, cost and variance",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/mcp-1-why",
+          "title": "MCP 1: why it exists",
+          "build": "Connect three tools to two apps by hand (six integrations), then through one protocol (five)",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-2-messages-by-hand",
+          "title": "MCP 2: the messages by hand",
+          "build": "A tiny server and client in plain Python that exchange real JSON-RPC",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-3-a-real-server",
+          "title": "MCP 3: a real server with the SDK",
+          "build": "Tools, resources and prompts over stdio",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-4-inspect-and-connect",
+          "title": "MCP 4: Inspector, Claude Code and Codex",
+          "build": "Test the server with MCP Inspector, then connect it to both coding agents",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-5-remote",
+          "title": "MCP 5: a remote server",
+          "build": "Streamable HTTP, authentication and deployment",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-6-a-useful-one",
+          "title": "MCP 6: a useful server",
+          "build": "A server over your notes or a public API with good errors, paging and small results",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-7-security",
+          "title": "MCP 7: security",
+          "build": "Poison a tool description, watch the attack work, then apply least privilege and review",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-8-old-against-new",
+          "title": "MCP 8: old against new",
+          "build": "Migrate a 2025-06-18 server to 2026-07-28 and write a checklist for spotting outdated tutorials",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/mcp-9-when-not-to",
+          "title": "MCP 9: when not to use MCP",
+          "build": "The same capability as a function, a CLI, a skill and an MCP server; count tokens and moving parts",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/context-engineering-what-fills-the-window",
+          "title": "Context engineering 1: what fills the window",
+          "build": "A context inspector that shows instructions, tools, files, history and results by token count on every turn",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/context-engineering-trimming",
+          "title": "Context engineering 2: trim it",
+          "build": "Cut tool definitions, results and history, and compare quality and cost",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/compaction-build-it",
+          "title": "Compaction 1: build it",
+          "build": "Run an agent until the window is nearly full and write the summarise-and-continue step",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/compaction-what-it-forgot",
+          "title": "Compaction 2: test what it forgot",
+          "build": "Plant ten facts, compact, and quiz the agent",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/compaction-alternatives",
+          "title": "Compaction 3: the alternatives",
+          "build": "Dropping old tool results, notes in files and subagents, compared on the same long task",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/memory",
+          "title": "Memory",
+          "build": "A file-based memory the agent reads and writes across sessions",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/skills",
+          "title": "Skills",
+          "build": "A skill folder with instructions and a script, loaded only when relevant",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/hooks",
+          "title": "Hooks",
+          "build": "Before-tool and after-tool hooks that block, log and format",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/subagents",
+          "title": "Subagents",
+          "build": "A child agent with its own context that returns only a summary; measure the context saved",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/checkpoints-and-resuming",
+          "title": "Long-running 1: checkpoints and resuming",
+          "build": "Save state after every step and resume a killed run",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/permissions",
+          "title": "Long-running 2: permissions",
+          "build": "Allow, ask and deny rules for tools and paths",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/sandboxing",
+          "title": "Long-running 3: sandboxing",
+          "build": "Run agent-written code with no network and a read-only filesystem, in GitHub Actions",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/tracing-an-agent",
+          "title": "Long-running 4: tracing",
+          "build": "Spans for every model and tool call, and a trace viewer for one run",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/computer-use",
+          "title": "Computer use",
+          "build": "The screenshot, action, screenshot loop against a toy page",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/agent-to-agent-protocols",
+          "title": "Agent-to-agent protocols",
+          "build": "Two agents exchanging a task over A2A; what it adds beside MCP",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/coding-agents-specs-and-tests",
+          "title": "Coding agents at work 1: specs and tests as guard rails",
+          "build": "Write a spec and a failing test first, then let an agent implement",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/coding-agents-reviewing",
+          "title": "Coding agents at work 2: reviewing their code",
+          "build": "Review five agent diffs with planted bugs",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/coding-agents-in-parallel",
+          "title": "Coding agents at work 3: several at once, and where they fail",
+          "build": "Worktrees, task splitting and a list of failure patterns to watch for",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/langgraph-state-nodes-edges",
+          "title": "LangGraph 1: state, nodes, edges",
+          "build": "The from-scratch agent as a graph",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/langgraph-checkpoints",
+          "title": "LangGraph 2: checkpoints and time travel",
+          "build": "Persist, resume and replay",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/langgraph-human-approval",
+          "title": "LangGraph 3: human approval",
+          "build": "Interrupt before a tool and resume",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/langsmith-tracing",
+          "title": "LangGraph 4: tracing with LangSmith",
+          "build": "Trace one run and find its slowest step",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/agent-sdks-compared",
+          "title": "One agent, three SDKs",
+          "build": "The same agent in the OpenAI Agents SDK, the Claude Agent SDK and one more framework",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/the-framework-landscape",
+          "title": "The framework landscape",
+          "build": "The same 20-line agent in two more frameworks and a dated comparison table of the rest, with how to judge a new one in an hour",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "10-agents/system-design-agents",
+          "title": "System design: a support agent with tools",
+          "build": "Your design, then a scoring guide",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/capstone-coding-agent",
+          "title": "Capstone: a coding agent that fixes a failing test",
+          "build": "Read, search, edit and run tools, your own MCP server and your own compaction",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "10-agents/project-assistant-gets-an-agent",
+          "title": "Project: the assistant becomes an agent",
+          "build": "The portfolio service, version 2: tools, approval and a trace",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "11-evals",
@@ -108,7 +2044,169 @@
       "title": "Evals",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "11-evals/error-analysis-read-the-outputs",
+          "title": "Error analysis 1: read the outputs",
+          "build": "Open-code 50 real traces with free-text notes",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/error-analysis-name-and-count",
+          "title": "Error analysis 2: name, group and count",
+          "build": "Turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/golden-datasets",
+          "title": "Golden datasets",
+          "build": "A labelled set with coverage across features, scenarios and personas",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/synthetic-eval-data",
+          "title": "Synthetic test inputs",
+          "build": "Generate inputs along dimensions, and review them before trusting them",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/code-checks-first",
+          "title": "Code checks before model checks",
+          "build": "Ten assertions that catch real failures at no cost",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/reference-metrics",
+          "title": "Reference metrics: exact match, BLEU, ROUGE, embedding similarity",
+          "build": "Each from scratch, and three answers where each one misleads",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/llm-as-judge",
+          "title": "LLM as judge",
+          "build": "A binary judge prompt with a rubric and examples",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/does-the-judge-agree",
+          "title": "Does the judge agree with a human?",
+          "build": "True-positive and true-negative rates and Cohen's kappa against your own labels; correct the pass rate for judge error",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/a-review-interface",
+          "title": "A review interface for your traces",
+          "build": "A one-file viewer that shows one trace at a time with keyboard labels, because spreadsheets stop people reading",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/just-enough-statistics",
+          "title": "Just enough statistics for evals",
+          "build": "Mean, variance, a binomial by simulation, and a standard error you can compute by hand",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/sample-size-and-confidence",
+          "title": "Trusting the number 1: sample size and confidence intervals",
+          "build": "A bootstrap and a Wilson interval; how many examples you need to see a 5-point change",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/repeated-runs",
+          "title": "Trusting the number 2: repeated runs, pass@k and pass^k",
+          "build": "Run one task ten times; compute both and see why they tell opposite stories",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/comparing-two-versions",
+          "title": "Trusting the number 3: is B really better than A?",
+          "build": "A paired comparison with a sign test and a paired bootstrap",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/agent-evals-final-result",
+          "title": "Agents 1: the final result",
+          "build": "Grade end state with a checker, not the transcript",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/agent-evals-path-and-tools",
+          "title": "Agents 2: the path and the tools",
+          "build": "Check tool choice, arguments, order and wasted steps",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/multi-turn-evals",
+          "title": "Conversations: multi-turn sessions",
+          "build": "A simulated user and a session-level grader",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/regression-gates-in-ci",
+          "title": "Evals in the workflow 1: regression gates in CI",
+          "build": "A GitHub Actions job that fails a pull request when the pass rate drops",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/online-evals-and-ab-tests",
+          "title": "Evals in the workflow 2: online checks and A/B tests",
+          "build": "Sample production traffic, judge it, and analyse an A/B test",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/public-benchmarks",
+          "title": "Public benchmarks: what they measure",
+          "build": "Run five items from three benchmarks by hand and read what a score means",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "11-evals/arenas-and-elo",
+          "title": "Arenas and Elo",
+          "build": "Elo from pairwise votes, by hand, and what an arena rank can and cannot tell you",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "11-evals/why-benchmarks-break",
+          "title": "Why benchmarks saturate and leak",
+          "build": "Test a model for memorised benchmark items",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "11-evals/system-design-evals",
+          "title": "System design: an eval pipeline",
+          "build": "Your design, then a scoring guide",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "11-evals/project-assistant-eval-suite",
+          "title": "Project: the assistant gets an eval suite",
+          "build": "The portfolio service, version 3: error analysis, checks, a validated judge and a CI gate",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "12-production",
@@ -116,7 +2214,253 @@
       "title": "Running AI in production",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "12-production/ai-system-design",
+          "title": "Design 1: requirements and data flow",
+          "build": "A one-page design for the assistant: users, flows, failure modes",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/estimating-cost-and-latency",
+          "title": "Design 2: estimate cost and latency before building",
+          "build": "A back-of-envelope calculator from requests, tokens and model prices",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/build-or-buy",
+          "title": "Design 3: build or buy, API or self-hosted",
+          "build": "A break-even calculator between an API and a rented GPU",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/a-containerised-api",
+          "title": "Ship 1: a containerised API",
+          "build": "A FastAPI service with a Dockerfile, built and run in GitHub Actions",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/streaming-and-background-jobs",
+          "title": "Ship 2: streaming and background jobs",
+          "build": "A streaming endpoint and a queue with a worker for long tasks",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/versioning-prompts-and-models",
+          "title": "Ship 3: prompt and model versioning",
+          "build": "Pin model ids, version prompts, and log both on every request",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/migrating-to-a-new-model",
+          "title": "Ship 3b: migrating to a new model",
+          "build": "A migration runbook: rerun evals, fix prompt regressions, canary, and what to do on a deprecation date",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/cicd-canary-and-rollback",
+          "title": "Ship 4: CI/CD, canary release and rollback",
+          "build": "A pipeline that runs evals, ships to 5% and rolls back on a bad metric",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/measuring-latency",
+          "title": "Measure 1: time to first token, tokens per second, percentiles",
+          "build": "Instrument a client and compute p50, p95 and p99",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/cost-per-successful-task",
+          "title": "Measure 2: cost per request and per successful task",
+          "build": "A cost ledger joined with eval results",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/load-testing",
+          "title": "Measure 3: load testing",
+          "build": "Ramp concurrency against a fake and a real endpoint and find the knee",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/rate-limits-and-timeouts",
+          "title": "Survive 1: rate limits, timeouts and retries",
+          "build": "A token-bucket limiter, deadlines and retry budgets",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/fallbacks-and-outages",
+          "title": "Survive 2: provider outages and fallbacks",
+          "build": "A fallback chain with a circuit breaker; switch a provider off and watch the route change",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/a-model-gateway",
+          "title": "Survive 3: a model gateway",
+          "build": "One internal endpoint for all providers with keys, budgets, logging and routing",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/budgets-and-graceful-failure",
+          "title": "Survive 4: budgets and graceful failure",
+          "build": "Per-user and per-feature budgets, and what the product does when they run out",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/routing-cheap-and-strong",
+          "title": "Save 1: routing between cheap and strong models",
+          "build": "A router with an escalation rule, scored on quality kept and money saved",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/prompt-and-semantic-caching",
+          "title": "Save 2: prompt caching and semantic caching",
+          "build": "Order a prompt for cache hits; a semantic cache with a threshold and its false-hit rate",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/batching-for-cost",
+          "title": "Save 3: batching",
+          "build": "Move offline work to a batch API and compute the saving",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/traces",
+          "title": "Observe 1: traces",
+          "build": "OpenTelemetry spans for a request through retrieval, model and tools",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/quality-monitoring-and-drift",
+          "title": "Observe 2: quality monitoring and drift",
+          "build": "A daily judged sample, input drift detection and a dashboard",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/alerts-worth-waking-for",
+          "title": "Observe 3: alerts worth waking up for",
+          "build": "Service-level objectives for an AI service and three alerts that pass the 3 a.m. test",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/the-feedback-loop",
+          "title": "Learn: edits, ratings and silent failures become evals and training data",
+          "build": "A pipeline from production logs to new eval cases",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/gpu-serving-and-autoscaling",
+          "title": "Scale 1: GPU serving and autoscaling",
+          "build": "An autoscaling policy on queue depth and tokens per second, simulated",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/queues-serverless-and-always-on",
+          "title": "Scale 2: queues, serverless against always-on",
+          "build": "A cost and cold-start model for both",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/kubernetes-for-model-servers",
+          "title": "Scale 3: Kubernetes basics for model servers",
+          "build": "A deployment, a service and a GPU node pool manifest, explained line by line",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/red-teaming-your-app",
+          "title": "Protect 1: red team your own app",
+          "build": "An attack list, a runner and a score",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/prompt-injection-and-tool-poisoning",
+          "title": "Protect 2: prompt injection, tool poisoning and the agentic top 10",
+          "build": "Three working attacks on your agent and the defence for each",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/guardrails-and-personal-data",
+          "title": "Protect 3: guardrails and personal data",
+          "build": "Input and output filters, PII redaction, and their false-positive cost",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/bias-and-fairness",
+          "title": "Protect 3b: bias and fairness",
+          "build": "Measure a classifier's error rates across groups and see why the fairness definitions cannot all hold at once",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/licences-and-regulation",
+          "title": "Protect 4: model and data licences; rules in India, the EU and the US",
+          "build": "A compliance checklist for the assistant",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "12-production/incident-drill",
+          "title": "Break it on purpose",
+          "build": "Diagnose a broken service (cost spike, quality drop or outage) from its traces and write the postmortem",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/working-on-an-ai-team",
+          "title": "Working on an AI team",
+          "build": "The roles, the project lifecycle, why AI projects fail, and a weekly rhythm built around error analysis",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/the-ai-engineer-interview",
+          "title": "The AI engineer interview",
+          "build": "A mock loop: implement top-p and attention from memory, debug a trace, design an eval, defend a design",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/system-design-production",
+          "title": "System design: a multi-tenant AI gateway",
+          "build": "Your design, then a scoring guide",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "12-production/project-assistant-in-production",
+          "title": "Project: the assistant in production",
+          "build": "The portfolio service, version 4: deployed, monitored, with a cost and latency report and a postmortem",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "13-inside-claude-codex",
@@ -124,7 +2468,71 @@
       "title": "Inside Claude and Codex",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "13-inside-claude-codex/one-prompt-end-to-end",
+          "title": "One prompt, end to end",
+          "build": "A traced run showing tokens, context assembly, caching, tool calls and the final answer",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/how-context-is-assembled",
+          "title": "How the context is assembled",
+          "build": "Reconstruct the request a coding agent sends: system prompt, tools, project instructions, history",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/caching-in-the-loop",
+          "title": "Caching inside the loop",
+          "build": "Measure cached against uncached tokens across ten turns and see what breaks the cache",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/tools-of-a-coding-agent",
+          "title": "The tools of a coding agent",
+          "build": "Compare the tool lists and edit formats of both agents",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/compaction-in-claude-code-and-codex",
+          "title": "Compaction in both",
+          "build": "Trigger compaction in each and compare what survives",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/sandbox-and-approvals-compared",
+          "title": "Sandboxes and approvals compared",
+          "build": "A table of what each allows by default, verified by trying",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/claude-code-against-codex",
+          "title": "Claude Code against Codex CLI",
+          "build": "The same three tasks in both, with traces side by side",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/other-harnesses",
+          "title": "Other harnesses: Gemini CLI and open-source agents",
+          "build": "Run the same task in one more harness and map its loop, tools and context handling onto what you built",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "13-inside-claude-codex/what-is-documented-and-what-is-not",
+          "title": "What is documented, inferred and not public",
+          "build": "An evidence table for ten common claims about closed models",
+          "status": "planned",
+          "moving": true
+        }
+      ]
     },
     {
       "id": "14-beyond-text",
@@ -132,7 +2540,99 @@
       "title": "Beyond text",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "14-beyond-text/convolutions",
+          "title": "CNNs",
+          "build": "A convolution by hand and a small CNN on digits",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "14-beyond-text/resnets-detection-segmentation",
+          "title": "ResNets, detection and segmentation",
+          "build": "A residual block; boxes, masks and IoU on toy images",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "14-beyond-text/vision-transformers",
+          "title": "Vision transformers",
+          "build": "Cut an image into patches and feed your transformer",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "14-beyond-text/clip",
+          "title": "CLIP",
+          "build": "Contrastive loss on toy image-text pairs; zero-shot classification in the browser",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "14-beyond-text/diffusion-build-a-tiny-one",
+          "title": "Diffusion 1: build a tiny one",
+          "build": "Add noise, train a denoiser, sample 2-D points",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "14-beyond-text/diffusion-guidance-and-latents",
+          "title": "Diffusion 2: latents, guidance and flow matching",
+          "build": "Classifier-free guidance on the toy model",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "14-beyond-text/image-and-video-generation",
+          "title": "Image and video generation today",
+          "build": "Read a current model card and map it to the pieces above",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "14-beyond-text/speech-recognition",
+          "title": "Speech 1: recognition",
+          "build": "Audio to a spectrogram to text, with a small model in the browser",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "14-beyond-text/speech-and-realtime-voice",
+          "title": "Speech 2: synthesis and realtime voice",
+          "build": "A latency budget for a speech-to-speech turn",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "14-beyond-text/multimodal-models",
+          "title": "Multimodal models",
+          "build": "How image tokens enter a language model; count them",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "14-beyond-text/world-models",
+          "title": "World models",
+          "build": "A tiny learned simulator of the grid world",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "14-beyond-text/vision-language-action",
+          "title": "Vision-language-action models for robots",
+          "build": "Action tokens and a toy policy",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "14-beyond-text/project-image-search",
+          "title": "Project: search your photos by text",
+          "build": "CLIP embeddings and your vector index",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "15-interpretability",
@@ -140,7 +2640,71 @@
       "title": "Looking inside a model",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "15-interpretability/reading-activations-with-hooks",
+          "title": "Read activations with hooks",
+          "build": "Capture every layer's output from your GPT and from a small open model",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/logit-lens",
+          "title": "Logit lens",
+          "build": "Decode the residual stream at every layer into tokens",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/attention-heads",
+          "title": "Attention heads",
+          "build": "Find a head that copies and one that tracks position",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/activation-patching",
+          "title": "Activation patching",
+          "build": "Swap one activation between two runs to find where a fact lives",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/superposition",
+          "title": "Superposition",
+          "build": "A toy model that stores more features than it has dimensions",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/sparse-autoencoders",
+          "title": "Sparse autoencoders",
+          "build": "Train an SAE on activations and read its features",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "15-interpretability/attribution-graphs",
+          "title": "Attribution graphs",
+          "build": "Read a published graph and reproduce one edge on a small model",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "15-interpretability/criticisms-of-interpretability",
+          "title": "The criticisms",
+          "build": "Test whether an SAE feature is causal or only correlated",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "15-interpretability/project-find-a-circuit",
+          "title": "Project: find one circuit",
+          "build": "A short write-up with evidence",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     },
     {
       "id": "16-frontier",
@@ -148,7 +2712,71 @@
       "title": "Frontier",
       "blurb": "",
       "project": "",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "16-frontier/how-to-read-a-paper",
+          "title": "How to read a paper",
+          "build": "Three passes over one paper, a claims table and a reproduction plan",
+          "status": "planned",
+          "moving": false
+        },
+        {
+          "id": "16-frontier/diffusion-language-models",
+          "title": "Diffusion language models",
+          "build": "Masked-token denoising on tiny text",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/latent-reasoning",
+          "title": "Latent reasoning",
+          "build": "Feed hidden states back instead of tokens on a toy task",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/test-time-training",
+          "title": "Test-time training",
+          "build": "A few gradient steps on the test input itself",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/continual-learning",
+          "title": "Continual learning",
+          "build": "Measure forgetting across two tasks and try two fixes",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/agents-that-run-experiments",
+          "title": "Agents that run ML experiments",
+          "build": "A loop that proposes a change, trains, reads the result and decides",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/agents-for-maths-and-science",
+          "title": "Agents for maths and science",
+          "build": "A propose-and-verify loop against a proof checker or a numeric test",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/ai-safety-and-alignment",
+          "title": "AI safety and alignment as a field",
+          "build": "Run three published behavioural tests on a small model and read a system card critically",
+          "status": "planned",
+          "moving": true
+        },
+        {
+          "id": "16-frontier/project-reproduce-a-result",
+          "title": "Project: reproduce one result from a new paper",
+          "build": "A small reproduction with an honest report",
+          "status": "planned",
+          "moving": false
+        }
+      ]
     }
   ],
   "order": [
@@ -174,6 +2802,10 @@
     "bytes-and-unicode": {
       "title": "Bytes and Unicode",
       "lesson": "2-language-models/tokenization-bpe~the-idea"
+    },
+    "next-token-prediction": {
+      "title": "Next-token prediction",
+      "lesson": "0-start/what-an-llm-is~the-idea"
     }
   }
 }

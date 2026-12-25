@@ -7,6 +7,13 @@
     "lesson": "2-language-models/tokenization-bpe"
   },
   {
+    "id": "tokenizer",
+    "term": "Tokenizer",
+    "short": "The program that turns text into token ids before a model reads it, and turns ids back into text afterwards.",
+    "example": "One tokenizer may turn \"hello world\" into the two ids 15339 and 1917. Another gives different ids for the same text.",
+    "lesson": "2-language-models/tokenization-bpe"
+  },
+  {
     "id": "context-window",
     "term": "Context window",
     "short": "The most tokens a model can work with at once, counting your input and what it writes back.",

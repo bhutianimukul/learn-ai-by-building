@@ -193,23 +193,39 @@ The why text opens after the reader has predicted and run.
 <flow-player flow="bpe-merges" input-from="#tok-text" title="BPE, one merge at a time"></flow-player>
 ```
 
-The widget file registers the flow:
+The widget file registers the flow. `fn` is synchronous and gets the input's string value (or the `flow:input` event detail, or `undefined` when there is no input):
 
 ```js
-LA.flows.register('bpe-merges', (input) => ({
-  code: `…optional source shown beside the flow…`,
-  steps: [
-    { caption: 'Count every adjacent pair.', why: 'The most frequent pair is the best one to merge.',
-      line: 3,                               // highlighted line of `code`
-      render(svg, api) { … },                // draw this step into the <svg> (viewBox 0 0 720 H); api.h(tag, attrs, text) helper
-      data: { … },                           // shown when the reader clicks a box: any element with data-k="key" shows data[key]
-      ask: { q: 'Which pair merges next?', accept: 'l,o', reveal: '…' }   // optional pause-and-ask
-    },
-  ]
-}));
+LA.flows.register('double', (input) => {
+  const n = Number(input ?? 3);
+  if (Number.isNaN(n)) throw new Error('Write a number.');      // shown in the player as a plain message
+  const draw = (v, x) => (layer, api) => api.box('n', api.narrow ? 20 : x, 30, 90, 56, v, { on: true });
+  return {
+    code: 'y = x * 2\nprint(y)',          // optional, shown beside the flow
+    height: 300,                           // optional minimum height (wide layout)
+    steps: [
+      { caption: `Start with ${n}.`, why: 'Smaller second line.', line: 1, render: draw(n, 40), data: { n } },
+      { caption: `Doubled: ${n * 2}.`, line: 2, render: draw(n * 2, 300), data: { n: n * 2 },
+        ask: { q: 'What is printed?', kind: 'number', accept: n * 2, reveal: `${n} × 2 = ${n * 2}.` } },
+    ],
+  };
+});
 ```
 
-The player gives play, pause, step back, step forward, speed, restart, a scrubber, keyboard control (Space, ←, →, Home), captions, click-to-inspect, reduced-motion still frames, vertical stacking on phones (`api.narrow` is true under 560px and the flow should lay out top to bottom), loads when scrolled into view and pauses when it leaves. Elements keep a stable `data-id` across steps so the player can animate position and opacity between steps with the Web Animations API (FLIP).
+Step fields: `caption` (one line), `why` (optional), `line` (1-based, or `[from, to]`), `render(layer, api)`, `data` (object), `ask` (optional). `render` redraws the whole step into that step's `<g>` layer and must be pure, because it is also called to measure. `ask` is `{q, accept, reveal, kind: 'text'|'number', choices, tolerance}`; `accept` is `'a|b'`, an array or a number, and with `choices` it is the text of the right choice. The question appears before the step is drawn. Never put the answer in the previous step's `data`: the reader can open it while the question waits.
+
+| `api` member | What it does |
+|---|---|
+| `W`, `H`, `narrow`, `prev` | `W` is 720, or 360 when `narrow` (the player is under 560px wide; lay out top to bottom). `prev` is the previous step's `data`. |
+| `h(tag, attrs, text?)`, `g(attrs)` | Create, append and return an SVG element. |
+| `box(id, x, y, w, h, label, opts)` | A rounded box with centred text; `\n` in the label makes lines. opts: `on, dim, sub, mono, size, rx, cls, k, arc`. `k` defaults to `id`; `k: null` turns inspection off. |
+| `arrow(id, x1, y1, x2, y2, opts)` | opts: `on, dim, dash, bend, label, lx, ly, anchor, k, cls`. |
+| `text(id, x, y, str, opts)` | opts: `anchor, mono, muted, on, dim, size, cls, k`. |
+| `hand(x, y, str, opts)` | A handwriting annotation. opts: `id, anchor`. |
+
+Animation: the outermost element with a `data-id` is what moves between steps (the helpers set it from `id`), so keep ids stable and put a `data-id` on any `<g>` that moves. Position, size, `d`, `points`, transform, paint, opacity and font size animate; paths with arcs jump. `arc: -44` curves the travel path so two elements that swap do not collide. An element with `data-k="key"` is clickable only if `key` is in that step's `data`; strings show as text and objects as JSON.
+
+The player gives play, pause, step back and forward, speed, restart, a scrubber, keyboard control (Space, ←, →, Home, End), reduced-motion still frames with "Show all steps", loading on scroll and pausing off screen. It never autoplays. It fires `flow-player:step` `{flow, index, total}` and marks part `flow:<name>` at the last step. `widgets/dev-fixture.js` is a small working example and `widgets/tokenization.js` a full one.
 
 ### Hand notes
 
@@ -285,3 +301,23 @@ A lesson with `status: "planned"` shows on the map as "not written yet" and has 
 Dark, minimal, premium. Near-black background, off-white text, one accent colour used only for the thing the reader should act on. One reading column of about 70 characters; widgets and code may go wider. No gradients, badges, stat cards, marketing sections or streak pressure. Motion only where it explains something.
 
 Tokens (in `css/site.css`): `--bg #0c0c0d`, `--surface #151516`, `--line #262628`, `--text #ebe8e1`, `--muted #98958d`, `--accent #e6c36a`, `--ok #8fcf9b`, `--bad #e58b7a`, `--ink #efe6cf` (hand notes), `--hand` (handwriting font), `--mono`, `--sans`.
+
+## How parts get ticked, and other behaviour authors rely on
+
+- **Predict** ticks when every `<predict-q>` inside the `## Predict` section is answered. Questions elsewhere (in The idea, in a `<break-it>`, in a flow) never tick it.
+- **Play** ticks on the first real input or click in that section. **The idea, In real models, Go deeper, Summary note** tick when the end of the section has been on screen. **Code along** ticks when every cell with a check has passed. **Break it** ticks when every "why" is open. **Recall** ticks when every question is marked.
+- **`<predict-q>`**: `kind="text"` needs `accept` (a `|`-separated list); `answer` alone is only displayed. `tolerance` works for numbers. It fires `predict-q:answered` `{id, value, correct}` and stores `predict:<lesson>:<id>`.
+- **`<py-cell>`**: every cell needs an `id`. `saves="name"` stores the reader's passing code (with its prelude) as their own version of a supplied library; `expect-error` marks a cell that is meant to fail and must really fail in CI. Order of execution, in the browser and in CI: `uses`, `setup`, the `needs` chain, the code, the check. `needs` uses the reader's code only if that exact code passed, otherwise the solution, and says which. It fires `py-cell:run` `{id, ok, stdout, stopped}` and `py-cell:pass` `{id}`. Store keys: `code:`, `passed:`, `mine:<name>`, `use-mine:<name>`. `input()` and threads do not work in the browser; `asyncio.run()` does.
+- **`<break-it>`** needs an `id` and a `<div slot="why">`. The why opens after the reader has answered its predict-q and run its cell once.
+- **Recall**: only missed questions are queued, at 1, 3, 7 and 21 days, and return on `#/review`.
+- **Hand notes**: `<text class="soft">` is quiet, muted ink for secondary labels.
+- **Maths**: `$…$` and `$$…$$` render with KaTeX; a dollar amount such as "$3 in, $15 out" stays text.
+- **A custom element alone on its line is a block**, so lesson widgets such as `<tok-play>` may be written on one line.
+- **`LA.render(markdown)`** returns a promise of a DocumentFragment, for widgets that need to render Markdown. **`LA.cdn.models`** holds the pinned small local models.
+
+## Adding a lesson
+
+1. Write `lessons/<module>/<slug>.md`, `code/<module>/<slug>.py`, the summary note in `content/notes/<module>/<slug>.html`, and at most one `widgets/<name>.js`.
+2. Add shared entries with `python3 tools/add.py glossary|wild|resources|whatsnew entries.json`. It locks the file, so several writers can run at once. Write catch-up cards as their own files in `content/catchups/`.
+3. If `PLAN.md` changed, run `python3 tools/plan_to_curriculum.py`. Then always run `python3 tools/index.py`. Until then the lesson shows as "not written yet".
+4. The reference lesson is `lessons/2-language-models/tokenization-bpe.md`. Match its depth and its density of things to do.

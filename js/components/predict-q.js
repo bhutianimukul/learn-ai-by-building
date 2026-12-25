@@ -150,8 +150,14 @@ class PredictQ extends HTMLElement {
     const rec = { value, index, correct, at: new Date().toISOString() };
     if (this.id) window.LA?.store?.set(this.storeKey, rec);
     this.show(rec);
-    markPart('predict');
+    this.markPredict();
     this.dispatchEvent(new CustomEvent('predict-q:answered', { bubbles: true, detail: { id: this.id, value, correct } }));
+  }
+
+  /** Only questions in the "## Predict" section count for that part, and all of them must be answered. */
+  markPredict() {
+    const section = this.closest('section[data-part="predict"]');
+    if (section && [...section.querySelectorAll('predict-q')].every((q) => q.answered)) markPart('predict');
   }
 
   answerText() {
@@ -166,7 +172,7 @@ class PredictQ extends HTMLElement {
     else if (correct === false) verdict = `Not quite \u2014 the answer is ${answer}.`;
     else if (answer) verdict = `The answer is ${answer}.`;
     this.result.replaceChildren(el('p', {},
-      el('span', { class: 'q-said' }, `You said ${value}. `),
+      el('span', { class: 'q-said' }, `You said \u201c${value}\u201d. `),
       el('span', { class: correct === true ? 'q-ok' : correct === false ? 'q-bad' : null }, verdict), ' ',
       el('button', { type: 'button', class: 'q-link', onclick: () => this.again() }, 'Answer again')));
     this.rows?.forEach((r, i) => {

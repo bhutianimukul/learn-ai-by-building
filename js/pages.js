@@ -46,11 +46,11 @@ async function home({ app, isCurrent }) {
     modules.map((m) => h('section', { class: 'module' },
       h('div', { class: 'module-head' }, h('h2', {}, m.title), m.blurb && h('p', { class: 'muted' }, m.blurb)),
       h('div', {}, m.lessons?.length
-        ? h('ul', { class: 'lessons' }, m.lessons.map((l) => h('li', { class: l.status === 'written' ? '' : 'planned' },
+        ? h('details', { open: m.id === next?.module.id }, h('summary', {}, `${m.lessons.length} lessons`), h('ul', { class: 'lessons' }, m.lessons.map((l) => h('li', { class: l.status === 'written' ? '' : 'planned' },
           l.status === 'written' ? progressMark(l.id) : h('span', { class: 'mark', 'aria-hidden': 'true' }, '·'),
           h('div', {}, l.status === 'written' ? link(`#/l/${l.id}`, l.title) : l.title,
             l.build && h('span', { class: 'build' }, l.build)),
-          h('span', { class: 'side' }, l.status === 'written' ? (l.minutes ? `${l.minutes} min` : '') : 'not written yet'))))
+          h('span', { class: 'side' }, l.status === 'written' ? (l.minutes ? `${l.minutes} min` : '') : 'not written yet')))))
         : empty('No lessons yet.'),
       m.project && h('p', { class: 'project muted' }, `Project: ${m.project}`))))));
 }
@@ -61,6 +61,7 @@ async function lesson({ app, id, isCurrent }) {
   let text;
   try {
     if (!/^[\w-]+(\/[\w.-]+)+$/.test(id) || id.includes('..')) throw Object.assign(new Error('bad id'), { status: 404 });
+    if (map.get(id)?.status === 'planned') throw Object.assign(new Error('planned'), { status: 404 }); // no request that is bound to fail
     text = await fetchText(`lessons/${id}.md`);
   } catch (e) {
     if (e.status !== 404) throw e;
@@ -80,10 +81,9 @@ async function lesson({ app, id, isCurrent }) {
 
   const later = users.get(id) || [];
   const fixture = id.startsWith('dev/');
-  const facts = [meta.minutes && `${meta.minutes} minutes`, meta.checked && `checked ${meta.checked}`].filter(Boolean).join(' · ');
+  const facts = [map.get(id)?.module.title || (fixture ? 'Test fixture, not a lesson' : ''), meta.minutes && `${meta.minutes} minutes`, meta.checked && `checked ${meta.checked}`].filter(Boolean).join(' · ');
   const head = h('header', { class: 'lesson-head' },
-    h('p', { class: 'muted' }, map.get(id)?.module.title || (fixture ? 'Test fixture, not a lesson' : '')),
-    h('h1', {}, meta.title || id), meta.build && h('p', { class: 'lead' }, meta.build), h('p', { class: 'muted' }, facts),
+    h('h1', {}, meta.title || id), meta.build && h('p', { class: 'lead' }, meta.build), h('p', { class: 'muted meta' }, facts),
     meta.review_after && today() > meta.review_after
       && h('p', { class: 'stale' }, `This lesson may be out of date. Last checked ${meta.checked || 'on an unknown date'}.`),
     later.length > 0 && h('details', { class: 'used' }, h('summary', {}, `Where this is used (${later.length})`), h('ul', {}, later.map((l) => h('li', {}, lessonA(l))))));
@@ -112,7 +112,7 @@ async function lesson({ app, id, isCurrent }) {
     h('span', { class: 'tick', 'aria-hidden': 'true' }), known.get(s.dataset.part), h('span', { class: 'sr-only tick-text' }))));
   const rail = h('nav', { class: 'rail', 'aria-label': 'Parts of this lesson' }, h('ol', {}, railItems));
 
-  const el = h('article', { class: 'lesson' }, head, needs.length > 0 && beforeYouStart(needs), rail, intro, sections);
+  const el = h('article', { class: 'lesson' }, head, needs.length > 0 && beforeYouStart(id, needs), rail, intro, sections);
   LA.lesson = { id, meta, el };
   LA.store.set('last', fixture ? LA.store.get('last') : id);
   const p = LA.progress.get(id);
@@ -132,7 +132,7 @@ async function needInfo(id) {
 }
 
 const STATE = { done: 'done', skipped: 'skipped', started: 'started', new: 'not started' };
-function beforeYouStart(needs) {
+function beforeYouStart(lessonId, needs) {
   const rows = needs.map((n) => {
     const base = lessonOf(n.lesson);
     const state = h('span', { class: 'muted state' });
@@ -165,9 +165,19 @@ function beforeYouStart(needs) {
     }
     return row;
   });
-  const known = needs.filter((n) => checks()[n.id] || LA.progress.get(lessonOf(n.lesson)).state === 'done').length;
-  return h('details', { class: 'before', open: known < needs.length },
-    h('summary', {}, 'Before you start', h('span', { class: 'muted' }, ` ${known} of ${needs.length} known. You can go on without them.`)), h('ul', {}, rows));
+  /* One closed row, so the lesson's first activity is on the first screen. It stays open if the reader opened it. */
+  const key = `before-open:${lessonId}`;
+  const facts = h('span', { class: 'muted' });
+  const aside = h('span', { class: 'muted aside' }, ` · you can go on without ${needs.length === 1 ? 'it' : 'them'}`);
+  const count = () => {
+    const known = needs.filter((n) => checks()[n.id] || LA.progress.get(lessonOf(n.lesson)).state === 'done').length;
+    facts.textContent = ` · ${needs.length} ${needs.length === 1 ? 'idea' : 'ideas'}, ${known} known`;
+  };
+  count();
+  const box = h('details', { class: 'before', open: LA.store.get(key, false) }, h('summary', {}, 'Before you start', facts, aside), h('ul', {}, rows));
+  box.addEventListener('toggle', () => LA.store.set(key, box.open || undefined));
+  box.addEventListener('submit', count);
+  return box;
 }
 
 const sources = (list) => list?.length > 0 && h('details', { class: 'sources' }, h('summary', {}, `Sources (${list.length})`),

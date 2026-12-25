@@ -30,6 +30,8 @@ const MATH = /(?<!\\)\$\$([\s\S]+?)\$\$|(?<![\\$])\$(?![\s$])((?:(?!\n[ \t]*\n)[
 const BLOCKS = 'predict-q|py-cell|break-it|flow-player|catch-up|right-now|wild-card|recall-set|recall-q|res-list|summary-note|api-key|model-play|design-canvas|scoring-guide|colab-link|step-through';
 const ATTRS = '(?:"[^"]*"|\'[^\']*\'|[^\'">])*';
 const OPEN_CLOSE = new RegExp(`[ \\t]*(</?(?:${BLOCKS})\\b${ATTRS}>)[ \\t]*`, 'g');
+// Any other custom element (a lesson's own widget) alone on its line is a block too. <claim-tag> belongs in a sentence.
+const OTHER_BLOCK = new RegExp(`^[ \\t]*(<(?!claim-tag\\b)([a-z][a-z0-9]*-[a-z0-9-]*)\\b${ATTRS}>)[ \\t]*(</\\2>)?[ \\t]*$`, 'gm');
 const SLOT_LINE = new RegExp(`(<div\\s(?:slot|data-hint)\\b${ATTRS}>)([^\\n]*?)(</div>)`, 'g');
 const SLOT_OPEN = new RegExp(`[ \\t]*(<div\\s(?:slot|data-hint)\\b${ATTRS}>)[ \\t]*`, 'g');
 
@@ -53,8 +55,10 @@ export async function renderMarkdown(source) {
   // Give every component tag its own blank-line-separated block, so its content is Markdown wherever it was typed.
   // One-line <div slot> and <div data-hint> are opened up first, while their closing tag is still on the line.
   src = src
-    .replace(SLOT_LINE, '\n\n$1\n\n$2\n\n$3\n\n')
+    .replace(SLOT_LINE, (m, open, text, close) => // an answer such as "3." is a number, not the start of a list
+      `\n\n${open}\n\n${text.replace(/^(\s*\d+)([.)])/, '$1\\$2')}\n\n${close}\n\n`)
     .replace(SLOT_OPEN, '\n\n$1\n\n')
+    .replace(OTHER_BLOCK, (m, open, name, close) => `\n\n${open}\n\n${close ? `${close}\n\n` : ''}`)
     .replace(OPEN_CLOSE, '\n\n$1\n\n');
 
   src = src.replace(/\[\[([^[\]|\n]+)(?:\|([^[\]|\n]+))?\]\]/g, (m, text, given) => {

@@ -26,7 +26,7 @@ LA.flows.register('bubble-sort', (input) => {
     const gap = 10;
     const w = Math.min(76, (api.W - 20 - gap * (n - 1)) / n);
     const x0 = (api.W - (w * n + gap * (n - 1))) / 2;
-    const y = 60;
+    const y = 78;
     cells.forEach((c, i) => {
       const done = i >= sorted;
       api.box(c.id, x0 + i * (w + gap), y, w, 58, c.v, {
@@ -35,7 +35,7 @@ LA.flows.register('bubble-sort', (input) => {
     });
     if (pair.length) {
       const mid = x0 + pair[0] * (w + gap) + w + gap / 2;
-      api.text('cmp', mid, y - 26, swapped ? 'swapped' : `${cells[pair[0]].v} > ${cells[pair[1]].v} ?`, { anchor: 'middle', mono: true, muted: true });
+      api.text('cmp', mid, y - 54, swapped ? 'swapped' : `${cells[pair[0]].v} > ${cells[pair[1]].v} ?`, { anchor: 'middle', mono: true, muted: true });
     }
     if (sorted < n) api.hand(x0 + sorted * (w + gap), y + 96, 'in place', { id: 'note' });
   };

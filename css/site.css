@@ -10,6 +10,8 @@
   --wide: 62.5rem;   /* widgets, code, tables */
   --side: 16rem;
   --gap: 1.25rem;
+  --box: 1.25rem;    /* padding inside a box; 1rem on phones */
+  --radius: 10px;    /* boxes; controls use 8px */
   color-scheme: dark;
 }
 
@@ -34,7 +36,7 @@ main:focus, h1:focus, h2:focus, h3:focus, [data-anchor]:focus { outline: none; }
 
 /* Frame */
 .shell { min-height: 100vh; }
-main { display: block; padding: 4rem clamp(1.25rem, 3.2vw, 3rem) 8rem; container-type: inline-size; }
+main { display: block; padding: 4rem clamp(1.25rem, 3.2vw, 3rem) 8rem; container-type: inline-size; overflow-x: clip; /* nothing in a lesson may widen the page */ }
 .page, .lesson { max-width: var(--wide); margin: 0 auto; }
 .wordmark { color: var(--text); font-size: 1.125rem; font-weight: 650; letter-spacing: -.02em; text-decoration: none; }
 .topbar { position: fixed; inset: 0 auto auto 0; z-index: 40; display: flex; align-items: center; gap: .75rem; padding: 1rem; }
@@ -48,8 +50,11 @@ main { display: block; padding: 4rem clamp(1.25rem, 3.2vw, 3rem) 8rem; container
 #sidebar a { color: var(--muted); text-decoration: none; }
 #sidebar a:hover, #sidebar a[aria-current], #sidebar .wordmark { color: var(--text); }
 #sidebar a[aria-current] { font-weight: 600; }
+#sidebar details a { color: var(--text); text-indent: -1.4em; }
+#sidebar details a .mark { text-indent: 0; }
+#sidebar details li > :is(a, .planned) { padding-left: 1.4em; }
 #sidebar .pages { margin-bottom: 1.75rem; }
-#sidebar details > ul, #sidebar details > p { margin: 0 0 .5rem; padding-left: 1.1rem; }
+#sidebar details > ul, #sidebar details > p { margin: .25rem 0 .75rem; }
 #sidebar summary { cursor: pointer; }
 .planned { color: var(--muted); }
 .mark { display: inline-block; width: 1.4em; color: var(--muted); }
@@ -58,7 +63,7 @@ main { display: block; padding: 4rem clamp(1.25rem, 3.2vw, 3rem) 8rem; container
 @media (min-width: 901px) {
   .nav-open .topbar { display: none; }
   .nav-open .shell { padding-left: var(--side); }
-  body:not(.nav-open) main { padding-top: 5rem; }
+  body:not(.nav-open) main { padding-top: 5rem !important; } /* clears the Menu button */
 }
 
 /* Type */
@@ -81,7 +86,12 @@ pre { padding: 1rem 1.15rem; overflow: auto; border: 1px solid var(--line); bord
 table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 th, td { padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { color: var(--muted); font-weight: 500; }
-summary { cursor: pointer; }
+/* Every fold shows + or − after its label. */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ' +'; color: var(--muted); font-weight: 400; }
+details[open] > summary::after { content: ' −'; }
+:is(#sidebar details, .deeper, .track) > summary::after { content: none; } /* these place it themselves, or need none */
 .math.display { display: block; overflow-x: auto; overflow-y: hidden; margin: .5rem 0; }
 
 /* Controls */
@@ -111,6 +121,9 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 .module h2 { margin-bottom: .75rem; font-size: 1.375rem; }
 .module-head p { font-size: .9375rem; }
 .module p:last-child { margin-bottom: 0; }
+.module summary { width: fit-content; padding: .2rem 0; color: var(--muted); }
+.module summary:hover, .module details[open] > summary { color: var(--text); }
+.module details[open] > summary { margin-bottom: .75rem; }
 .project { margin-top: 1rem; font-size: .9375rem; }
 .lessons { list-style: none; margin: 0; padding: 0; }
 .lessons li { display: flex; align-items: baseline; gap: .25rem; margin: 0; padding: .55rem 0; }
@@ -136,7 +149,7 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 
 /* Progress: one thin bar, written lessons over an empty track for planned ones */
 .bar { display: flex; width: 100%; height: 4px; overflow: hidden; border-radius: 2px; background: var(--line); }
-.bar-done { background: var(--accent); }
+.bar-done { background: var(--text); }
 .bar-written { background: var(--control); }
 .nav-bar { display: flex; align-items: center; gap: .6rem; margin-top: .35rem; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; line-height: 1; }
 .nav-bar .bar { flex: 1; height: 3px; }
@@ -147,8 +160,7 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 .facts-row h2 { margin-bottom: .4rem; font-size: 1.0625rem; }
 .facts-row p { margin: 0; }
 .track { border-top: 1px solid var(--line); }
-.track summary { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: .5rem 2rem; padding: 1.1rem 0; list-style: none; }
-.track summary::-webkit-details-marker { display: none; }
+.track summary { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: .5rem 2rem; padding: 1.1rem 0; }
 .track summary h2 { font-size: 1.0625rem; letter-spacing: -.01em; }
 .track summary h2::after { content: ' +'; color: var(--muted); font-weight: 400; }
 .track[open] summary h2::after { content: ' −'; }
@@ -162,13 +174,18 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 .linkish { display: block; padding: .35rem 0; border: 0; background: none; color: var(--muted); font: 400 .875rem var(--sans); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .linkish:hover { color: var(--text); }
 
-/* Lesson: text keeps to a 70-character column on the left; the space to its right holds hand notes. */
-.lesson-head { margin-bottom: 2.5rem; }
-.lesson-head h1 { max-width: 18ch; margin: .25rem 0 1.25rem; }
-.lesson-head p { margin-bottom: .75rem; }
+/* Lesson: text keeps to a 70-character column on the left; the space to its right holds hand notes.
+   The head is tight on purpose: the intro and the first question belong on the first screen. */
+main:has(> .lesson) { padding-top: 2.25rem; }
+.lesson-head { margin-bottom: .75rem; }
+.lesson-head h1 { max-width: 24ch; margin-bottom: .75rem; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.lesson-head p { margin-bottom: .5rem; }
+.lesson-head .lead { max-width: var(--col); }
 .stale { max-width: var(--col); padding: .75rem 1rem; border: 1px solid var(--control); border-radius: 10px; }
 .part { padding-top: 4.5rem; }
 .part.intro { padding-top: 1.5rem; }
+.part.intro > :last-child { margin-bottom: 0; }
+.part.intro + .part { padding-top: 2.25rem; }
 .part.intro:empty { display: none; }
 .part > h2, .deeper h2 { margin-bottom: 1.5rem; }
 .part h3 { margin: 2.75rem 0 1rem; }
@@ -176,7 +193,7 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 .part > *, .deeper-body > *, .la-box > *, break-it > *, .used, .sources { max-width: var(--col); }
 .part::after, .deeper-body::after { content: ''; display: block; clear: both; }
 .part .wide, .part > details.deeper, py-cell, flow-player, break-it, step-through, model-play, design-canvas, figure.wide, .full-script { max-width: var(--wide) !important; }
-.part > pre, .deeper-body > pre { max-width: var(--wide); width: fit-content; min-width: min(100%, var(--col)); }
+.part > pre, .deeper-body > pre { max-width: min(100%, var(--wide)); width: fit-content; min-width: min(100%, var(--col)); }
 .wide, py-cell, flow-player, break-it, step-through, model-play, design-canvas, .part pre { clear: right; }
 .end-mark { display: block; height: 1px; }
 .lesson-end { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
@@ -188,11 +205,12 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 .rail a { display: block; padding: .85rem 0 .75rem; border-bottom: 2px solid transparent; color: var(--muted); font-size: .9375rem; line-height: 1.3; text-decoration: none; white-space: nowrap; }
 .rail a:hover { color: var(--text); }
 .rail a:focus-visible { outline-offset: -3px; }
-.rail a[aria-current] { border-bottom-color: var(--accent); color: var(--accent); }
+.rail a[aria-current] { border-bottom-color: var(--text); color: var(--text); }
 .rail .tick { color: var(--ok); }
 
 /* Before you start, folds */
-.before { margin-bottom: 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.before { margin-bottom: .5rem; padding: .35rem 0; }
+.before[open] { padding-bottom: 1rem; }
 .before > ul { max-width: var(--col); margin: 1rem 0 0; padding: 0; list-style: none; }
 .before li[id] { margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .need-head { display: flex; justify-content: space-between; gap: 1rem; }
@@ -207,20 +225,18 @@ input[type=file]::file-selector-button { min-height: 2.5rem; margin-right: 1rem;
 .full-script summary { margin-bottom: 1rem; }
 .full-script pre { max-height: 32rem; margin-top: 1rem; }
 .deeper { border-block: 1px solid var(--line); padding: 1.5rem 0; }
-.deeper > summary { list-style: none; }
-.deeper > summary::-webkit-details-marker { display: none; }
 .deeper > summary h2 { display: inline; }
 .deeper > summary h2::after { content: ' +'; color: var(--muted); font-weight: 400; }
 .deeper[open] > summary h2::after { content: ' −'; }
 .deeper > summary .muted { display: block; margin-top: .5rem; }
 .deeper-body { padding-top: 2rem; }
+.part .deeper-body > h3:first-child { margin-top: 0; }
 
 /* Boxes. Component files add their own detail in py.css and flow.css. */
-.la-box, .card, py-cell, flow-player, predict-q, recall-set, break-it, step-through, model-play {
-  display: block; margin: 0 0 1.75rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.la-box, .card, py-cell, flow-player, predict-q, recall-set, step-through, model-play {
+  display: block; margin: 0 0 1.75rem; padding: var(--box); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 catch-up, right-now, wild-card, res-list, summary-note, colab-link, api-key, design-canvas, scoring-guide, recall-q { display: block; }
-:is(.la-box, .card, predict-q, recall-set, break-it, right-now, .wild) > :last-child { margin-bottom: 0; }
-break-it > py-cell, break-it > predict-q { background: var(--bg); }
+:is(.la-box, .card, predict-q, recall-set, break-it, right-now, .wild) > :last-child, .la-box > div > :last-child { margin-bottom: 0; }
 /* Before a component's script has loaded, never leak its answers. */
 :is(predict-q, recall-q, break-it):not(:defined) [slot], py-cell:not(:defined) [data-hint] { display: none; }
 
@@ -228,7 +244,7 @@ catch-up { margin: 0 0 1.75rem; padding: 1rem 1.25rem; border-left: 1px solid va
 catch-up .body { padding-top: 1rem; }
 catch-up .body > :last-child, catch-up .here > :last-child { margin-bottom: 0; }
 catch-up .here { margin-bottom: var(--gap); }
-.right-now { margin: 0 0 1.75rem; padding: 1.25rem; border: 1px dashed var(--control); border-radius: 10px; }
+.right-now { margin: 0 0 1.75rem; padding: var(--box); border: 1px dashed var(--control); border-radius: 10px; }
 wild-card { margin: 0 0 1.75rem; }
 .wild { max-width: var(--col); padding: 1.5rem 0; border-block: 1px solid var(--line); }
 .results .wild { border-bottom: 0; }
@@ -237,6 +253,7 @@ wild-card { margin: 0 0 1.75rem; }
 .claim { color: var(--muted); font-size: .8125rem; font-style: italic; border-bottom: 1px solid var(--control); }
 summary-note { margin-bottom: 1.75rem; }
 .part > summary-note { max-width: 56rem; }
+design-canvas > :is(textarea, canvas) { max-width: none; }
 design-canvas canvas { display: block; width: 100%; margin-bottom: .75rem; border: 1px solid var(--control); border-radius: 8px; background: var(--bg); cursor: crosshair; touch-action: none; }
 api-key { margin-bottom: 1.25rem; }
 api-key input { flex: 1 1 14rem; }
@@ -247,6 +264,7 @@ api-key input { flex: 1 1 14rem; }
 .hand-note.wide svg { max-width: 100%; }
 .hand-note text, .note text, summary-note text { fill: var(--ink); font-family: var(--hand); }
 .hand-note text, .note svg, summary-note svg { font-size: 18px; }
+.hand-note text.soft, .note text.soft, summary-note text.soft { fill: var(--muted); }
 .ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ink.hl { stroke: var(--accent); }
 .ink.no { stroke: var(--bad); }
@@ -286,8 +304,11 @@ api-key input { flex: 1 1 14rem; }
   .linkish { min-height: 2.5rem; }
   .lessons li { padding: .7rem 0; }
   .lessons .planned .side { display: none; }
+  main:has(> .lesson) { padding-top: 1.5rem; }
+  .lesson-head .meta { font-size: .875rem; }
+  .before .aside { display: none; }
   .part { padding-top: 3.25rem; }
-  .la-box, .card, py-cell, flow-player, predict-q, recall-set, break-it, step-through, model-play, .right-now { padding: 1rem; }
+  :root { --box: 1rem; }
   pre { padding: .85rem 1rem; font-size: .8125rem; }
   .btn { min-height: 2.75rem; }
   .filters > * { flex: 1 1 100%; max-width: none; }

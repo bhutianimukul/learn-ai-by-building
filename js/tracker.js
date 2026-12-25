@@ -29,7 +29,7 @@ export function bar(scope) {
 }
 export function count(scope) {
   const t = tally(scope);
-  return h('span', { class: 'bar-count', 'data-count': scope, 'aria-hidden': 'true' }, `${t.done}/${t.written}`);
+  return h('span', { class: 'bar-count', 'data-count': scope, 'aria-hidden': 'true' }, `${t.done}/${t.total}`);
 }
 export function line(scope) {
   const t = tally(scope);

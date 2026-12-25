@@ -249,7 +249,13 @@ const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => motionQuery.matches || document.documentElement.dataset.reduce === '1';
 const words = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
 const answers = new Map(); // answered questions for this visit: lesson, flow, step and question
-const show = (v) => { if (typeof v === 'string') return v; try { return JSON.stringify(v, null, 2) ?? String(v); } catch { return String(v); } };
+/** Indented JSON, with lists of plain values kept on one line. */
+const show = (v) => {
+  if (typeof v === 'string') return v;
+  try {
+    return JSON.stringify(v, null, 2)?.replace(/\[\n\s+([^[\]{}]*?)\n\s*\]/g, (m, items) => `[${items.replace(/\n\s+/g, ' ')}]`) ?? String(v);
+  } catch { return String(v); }
+};
 
 class FlowPlayer extends HTMLElement {
   connectedCallback() {
@@ -478,7 +484,8 @@ class FlowPlayer extends HTMLElement {
       if (!data || !(k in data)) continue;
       n.setAttribute('tabindex', '0');
       n.setAttribute('role', 'button');
-      n.setAttribute('aria-label', `Inspect ${k}`);
+      const said = (n.tagName === 'text' ? [n] : [...n.querySelectorAll('text')]).map((t) => t.textContent).join(' ').trim();
+      n.setAttribute('aria-label', `Inspect ${said || k}`);
       n.classList.add('can-inspect');
     }
   }
@@ -707,7 +714,7 @@ class FlowPlayer extends HTMLElement {
     verdict.replaceChildren();
     if (!a) return;
     if (a.value != null) {
-      verdict.append(el('span', { class: 'q-said' }, `You said ${a.value}. `));
+      verdict.append(el('span', { class: 'q-said' }, `You said \u201c${a.value}\u201d. `));
       if (a.correct != null) verdict.append(el('span', { class: a.correct ? 'q-ok' : 'q-bad' }, a.correct ? 'Right. ' : 'Not quite. '));
     }
     verdict.append(ask.reveal || '');
