@@ -814,6 +814,14 @@
     "lesson": "12-production/alerts-worth-waking-for~the-idea"
   },
   {
+    "id": "escalation-rule",
+    "term": "Escalation rule",
+    "short": "The condition that sends a request on to a stronger model after a cheaper one has answered. Usually: the answer failed a check.",
+    "example": "The cheap model answers all requests. The check rejects 29 in 100, and only those are asked again at the strong model.",
+    "loose": "Not the same as a fallback, which goes to another model because the first one is down.",
+    "lesson": "12-production/routing-cheap-and-strong~step-4-escalate-on-a-check"
+  },
+  {
     "id": "eval",
     "term": "Eval",
     "short": "A test set for a model's answers: examples from your task, a check that says whether one answer passes, and the pass rate.",
@@ -902,6 +910,14 @@
     "example": "main times out, the backup answers, and the reply is stored with served_by: backup.",
     "loose": "Fallback and failover are often mixed up. A failover goes to another copy of the same thing. Another model is not a copy.",
     "lesson": "12-production/fallbacks-and-outages~step-1-the-chain"
+  },
+  {
+    "id": "false-alarm",
+    "term": "False alarm",
+    "short": "A check goes red although nothing is broken. The opposite mistake, green although something is broken, is a miss.",
+    "example": "A gate that fails on any drop was red on 44.6% of simulated pull requests that changed nothing.",
+    "loose": "Statistics books say false positive for a false alarm and false negative for a miss.",
+    "lesson": "11-evals/regression-gates-in-ci~step-4-test-the-gate-itself"
   },
   {
     "id": "false-hit",
@@ -1553,6 +1569,13 @@
     "lesson": "8-building/images-and-files~the-idea"
   },
   {
+    "id": "must-pass-example",
+    "term": "Must-pass example",
+    "short": "An eval example that may never fail, whatever the average says. One failure blocks the change.",
+    "example": "“I want to delete my account and all my data.” is on the list. A change that fails it is stopped, even if 6 other examples got better.",
+    "lesson": "11-evals/regression-gates-in-ci~the-idea"
+  },
+  {
     "id": "mutable",
     "term": "Mutable",
     "short": "Able to be changed in place. Lists and dicts are mutable. Numbers, strings and tuples are not.",
@@ -2019,6 +2042,14 @@
     "lesson": "8-building/choosing-a-model~the-idea"
   },
   {
+    "id": "quality-kept",
+    "term": "Quality kept",
+    "short": "How much of the gap between always using the cheap model and always using the strong one a policy holds on to. 0% is as good as the cheap model, 100% as good as the strong one.",
+    "example": "Cheap is right on 70 in 100, strong on 90, the policy on 85: (85 − 70) ÷ (90 − 70) = 75%.",
+    "loose": "The RouteLLM paper calls it performance gap recovered.",
+    "lesson": "12-production/routing-cheap-and-strong~step-2-two-scores"
+  },
+  {
     "id": "quantization",
     "term": "Quantization",
     "short": "Storing a model's weights in fewer bits each. The file and the memory shrink, and the answers can get worse.",
@@ -2164,6 +2195,13 @@
     "short": "An identifier the vendor gives every API request, returned in a response header. It is what their support team can look up.",
     "example": "Anthropic: the header request-id, such as req_018EeWyXxfu5pfWkrYcMdjWG, and the field request_id in an error body. OpenAI: the header x-request-id.",
     "lesson": "8-building/first-api-call~the-request-id"
+  },
+  {
+    "id": "required-check",
+    "term": "Required status check",
+    "short": "A CI job that a branch's protection rule insists on. Until it is green, the pull request cannot be merged. A job that is not required can be red and ignored.",
+    "example": "The job eval-gate runs on every pull request. Only after it is marked as required does a red result stop the merge.",
+    "lesson": "11-evals/regression-gates-in-ci~the-workflow-file"
   },
   {
     "id": "retry-budget",

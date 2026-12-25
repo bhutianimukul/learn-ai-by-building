@@ -2300,9 +2300,18 @@
         {
           "id": "10-agents/subagents",
           "title": "Subagents",
-          "build": "A child agent with its own context that returns only a summary; measure the context saved",
-          "status": "planned",
-          "moving": true
+          "build": "A child agent with a list of its own. The main agent hands it one job through a tool, gets back one line, and you measure what that saved and what it cost.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "stateless-api",
+            "context-window",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/checkpoints-and-resuming",

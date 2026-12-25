@@ -1174,7 +1174,8 @@
       "0-start/tokens-and-cost",
       "0-start/project-tiny-assistant",
       "12-production/cost-per-successful-task",
-      "12-production/estimating-cost-and-latency"
+      "12-production/estimating-cost-and-latency",
+      "12-production/routing-cheap-and-strong"
     ]
   },
   {
@@ -1188,7 +1189,8 @@
     "lessons": [
       "0-start/tokens-and-cost",
       "12-production/cost-per-successful-task",
-      "12-production/estimating-cost-and-latency"
+      "12-production/estimating-cost-and-latency",
+      "12-production/routing-cheap-and-strong"
     ]
   },
   {
@@ -3189,7 +3191,8 @@
     "date": "2024-03-29",
     "lessons": [
       "8-building/first-eval",
-      "11-evals/code-checks-first"
+      "11-evals/code-checks-first",
+      "11-evals/regression-gates-in-ci"
     ]
   },
   {
@@ -3250,7 +3253,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "8-building/first-eval",
-      "11-evals/golden-datasets"
+      "11-evals/golden-datasets",
+      "11-evals/regression-gates-in-ci"
     ]
   },
   {
@@ -3775,7 +3779,8 @@
     "adds": "A vendor's own case for comparing models by the cost of a finished task, with measured dollars per solved task and a section on where the money goes.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/cost-per-successful-task"
+      "12-production/cost-per-successful-task",
+      "12-production/routing-cheap-and-strong"
     ]
   },
   {
@@ -4778,6 +4783,66 @@
     "date": "2024-04-18",
     "lessons": [
       "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "github-workflow-syntax",
+    "title": "GitHub Docs: Workflow syntax for GitHub Actions",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every key of a workflow file. Look up the shell table: it shows that pipefail is on only when you write shell: bash.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/regression-gates-in-ci"
+    ]
+  },
+  {
+    "id": "github-required-checks-troubleshooting",
+    "title": "GitHub Docs: Troubleshooting required status checks",
+    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a required check does when its workflow is skipped by a path filter, when a job is skipped, and when a job it needs fails. Three cases, three different results.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/regression-gates-in-ci"
+    ]
+  },
+  {
+    "id": "github-secure-use",
+    "title": "GitHub Docs: Secure use reference for GitHub Actions",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Secrets, untrusted input and third-party actions in workflows, with the advice to pin actions to a full commit SHA.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/regression-gates-in-ci"
+    ]
+  },
+  {
+    "id": "routellm-paper",
+    "title": "Ong et al.: RouteLLM, Learning to Route LLMs with Preference Data",
+    "url": "https://arxiv.org/abs/2406.18665",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Four trained routers scored against a random one on three benchmarks. Read the MMLU table: it shows routers falling to the level of chance on traffic they were not trained for.",
+    "date": "2024-06-26",
+    "lessons": [
+      "12-production/routing-cheap-and-strong"
+    ]
+  },
+  {
+    "id": "frugalgpt-paper",
+    "title": "Chen, Zaharia, Zou: FrugalGPT",
+    "url": "https://arxiv.org/abs/2305.05176",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that proposed asking models in a row and stopping at the first good answer, as one of three ways to spend less. Its models and prices are from 2023.",
+    "date": "2023-05-09",
+    "lessons": [
+      "12-production/routing-cheap-and-strong"
     ]
   }
 ]

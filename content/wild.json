@@ -1047,7 +1047,8 @@
       "CI"
     ],
     "lessons": [
-      "8-building/testing-code-that-calls-a-model"
+      "8-building/testing-code-that-calls-a-model",
+      "11-evals/regression-gates-in-ci"
     ],
     "problem": "A team that builds an AI agent needed tests for output that changes from run to run. They keep live model calls out of CI, and give the reason: \"It's too expensive, too slow, and too flaky.\"",
     "built": "Four layers. At the base, ordinary tests of retries, turn limits and tool schemas: \"Most of these tests use mock providers that return canned responses instead of calling real models.\" Above it, record and replay: \"So we record reality once and replay it forever.\" In record mode their test provider \"Calls the real LLM, captures the request and response, and saves them to a JSON file\", \"keyed by a hash of the input messages\". In playback it \"Skips the LLM entirely and returns the previously recorded response for matching inputs.\" The two upper layers are benchmarks that \"run multiple times and aggregate results\", and a model that judges outputs against a rubric.",
@@ -1178,7 +1179,8 @@
       "LLM as judge"
     ],
     "lessons": [
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/regression-gates-in-ci"
     ],
     "problem": "A coding assistant offers several models. The team needed to know whether a new model made answers better or worse before users saw it, and whether the models already in production stayed as good as they were.",
     "built": "Offline tests where a program decides the result. They write: \"We have a collection of around 100 containerized repositories that have passed a battery of CI tests.\" and \"We modify those repositories to fail the tests, and then see whether the model can modify the codebase to once again pass the failing tests.\" One of the measures is the share of unit tests that pass. For chat answers that no test can check, \"we use another LLM to check the answers provided by the model we're evaluating\".",
