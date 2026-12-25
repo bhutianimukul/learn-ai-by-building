@@ -114,7 +114,7 @@ $$\text{standard error} = \frac{\sqrt{p \times (1-p)}}{\sqrt{n}}$$
 For p = 0.8 and n = 100: 0.4 ÷ 10 = 0.04. That is 4 [[percentage points|percentage-point]].
 
 <figure class="hand-note" data-side="margin">
-<svg viewBox="0 0 300 200" role="img" aria-label="Two spreads that people mix up. Standard deviation is the spread of single grades and stays the same with more examples. Standard error is the spread of whole scores and shrinks with the square root of n.">
+<svg viewBox="0 0 300 206" role="img" aria-label="Two spreads that people mix up. Standard deviation is the spread of single grades and stays the same with more examples. Standard error is the spread of whole scores and shrinks with the square root of n.">
   <text x="12" y="30" font-size="19">standard deviation</text>
   <text x="26" y="54" font-size="16" class="soft">spread of single grades</text>
   <text x="26" y="76" font-size="16" class="soft">more examples: stays</text>

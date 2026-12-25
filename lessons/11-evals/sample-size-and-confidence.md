@@ -691,7 +691,7 @@ For what decision? To know one rate near 70% to within 5 points, about 320. To s
 When the number has no simple formula: a median, a ratio such as cost per success, a score over families. I redraw the unit that was sampled, such as the customer. I do not trust it on tiny samples or for extremes.
 
 **Why is it wrong to check the result daily and stop when it is significant?**
-Each look is another chance of a false alarm. In our simulation 20 looks turned 5% into about 25%. I fix n in advance, or use a method made for repeated looks.
+Each look is another chance of a false alarm. In our example 20 looks turned 5% into about 25%. I fix n in advance, or use a method made for repeated looks.
 
 ## Summary note
 
