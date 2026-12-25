@@ -931,7 +931,7 @@
     "id": "token-bucket",
     "term": "Token bucket",
     "short": "A way to enforce a rate limit. A bucket holds an allowance that refills at a steady rate up to a maximum. Each request takes its size out of the bucket, and is refused if not enough is left.",
-    "example": "A bucket of 600 tokens per minute refills 10 a second. Two 250-token requests in a row pass, a third is refused, and 13 seconds later it fits.",
+    "example": "A bucket of 600 tokens per minute refills 10 a second. Two 250-token requests a second apart pass, a third a second later is refused, and 13 seconds after that it fits.",
     "loose": "The “token” in the name is older than language models. Here the bucket happens to count model tokens.",
     "lesson": "0-start/context-window-and-limits~step-3-a-rate-limit-in-tokens-per-minute"
   },

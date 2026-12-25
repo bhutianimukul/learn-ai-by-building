@@ -227,6 +227,20 @@
     }
   },
   {
+    "date": "2026-11-18",
+    "title": "Gemini 4 uses one window for input, thinking and output",
+    "what": "Google's docs describe a single 1M-token window that input, thinking and output share, and \"long decode\", which lets the output use what the input left. Long decode needs background mode or continuation.",
+    "why": "A long input now takes room directly from the answer. Budget them together instead of reading two separate limits.",
+    "solidity": "Shipped",
+    "lessons": [
+      "0-start/context-window-and-limits"
+    ],
+    "source": {
+      "title": "Gemini API: long context",
+      "url": "https://aistudio.google.com/docs/long-context"
+    }
+  },
+  {
     "date": "2026-11-13",
     "title": "llama.cpp reaches 1.0",
     "what": "The project adopted semantic versioning, with major version bumps for breaking C API or ABI changes.",
@@ -300,6 +314,21 @@
     "source": {
       "title": "langsmith-sdk repository",
       "url": "https://github.com/langchain-ai/langsmith-sdk"
+    }
+  },
+  {
+    "date": "2026-09-14",
+    "title": "Claude API adds compaction on demand (beta)",
+    "what": "Your code can ask the API to summarise a long conversation at a moment you choose, behind the beta header compact-2026-09-04.",
+    "why": "You can shrink a conversation at a natural break, such as the end of a task, instead of waiting for a threshold in the middle of one.",
+    "solidity": "Shipped",
+    "lessons": [
+      "0-start/context-window-and-limits",
+      "10-agents/compaction-build-it"
+    ],
+    "source": {
+      "title": "Claude API release notes",
+      "url": "https://platform.claude.com/docs/en/release-notes/api"
     }
   },
   {
