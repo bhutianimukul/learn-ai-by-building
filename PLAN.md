@@ -175,7 +175,7 @@ One project that grows: question answering over your own documents.
 - [x] `just-enough-statistics` **Just enough statistics for evals** — build: mean, variance, a binomial by simulation, and a standard error you can compute by hand · source: Miller, Adding Error Bars to Evals (2024)
 - [x] `sample-size-and-confidence` **Trusting the number 1: sample size and confidence intervals** — build: a bootstrap and a Wilson interval; how many examples you need to see a 5-point change · source: Miller, Adding Error Bars to Evals (2024)
 - [ ] `repeated-runs` **Trusting the number 2: repeated runs, pass@k and pass^k** — build: run one task ten times; compute both and see why they tell opposite stories · source: Yao et al., τ-bench (2024)
-- [ ] `comparing-two-versions` **Trusting the number 3: is B really better than A?** — build: a paired comparison with a sign test and a paired bootstrap · source: Miller, Adding Error Bars to Evals (2024)
+- [x] `comparing-two-versions` **Trusting the number 3: is B really better than A?** — build: a paired comparison with a sign test and a paired bootstrap · source: Miller, Adding Error Bars to Evals (2024)
 - [ ] `agent-evals-final-result` **Agents 1: the final result** — build: grade end state with a checker, not the transcript · source: SWE-bench (2023); τ-bench (2024)
 - [ ] `agent-evals-path-and-tools` **Agents 2: the path and the tools** — build: check tool choice, arguments, order and wasted steps · source: Anthropic, Demystifying evals for AI agents (2026)
 - [ ] `multi-turn-evals` **Conversations: multi-turn sessions** — build: a simulated user and a session-level grader · source: τ-bench (2024)

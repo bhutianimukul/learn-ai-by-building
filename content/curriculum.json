@@ -2596,9 +2596,15 @@
         {
           "id": "11-evals/comparing-two-versions",
           "title": "Trusting the number 3: is B really better than A?",
-          "build": "A paired comparison with a sign test and a paired bootstrap",
-          "status": "planned",
-          "moving": false
+          "build": "A comparison report for two versions graded on the same examples. A paired table, a sign test checked by simulation, a paired bootstrap, and a sentence that says what the result rules out and what it leaves open.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/agent-evals-final-result",
