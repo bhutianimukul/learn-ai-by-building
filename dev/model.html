@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local model: harness</title>
+<link rel="stylesheet" href="../css/site.css">
+<style>
+  body { display: block; }
+  main { max-width: 46rem; margin: 0 auto; padding: 24px 16px 120px; }
+  #embed textarea { min-height: 3.4rem; }
+  #embed td, #embed th { padding: .4rem .75rem .4rem 0; text-align: left; font-variant-numeric: tabular-nums; }
+  #lines { white-space: pre-wrap; }
+</style>
+<script type="module">
+  import { cdn } from '../js/versions.js';
+  if (!window.LAReady) window.LA = Object.assign(window.LA || {}, { cdn });
+  // ?bad=1 points the tiny model at an id that does not exist, to show the failure message.
+  if (new URLSearchParams(location.search).get('bad')) cdn.models.tinyLm = 'onnx-community/this-model-does-not-exist';
+  const { localModel } = await import('../js/local-model.js');
+  await import('../js/components/model-play.js');
+
+  const $ = (s) => document.querySelector(s);
+  window.events = [];
+  for (const n of ['ready', 'next', 'generated']) document.addEventListener(`model-play:${n}`, (e) => window.events.push([n, e.target.id, e.detail]));
+
+  const embedButton = $('#embed-run');
+  await localModel.probe();
+  embedButton.textContent = `Compare the sentences (about ${localModel.info('embed').sizeMB} MB)`;
+  embedButton.onclick = async () => {
+    const note = $('#embed-note');
+    embedButton.disabled = true;
+    try {
+      const { backend } = await localModel.load('embed', { onProgress: (p) => { note.textContent = `${p.status} ${Math.round(p.fraction * 100)}%${p.cached ? ' (cached)' : ''}`; } });
+      const vectors = await localModel.embed([...document.querySelectorAll('#embed textarea')].map((t) => t.value));
+      note.textContent = `Running on ${backend}. Each sentence became ${vectors[0].length} numbers.`;
+      $('#matrix').innerHTML = `<tr><th></th>${vectors.map((_, i) => `<th scope="col">${i + 1}</th>`).join('')}</tr>`
+        + vectors.map((a, i) => `<tr><th scope="row">${i + 1}</th>${vectors.map((b) => `<td>${localModel.cosine(a, b).toFixed(3)}</td>`).join('')}</tr>`).join('');
+    } catch (e) { note.textContent = e.message; }
+    embedButton.disabled = false;
+  };
+
+  $('#check').onclick = async () => {
+    const out = $('#lines');
+    out.textContent = '';
+    const line = (ok, name, extra) => { out.textContent += `${ok ? 'PASS' : 'FAIL'}  ${name}  (${extra})\n`; };
+    $('#check').disabled = true;
+    try {
+      const M = localModel;
+      await Promise.all([M.load('tiny'), M.load('embed')]);
+      const r = await M.next('tiny', 'Once upon a time there was a little red hen');
+      const sum = r.probs.reduce((a, b) => a + b, 0);
+      line(Math.abs(sum - 1) < 1e-3, 'probs sum to 1', sum.toFixed(6));
+      line(r.top[0].prob >= r.top[1].prob, 'top is sorted', `${r.top[0].prob.toFixed(4)} >= ${r.top[1].prob.toFixed(4)}`);
+      const argmax = r.logits.indexOf(Math.max(...r.logits));
+      const zero = M.sample(r.logits, { temperature: 0 });
+      line(zero.id === argmax && zero.kept === 1, 'temperature 0 picks the argmax', `${zero.id} = ${argmax}`);
+      const go = (o) => M.generate('tiny', 'Once upon a time', { maxNewTokens: 20, ...o }).then((g) => g.text);
+      const [a, b, c] = [await go({ seed: 7 }), await go({ seed: 7 }), await go({ seed: 8 })];
+      line(a === b, 'same seed, same text', JSON.stringify(a));
+      line(a !== c, 'another seed, other text', JSON.stringify(c));
+      const [k1, greedy] = [await go({ topK: 1, seed: 3 }), await go({ temperature: 0 })];
+      line(k1 === greedy, 'top-k = 1 equals greedy', JSON.stringify(greedy));
+      const entropy = (p) => p.reduce((s, x) => (x > 0 ? s - x * Math.log2(x) : s), 0);
+      const [hot, cold] = [2, 0.5].map((t) => entropy(M.sample(r.logits, { temperature: t }).probs));
+      line(hot > cold, 'temperature 2 has more entropy than 0.5', `${hot.toFixed(2)} > ${cold.toFixed(2)} bits`);
+      const nucleus = M.sample(r.logits, { topP: 0.8 });
+      const share = r.top.slice(0, nucleus.kept).reduce((s, t) => s + t.prob, 0);
+      line(share >= 0.8 && share - r.top[nucleus.kept - 1].prob < 0.8, 'top-p keeps the smallest set', `${nucleus.kept} tokens hold ${share.toFixed(3)}`);
+      const random = M.rng(1);
+      const N = 5000;
+      let hits = 0;
+      for (let i = 0; i < N; i++) hits += M.sample(r.logits.slice(0, 200), { rng: random }).id === M.sample(r.logits.slice(0, 200), { temperature: 0 }).id;
+      const want = Math.max(...M.softmax(r.logits.slice(0, 200)));
+      line(Math.abs(hits / N - want) < 0.03, `${N} draws match the probability`, `${(hits / N).toFixed(3)} vs ${want.toFixed(3)}`);
+      const [cat, kitten, rates] = await M.embed(['a cat sat on the mat', 'a kitten rested on the rug', 'interest rates rose in March']);
+      line(Math.abs(M.cosine(cat, cat) - 1) < 1e-5, 'cosine(x, x) is 1', M.cosine(cat, cat).toFixed(6));
+      line(M.cosine(cat, kitten) > M.cosine(cat, rates), 'cat is closer to kitten than to rates', `${M.cosine(cat, kitten).toFixed(3)} > ${M.cosine(cat, rates).toFixed(3)}`);
+      out.textContent += 'done\n';
+    } catch (e) { out.textContent += `FAIL  ${e.message}\n`; }
+    $('#check').disabled = false;
+  };
+</script>
+</head>
+<body>
+<main data-lesson="dev/model">
+<h1>Local model</h1>
+
+<h2>Next token</h2>
+<model-play id="a" prompt="Once upon a time there was a little"></model-play>
+
+<h2>Generate</h2>
+<model-play id="b" mode="generate"></model-play>
+
+<h2>Embeddings</h2>
+<section id="embed">
+<textarea aria-label="Sentence 1">a cat sat on the mat</textarea>
+<textarea aria-label="Sentence 2">a kitten rested on the rug</textarea>
+<textarea aria-label="Sentence 3">interest rates rose in March</textarea>
+<button type="button" class="btn" id="embed-run">Compare the sentences</button>
+<p id="embed-note" class="muted small" aria-live="polite"></p>
+<table id="matrix"></table>
+</section>
+
+<h2>Self-check</h2>
+<p class="muted small">Loads the tiny and the embedding model if they are not loaded yet.</p>
+<button type="button" class="btn" id="check">Run the self-check</button>
+<pre id="lines" aria-live="polite"></pre>
+</main>
+</body>
+</html>

@@ -275,7 +275,7 @@ Write `[[token]]` or `[[tokens|token]]` (shown text | glossary id). Tapping show
 - `<res-list ids="a,b,c">`: resources from `content/resources.json` (`{id, title, url, kind, cost:'free'|'paid', adds, date}`).
 - `<summary-note>`: includes `content/notes/<lesson-id>.html`.
 - `<api-key provider="anthropic|openai">`: memory-only key field with the spending-limit warning.
-- `<model-play>`: Transformers.js small local model (shows download size first, WebGPU with WASM fallback).
+- `<model-play>`: a small language model running in the reader's browser, with real next-token probabilities. See "The local model" below.
 - `<design-canvas id>` and `<scoring-guide>`: interview practice.
 - `<colab-link notebook="9-rag/pgvector">`.
 
@@ -314,6 +314,39 @@ Tokens (in `css/site.css`): `--bg #0c0c0d`, `--surface #151516`, `--line #262628
 - **Maths**: `$…$` and `$$…$$` render with KaTeX; a dollar amount such as "$3 in, $15 out" stays text.
 - **A custom element alone on its line is a block**, so lesson widgets such as `<tok-play>` may be written on one line.
 - **`LA.render(markdown)`** returns a promise of a DocumentFragment, for widgets that need to render Markdown. **`LA.cdn.models`** holds the pinned small local models.
+
+## The local model
+
+```html
+<model-play id="mp" prompt="Once upon a time"></model-play>
+<model-play id="gen" mode="generate" controls="temperature,top-k,top-p,seed"></model-play>
+```
+
+| Attribute | Values |
+|---|---|
+| `kind` | `tiny` (default: TinyStories 3M, about 23 MB on a first visit) or `small` (SmolLM2 135M, about 124 MB). |
+| `prompt` | Starting text. |
+| `mode` | `next` (default: the top next tokens as bars; clicking a bar appends it) or `generate` (bars plus a generate loop). |
+| `controls` | Any of `temperature,top-k,top-p,seed`. |
+| `id` | Lets `<flow-player input-from="#id">` read `.value`. |
+
+Nothing downloads until the reader presses Load. Members: `el.value`, `el.setPrompt(str)`, `await el.next()`. Events (bubbling): `input`, `model-play:ready` `{kind, backend}`, `model-play:next` `{prompt, top}`, `model-play:generated` `{text}`. Several on one page share one model.
+
+Widgets use the same model through `LA.model` (or `import { localModel } from '../js/local-model.js'`):
+
+```js
+localModel.info(kind)                        // {id, sizeMB, label}; kinds: tiny, small, embed
+await localModel.load(kind, {onProgress})    // -> {kind, backend, id}
+await localModel.tokenize(kind, text)        // {ids, pieces}
+await localModel.next(kind, textOrIds, {topN = 50})   // {ids, pieces, logits, probs, top:[{id, piece, logit, prob}], ms, truncated}
+localModel.softmax(logits, temperature = 1)
+localModel.sample(logits, {temperature = 1, topK = 0, topP = 1, rng})   // {id, probs, kept}; temperature 0 is greedy
+localModel.rng(seed)
+await localModel.generate(kind, text, {maxNewTokens = 20, temperature, topK, topP, seed, onNext, onToken, signal})
+await localModel.embed(texts)                // [Float32Array(384)], after load('embed'); localModel.cosine(a, b)
+```
+
+The tiny model was trained on children's stories. It continues "Once upon a time" well and knows nothing about the world, so choose prompts that suit it and say so to the reader. Backends differ in the last digit, so write "about 67%", never an exact probability. `next` reads at most the last 256 tokens.
 
 ## Adding a lesson
 
