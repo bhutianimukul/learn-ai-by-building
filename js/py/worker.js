@@ -306,7 +306,7 @@ def run(payload, emit, keys="{}"):
                 tracer = Tracer(dict(main.__dict__))
             try:
                 code = compile(source, name, "exec", dont_inherit=True)
-                if tracer:
+                if tracer and phase == "code":  # not the check: those are not the reader's steps
                     sys.settrace(tracer)
                 try:
                     exec(code, main.__dict__)

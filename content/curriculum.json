@@ -53,9 +53,18 @@
         {
           "id": "0-start/what-an-llm-is",
           "title": "What an LLM is",
-          "build": "A next-word predictor from a count table, then the same loop around the neural model from lesson 1, to see that the loop is identical",
-          "status": "planned",
-          "moving": false
+          "build": "A next-word predictor made by counting, the wall it runs into, and the same loop around a neural model.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "generate-loop",
+            "probability-distribution-basics",
+            "python-zip-enumerate",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/training-vs-inference",

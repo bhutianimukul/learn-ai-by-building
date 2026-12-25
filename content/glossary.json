@@ -135,7 +135,7 @@
     "id": "contrastive-learning",
     "term": "Contrastive learning",
     "short": "Training on pairs that belong together: the model is nudged so that each text scores higher with its true partner than with the other texts in the batch.",
-    "example": "all-MiniLM-L6-v2 was trained this way on about 1.17 billion pairs, such as a question and its answer.",
+    "example": "all-MiniLM-L6-v2 was fine-tuned this way on about 1.17 billion pairs, such as a question and its answer.",
     "lesson": "0-start/embeddings-map"
   },
   {
@@ -171,7 +171,7 @@
     "id": "dimension",
     "term": "Dimension",
     "short": "One of the positions in a vector. The number of dimensions is how many numbers the vector holds.",
-    "example": "[0.9, 0.1] has 2 dimensions. The small embedding model in the course gives 384; hosted embedding models give 1,024 to 3,072 by default.",
+    "example": "[0.9, 0.1] has 2 dimensions. The small embedding model in the course gives 384; the hosted models in the Embeddings lesson give 1,024 to 3,072 by default.",
     "loose": "In NumPy and PyTorch, \"dimension\" can also mean an axis of an array, which is a different thing: an array of shape (10, 384) has 2 axes and holds 10 vectors of 384 dimensions.",
     "lesson": "0-start/embeddings-map"
   },

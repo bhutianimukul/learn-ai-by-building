@@ -1,0 +1,44 @@
+<svg viewBox="0 0 480 772" style="max-width:34rem" role="img" aria-label="Summary of the lesson. A language model answers what comes next, with a probability for every token. The simplest one is a table of counts: each count divided by its row total. The table cannot grow: rows possible multiply at every step while rows seen are limited by the length of the text. A large language model replaces the table with a function whose learned numbers are called parameters, and the loop around it stays the same. It is not a lookup, not a search and not a set of rules.">
+  <text x="20" y="42" font-size="30">What an LLM is</text>
+  <path class="ink hl" d="M18 52 C96 58 170 48 236 54"/>
+
+  <text x="20" y="96" font-size="21">1. a language model: what comes next?</text>
+  <text x="38" y="124" font-size="18" class="soft">a probability for every token.</text>
+  <text x="38" y="148" font-size="18" class="soft">pick one, add it, ask again.</text>
+
+  <text x="20" y="196" font-size="21">2. the simplest one: count</text>
+  <text x="38" y="228" font-size="18">after "the":  little 4 · park 3 · red 2 · blue 2</text>
+  <path class="ink" d="M60 238 L60 256 M53 248 L60 258 L67 248"/>
+  <text x="82" y="256" font-size="17" class="soft">÷ 11</text>
+  <text x="44" y="288" font-size="19">little 36%   park 27%   red 18%   blue 18%</text>
+  <path class="ink hl" d="M30 266 Q22 282 32 298 L446 300 Q458 284 450 266 Q240 260 30 266 Z"/>
+  <text x="38" y="326" font-size="17" class="soft">a count ÷ its row total. that is all the maths.</text>
+
+  <text x="20" y="374" font-size="21">3. the table cannot grow</text>
+  <text x="38" y="406" font-size="18" class="soft">looks back</text>
+  <text x="172" y="406" font-size="19">1</text><text x="262" y="406" font-size="19">2</text><text x="372" y="406" font-size="19">3</text>
+  <text x="38" y="434" font-size="19">rows possible</text>
+  <text x="168" y="434" font-size="19">33</text><text x="244" y="434" font-size="19">1,089</text><text x="346" y="434" font-size="19">35,937</text>
+  <text x="38" y="462" font-size="19">rows seen</text>
+  <text x="168" y="462" font-size="19">33</text><text x="254" y="462" font-size="19">56</text><text x="360" y="462" font-size="19">68</text>
+  <path class="ink hl" d="M340 442 Q384 448 424 440"/>
+  <text x="38" y="490" font-size="17" class="soft">empty row: nothing to say.</text>
+  <text x="38" y="512" font-size="17" class="soft">long context: it recites its text.</text>
+
+  <text x="20" y="560" font-size="21">4. so: a function, not a table</text>
+  <text x="38" y="596" font-size="18">tokens</text>
+  <path class="ink" d="M98 590 L126 590 M118 583 L128 590 L118 597"/>
+  <path class="ink hl" d="M138 572 Q132 590 140 610 L282 611 Q292 590 284 572 Q210 566 138 572 Z"/>
+  <text x="150" y="590" font-size="18">function with</text>
+  <text x="150" y="606" font-size="15" class="soft">learned numbers</text>
+  <path class="ink" d="M294 590 L322 590 M314 583 L324 590 L314 597"/>
+  <text x="334" y="596" font-size="18">probabilities</text>
+  <text x="38" y="638" font-size="18" class="soft">the numbers = parameters. "large" counts them.</text>
+  <text x="38" y="660" font-size="18" class="soft">the loop around it does not change.</text>
+
+  <text x="20" y="704" font-size="21">Watch out</text>
+  <text x="38" y="732" font-size="20">it looks answers up</text>
+  <path class="ink no" d="M32 727 L214 721"/>
+  <text x="232" y="732" font-size="20">it computes them</text>
+  <text x="38" y="754" font-size="17" class="soft">not a database · not a search · not rules</text>
+</svg>
