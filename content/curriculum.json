@@ -1793,9 +1793,17 @@
         {
           "id": "9-rag/hybrid-search",
           "title": "Better RAG 1: hybrid search",
-          "build": "Fuse BM25 and vector results with reciprocal rank fusion",
-          "status": "planned",
-          "moving": false
+          "build": "Join the results of BM25 and semantic search with reciprocal rank fusion, and check question by question what it gains and loses.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "embedding",
+            "cosine-similarity",
+            "python-zip-enumerate"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/reranking",

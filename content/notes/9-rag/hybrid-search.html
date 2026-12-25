@@ -1,0 +1,51 @@
+<svg viewBox="0 0 480 752" style="max-width:34rem" role="img" aria-label="Summary of hybrid search. Run keyword search and semantic search, drop the scores, keep the positions. Each list gives 1 over 60 plus position; add per document and sort. On 30 questions the right page is first 18 times with BM25, 23 with meaning, 21 joined; in the first five 26, 28 and 30. Joining loses fewer pages and is worse at the very top. Traps: adding raw scores, a silent side, two near copies, ids that differ, a cutoff on the points.">
+  <text x="20" y="42" font-size="30">Two searches, one list</text>
+  <path class="ink hl" d="M18 52 C100 58 210 48 318 54"/>
+
+  <text x="20" y="92" font-size="19">words (BM25)</text>
+  <text x="20" y="132" font-size="19">meaning (cosine)</text>
+  <path class="ink" d="M176 86 L226 104 M176 126 L226 110 M215 95 L228 106 L212 114"/>
+  <text x="240" y="113" font-size="19">positions only</text>
+  <text x="20" y="160" font-size="16" class="soft">the scores have different units: do not add them</text>
+
+  <text x="38" y="208" font-size="25">points += 1 / (60 + position)</text>
+  <path class="ink hl" d="M36 218 Q190 226 372 217"/>
+  <text x="38" y="244" font-size="17" class="soft">per document, over all lists. then sort</text>
+
+  <text x="20" y="290" font-size="19">agreement beats one strong vote</text>
+  <text x="38" y="318" font-size="18">2nd and 2nd: 1/62 + 1/62 = 0.0323</text>
+  <text x="38" y="344" font-size="18">1st and 15th: 1/61 + 1/75 = 0.0297</text>
+  <text x="38" y="366" font-size="16" class="soft">so a page one side was sure of can fall to fourth</text>
+
+  <text x="20" y="412" font-size="20">the right page, our 30 questions</text>
+  <text x="190" y="438" font-size="16" class="soft">first</text>
+  <text x="270" y="438" font-size="16" class="soft">in 3</text>
+  <text x="350" y="438" font-size="16" class="soft">in 5</text>
+  <text x="38" y="464" font-size="18">BM25</text>
+  <text x="194" y="464" font-size="18">18</text>
+  <text x="274" y="464" font-size="18">25</text>
+  <text x="354" y="464" font-size="18">26</text>
+  <text x="38" y="490" font-size="18">meaning</text>
+  <text x="194" y="490" font-size="18">23</text>
+  <text x="274" y="490" font-size="18">27</text>
+  <text x="354" y="490" font-size="18">28</text>
+  <text x="38" y="516" font-size="18">joined</text>
+  <text x="194" y="516" font-size="18">21</text>
+  <text x="274" y="516" font-size="18">29</text>
+  <text x="354" y="516" font-size="18">30</text>
+  <path class="ink hl" d="M268 524 Q320 530 380 523"/>
+  <text x="38" y="544" font-size="16" class="soft">against meaning: 5 questions better, 4 worse. a small set</text>
+  <text x="38" y="564" font-size="16" class="soft">loses fewer pages, is worse at the very top: rerank next</text>
+
+  <text x="20" y="610" font-size="21">Quiet failures</text>
+  <text x="38" y="638" font-size="18">BM25 score + cosine</text>
+  <path class="ink no" d="M34 633 L204 627"/>
+  <text x="222" y="638" font-size="16" class="soft">BM25 decides 25 of 30</text>
+  <text x="38" y="666" font-size="18">one side returns [ ]</text>
+  <text x="222" y="666" font-size="16" class="soft">no error: count results per side</text>
+  <text x="38" y="694" font-size="18">two near copies</text>
+  <text x="222" y="694" font-size="16" class="soft">they outvote the third</text>
+  <text x="38" y="722" font-size="18">a cutoff on the points</text>
+  <path class="ink no" d="M34 717 L212 711"/>
+  <text x="222" y="722" font-size="16" class="soft">they measure positions, not quality</text>
+</svg>
