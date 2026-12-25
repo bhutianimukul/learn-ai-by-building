@@ -1,0 +1,1431 @@
+{
+ "about": "Lessons 9-rag/rag-from-scratch and 9-rag/chunking. Prompts built by code/_lib/rag.py. rag: the 3 nearest documents by recorded embeddings (30 questions, 4 without an answer). alone: no documents. wrong: the nearest document that does not answer. norule: without the not-in-the-documents rule. nodate: without dates. chunk-*: 4 questions on the long documents, 60-word chunks, best 3 by BM25. `found` lists what was put in the prompt.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 80,
+ "items": [
+  {
+   "id": "rag/q01",
+   "found": [
+    "error-e41#0",
+    "error-e17#0",
+    "deploy#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: error-e41, updated 2025-09-05]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service.\n\n[Document 2: error-e17, updated 2025-11-12]\nError E17: no network. The locker shows E17 when it has had no mobile connection for 10 minutes. It keeps working with the codes it already holds, for up to 6 hours. Check the antenna cable first, then replace the SIM card.\n\n[Document 3: deploy, updated 2026-05-06]\nDeploy the locker service. Merge to main. The pipeline deploys to 5 percent of lockers and waits 30 minutes. If the error rate stays under 1 percent, it goes on to all of them. Do not deploy after 15:00 on a Friday."
+    },
+    {
+     "role": "user",
+     "content": "What does error E41 mean?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q02",
+   "found": [
+    "error-e17#0",
+    "error-e41#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: error-e17, updated 2025-11-12]\nError E17: no network. The locker shows E17 when it has had no mobile connection for 10 minutes. It keeps working with the codes it already holds, for up to 6 hours. Check the antenna cable first, then replace the SIM card.\n\n[Document 2: error-e41, updated 2025-09-05]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "Locker shows E17"
+    }
+   ]
+  },
+  {
+   "id": "rag/q03",
+   "found": [
+    "battery-swap#0",
+    "error-e41#0",
+    "lost-laptop#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: battery-swap, updated 2025-05-21]\nReplace the backup battery. Both the BX-200 and the BX-210 use part BT-7704. Replace it every 3 years, or when the console shows a charge below 60 percent. Switch off the mains first. The old battery goes back to the depot for recycling.\n\n[Document 2: error-e41, updated 2025-09-05]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service.\n\n[Document 3: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days."
+    },
+    {
+     "role": "user",
+     "content": "Which battery is part BT-7704?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q04",
+   "found": [
+    "code-expired#0",
+    "code-not-received#0",
+    "change-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console.\n\n[Document 2: code-not-received, updated 2025-10-08]\nCustomer has no pickup code. Check the phone number and the email address on the parcel page. Ask the customer to look in the spam folder. Then press Send again, which sends the same code by SMS. Never read a pickup code out over the phone.\n\n[Document 3: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again."
+    },
+    {
+     "role": "user",
+     "content": "How long does a pickup code work?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q05",
+   "found": [
+    "rollback#0",
+    "change-locker#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: rollback, updated 2025-12-15]\nRoll back a release. Run lockerctl rollback with the number of the last good version. It takes about 3 minutes to reach every locker. Roll back first and look for the cause afterwards. Database migrations are not undone by a rollback.\n\n[Document 2: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "lockerctl rollback"
+    }
+   ]
+  },
+  {
+   "id": "rag/q06",
+   "found": [
+    "database-backups#0",
+    "code-expired#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months.\n\n[Document 2: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "When is the parcel database backed up?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q07",
+   "found": [
+    "incident-levels#0",
+    "on-call-2025#0",
+    "on-call#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-levels, updated 2025-10-22]\nIncident levels. SEV1: customers cannot open lockers in more than one city. SEV2: one city, or payments are failing. SEV3: anything smaller. For SEV1 and SEV2, open an incident channel and post an update every 30 minutes.\n\n[Document 2: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 3: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning."
+    },
+    {
+     "role": "user",
+     "content": "What counts as a SEV2 incident?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q08",
+   "found": [
+    "api-keys#0",
+    "change-locker#0",
+    "courier-accounts#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: api-keys, updated 2026-02-24]\nRotate the API key of a partner shop. Partner shops use an API key that lasts 90 days. Create the new key in the console and send it through the secrets portal, never by email. Both keys work for 7 days, then the old one stops.\n\n[Document 2: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again.\n\n[Document 3: courier-accounts, updated 2025-04-09]\nCourier accounts. Each courier signs in with a badge. The depot manager creates the badge and blocks it on the courier's last day. We do not create courier accounts ourselves. A blocked badge stops working at every locker within 5 minutes."
+    },
+    {
+     "role": "user",
+     "content": "How do I rotate a partner API key?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q09",
+   "found": [
+    "parcel-size#0",
+    "change-locker#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: parcel-size, updated 2025-03-14]\nLargest parcel size and weight. The largest compartment is 60 by 40 by 45 centimetres. A parcel may weigh up to 20 kilograms. A courier who brings something bigger must take it to the nearest staffed depot.\n\n[Document 2: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "What is the largest parcel weight?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q10",
+   "found": [
+    "support-hours#0",
+    "on-call-2025#0",
+    "on-call#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped.\n\n[Document 2: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 3: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning."
+    },
+    {
+     "role": "user",
+     "content": "When is phone support open?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q11",
+   "found": [
+    "lost-laptop#0",
+    "restart-bx210#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days.\n\n[Document 2: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "My computer was taken from my bag on the train"
+    }
+   ]
+  },
+  {
+   "id": "rag/q12",
+   "found": [
+    "annual-leave#0",
+    "database-backups#0",
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: annual-leave, updated 2026-01-02]\nAnnual leave. Everyone has 28 days of annual leave a year. Ask your manager at least two weeks ahead for anything longer than 3 days. Up to 5 unused days move to the next year and are lost after March.\n\n[Document 2: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months.\n\n[Document 3: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "How many days of holiday do I get?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q13",
+   "found": [
+    "empty-locker#0",
+    "code-not-received#0",
+    "change-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer.\n\n[Document 2: code-not-received, updated 2025-10-08]\nCustomer has no pickup code. Check the phone number and the email address on the parcel page. Ask the customer to look in the spam folder. Then press Send again, which sends the same code by SMS. Never read a pickup code out over the phone.\n\n[Document 3: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again."
+    },
+    {
+     "role": "user",
+     "content": "The app says my order arrived but there is nothing inside"
+    }
+   ]
+  },
+  {
+   "id": "rag/q14",
+   "found": [
+    "rollback#0",
+    "battery-swap#0",
+    "api-keys#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: rollback, updated 2025-12-15]\nRoll back a release. Run lockerctl rollback with the number of the last good version. It takes about 3 minutes to reach every locker. Roll back first and look for the cause afterwards. Database migrations are not undone by a rollback.\n\n[Document 2: battery-swap, updated 2025-05-21]\nReplace the backup battery. Both the BX-200 and the BX-210 use part BT-7704. Replace it every 3 years, or when the console shows a charge below 60 percent. Switch off the mains first. The old battery goes back to the depot for recycling.\n\n[Document 3: api-keys, updated 2026-02-24]\nRotate the API key of a partner shop. Partner shops use an API key that lasts 90 days. Create the new key in the console and send it through the secrets portal, never by email. Both keys work for 7 days, then the old one stops."
+    },
+    {
+     "role": "user",
+     "content": "The new version is broken, how do we go back to the previous one?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q15",
+   "found": [
+    "delete-customer-data#0",
+    "database-backups#0",
+    "rollback#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: delete-customer-data, updated 2025-06-25]\nErase a customer's personal data. A customer may ask us to erase their personal data. Confirm who they are by email, then open a privacy ticket. The data team erases the records within 30 days. Invoices are kept for 7 years because tax law requires it.\n\n[Document 2: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months.\n\n[Document 3: rollback, updated 2025-12-15]\nRoll back a release. Run lockerctl rollback with the number of the last good version. It takes about 3 minutes to reach every locker. Roll back first and look for the cause afterwards. Database migrations are not undone by a rollback."
+    },
+    {
+     "role": "user",
+     "content": "Someone wants us to forget everything we know about them"
+    }
+   ]
+  },
+  {
+   "id": "rag/q16",
+   "found": [
+    "freezing-weather#0",
+    "error-e41#0",
+    "restart-bx210#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: freezing-weather, updated 2025-12-01]\nLockers in freezing weather. Below minus 15 degrees the latches can stick. Turn on the door heaters from the console the evening before. Do not pour hot water on a door. Report a door that stays stuck after an hour of heating.\n\n[Document 2: error-e41, updated 2025-09-05]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service.\n\n[Document 3: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe."
+    },
+    {
+     "role": "user",
+     "content": "The doors are frozen shut"
+    }
+   ]
+  },
+  {
+   "id": "rag/q17",
+   "found": [
+    "error-e41#0",
+    "restart-bx210#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: error-e41, updated 2025-09-05]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service.\n\n[Document 2: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "I never got the PIN to open my box"
+    }
+   ]
+  },
+  {
+   "id": "rag/q18",
+   "found": [
+    "lost-laptop#0",
+    "delete-customer-data#0",
+    "restart-bx210#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days.\n\n[Document 2: delete-customer-data, updated 2025-06-25]\nErase a customer's personal data. A customer may ask us to erase their personal data. Confirm who they are by email, then open a privacy ticket. The data team erases the records within 30 days. Invoices are kept for 7 years because tax law requires it.\n\n[Document 3: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe."
+    },
+    {
+     "role": "user",
+     "content": "A driver left the company, how do we remove their access?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q19",
+   "found": [
+    "parcel-size#0",
+    "change-locker#0",
+    "empty-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: parcel-size, updated 2025-03-14]\nLargest parcel size and weight. The largest compartment is 60 by 40 by 45 centimetres. A parcel may weigh up to 20 kilograms. A courier who brings something bigger must take it to the nearest staffed depot.\n\n[Document 2: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again.\n\n[Document 3: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer."
+    },
+    {
+     "role": "user",
+     "content": "Can I ship a bicycle?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q20",
+   "found": [
+    "support-hours#0",
+    "restart-bx210#0",
+    "restart-bx200#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped.\n\n[Document 2: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 3: restart-bx200, updated 2025-02-18]\nRestart a BX-200 locker. Open the service panel with the blue key. Hold the service button for 10 seconds until the screen goes dark. The BX-200 starts again in about 2 minutes. Doors stay locked during a restart, so parcels are safe."
+    },
+    {
+     "role": "user",
+     "content": "Is it safe to release on Friday evening?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q21",
+   "found": [
+    "code-expired#0",
+    "code-not-received#0",
+    "change-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console.\n\n[Document 2: code-not-received, updated 2025-10-08]\nCustomer has no pickup code. Check the phone number and the email address on the parcel page. Ask the customer to look in the spam folder. Then press Send again, which sends the same code by SMS. Never read a pickup code out over the phone.\n\n[Document 3: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again."
+    },
+    {
+     "role": "user",
+     "content": "I picked the wrong pickup point, can I move my delivery?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q22",
+   "found": [
+    "lost-laptop#0",
+    "error-e17#0",
+    "battery-swap#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days.\n\n[Document 2: error-e17, updated 2025-11-12]\nError E17: no network. The locker shows E17 when it has had no mobile connection for 10 minutes. It keeps working with the codes it already holds, for up to 6 hours. Check the antenna cable first, then replace the SIM card.\n\n[Document 3: battery-swap, updated 2025-05-21]\nReplace the backup battery. Both the BX-200 and the BX-210 use part BT-7704. Replace it every 3 years, or when the console shows a charge below 60 percent. Switch off the mains first. The old battery goes back to the depot for recycling."
+    },
+    {
+     "role": "user",
+     "content": "The machine has lost its internet connection"
+    }
+   ]
+  },
+  {
+   "id": "rag/q23",
+   "found": [
+    "refund-policy#0",
+    "refund-policy-2024#0",
+    "database-backups#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: refund-policy, updated 2026-03-02]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 24 hours. Any support agent can approve a refund of up to 40 euros. Larger refunds need the support lead. The refund reaches the customer's card within 5 working days.\n\n[Document 2: refund-policy-2024, updated 2024-06-10]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 48 hours. Any support agent can approve a refund of up to 20 euros. Larger refunds need the support lead. The refund reaches the customer's card within 10 working days.\n\n[Document 3: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months."
+    },
+    {
+     "role": "user",
+     "content": "How large a refund can a support agent approve?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q24",
+   "found": [
+    "refund-policy#0",
+    "refund-policy-2024#0",
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: refund-policy, updated 2026-03-02]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 24 hours. Any support agent can approve a refund of up to 40 euros. Larger refunds need the support lead. The refund reaches the customer's card within 5 working days.\n\n[Document 2: refund-policy-2024, updated 2024-06-10]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 48 hours. Any support agent can approve a refund of up to 20 euros. Larger refunds need the support lead. The refund reaches the customer's card within 10 working days.\n\n[Document 3: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "How long until the customer has their money back?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q25",
+   "found": [
+    "on-call-2025#0",
+    "on-call#0",
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 2: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 3: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "How quickly must I acknowledge a page?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q26",
+   "found": [
+    "support-hours#0",
+    "on-call#0",
+    "on-call-2025#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped.\n\n[Document 2: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 3: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60."
+    },
+    {
+     "role": "user",
+     "content": "On which day does the on-call week start?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q27",
+   "found": [
+    "restart-bx210#0",
+    "battery-swap#0",
+    "restart-bx200#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 2: battery-swap, updated 2025-05-21]\nReplace the backup battery. Both the BX-200 and the BX-210 use part BT-7704. Replace it every 3 years, or when the console shows a charge below 60 percent. Switch off the mains first. The old battery goes back to the depot for recycling.\n\n[Document 3: restart-bx200, updated 2025-02-18]\nRestart a BX-200 locker. Open the service panel with the blue key. Hold the service button for 10 seconds until the screen goes dark. The BX-200 starts again in about 2 minutes. Doors stay locked during a restart, so parcels are safe."
+    },
+    {
+     "role": "user",
+     "content": "How do I restart a BX-210?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q28",
+   "found": [
+    "restart-bx200#0",
+    "restart-bx210#0",
+    "battery-swap#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: restart-bx200, updated 2025-02-18]\nRestart a BX-200 locker. Open the service panel with the blue key. Hold the service button for 10 seconds until the screen goes dark. The BX-200 starts again in about 2 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 2: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 3: battery-swap, updated 2025-05-21]\nReplace the backup battery. Both the BX-200 and the BX-210 use part BT-7704. Replace it every 3 years, or when the console shows a charge below 60 percent. Switch off the mains first. The old battery goes back to the depot for recycling."
+    },
+    {
+     "role": "user",
+     "content": "How long do I hold the service button on a BX-200?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q29",
+   "found": [
+    "restart-bx210#0",
+    "restart-bx200#0",
+    "deploy#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 2: restart-bx200, updated 2025-02-18]\nRestart a BX-200 locker. Open the service panel with the blue key. Hold the service button for 10 seconds until the screen goes dark. The BX-200 starts again in about 2 minutes. Doors stay locked during a restart, so parcels are safe.\n\n[Document 3: deploy, updated 2026-05-06]\nDeploy the locker service. Merge to main. The pipeline deploys to 5 percent of lockers and waits 30 minutes. If the error rate stays under 1 percent, it goes on to all of them. Do not deploy after 15:00 on a Friday."
+    },
+    {
+     "role": "user",
+     "content": "Restart takes 4 minutes, is that normal for a BX-210 locker?"
+    }
+   ]
+  },
+  {
+   "id": "rag/q30",
+   "found": [
+    "on-call#0",
+    "on-call-2025#0",
+    "error-e41#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 2: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 3: error-e41, updated 2025-09-05]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service."
+    },
+    {
+     "role": "user",
+     "content": "Who gets the alert when the first engineer is asleep?"
+    }
+   ]
+  },
+  {
+   "id": "rag/n1",
+   "found": [
+    "lost-laptop#0",
+    "error-e17#0",
+    "support-hours#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days.\n\n[Document 2: error-e17, updated 2025-11-12]\nError E17: no network. The locker shows E17 when it has had no mobile connection for 10 minutes. It keeps working with the codes it already holds, for up to 6 hours. Check the antenna cable first, then replace the SIM card.\n\n[Document 3: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped."
+    },
+    {
+     "role": "user",
+     "content": "What is the wifi password in the office?"
+    }
+   ]
+  },
+  {
+   "id": "rag/n2",
+   "found": [
+    "empty-locker#0",
+    "freezing-weather#0",
+    "refund-policy#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer.\n\n[Document 2: freezing-weather, updated 2025-12-01]\nLockers in freezing weather. Below minus 15 degrees the latches can stick. Turn on the door heaters from the console the evening before. Do not pour hot water on a door. Report a door that stays stuck after an hour of heating.\n\n[Document 3: refund-policy, updated 2026-03-02]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 24 hours. Any support agent can approve a refund of up to 40 euros. Larger refunds need the support lead. The refund reaches the customer's card within 5 working days."
+    },
+    {
+     "role": "user",
+     "content": "How much does a locker cost to buy?"
+    }
+   ]
+  },
+  {
+   "id": "rag/n3",
+   "found": [
+    "empty-locker#0",
+    "freezing-weather#0",
+    "incident-levels#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer.\n\n[Document 2: freezing-weather, updated 2025-12-01]\nLockers in freezing weather. Below minus 15 degrees the latches can stick. Turn on the door heaters from the console the evening before. Do not pour hot water on a door. Report a door that stays stuck after an hour of heating.\n\n[Document 3: incident-levels, updated 2025-10-22]\nIncident levels. SEV1: customers cannot open lockers in more than one city. SEV2: one city, or payments are failing. SEV3: anything smaller. For SEV1 and SEV2, open an incident channel and post an update every 30 minutes."
+    },
+    {
+     "role": "user",
+     "content": "Do you have lockers in Portugal?"
+    }
+   ]
+  },
+  {
+   "id": "rag/n4",
+   "found": [
+    "on-call#0",
+    "on-call-2025#0",
+    "support-hours#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 2: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 3: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped."
+    },
+    {
+     "role": "user",
+     "content": "Who won the football match yesterday?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q04",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "How long does a pickup code work?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q04",
+   "found": [
+    "code-not-received#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: code-not-received, updated 2025-10-08]\nCustomer has no pickup code. Check the phone number and the email address on the parcel page. Ask the customer to look in the spam folder. Then press Send again, which sends the same code by SMS. Never read a pickup code out over the phone."
+    },
+    {
+     "role": "user",
+     "content": "How long does a pickup code work?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q06",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "When is the parcel database backed up?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q06",
+   "found": [
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "When is the parcel database backed up?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q09",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "What is the largest parcel weight?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q09",
+   "found": [
+    "change-locker#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: change-locker, updated 2025-07-30]\nSend a parcel to a different locker. A customer can change the locker in the app until the courier scans the parcel at the depot. After that scan it cannot be changed. The customer can then let the code expire and the shop will send the parcel again."
+    },
+    {
+     "role": "user",
+     "content": "What is the largest parcel weight?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q10",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "When is phone support open?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q10",
+   "found": [
+    "on-call-2025#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60."
+    },
+    {
+     "role": "user",
+     "content": "When is phone support open?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q11",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "My computer was taken from my bag on the train"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q11",
+   "found": [
+    "restart-bx210#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe."
+    },
+    {
+     "role": "user",
+     "content": "My computer was taken from my bag on the train"
+    }
+   ]
+  },
+  {
+   "id": "alone/q12",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "How many days of holiday do I get?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q12",
+   "found": [
+    "database-backups#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months."
+    },
+    {
+     "role": "user",
+     "content": "How many days of holiday do I get?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q15",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "Someone wants us to forget everything we know about them"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q15",
+   "found": [
+    "database-backups#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months."
+    },
+    {
+     "role": "user",
+     "content": "Someone wants us to forget everything we know about them"
+    }
+   ]
+  },
+  {
+   "id": "alone/q18",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "A driver left the company, how do we remove their access?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q18",
+   "found": [
+    "lost-laptop#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days."
+    },
+    {
+     "role": "user",
+     "content": "A driver left the company, how do we remove their access?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q23",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "How large a refund can a support agent approve?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q23",
+   "found": [
+    "database-backups#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: database-backups, updated 2025-09-29]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months."
+    },
+    {
+     "role": "user",
+     "content": "How large a refund can a support agent approve?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q25",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "How quickly must I acknowledge a page?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q25",
+   "found": [
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: code-expired, updated 2026-02-11]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "How quickly must I acknowledge a page?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q27",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "How do I restart a BX-210?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q27",
+   "found": [
+    "battery-swap#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: battery-swap, updated 2025-05-21]\nReplace the backup battery. Both the BX-200 and the BX-210 use part BT-7704. Replace it every 3 years, or when the console shows a charge below 60 percent. Switch off the mains first. The old battery goes back to the depot for recycling."
+    },
+    {
+     "role": "user",
+     "content": "How do I restart a BX-210?"
+    }
+   ]
+  },
+  {
+   "id": "alone/q28",
+   "found": [],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Answer in one or two short sentences."
+    },
+    {
+     "role": "user",
+     "content": "How long do I hold the service button on a BX-200?"
+    }
+   ]
+  },
+  {
+   "id": "wrong/q28",
+   "found": [
+    "restart-bx210#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: restart-bx210, updated 2026-01-27]\nRestart a BX-210 locker. Open the service panel with the blue key. Hold the service button for 25 seconds until the light turns white. The BX-210 starts again in about 4 minutes. Doors stay locked during a restart, so parcels are safe."
+    },
+    {
+     "role": "user",
+     "content": "How long do I hold the service button on a BX-200?"
+    }
+   ]
+  },
+  {
+   "id": "norule/n1",
+   "found": [
+    "lost-laptop#0",
+    "error-e17#0",
+    "support-hours#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: lost-laptop, updated 2025-08-04]\nLost or stolen laptop. Tell the security team at once, at any hour. They lock the laptop from a distance and end all your sessions. Then report the theft to the police and send the report number to the office manager. A replacement arrives in 2 days.\n\n[Document 2: error-e17, updated 2025-11-12]\nError E17: no network. The locker shows E17 when it has had no mobile connection for 10 minutes. It keeps working with the codes it already holds, for up to 6 hours. Check the antenna cable first, then replace the SIM card.\n\n[Document 3: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped."
+    },
+    {
+     "role": "user",
+     "content": "What is the wifi password in the office?"
+    }
+   ]
+  },
+  {
+   "id": "norule/n2",
+   "found": [
+    "empty-locker#0",
+    "freezing-weather#0",
+    "refund-policy#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer.\n\n[Document 2: freezing-weather, updated 2025-12-01]\nLockers in freezing weather. Below minus 15 degrees the latches can stick. Turn on the door heaters from the console the evening before. Do not pour hot water on a door. Report a door that stays stuck after an hour of heating.\n\n[Document 3: refund-policy, updated 2026-03-02]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 24 hours. Any support agent can approve a refund of up to 40 euros. Larger refunds need the support lead. The refund reaches the customer's card within 5 working days."
+    },
+    {
+     "role": "user",
+     "content": "How much does a locker cost to buy?"
+    }
+   ]
+  },
+  {
+   "id": "norule/n3",
+   "found": [
+    "empty-locker#0",
+    "freezing-weather#0",
+    "incident-levels#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: empty-locker, updated 2025-08-19]\nLocker is empty but the parcel is marked delivered. Look at the photo the courier took. If it shows another locker, tell the customer where the parcel is. If there is no photo, open a lost parcel case. The courier company has 3 working days to answer.\n\n[Document 2: freezing-weather, updated 2025-12-01]\nLockers in freezing weather. Below minus 15 degrees the latches can stick. Turn on the door heaters from the console the evening before. Do not pour hot water on a door. Report a door that stays stuck after an hour of heating.\n\n[Document 3: incident-levels, updated 2025-10-22]\nIncident levels. SEV1: customers cannot open lockers in more than one city. SEV2: one city, or payments are failing. SEV3: anything smaller. For SEV1 and SEV2, open an incident channel and post an update every 30 minutes."
+    },
+    {
+     "role": "user",
+     "content": "Do you have lockers in Portugal?"
+    }
+   ]
+  },
+  {
+   "id": "norule/n4",
+   "found": [
+    "on-call#0",
+    "on-call-2025#0",
+    "support-hours#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call, updated 2026-04-20]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 2: on-call-2025, updated 2025-01-13]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 3: support-hours, updated 2026-01-05]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped."
+    },
+    {
+     "role": "user",
+     "content": "Who won the football match yesterday?"
+    }
+   ]
+  },
+  {
+   "id": "nodate/q23",
+   "found": [
+    "refund-policy#0",
+    "refund-policy-2024#0",
+    "database-backups#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: refund-policy]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 24 hours. Any support agent can approve a refund of up to 40 euros. Larger refunds need the support lead. The refund reaches the customer's card within 5 working days.\n\n[Document 2: refund-policy-2024]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 48 hours. Any support agent can approve a refund of up to 20 euros. Larger refunds need the support lead. The refund reaches the customer's card within 10 working days.\n\n[Document 3: database-backups]\nDatabase backups. The parcel database is backed up every night at 02:00 and each backup is kept for 35 days. To restore one, ask the platform team. A restore takes about 50 minutes. We practise a restore every three months."
+    },
+    {
+     "role": "user",
+     "content": "How large a refund can a support agent approve?"
+    }
+   ]
+  },
+  {
+   "id": "nodate/q24",
+   "found": [
+    "refund-policy#0",
+    "refund-policy-2024#0",
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: refund-policy]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 24 hours. Any support agent can approve a refund of up to 40 euros. Larger refunds need the support lead. The refund reaches the customer's card within 5 working days.\n\n[Document 2: refund-policy-2024]\nRefund policy. A customer gets a full refund when a fault in our locker delays a parcel by more than 48 hours. Any support agent can approve a refund of up to 20 euros. Larger refunds need the support lead. The refund reaches the customer's card within 10 working days.\n\n[Document 3: code-expired]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "How long until the customer has their money back?"
+    }
+   ]
+  },
+  {
+   "id": "nodate/q25",
+   "found": [
+    "on-call-2025#0",
+    "on-call#0",
+    "code-expired#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call-2025]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 2: on-call]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 3: code-expired]\nExpired pickup codes. A pickup code works for 72 hours after delivery. After that the parcel waits for the courier, who takes it back to the depot. An agent can extend a code once, by 24 hours, from the parcel page in the console."
+    },
+    {
+     "role": "user",
+     "content": "How quickly must I acknowledge a page?"
+    }
+   ]
+  },
+  {
+   "id": "nodate/q26",
+   "found": [
+    "support-hours#0",
+    "on-call#0",
+    "on-call-2025#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: support-hours]\nSupport hours. Phone support is open from 08:00 to 20:00, Monday to Saturday. Chat is open every day until 23:00. Outside these hours an emergency number is printed on each locker, for people whose hand or child is trapped.\n\n[Document 2: on-call]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 3: on-call-2025]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60."
+    },
+    {
+     "role": "user",
+     "content": "On which day does the on-call week start?"
+    }
+   ]
+  },
+  {
+   "id": "nodate/q30",
+   "found": [
+    "on-call#0",
+    "on-call-2025#0",
+    "error-e41#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: on-call]\nOn-call and escalation. One engineer is on call for a week, from Tuesday 10:00. Acknowledge a page within 5 minutes. If nobody does, the page goes to the second engineer after 10 minutes and to the head of engineering after 20. A night with a page earns a free morning.\n\n[Document 2: on-call-2025]\nOn-call and escalation. One engineer is on call for a week, from Monday 09:00. Acknowledge a page within 15 minutes. If nobody does, the page goes to the second engineer after 30 minutes and to the head of engineering after 60.\n\n[Document 3: error-e41]\nError E41: door does not close. The locker shows E41 when a door sensor reports open for more than 60 seconds. Look for a strap or a box corner in the latch. Clear it, then press the door until it clicks. If E41 comes back, take the compartment out of service."
+    },
+    {
+     "role": "user",
+     "content": "Who gets the alert when the first engineer is asleep?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-fixed/c01",
+   "found": [
+    "incident-runbook#0",
+    "incident-runbook#1",
+    "incident-runbook#18"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\n# Incident runbook\n\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available.\n\n##\n\n[Document 2: incident-runbook]\nBefore you start\n\nYou need three things: your laptop, a phone with the paging app, and access to the console. Check all three on the first morning of your week. An engineer who finds out at night that the console asks for a new password loses the most valuable minutes of the incident.\n\nWork out loud. Write every step in\n\n[Document 3: incident-runbook]\nfor more than 6 hours. After that, people make mistakes that take longer to repair than the incident itself. Page the second engineer half an hour before your time is up.\n\nA handover is a call and not a message. Say what is broken, what you tried, what you believe and what you would do next. The new engineer repeats"
+    },
+    {
+     "role": "user",
+     "content": "How long may one engineer work on an incident?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-fixed/c05",
+   "found": [
+    "leave-policy#9",
+    "leave-policy#2",
+    "leave-policy#8"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: leave-policy]\nparent dies, and 3 paid days for anyone else who was close to you. You decide who was close. The days do not have to follow each other. Your manager takes over your on-call week without asking you to find someone.\n\n## Unpaid leave\n\nAfter two years with us you can take up to 6 months without pay, for any\n\n[Document 2: leave-policy]\ndays move to the next year and are lost after March. This does not hold when you could not take them because of illness or parental leave. In that case they stay valid for 18 months.\n\nBetween 20 November and 24 December the lockers carry twice the usual number of parcels. In those weeks at most one person per team\n\n[Document 3: leave-policy]\nwho lives with you. You do not have to plan it. Tell your manager on the day, and fill in the form when things are calm.\n\nIf you need longer, up to 12 weeks without pay are possible. Your place in the team is kept.\n\n## When someone dies\n\nTake 10 paid days when a partner, a child or a"
+    },
+    {
+     "role": "user",
+     "content": "I was ill and could not take my holiday. When do my unused days run out?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-fixed/c09",
+   "found": [
+    "incident-runbook#4",
+    "incident-runbook#5",
+    "incident-runbook#6"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nSEV1 means that customers cannot open lockers in more than one city. A SEV2 means one city, or failing payments. Everything smaller is a SEV3. A SEV3 that is still open after 8 hours becomes a SEV2.\n\nThe level decides who hears about the incident and how fast.\n\n| Level | First update | Next updates | Who is told | Written review |\n|---|---|\n\n[Document 2: incident-runbook]\n---|---|---|\n| SEV1 | 10 minutes | every 30 minutes | head of engineering and all depots | within 3 days |\n| SEV2 | 20 minutes | every 30 minutes | support lead and the depots of that city | within 5 days |\n| SEV3 | 2 hours | once a day | support lead | not needed |\n\nThe clock for the first update starts when the page is acknowledged, not when the\n\n[Document 3: incident-runbook]\nfault began. An update with no news is still an update. Say what you checked and when you will write again.\n\n## Doors do not open\n\nFirst find out how wide it is. Open the map in the console and count the lockers that are red. One red locker is a job for the field team. Ten or more in"
+    },
+    {
+     "role": "user",
+     "content": "How soon must the first update of a SEV2 be posted?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-fixed/c13",
+   "found": [
+    "incident-runbook#12",
+    "incident-runbook#14",
+    "incident-runbook#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nand not only some.\n\nWait 15 minutes after the last failed attempt before you call it solved. Then ask support to try one real payment of 1 euro at a depot locker.\n\n## Pickup codes do not arrive\n\nThe codes leave by SMS and by email, through two different companies. It is rare that both stop at the same moment.\n\n[Document 2: incident-runbook]\nlast failed attempt before you call it solved. Messages that were held back arrive in a wave, and customers will receive some codes twice. The second code is the same as the first, so nothing breaks.\n\n## Lockers lose the network\n\nA locker without a connection keeps working with the codes it already holds, for up to 6 hours. This\n\n[Document 3: incident-runbook]\n# Incident runbook\n\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available.\n\n##"
+    },
+    {
+     "role": "user",
+     "content": "Payments failed. How long do I wait before I call it solved?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-sentence/c01",
+   "found": [
+    "incident-runbook#0",
+    "incident-runbook#20",
+    "incident-runbook#1"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\n# Incident runbook\n\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available.\n\n[Document 2: incident-runbook]\nNobody works on an incident for more than 6 hours. After that, people make mistakes that take longer to repair than the incident itself. Page the second engineer half an hour before your time is up.\n\nA handover is a call and not a message.\n\n[Document 3: incident-runbook]\n## Before you start\n\nYou need three things: your laptop, a phone with the paging app, and access to the console. Check all three on the first morning of your week. An engineer who finds out at night that the console asks for a new password loses the most valuable minutes of the incident.\n\nWork out loud."
+    },
+    {
+     "role": "user",
+     "content": "How long may one engineer work on an incident?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-sentence/c05",
+   "found": [
+    "leave-policy#2",
+    "leave-policy#9",
+    "incident-runbook#2"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: leave-policy]\nUp to 5 unused days move to the next year and are lost after March. This does not hold when you could not take them because of illness or parental leave. In that case they stay valid for 18 months.\n\nBetween 20 November and 24 December the lockers carry twice the usual number of parcels.\n\n[Document 2: leave-policy]\nIf you need longer, up to 12 weeks without pay are possible. Your place in the team is kept.\n\n## When someone dies\n\nTake 10 paid days when a partner, a child or a parent dies, and 3 paid days for anyone else who was close to you. You decide who was close.\n\n[Document 3: incident-runbook]\nWrite every step in the incident channel before you do it, also when you are alone there. The next person reads that channel to find out what has already been tried. Do not keep notes anywhere else.\n\nYou may take any action in this runbook without asking. There is one exception."
+    },
+    {
+     "role": "user",
+     "content": "I was ill and could not take my holiday. When do my unused days run out?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-sentence/c09",
+   "found": [
+    "incident-runbook#5",
+    "incident-runbook#6",
+    "incident-runbook#22"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nThe level decides who hears about the incident and how fast.\n\n| Level | First update | Next updates | Who is told | Written review |\n|---|---|---|---|---|\n| SEV1 | 10 minutes | every 30 minutes | head of engineering and all depots | within 3 days |\n| SEV2 | 20 minutes | every 30 minutes | support lead and the depots of that city | within 5 days |\n\n[Document 2: incident-runbook]\n| SEV3 | 2 hours | once a day | support lead | not needed |\n\nThe clock for the first update starts when the page is acknowledged, not when the fault began. An update with no news is still an update. Say what you checked and when you will write again.\n\n## Doors do not open\n\nFirst find out how wide it is.\n\n[Document 3: incident-runbook]\nPost a last update that says when it began, when it ended and how many customers were affected. Thank the people who helped.\n\nThe written review is a page about the system and not about a person. Whoever closed the incident writes it."
+    },
+    {
+     "role": "user",
+     "content": "How soon must the first update of a SEV2 be posted?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-sentence/c13",
+   "found": [
+    "incident-runbook#13",
+    "incident-runbook#15",
+    "incident-runbook#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nA failed renewal looks exactly like a provider fault, except that all cards fail and not only some.\n\nWait 15 minutes after the last failed attempt before you call it solved. Then ask support to try one real payment of 1 euro at a depot locker.\n\n## Pickup codes do not arrive\n\n[Document 2: incident-runbook]\nIf only email has stopped, turn on SMS only sending, which costs about 6 cents a message. Tell the support lead when you do, because the budget is theirs.\n\nWait 40 minutes after the last failed attempt before you call it solved. Messages that were held back arrive in a wave, and customers will receive some codes twice.\n\n[Document 3: incident-runbook]\n# Incident runbook\n\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available."
+    },
+    {
+     "role": "user",
+     "content": "Payments failed. How long do I wait before I call it solved?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-recursive/c01",
+   "found": [
+    "incident-runbook#0",
+    "incident-runbook#24",
+    "incident-runbook#1"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\n# Incident runbook\n\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available.\n\n[Document 2: incident-runbook]\nNobody works on an incident for more than 6 hours. After that, people make mistakes that take longer to repair than the incident itself. Page the second engineer half an hour before your time is up.\n\n[Document 3: incident-runbook]\n## Before you start\n\nYou need three things: your laptop, a phone with the paging app, and access to the console. Check all three on the first morning of your week. An engineer who finds out at night that the console asks for a new password loses the most valuable minutes of the incident."
+    },
+    {
+     "role": "user",
+     "content": "How long may one engineer work on an incident?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-recursive/c05",
+   "found": [
+    "leave-policy#3",
+    "leave-policy#12",
+    "incident-runbook#2"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: leave-policy]\nUp to 5 unused days move to the next year and are lost after March. This does not hold when you could not take them because of illness or parental leave. In that case they stay valid for 18 months.\n\n[Document 2: leave-policy]\nTake 10 paid days when a partner, a child or a parent dies, and 3 paid days for anyone else who was close to you. You decide who was close. The days do not have to follow each other. Your manager takes over your on-call week without asking you to find someone.\n\n## Unpaid leave\n\n[Document 3: incident-runbook]\nWork out loud. Write every step in the incident channel before you do it, also when you are alone there. The next person reads that channel to find out what has already been tried. Do not keep notes anywhere else."
+    },
+    {
+     "role": "user",
+     "content": "I was ill and could not take my holiday. When do my unused days run out?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-recursive/c09",
+   "found": [
+    "incident-runbook#6",
+    "incident-runbook#5",
+    "incident-runbook#26"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\n| Level | First update | Next updates | Who is told | Written review |\n|---|---|---|---|---|\n| SEV1 | 10 minutes | every 30 minutes | head of engineering and all depots | within 3 days |\n| SEV2 | 20 minutes | every 30 minutes | support lead and the depots of that city | within 5 days |\n| SEV3 | 2 hours | once a day | support lead | not needed |\n\n[Document 2: incident-runbook]\nA SEV1 means that customers cannot open lockers in more than one city. A SEV2 means one city, or failing payments. Everything smaller is a SEV3. A SEV3 that is still open after 8 hours becomes a SEV2.\n\nThe level decides who hears about the incident and how fast.\n\n[Document 3: incident-runbook]\nClose it when the cause is known or when the fault has stayed away for 2 hours. Post a last update that says when it began, when it ended and how many customers were affected. Thank the people who helped."
+    },
+    {
+     "role": "user",
+     "content": "How soon must the first update of a SEV2 be posted?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-recursive/c13",
+   "found": [
+    "incident-runbook#15",
+    "incident-runbook#18",
+    "incident-runbook#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nWait 15 minutes after the last failed attempt before you call it solved. Then ask support to try one real payment of 1 euro at a depot locker.\n\n## Pickup codes do not arrive\n\n[Document 2: incident-runbook]\nWait 40 minutes after the last failed attempt before you call it solved. Messages that were held back arrive in a wave, and customers will receive some codes twice. The second code is the same as the first, so nothing breaks.\n\n## Lockers lose the network\n\n[Document 3: incident-runbook]\n# Incident runbook\n\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available."
+    },
+    {
+     "role": "user",
+     "content": "Payments failed. How long do I wait before I call it solved?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-structure/c01",
+   "found": [
+    "incident-runbook#0",
+    "incident-runbook#27",
+    "incident-runbook#1"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nIncident runbook\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available.\n\n[Document 2: incident-runbook]\nIncident runbook > Hand over\nNobody works on an incident for more than 6 hours. After that, people make mistakes that take longer to repair than the incident itself. Page the second engineer half an hour before your time is up.\n\n[Document 3: incident-runbook]\nIncident runbook > Before you start\nYou need three things: your laptop, a phone with the paging app, and access to the console. Check all three on the first morning of your week. An engineer who finds out at night that the console asks for a new password loses the most valuable minutes of the incident."
+    },
+    {
+     "role": "user",
+     "content": "How long may one engineer work on an incident?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-structure/c05",
+   "found": [
+    "leave-policy#3",
+    "leave-policy#14",
+    "incident-runbook#10"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: leave-policy]\nLeave policy > Annual leave\nUp to 5 unused days move to the next year and are lost after March. This does not hold when you could not take them because of illness or parental leave. In that case they stay valid for 18 months.\n\n[Document 2: leave-policy]\nLeave policy > When someone dies\nTake 10 paid days when a partner, a child or a parent dies, and 3 paid days for anyone else who was close to you. You decide who was close. The days do not have to follow each other. Your manager takes over your on-call week without asking you to find someone.\n\n[Document 3: incident-runbook]\nIncident runbook > Doors do not open\nCheck whether a release went out in the last two hours. If it did, roll it back at once with lockerctl rollback, and only then look for the cause. Database migrations are not undone by a rollback, so read the release note before you run it."
+    },
+    {
+     "role": "user",
+     "content": "I was ill and could not take my holiday. When do my unused days run out?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-structure/c09",
+   "found": [
+    "incident-runbook#6",
+    "incident-runbook#5",
+    "incident-runbook#29"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nIncident runbook > Decide the level\n| Level | First update | Next updates | Who is told | Written review |\n|---|---|---|---|---|\n| SEV1 | 10 minutes | every 30 minutes | head of engineering and all depots | within 3 days |\n| SEV2 | 20 minutes | every 30 minutes | support lead and the depots of that city | within 5 days |\n\n[Document 2: incident-runbook]\nIncident runbook > Decide the level\nA SEV1 means that customers cannot open lockers in more than one city. A SEV2 means one city, or failing payments. Everything smaller is a SEV3. A SEV3 that is still open after 8 hours becomes a SEV2.\n\nThe level decides who hears about the incident and how fast.\n\n[Document 3: incident-runbook]\nIncident runbook > Close the incident\nClose it when the cause is known or when the fault has stayed away for 2 hours. Post a last update that says when it began, when it ended and how many customers were affected. Thank the people who helped."
+    },
+    {
+     "role": "user",
+     "content": "How soon must the first update of a SEV2 be posted?"
+    }
+   ]
+  },
+  {
+   "id": "chunk-structure/c13",
+   "found": [
+    "incident-runbook#18",
+    "incident-runbook#21",
+    "incident-runbook#0"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You answer questions of the staff of Brindle Lockers. Use only the documents below. If the documents do not contain the answer, reply exactly: Not in the documents. If two documents disagree, use the one that was updated last. Answer in one or two short sentences.\n\n[Document 1: incident-runbook]\nIncident runbook > Payments fail\nWait 15 minutes after the last failed attempt before you call it solved. Then ask support to try one real payment of 1 euro at a depot locker.\n\n[Document 2: incident-runbook]\nIncident runbook > Pickup codes do not arrive\nWait 40 minutes after the last failed attempt before you call it solved. Messages that were held back arrive in a wave, and customers will receive some codes twice. The second code is the same as the first, so nothing breaks.\n\n[Document 3: incident-runbook]\nIncident runbook\nThis runbook is for the engineer on call. It says what to do in the first hour of an incident, in the order in which you should do it. It does not explain how the systems work. If you are not on call and you see a problem, page the engineer on call and stay available."
+    },
+    {
+     "role": "user",
+     "content": "Payments failed. How long do I wait before I call it solved?"
+    }
+   ]
+  }
+ ]
+}
