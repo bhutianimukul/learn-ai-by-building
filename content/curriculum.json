@@ -1765,9 +1765,16 @@
         {
           "id": "9-rag/chunking",
           "title": "Chunking",
-          "build": "Fixed, sentence, recursive and structure-aware chunkers; change the size and watch the answer change",
-          "status": "planned",
-          "moving": false
+          "build": "Cut two long documents by size, by sentence and by structure, and count for how many of 14 questions the search still finds the answer.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "embedding",
+            "context-window"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/rag-from-scratch",
