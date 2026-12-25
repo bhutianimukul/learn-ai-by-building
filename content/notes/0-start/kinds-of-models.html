@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of the lesson. One next-token machine becomes three kinds of model. A base model gets your text as it is and continues it. A chat model was trained further on conversations and gets your text inside a template that ends with an opened assistant turn, so it writes an answer and then an end marker. A reasoning model writes its thinking first, then the answer. Thinking is billed as output, comes before the first visible word, and counts against the output limit. Closed means you rent the model through an API. Open weights means you hold the file and its licence sets the rules. Open source means the file and the recipe. Watch out: training without its template fails, and so does a template without the training.">
+  <text x="20" y="42" font-size="28">Kinds of models</text>
+  <path class="ink hl" d="M18 52 C80 58 150 48 214 54"/>
+
+  <text x="20" y="92" font-size="20">1. one machine: it continues text</text>
+  <text x="38" y="118" font-size="16" class="soft">what differs: the last training, and the wrapper</text>
+
+  <text x="20" y="162" font-size="20">2. three kinds</text>
+  <text x="38" y="192" font-size="18">base</text>
+  <text x="138" y="192" font-size="17">your text → more text …</text>
+  <text x="38" y="224" font-size="18">chat</text>
+  <path class="ink" d="M134 204 h112 v30 h-112 Z"/>
+  <text x="142" y="225" font-size="17">[ your text ]</text>
+  <text x="256" y="225" font-size="17">→ answer ■</text>
+  <text x="38" y="258" font-size="18">reasoning</text>
+  <path class="ink" d="M134 238 h112 v30 h-112 Z"/>
+  <text x="142" y="259" font-size="17">[ your text ]</text>
+  <text x="256" y="259" font-size="17">→ thinking, answer ■</text>
+  <text x="38" y="288" font-size="15" class="soft">[ ] = chat template, ends with an open assistant turn. ■ = end marker</text>
+
+  <text x="20" y="332" font-size="20">3. both halves are needed</text>
+  <text x="38" y="360" font-size="18">a chat model is a different machine</text>
+  <path class="ink no" d="M32 355 L340 348"/>
+  <text x="38" y="388" font-size="18">chat = base + chat training + template</text>
+  <path class="ink hl" d="M36 397 Q200 404 370 395"/>
+  <text x="38" y="420" font-size="15" class="soft">no template: it stops at once. template, no training: junk</text>
+
+  <text x="20" y="464" font-size="20">4. thinking is output</text>
+  <text x="38" y="492" font-size="18">billed at the output price, seen or not</text>
+  <text x="38" y="516" font-size="18">written before the first word you see</text>
+  <text x="38" y="540" font-size="18">counts against the output limit</text>
+  <text x="38" y="564" font-size="16" class="soft">2,000 in + 3,000 thinking + 500 answer at $4 / $20</text>
+  <text x="38" y="584" font-size="16" class="soft">= $0.078. without thinking: $0.018</text>
+
+  <text x="20" y="628" font-size="20">5. open and closed</text>
+  <text x="38" y="656" font-size="17">closed: rent it</text>
+  <text x="38" y="680" font-size="17">open weights: hold the file. read the licence</text>
+  <text x="38" y="704" font-size="17">open source: the file and the recipe</text>
+</svg>

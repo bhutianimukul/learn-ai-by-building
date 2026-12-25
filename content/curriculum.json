@@ -91,9 +91,17 @@
         {
           "id": "0-start/kinds-of-models",
           "title": "Base, chat and reasoning models; open and closed",
-          "build": "Send one prompt to a base model and a chat-templated model and see the raw text each one actually receives",
-          "status": "planned",
-          "moving": true
+          "build": "Send one prompt to a base model and a chat model, see the exact text each receives, then write the wrapper and the bill for a reasoning model by hand.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "next-token-prediction",
+            "messages-list",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "0-start/tokens-and-cost",
