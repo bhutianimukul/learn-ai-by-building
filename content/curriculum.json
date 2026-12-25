@@ -1416,9 +1416,18 @@
         {
           "id": "8-building/streaming",
           "title": "Streaming",
-          "build": "Parse server-sent events by hand, render tokens as they arrive, and measure time to first token against total time",
-          "status": "planned",
-          "moving": false
+          "build": "A parser for server-sent events that survives a cut anywhere, a reply that is only trusted when the stream says it is finished, and your own time to first token against total time.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "api-request",
+            "generate-loop",
+            "bytes-and-unicode",
+            "stop-reason"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/errors-and-retries",
@@ -3037,9 +3046,17 @@
       "title": "Expected value",
       "lesson": "8-building/is-this-worth-building~the-idea"
     },
+    "fake-replay-eval": {
+      "title": "A fake, a replay, an eval",
+      "lesson": "8-building/testing-code-that-calls-a-model~the-idea"
+    },
     "generate-loop": {
       "title": "The generate loop",
       "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
+    },
+    "image-tokens": {
+      "title": "An image is tokens too",
+      "lesson": "8-building/images-and-files~the-idea"
     },
     "json-schema": {
       "title": "JSON Schema",

@@ -915,10 +915,10 @@
     "source": {
       "title": "All the Hard Stuff Nobody Talks About when Building Products with LLMs (Phillip Carter)",
       "url": "https://www.honeycomb.io/blog/hard-stuff-nobody-talks-about-llm",
-      "date": "2024-08-26",
-      "type": "company blog (the page shows “Updated: August 26, 2024”; it says the feature was released “earlier this month”, and the first publication date is not on the page)"
+      "date": "2023-05-26",
+      "type": "company blog (published 26 May 2023 per the page's metadata; shown as updated 26 August 2024)"
     },
-    "as_of": "used in 2024 at the latest"
+    "as_of": "used in 2023"
   },
   {
     "id": "swiggy-hermes-retrieved-examples",
@@ -935,7 +935,7 @@
     "lessons": [
       "8-building/prompting-examples"
     ],
-    "problem": "Hermes lets Swiggy employees ask for data in plain English and get SQL and results. No fixed handful of examples could cover every team's tables and metrics. The best examples already existed, as the SQL queries people had run on Snowflake, but they had no questions attached: in the post's words, “really nobody adds a comment or docstring about what a query is for”.",
+    "problem": "Hermes lets Swiggy employees ask for data in plain English and get SQL and results. A large store of examples already existed, as the SQL queries people had run on Snowflake, but they had no questions attached: in the post's words, “really nobody adds a comment or docstring about what a query is for”.",
     "built": "They used a model to write the missing half of each example. A pipeline they call SQL2Text took an old query and the context of its business line and wrote the question it answers. Their reason: “LLMs are a lot better at understanding SQL queries than writing them.” The pairs go into a vector database. For each new question Hermes, in their words, “Searches for similar prompts using vector similarity”, “Injects the top results as few-shot examples” and “Uses these to guide the LLM to generate more accurate SQL.”",
     "happened": "They report: “This drastically improved accuracy from 54% to 93% on a benchmark of ~100 manually tagged queries”. In their breakdown: “Old pipeline: 54% correct, 20% fully incorrect. New pipeline: 93% correct, 7% fully incorrect.”",
     "surprise": "The examples are not written by hand and are not the same for two questions: they are chosen for each request, from text a model helped to write. They call this “One of the biggest leaps” of the version. Limits to keep in mind: the benchmark is about 100 queries, the company's own, and the post does not say that nothing else changed between the two pipelines.",
@@ -974,5 +974,243 @@
       "type": "engineering blog"
     },
     "as_of": "used in 2024"
+  },
+  {
+    "id": "stripe-idempotency-keys",
+    "company": "Stripe",
+    "industry": "Payments",
+    "country": "USA",
+    "topics": [
+      "idempotency",
+      "retries",
+      "backoff",
+      "jitter"
+    ],
+    "lessons": [
+      "8-building/errors-and-retries"
+    ],
+    "problem": "A request to charge a card fails with a network error. The client cannot tell whether the charge happened. In their words, \"the success of the operation is ambiguous from the perspective of the client, and it doesn't know whether retrying the operation is safe.\"",
+    "built": "Idempotency keys on the server. \"When performing a request, a client generates a unique ID to identify just that operation and sends it up to the server along with the normal payload.\" Stripe accepts it \"on mutating endpoints (i.e. anything under POST in our case)\" in an `Idempotency-Key` header. For the client they recommend exponential backoff with random jitter, to avoid what they call \"the thundering herd problem\".",
+    "happened": "The post reports no measurement. It states the guarantee: \"you can safely retry it with the same idempotency key, and the customer is charged only once.\" And: \"The Stripe Ruby library retries on failure automatically with an idempotency key using increasing backoff times and jitter.\"",
+    "surprise": "This is a 2017 post from a payments company. It is not an AI story and it reports no measured result. That is the point of the card. The safe retry here is a feature of the server. For a model's message endpoint we found no such key documented by Anthropic or OpenAI on 25 December 2026, so a retried model call can be billed twice and answer differently, and the key has to live on your side, around your own work.",
+    "turn": "Your client sent a request to charge a card and the connection dropped before any response. You do not know whether the charge went through. What would the server need to offer for a retry to be safe?",
+    "source": {
+      "title": "Designing robust and predictable APIs with idempotency (Brandur Leach)",
+      "url": "https://stripe.com/blog/idempotency",
+      "date": "2017-02-22",
+      "type": "engineering blog"
+    },
+    "as_of": "described in 2017"
+  },
+  {
+    "id": "airbnb-retry-until-valid",
+    "company": "Airbnb",
+    "industry": "Travel marketplace",
+    "country": "USA",
+    "topics": [
+      "retries",
+      "validation",
+      "code migration",
+      "prompting"
+    ],
+    "lessons": [
+      "8-building/errors-and-retries"
+    ],
+    "problem": "Nearly 3,500 React test files had to move from one test library to another. They had estimated \"1.5 years of engineering time to do by hand\". Many files passed their checks only after retries.",
+    "built": "A pipeline of steps, each with a check (the tests, the linter, the type checker). When a check failed they retried: \"we found the most effective route to improve outcomes was simply brute force: retry steps multiple times until they passed or we reached a limit.\" Each retry was a different request: \"dynamic prompts for each retry, giving the validation errors and the most recent version of the file to the LLM\", run \"up to a configurable number of attempts\".",
+    "happened": "They report that the first bulk run \"successfully migrated 75% of our target files in just four hours\", that of the simple-to-medium files it could migrate, most finished \"by 10 attempts\", and that four more days of tuning prompts took it \"from 75% to 97%\". The whole migration took 6 weeks.",
+    "surprise": "Retrying hit a ceiling. \"By this point, we had retried many of these long tail files anywhere between 50 to 100 times, and it seemed we were pushing into a ceiling of what we could fix via automation.\" They fixed the last files by hand. Our reading: this is the retry for a reply that is whole and wrong. It works only because a check can tell wrong from right, each attempt carries the error, and there is a limit. It was an offline job, where 50 attempts cost money and no user was waiting.",
+    "source": {
+      "title": "Accelerating large-scale test migration with LLMs (Charles Covey-Brandt)",
+      "url": "https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b",
+      "date": "2025-03-13",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "block-testing-pyramid-agents",
+    "company": "Block",
+    "industry": "Fintech",
+    "country": "USA",
+    "topics": [
+      "testing",
+      "record and replay",
+      "evals",
+      "agents",
+      "CI"
+    ],
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ],
+    "problem": "A team that builds an AI agent needed tests for output that changes from run to run. They keep live model calls out of CI, and give the reason: \"It's too expensive, too slow, and too flaky.\"",
+    "built": "Four layers. At the base, ordinary tests of retries, turn limits and tool schemas: \"Most of these tests use mock providers that return canned responses instead of calling real models.\" Above it, record and replay: \"So we record reality once and replay it forever.\" In record mode their test provider \"Calls the real LLM, captures the request and response, and saves them to a JSON file\", \"keyed by a hash of the input messages\". In playback it \"Skips the LLM entirely and returns the previously recorded response for matching inputs.\" The two upper layers are benchmarks that \"run multiple times and aggregate results\", and a model that judges outputs against a rubric.",
+    "happened": "They report which layers gate a change: \"CI validates the deterministic layers.\" \"But one thing we don't do is run live LLM tests in CI.\" \"The benchmarking framework runs on demand, not on every pull request.\" The post gives no failure counts and no measure of how many bugs each layer finds.",
+    "surprise": "What they check when they replay recorded tool-server (MCP) sessions: \"We are not asserting exact outputs here. We are asserting tool call sequences and interaction flow.\" They then apply the same pattern to the model. And they name the limit of a recording themselves: \"if the model improves, our recorded session won't reflect that.\" The post says the key is a hash of the input messages. It does not say whether the model's name or the tool list is part of it, so we cannot tell what their replay does after a model swap.",
+    "source": {
+      "title": "Testing Pyramid for AI Agents (Angie Jones)",
+      "url": "https://engineering.block.xyz/blog/testing-pyramid-for-ai-agents",
+      "date": "2026-01-12",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2026"
+  },
+  {
+    "id": "decagon-gepa-less-data",
+    "company": "Decagon",
+    "industry": "Customer support software",
+    "country": "Not stated in the post",
+    "topics": [
+      "prompt optimisation",
+      "evals",
+      "overfitting",
+      "classification"
+    ],
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ],
+    "problem": "A classifier in production reads a support conversation and gives a yes-or-no judgement with its reasoning. In the post's words: “The model performs binary classification where each prediction must be justified through a chain of reasoning.” Its prompt was to be improved with GEPA, an optimiser from the DSPy library, and the team wanted to know which of the optimiser's settings mattered.",
+    "built": "They report “600+ labeled examples” and a baseline run on “50 training + 50 validation examples”. Then: “We evaluated GEPA across 7 hyperparameter dimensions with a fixed baseline configuration.” “Each experiment modified exactly one parameter to isolate its effect.” “All configurations were evaluated on a fixed holdout set to measure generalization.”",
+    "happened": "More data made it worse. With 500 samples they report: “Performance drops 2%, compute increases 10×, prompts balloon 75% longer”. With 20: “Peak performance, minimal compute (~60 LLM calls)”. A weak model writing the proposals changed nothing (“No change (65 chars)” for GPT-4o-mini), where stronger ones gave “+5–6% improvement”.",
+    "surprise": "Their explanation is overfitting by a search, seen from inside a real tool: “GEPA has a tendency to overfit to training examples by encoding edge cases into increasingly verbose prompts.” Their cure was a limit on length (“Length constraints act as regularization.”). They report “4× prompt compression (5,000 → 1,000 chars)” with “Minimal performance impact (only 0.8% degradation)”. Limits to keep in mind: one task, the size of the holdout set is not given, and they say themselves: “This is also unique to our problem where around 20 examples have sufficient diversity to lead improvement.”",
+    "source": {
+      "title": "Optimizing GEPA for production: A test-driven approach to prompt engineering (Roy Wang)",
+      "url": "https://decagon.ai/blog/optimizing-gepa-for-production",
+      "date": "2026-03-25",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2026"
+  },
+  {
+    "id": "nubank-gepa-for-the-judge",
+    "company": "Nubank",
+    "industry": "Banking",
+    "country": "Brazil, Mexico and the United States (the authors' offices)",
+    "topics": [
+      "prompt optimisation",
+      "evals",
+      "LLM judge",
+      "agents"
+    ],
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ],
+    "problem": "Customer support agents built on language models, at what the authors call “a company with 100m+ users”. Two kinds of prompt had to be good: the prompts of the agents themselves, and the instructions of the model that judges the agents' conversations.",
+    "built": "They treated the two differently. The agents' prompts were edited by people: “domain experts iterate on individual modules, producing a sequence of candidate versions”, and when an eval fails, “the team traces the failure to the responsible prompt component, applies a targeted fix, and re-evaluates.” The optimiser got one narrow job, the judge: GEPA was used “to automatically refine the eval instructions”, with the labelled data split “using a 40%/30%/30% ratio” into training, validation and test.",
+    "happened": "For the judge of one of their evals they report “raising accuracy from a manual baseline of 58.07 to 73.01”, measured against the labels of human analysts, and say where the number comes from: “Final performance results reported were measured on the held-out test set.” Of the hand edits they write: “Fixes are surgical: modifying one routine step does not require re-testing the entire prompt.”",
+    "surprise": "A team that uses an optimiser, and still edits most of its prompts by hand. The judge has what an optimiser needs: one label to match, and human-labelled cases to split three ways. The paper does not say why the agents' prompts were not optimised the same way, so that part is our reading and not their statement.",
+    "turn": "You run support agents with long prompts, and a judge model that scores their conversations against human labels. You have an optimiser and a limited budget. Before you read what Nubank did: which prompt would you hand to the optimiser, and why that one?",
+    "source": {
+      "title": "Building Customer Support AI Agents at 100M-User Scale: An Evaluation-Driven Framework (Gupta et al., KDD '26)",
+      "url": "https://arxiv.org/abs/2606.08867",
+      "date": "2026-06-07",
+      "type": "paper by the company's engineers (arXiv, accepted to KDD 2026)"
+    },
+    "as_of": "used in 2026"
+  },
+  {
+    "id": "honeycomb-injection-blast-radius",
+    "company": "Honeycomb",
+    "industry": "Observability software",
+    "country": "USA",
+    "topics": [
+      "prompt injection",
+      "least privilege",
+      "product design"
+    ],
+    "lessons": [
+      "8-building/prompt-attacks"
+    ],
+    "problem": "Honeycomb shipped a feature that turns a customer's plain-English question into a query over that customer's data. Anyone with an account can type into it, so anyone can try to inject instructions. Their engineer's summary of the state of the art: “It's kinda like SQL injection, except worse and with no solution today.”",
+    "built": "They did not try to make the model refuse. They limited what a reply can do. The list in their post: “The LLM isn't connected to our databases or any other service.” “The output of our LLM call is non-destructive and undoable.” “We have rate limits per user, per day.” “Our input textbox and allowed outputs are truncated.” And there is no chat box: “By not having a chat UI, we make it annoying and difficult to ‘experiment’ with prompt injection inputs.”",
+    "happened": "They report that attacks came anyway: “people are already attempting prompt injection in our system today”, and “we've seen several people attempt to extract information from other customers out of our system.” Our reading, not their statement: a model that is connected to no database has no path of its own to another customer's rows, whatever it is talked into writing.",
+    "surprise": "The whole defence is a list of things the model cannot reach or do. None of it is a sentence in a prompt. They also say what they will not build while this is unsolved: “we have absolutely no desire to have an LLM-powered agent sit in our infrastructure doing tasks.”",
+    "turn": "Your feature lets a model write a database query from a user's sentence. Before you read on: list what the model's output can touch, and say which of those you could remove without losing the feature.",
+    "source": {
+      "title": "All the Hard Stuff Nobody Talks About when Building Products with LLMs (Phillip Carter)",
+      "url": "https://www.honeycomb.io/blog/hard-stuff-nobody-talks-about-llm",
+      "date": "2023-05-26",
+      "type": "company blog (the page shows “Updated: August 26, 2024”; another entry on this site records 26 May 2023 as the first publication, from the page's metadata)"
+    },
+    "as_of": "used in 2023"
+  },
+  {
+    "id": "anthropic-published-system-prompts",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "system prompt",
+      "prompt extraction"
+    ],
+    "lessons": [
+      "8-building/prompt-attacks"
+    ],
+    "problem": "A chat app's system prompt shapes every answer, and users try to extract it. A company can spend effort keeping it hidden, or decide that it is not a secret.",
+    "built": "Anthropic publishes system prompts of its own apps in its release notes, with a page per model. The overview says: “Claude’s web interface (claude.ai), desktop apps, and mobile apps use a system prompt at the start of every conversation.”",
+    "happened": "The pages do not claim to be complete: “For current models, these pages publish one version of the core system prompt, used in some chats with web search turned off. Other chats, including those with web search turned on, use other versions, which these pages don’t publish.” They also say these prompts are for the apps only: “These updates do not apply to the Claude API.”",
+    "surprise": "The opposite choice from hiding the prompt. A published prompt cannot be leaked, and nobody is tempted to keep a secret in it. It is one published version, so it does not show everything every chat receives.",
+    "source": {
+      "title": "System prompts (Claude release notes)",
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
+      "date": "2026-12-26",
+      "type": "vendor documentation, opened on the date shown; the page itself carries no date"
+    },
+    "as_of": "current on 26 December 2026"
+  },
+  {
+    "id": "github-copilot-offline-evals",
+    "company": "GitHub",
+    "industry": "Developer tools",
+    "country": "USA",
+    "topics": [
+      "evals",
+      "code checks",
+      "CI",
+      "regression",
+      "LLM as judge"
+    ],
+    "lessons": [
+      "8-building/first-eval"
+    ],
+    "problem": "A coding assistant offers several models. The team needed to know whether a new model made answers better or worse before users saw it, and whether the models already in production stayed as good as they were.",
+    "built": "Offline tests where a program decides the result. They write: \"We have a collection of around 100 containerized repositories that have passed a battery of CI tests.\" and \"We modify those repositories to fail the tests, and then see whether the model can modify the codebase to once again pass the failing tests.\" One of the measures is the share of unit tests that pass. For chat answers that no test can check, \"we use another LLM to check the answers provided by the model we're evaluating\".",
+    "happened": "They report: \"We run more than 4,000 offline tests, most of them as part of our automated CI pipeline.\" They describe these as \"the tests we run before making any change to our production environment\", and add: \"We also run these tests against our production models every day.\" When a number falls: \"If we see degradation, we do some auditing to find out why the models aren't performing as well as they used to.\" The fix is sometimes a prompt: \"Sometimes we need to make changes, for example modify some prompts, to get back to the quality level we expect.\"",
+    "surprise": "The daily run is on models nobody changed that day. So the eval runs before a change and also on a schedule. Our reading of why: quality can move without a change of yours. The post also says the model that grades chat answers needs checking itself: \"We also routinely audit the outputs of this LLM in evaluation scenarios to make sure it's working correctly.\" As far as we could read, the post does not say how large a drop blocks a change.",
+    "source": {
+      "title": "How we evaluate AI models and LLMs for GitHub Copilot (Connor Adams and Klint Finley)",
+      "url": "https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/",
+      "date": "2025-01-17",
+      "type": "company blog"
+    },
+    "as_of": "used in 2025"
+  },
+  {
+    "id": "alan-ocr-text-plus-image",
+    "company": "Alan",
+    "industry": "Health insurance",
+    "country": "France",
+    "topics": [
+      "document extraction",
+      "images and PDFs",
+      "OCR",
+      "validation",
+      "human review"
+    ],
+    "lessons": [
+      "8-building/images-and-files"
+    ],
+    "problem": "Turning French healthcare documents, such as invoices and prescriptions, into structured data. Many arrive as scans or phone photos. An earlier post in the same series says the pipeline had reached “70% automation on French insurance documents”.",
+    "built": "Their pipeline first transcribes each document to text with OCR, then asks a language model to extract the fields. They tried the other inputs too: “Then we experimented with sending only the document image to the LLM, skipping the transcription entirely.” What they kept: “The current best approach combines both: the OCR Markdown transcription and the document image together.” The reply is checked in code: “The LLM’s output is parsed and validated against a Pydantic schema that defines exactly which fields are expected and what types they should be.”",
+    "happened": "Of the image alone they report: “The result: lower accuracy than text-based extraction.” Of the pair: “The combination outperforms either input alone, at least with current multimodal LLM models as of early 2025.” When a check fails, “the document goes to human review with structured validation errors explaining exactly what went wrong.” Before a change ships they run “evaluations (also called backtests) against reference documents: real production documents with verified extractions”. The post gives no accuracy figures for the three inputs.",
+    "surprise": "The picture alone was not only less accurate. They write: “image-only extraction produced hallucinations — the LLM would “read” information that wasn’t actually on the document, inventing values where the image was ambiguous or hard to parse.” The text gave the characters and the picture gave the layout. Still unsolved, in their words: handwriting, and “Blurry scans, faded ink, low-resolution photos taken with a phone”.",
+    "turn": "You extract fields from scanned invoices. You can send the model a picture of each page, the text an OCR program read from it, or both, and both costs the most tokens. Before you read what Alan found: which would you send, and what would you do with a reply before trusting it?",
+    "source": {
+      "title": "Lessons from Running an LLM Document Processing Pipeline in Production (Othman Moumni Abdou, Alan Product and Technical Blog)",
+      "url": "https://medium.com/alan/lessons-from-running-an-llm-document-processing-pipeline-in-production-33d87f99cdb1",
+      "date": "2026-03-23",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2026"
   }
 ]

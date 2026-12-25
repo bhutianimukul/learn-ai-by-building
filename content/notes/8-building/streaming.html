@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 752" style="max-width:34rem" role="img" aria-label="Summary of Streaming: a streamed reply is one HTTP response whose body arrives in pieces as server-sent events; a read is any slice of bytes, not one event; three layers each keep what is unfinished: bytes to lines keep the tail, lines to events wait for the blank line, events to a message wait for message_stop; on a simulated stream of 2,105 bytes, one cut at each of 2,104 positions left the naive parser right 504 times, crashing 1,545 times and silently wrong 55 times; status 200 is sent before the reply is written, so a stream can finish, send an error event, or just stop; with invented times, first text at 800 ms and end at 1,400 ms: streaming moves the start of reading, not the total; text is a draft until the end event">
+  <text x="20" y="42" font-size="30">Streaming</text>
+  <path class="ink hl" d="M18 52 C70 58 120 48 168 54"/>
+  <text x="190" y="42" font-size="16" class="soft">one HTTP response, arriving in pieces</text>
+
+  <text x="20" y="92" font-size="20">one read = one event</text>
+  <path class="ink no" d="M14 87 L218 80"/>
+  <text x="20" y="120" font-size="21">one read = any slice of bytes</text>
+
+  <text x="20" y="166" font-size="21">1. three layers, each keeps its leftovers</text>
+  <text x="38" y="196" font-size="19">bytes</text>
+  <path class="ink" d="M90 190 L122 190 M114 184 L124 190 L114 196"/>
+  <text x="132" y="196" font-size="19">lines</text>
+  <path class="ink" d="M180 190 L212 190 M204 184 L214 190 L204 196"/>
+  <text x="222" y="196" font-size="19">events</text>
+  <path class="ink" d="M284 190 L316 190 M308 184 L318 190 L308 196"/>
+  <text x="326" y="196" font-size="19">message</text>
+  <text x="38" y="222" font-size="15" class="soft">keep the tail</text>
+  <text x="150" y="222" font-size="15" class="soft">wait for blank line</text>
+  <text x="300" y="222" font-size="15" class="soft">wait for message_stop</text>
+  <text x="38" y="248" font-size="16" class="soft">split the BYTES at line feeds, then decode: half an é waits</text>
+  <text x="38" y="270" font-size="16" class="soft">split at first colon · drop one space · ignore the unknown</text>
+
+  <text x="20" y="314" font-size="21">2. one cut, 2,104 places (simulated stream)</text>
+  <text x="38" y="342" font-size="18">naive: right 504 · crash 1,545 ·</text>
+  <text x="38" y="366" font-size="18">wrong with no error 55</text>
+  <path class="ink hl" d="M36 374 Q130 380 232 373"/>
+  <text x="38" y="396" font-size="18">buffered: right 2,104</text>
+
+  <text x="20" y="440" font-size="21">3. 200 is not "done"</text>
+  <text x="38" y="468" font-size="18">finished: stop reason, then message_stop</text>
+  <text x="38" y="492" font-size="18">broke: an error event, after the 200</text>
+  <text x="38" y="516" font-size="18">dropped: nothing arrives. no end event = failed</text>
+
+  <text x="20" y="560" font-size="21">4. two clocks</text>
+  <path class="ink" d="M40 590 L420 590 M40 583 L40 597 M257 583 L257 597 M420 583 L420 597"/>
+  <text x="32" y="616" font-size="15" class="soft">0</text>
+  <text x="222" y="616" font-size="16">800 ms first text</text>
+  <text x="372" y="616" font-size="16">1,400 end</text>
+  <text x="38" y="640" font-size="15" class="soft">invented numbers. streaming moves the start of reading,</text>
+  <text x="38" y="659" font-size="15" class="soft">not the total.</text>
+
+  <text x="20" y="694" font-size="19">text is a draft until the end event.</text>
+  <text x="20" y="722" font-size="19">a stop button may not save money. proxies buffer.</text>
+  <path class="ink hl" d="M18 731 Q220 738 440 730"/>
+</svg>

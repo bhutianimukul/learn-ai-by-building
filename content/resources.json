@@ -658,11 +658,12 @@
     "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
     "kind": "docs",
     "cost": "free",
-    "adds": "The vendor's own statement that a model ID is a pinned snapshot and that new weights get a new ID.",
+    "adds": "The vendor's own statement that a model ID is a pinned snapshot and that new weights get a new ID. It also says that the serving infrastructure around a fixed model can change, and that this can produce minor differences in behaviour.",
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/training-vs-inference",
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "8-building/testing-code-that-calls-a-model"
     ]
   },
   {
@@ -1720,7 +1721,9 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/choosing-a-model",
-      "8-building/is-this-worth-building"
+      "8-building/is-this-worth-building",
+      "8-building/testing-code-that-calls-a-model",
+      "8-building/first-eval"
     ]
   },
   {
@@ -1790,12 +1793,14 @@
     "url": "https://github.com/chiphuyen/aie-book/blob/main/ToC.md",
     "kind": "book",
     "cost": "paid",
-    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. Chapter 5 has a part on organising and versioning prompts. The table of contents is free. The book is not.",
+    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. Chapter 5 has a part on organising and versioning prompts. Chapter 4 also has a section called Design Your Evaluation Pipeline, whose first step is to evaluate all components in a system. The table of contents is free. The book is not.",
     "date": "2025",
     "lessons": [
       "8-building/choosing-a-model",
       "8-building/is-this-worth-building",
-      "8-building/prompt-versioning"
+      "8-building/prompt-versioning",
+      "8-building/testing-code-that-calls-a-model",
+      "8-building/prompt-attacks"
     ]
   },
   {
@@ -2052,7 +2057,8 @@
     "date": "2026-04-23",
     "lessons": [
       "8-building/prompting-clear-instructions",
-      "8-building/prompting-reasoning"
+      "8-building/prompting-reasoning",
+      "8-building/first-eval"
     ]
   },
   {
@@ -2077,7 +2083,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/prompting-clear-instructions",
-      "8-building/prompting-examples"
+      "8-building/prompting-examples",
+      "8-building/prompt-optimisation"
     ]
   },
   {
@@ -2495,7 +2502,7 @@
     "url": "https://arxiv.org/abs/2005.14165",
     "kind": "paper",
     "cost": "free",
-    "adds": "The paper that named zero-shot, one-shot and few-shot prompting and showed the gain growing with model size. Read section 2 for the definitions and figure 2.1 for what the prompts looked like.",
+    "adds": "The paper that made the terms zero-shot, one-shot and few-shot prompting familiar and showed the gain growing with model size. Read section 2 for the definitions and figure 2.1 for what the prompts looked like.",
     "date": "2020-05-28",
     "lessons": [
       "8-building/prompting-examples"
@@ -2580,7 +2587,7 @@
     "kind": "article",
     "cost": "free",
     "adds": "A team listing what zero, one and several examples did for a shipped feature, and saying plainly that they could not measure it well.",
-    "date": "updated 2024-08-26",
+    "date": "2023-05-26",
     "lessons": [
       "8-building/prompting-examples"
     ]
@@ -2715,6 +2722,594 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/structured-output"
+    ]
+  },
+  {
+    "id": "aws-backoff-and-jitter",
+    "title": "Marc Brooker: Exponential Backoff and Jitter (AWS Architecture Blog)",
+    "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The short post this lesson's simulation follows: why backoff alone leaves clusters of calls, and three kinds of jitter compared in a simulation of writers competing for one database row. The formulas are images; the code is in the simulator below.",
+    "date": "2015-03-04",
+    "lessons": [
+      "8-building/errors-and-retries"
+    ]
+  },
+  {
+    "id": "aws-backoff-simulator",
+    "title": "AWS Samples: aws-arch-backoff-simulator",
+    "url": "https://github.com/aws-samples/aws-arch-backoff-simulator",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The simulator behind the post, about 150 lines of Python. Read the five small backoff classes to see each formula exactly.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/errors-and-retries"
+    ]
+  },
+  {
+    "id": "aws-builders-timeouts-retries",
+    "title": "AWS Builders' Library: Timeouts, retries, and backoff with jitter",
+    "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The longer treatment for ordinary services: choosing a timeout from a latency percentile, why retries are \"selfish\", how five layers of retries multiply load 243 times, and limiting retries with a token bucket. Nothing in it is about model APIs.",
+    "date": "2019-12-05",
+    "lessons": [
+      "8-building/errors-and-retries"
+    ]
+  },
+  {
+    "id": "stripe-idempotency-post",
+    "title": "Brandur Leach: Designing robust and predictable APIs with idempotency (Stripe)",
+    "url": "https://stripe.com/blog/idempotency",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The clearest description of an idempotency key from the server's side, with backoff and jitter for the client. From 2017 and about payments, not AI. It shows the server-side fix that we found documented for neither model vendor's message endpoint.",
+    "date": "2017-02-22",
+    "lessons": [
+      "8-building/errors-and-retries"
+    ]
+  },
+  {
+    "id": "anthropic-api-billing-help",
+    "title": "Anthropic Help Center: How do I pay for my Claude API usage?",
+    "url": "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Two sentences that decide what a retry costs: failed requests are not charged, and a request your client disconnects from or times out on, while it was on track to succeed, is still charged.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/errors-and-retries"
+    ]
+  },
+  {
+    "id": "pydantic-ai-testing",
+    "title": "Pydantic AI: Unit testing",
+    "url": "https://pydantic.dev/docs/ai/guides/testing/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A worked example of unit tests with a test model in place of the real one, a function model for scripting exact replies, and a switch that blocks real model requests during tests. It says plainly what a generated test reply is worth.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ]
+  },
+  {
+    "id": "ai-sdk-testing",
+    "title": "Vercel AI SDK: Testing",
+    "url": "https://ai-sdk.dev/docs/ai-sdk-core/testing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same idea in TypeScript: a mock language model and a helper that simulates a stream with delays, so the code that reads a stream can be tested without a provider.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ]
+  },
+  {
+    "id": "langchain-testing",
+    "title": "LangChain: Test (unit testing, integration testing, evals)",
+    "url": "https://docs.langchain.com/oss/python/langchain/test",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One library's line between unit tests with fakes, integration tests with real calls, and evals. The integration page shows a recorder configured to mask key headers and says to delete and re-record cassettes when prompts change.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ]
+  },
+  {
+    "id": "vcrpy-docs",
+    "title": "VCR.py documentation: usage, configuration, advanced features",
+    "url": "https://vcrpy.readthedocs.io/en/latest/usage.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The reference for a general HTTP recorder: the four record modes, how requests are matched, and the filters for secrets. Read the default match list before you use it with a model API: the request body is not in it.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ]
+  },
+  {
+    "id": "block-testing-pyramid",
+    "title": "Angie Jones: Testing Pyramid for AI Agents (Block)",
+    "url": "https://engineering.block.xyz/blog/testing-pyramid-for-ai-agents",
+    "kind": "post",
+    "cost": "free",
+    "adds": "One team's four layers for testing an agent, from mock providers to a model that judges outputs, with a clear statement of what runs in CI and what does not.",
+    "date": "2026-01-12",
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ]
+  },
+  {
+    "id": "openai-agents-sdk-testing",
+    "title": "OpenAI Agents SDK: Testing",
+    "url": "https://openai.github.io/openai-agents-python/testing/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A vendor's own scripted model for tests, with a failure for an unscripted call. The page also says what it cannot tell you: when a real model would choose to call a tool. For that it sends you to repeated runs with a live model.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/testing-code-that-calls-a-model"
+    ]
+  },
+  {
+    "id": "dspy-paper",
+    "title": "Khattab et al.: DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+    "url": "https://arxiv.org/abs/2310.03714",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind the library. Read section 3 for signatures, modules and what it calls teleprompters, and section 4 for how examples are made by running the program and keeping what passes the metric.",
+    "date": "2023-10-05",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "dspy-docs-choosing-optimizer",
+    "title": "DSPy documentation: Choosing an optimizer",
+    "url": "https://dspy.ai/current/diving-deeper/choosing-an-optimizer/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every current optimiser on one page: what each changes, what it needs and what it costs, with a table that maps a situation to a first choice. Check it before relying on this lesson's table.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "dspy-docs-gepa-start",
+    "title": "DSPy documentation: GEPA optimization",
+    "url": "https://dspy.ai/current/getting-started/gepa-optimization/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A full run from metric to optimised program, with the code. Shows a metric that returns feedback in words, and says where to keep a final test set.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "gepa-paper",
+    "title": "Agrawal et al.: GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2507.19457",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The method in full: reflection on failures, the per-input Pareto frontier, and where the budget goes. Section 4 compares validation and test scores of optimised prompts.",
+    "date": "2025-07-25",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "mipro-paper",
+    "title": "Opsahl-Ong et al.: Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs",
+    "url": "https://arxiv.org/abs/2406.11695",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind MIPROv2: how instructions are proposed, why proposals are scored on small batches, and how a search over instructions and examples together is run.",
+    "date": "2024-06-17",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "decagon-gepa-production-post",
+    "title": "Decagon: Optimizing GEPA for production",
+    "url": "https://decagon.ai/blog/optimizing-gepa-for-production",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A team changing one optimiser setting at a time on a production classifier and scoring on a fixed held-out set. Its findings on data size and prompt length are the opposite of what most people expect.",
+    "date": "2026-03-25",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "nubank-support-agents-paper",
+    "title": "Gupta et al.: Building Customer Support AI Agents at 100M-User Scale (Nubank)",
+    "url": "https://arxiv.org/abs/2606.08867",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How one company divides the work: people edit the agents' prompts from traced failures, and an optimiser tunes only the judge's instructions, scored on a held-out split. Read sections 4.4 and 5.2.",
+    "date": "2026-06-07",
+    "lessons": [
+      "8-building/prompt-optimisation"
+    ]
+  },
+  {
+    "id": "owasp-llm-top10-prompt-injection",
+    "title": "OWASP Top 10 for LLM Applications: LLM01 Prompt Injection (2025 edition)",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "The reference definition of direct and indirect injection, a list of attack scenarios, and seven mitigations. Read the mitigations as a checklist for your own design. A list labelled 2026 is also on the site, without a date.",
+    "date": "2025",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "owasp-llm-system-prompt-leakage",
+    "title": "OWASP Top 10 for LLM Applications: LLM07 System Prompt Leakage (2025 edition)",
+    "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "One page that says the system prompt is not a secret and not a security control, and what to do instead. In the list labelled 2026 the item is renamed Hidden Context Exposure.",
+    "date": "2025",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "anthropic-mitigate-jailbreaks-injection",
+    "title": "Anthropic: Mitigate jailbreaks and prompt injections",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A vendor's current checklist, split by who the adversary is, with example prompts for a screening model and the advice to put untrusted content only in tool results.",
+    "date": "2026-12-26",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "anthropic-reduce-prompt-leak",
+    "title": "Anthropic: Reduce prompt leak",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Short and frank: no method is foolproof, leak-proofing can hurt the task, try output screening first, and leave out what the model does not need.",
+    "date": "2026-12-26",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "openai-designing-agents-resist-injection",
+    "title": "OpenAI: Designing AI agents to resist prompt injection",
+    "url": "https://openai.com/index/designing-agents-to-resist-prompt-injection/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The argument for constraining what a manipulated agent can do, with the source-and-sink way of finding the dangerous paths in a design.",
+    "date": "2026-03-11",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "ncsc-prompt-injection-not-sql",
+    "title": "UK National Cyber Security Centre: Prompt injection is not SQL injection (it may be worse)",
+    "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Why the SQL comparison misleads, and the idea of the model as an inherently confusable deputy. Written for engineers who know classic web security.",
+    "date": "2025-12-08",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "willison-prompt-injection-2022",
+    "title": "Simon Willison: Prompt injection attacks against GPT-3",
+    "url": "https://simonwillison.net/2022/Sep/12/prompt-injection/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The post that named the attack, with the original translation example. Short, and still the clearest statement of the problem.",
+    "date": "2022-09-12",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "perez-ignore-previous-prompt",
+    "title": "Perez and Ribeiro: Ignore Previous Prompt: Attack Techniques For Language Models",
+    "url": "https://arxiv.org/abs/2211.09527",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The first measured study of the two goals this lesson builds, goal hijacking and prompt leaking, on GPT-3.",
+    "date": "2022-11-17",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "zhang-prompt-extraction",
+    "title": "Zhang, Carlini and Ippolito: Effective Prompt Extraction from Language Models",
+    "url": "https://arxiv.org/abs/2307.06865",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Measures prompt extraction on 11 models and shows how to tell a real extracted prompt from one the model made up.",
+    "date": "2023-07-13",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "hines-spotlighting",
+    "title": "Hines et al.: Defending Against Indirect Prompt Injection Attacks With Spotlighting",
+    "url": "https://arxiv.org/abs/2403.14720",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind marking untrusted text so a model can tell where it came from, with measured attack rates before and after on GPT-family models.",
+    "date": "2024-03-20",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "nasr-attacker-moves-second",
+    "title": "Nasr et al.: The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
+    "url": "https://arxiv.org/abs/2510.09023",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Twelve published defences, most reporting attack rates near zero, broken with attacks adapted to each. Read it before you trust any defence's own numbers, including yours.",
+    "date": "2025-10-10",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "beurer-kellner-design-patterns-injection",
+    "title": "Beurer-Kellner et al.: Design Patterns for Securing LLM Agents against Prompt Injections",
+    "url": "https://arxiv.org/abs/2506.08837",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A catalogue of designs that limit what an injected instruction can cause, each with its cost in usefulness and a case study.",
+    "date": "2025-06-10",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "meta-agents-rule-of-two",
+    "title": "Meta: Agents Rule of Two: A Practical Approach to AI Agent Security",
+    "url": "https://ai.meta.com/blog/practical-ai-agent-security/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "A rule of thumb you can apply in a design review: untrusted input, private data, outside actions. Pick at most two for one session.",
+    "date": "2025-10-31",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "alotaibi-defense-evaluation-audit",
+    "title": "Alotaibi et al.: What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses",
+    "url": "https://arxiv.org/abs/2612.00254",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "An audit of 217 defence papers: how many test only fixed attacks, validate their judge, or repeat runs. A preprint from November 2026. Use its checklist on your own evaluation.",
+    "date": "2026-11-30",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ]
+  },
+  {
+    "id": "husain-shankar-evals-faq",
+    "title": "Hamel Husain and Shreya Shankar: AI Evals: Everything You Need to Know",
+    "url": "https://hamel.dev/blog/posts/evals-faq/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The free public guide by the authors of the book this lesson draws on, as questions and answers: why error analysis comes first, when a code check is enough, pass or fail against a 1 to 5 scale, how many examples, and what runs in CI. Long. Start with the questions on error analysis and on a minimum setup.",
+    "date": "2026-09-18, last modified 2026-11-28",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "husain-your-ai-product-needs-evals",
+    "title": "Hamel Husain: Your AI Product Needs Evals",
+    "url": "https://hamel.dev/blog/posts/evals/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The essay that made “look at your data” common advice. Three levels of evaluation, with assertions that run on every code change as the first, shown on one real product.",
+    "date": "2024-03-29",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "husain-field-guide",
+    "title": "Hamel Husain: A Field Guide to Rapidly Improving AI Products",
+    "url": "https://hamel.dev/blog/posts/field-guide/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Error analysis told as cases from consulting work, including a team that found a date-handling failure only by reading conversations. Argues against generic metrics and for pass or fail judgments.",
+    "date": "2025-03-24",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "shankar-husain-evals-book",
+    "title": "Shreya Shankar and Hamel Husain: Evals for AI Engineers (O'Reilly Media, 2026)",
+    "url": "https://books.google.co.in/books/about/Evals_for_AI_Engineers.html?id=J0Tx0QEACAAJ",
+    "kind": "book",
+    "cost": "paid",
+    "adds": "The book this lesson is named after in the plan: 225 pages on finding failures by error analysis and building checks you can trust. We could open only its catalogue page, so the lesson quotes the authors' free guide and not the book. The link is the catalogue page.",
+    "date": "2026-10-23",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "anthropic-demystifying-agent-evals",
+    "title": "Anthropic: Demystifying evals for AI agents",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Written for agents, but its advice on starting applies to any eval: begin with 20 to 50 tasks taken from real failures, read the transcripts, and know what a score of 0% or 100% is telling you. Also compares checks written as code with a model that judges.",
+    "date": "2026-01-09",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "openai-evaluation-best-practices",
+    "title": "OpenAI: Evaluation best practices",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One vendor's steps for designing an eval, from the objective to running it on every change, and a short list of anti-patterns such as generic metrics, a dataset unlike production traffic, and “it seems like it's working”.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "github-copilot-model-evals",
+    "title": "GitHub: How we evaluate AI models and LLMs for GitHub Copilot",
+    "url": "https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A large product team's offline evals: thousands of tests where a program decides the result, run before any change to production and again every day. The source of this lesson's case study.",
+    "date": "2025-01-17",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "miller-error-bars",
+    "title": "Evan Miller: Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+    "url": "https://arxiv.org/abs/2411.00640",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The formulas behind this lesson's two simulations: how uncertain a score on n examples is, and how to compare two models or prompts on the same examples. Written for readers with some statistics. Module 11 builds what it describes.",
+    "date": "2024-11-01",
+    "lessons": [
+      "8-building/first-eval"
+    ]
+  },
+  {
+    "id": "anthropic-vision",
+    "title": "Anthropic: Vision",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The 28-pixel patch rule, the two resolution tiers, the table of sizes and tokens this lesson reproduces, every limit on images, and the list of what Claude does badly with them.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "anthropic-vision-coordinates",
+    "title": "Anthropic: Coordinates and bounding boxes",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The exact resize rule and its reference code in eight languages, padding, and the setting that turns a silent resize into an error. Read it before you map a model's coordinates onto your own image.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "anthropic-pdf-support",
+    "title": "Anthropic: PDF support",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What happens to each PDF page (a picture and the extracted text), the token figures for a page, the page and size limits, and runnable requests for the three ways to send a PDF.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "anthropic-files-api",
+    "title": "Anthropic: Files API",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Upload once and refer to a file by id: limits, expiry, what is free, and the warning that every key in a workspace can read every file.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "openai-images-vision",
+    "title": "OpenAI: Images and vision",
+    "url": "https://developers.openai.com/api/docs/guides/images-vision",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "OpenAI's token rules for images, with worked examples: 32-pixel patches with a multiplier for current models, tiles for older ones, the detail setting, and its own list of limitations.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "openai-file-inputs",
+    "title": "OpenAI: File inputs",
+    "url": "https://developers.openai.com/api/docs/guides/file-inputs",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What the model receives for a PDF, a spreadsheet and a Word file, which differ, and the size limits for files in a request.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "gemini-media-resolution",
+    "title": "Google: Gemini API, Media resolution",
+    "url": "https://aistudio.google.com/docs/media-resolution",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The third kind of rule: a fixed token budget for each image or page, chosen by a resolution level, with Google's advice on which level documents need.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "gemini-document-understanding",
+    "title": "Google: Gemini API, Document understanding",
+    "url": "https://aistudio.google.com/docs/document-processing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How Gemini handles PDFs and Office files: pages drawn as pictures, limits on pages and size, and how the handling of embedded text differs by model family.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "alan-llm-document-pipeline",
+    "title": "Alan: Lessons from Running an LLM Document Processing Pipeline in Production",
+    "url": "https://medium.com/alan/lessons-from-running-an-llm-document-processing-pipeline-in-production-33d87f99cdb1",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A health insurer's account of extracting data from invoices and prescriptions: image only against text only against both, schema validation with human review, and backtests before any change ships.",
+    "date": "2026-03-23",
+    "lessons": [
+      "8-building/images-and-files"
     ]
   }
 ]

@@ -180,6 +180,21 @@
     }
   },
   {
+    "date": "2026-12-21",
+    "title": "A new Claude stop reason for output that could not match its schema",
+    "what": "Anthropic's release notes for 21 December 2026 say that, in rare cases on models later than Claude 5.5, a response with structured outputs or strict tool calls can stop with the new stop reason schema_enforcement_failed. The troubleshooting page's advice: discard the response, send the request once more, then check that prompt and schema ask for the same keys and values, and then log it or hand it to a person.",
+    "why": "Schema-constrained output is often described as a guarantee. The vendor's own pages list several ways a reply can still fail to fit, among them a token limit, a refusal and this one. Code that parses without reading the stop reason is wrong on all of them.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/structured-output"
+    ],
+    "source": {
+      "title": "Anthropic: release notes",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "date": "opened 2026-12-25"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "OpenAI closes self-serve fine-tuning",
     "what": "OpenAI's deprecations page says its self-serve fine-tuning API and dashboard shut down on 15 December 2026.",
@@ -432,6 +447,21 @@
     }
   },
   {
+    "date": "2026-09-02",
+    "title": "OpenAI: traffic spikes and model overload now return different errors",
+    "what": "A fast rise in traffic returns 429 with the code slow_down. Model overload returns 503 with the code server_is_overloaded. On most endpoints both were a 503 with slow_down before.",
+    "why": "A handler that matched slow_down on a 503, or that catches only rate limit errors for \"try again later\", now misses a case.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/errors-and-retries"
+    ],
+    "source": {
+      "title": "OpenAI API changelog",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "opened 2026-12-25"
+    }
+  },
+  {
     "date": "2026-09-01",
     "title": "Forcing a tool call is refused on most of the newest Claude models",
     "what": "Since September 2026, starting with Claude Fable 5.1, Anthropic's newer Fable, Mythos, Opus and Sonnet models return a 400 error for tool_choice of type any or tool: Fable 5.1 and 5.2, Mythos 5.1 and 5.2, Opus 5.5 and 5.6, Sonnet 5.5 and 5.6. Anthropic's docs, read on 25 December 2026, say other models accept it, though not together with manual extended thinking, which also returns an error. The documented alternative is to leave tool_choice on auto, ask for the tool in the message, and check the reply for a tool request.",
@@ -581,6 +611,21 @@
     "source": {
       "title": "DiffusionGemma on Hugging Face",
       "url": "https://huggingface.co/api/models?search=diffusiongemma&author=google"
+    }
+  },
+  {
+    "date": "2026-05-22",
+    "title": "Position still matters for some 2026 models, on a reasoning task",
+    "what": "A preprint moved a reasoning problem between the middle and the end of 8K to 64K tokens of filler on nine models. With one kind of filler, one model fell 88 points and three of four newer releases stayed within 6 points at 64K. With another, all four newer releases fell by 16 to 56 points. A second copy of the task at the end closed the gap in the 8K runs.",
+    "why": "\"Lost in the middle\" is neither over nor universal, so test your own model.",
+    "solidity": "Single paper",
+    "lessons": [
+      "8-building/prompting-long-documents"
+    ],
+    "source": {
+      "title": "Zhang et al. 2026, Positional Failures in Long-Context LLMs (arXiv preprint)",
+      "url": "https://arxiv.org/abs/2605.23170",
+      "date": "2026-05-22"
     }
   },
   {
