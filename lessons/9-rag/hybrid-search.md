@@ -632,7 +632,7 @@ RRF trusts that its lists are independent opinions. Break that and it goes wrong
 <svg viewBox="0 0 460 126" role="img" aria-label="Crossed out: fuse BM25, BM25 with other settings, and meaning. Two near copies outvote the third. Right: fuse searches that fail on different questions.">
   <text x="12" y="36" font-size="19">fuse( BM25, BM25 again, meaning )</text>
   <path class="ink no" d="M8 31 L306 24"/>
-  <text x="322" y="36" font-size="16" class="soft">two copies outvote one</text>
+  <text x="322" y="36" font-size="16" class="soft">two copies beat one</text>
   <text x="12" y="82" font-size="19">fuse( words, meaning )</text>
   <path class="ink hl" d="M10 91 Q110 98 206 90"/>
   <text x="222" y="82" font-size="16" class="soft">they fail on different questions</text>

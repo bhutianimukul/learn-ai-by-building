@@ -229,7 +229,7 @@ class CompactionLab extends HTMLElement {
       h('button', { type: 'button', class: 'btn', style: 'margin-top:1rem', onclick: () => { this.state = { ...START }; this.pick = 0; this.changed(); } }, 'Reset')),
       h('section', { 'aria-label': 'The run' }, h('h4', {}, 'Tokens in each request'), this.chart,
         h('label', { class: 'cl-pick' }, this.pickLabel, this.range), this.result),
-      h('section', { 'aria-label': 'The chosen request' }, this.title = h('h4'), this.about, this.list));
+      h('section', { 'aria-label': 'The chosen request' }, this.heading = h('h4'), this.about, this.list));
     this.changed();
   }
 
@@ -265,7 +265,7 @@ class CompactionLab extends HTMLElement {
     this.range.value = this.pick + 1;
     this.pickLabel.textContent = `Request ${this.pick + 1} of ${this.out.trace.length}`;
     this.pairs.forEach((p, i) => p.classList.toggle('at', i === this.pick));
-    this.title.textContent = `Request ${this.pick + 1}: ${num(t.after ?? t.before)} tokens`;
+    this.heading.textContent = `Request ${this.pick + 1}: ${num(t.after ?? t.before)} tokens`;
     const c = t.compaction;
     this.about.textContent = c ? `Compacted just before this request: ${num(t.before)} tokens became ${num(t.after)}. The summary call read ${num(c.input)} tokens and wrote ${num(c.output)}.`
       : 'The list of messages, as it is sent. Open one to read it.';

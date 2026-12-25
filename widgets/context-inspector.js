@@ -137,7 +137,7 @@ class ContextInspector extends HTMLElement {
       return b;
     });
     this.run = h('p', { class: 'ci-say', role: 'status', style: 'margin-bottom:0' });
-    this.title = h('h4');
+    this.heading = h('h4');
     this.bar = h('div', { class: 'ci-bar', role: 'img' });
     this.fit = h('p', { class: 'ci-say', role: 'status' });
     this.rows = h('tbody');
@@ -153,7 +153,7 @@ class ContextInspector extends HTMLElement {
           box('tail', `read_log returns only its last ${TAIL} lines`),
           box('attach', 'Attach conventions.md to the first message')),
         h('details', { class: 'ci-own' }, h('summary', {}, 'Attach a file of your own'), this.area, this.load, this.ownNote)),
-      h('section', { 'aria-label': 'The window of the chosen request' }, this.title, this.bar, this.fit,
+      h('section', { 'aria-label': 'The window of the chosen request' }, this.heading, this.bar, this.fit,
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'What'), h('th', { scope: 'col', class: 'n' }, 'Tokens'), h('th', { scope: 'col', class: 'n' }, 'Share'))), this.rows)),
       h('section', { 'aria-label': 'Every piece of the chosen request' }, h('h4', {}, 'Every piece, in the order it is sent. Open one to read it'), this.list));
     this.changed();
@@ -212,7 +212,7 @@ class ContextInspector extends HTMLElement {
     const whole = totals[at];
     const width = Math.max(DATA.window, whole);
     const before = at ? requests[at - 1].length : 0;
-    this.title.textContent = `Request ${at + 1}: ${num(whole)} tokens in a window of ${num(DATA.window)}`;
+    this.heading.textContent = `Request ${at + 1}: ${num(whole)} tokens in a window of ${num(DATA.window)}`;
     this.bar.setAttribute('aria-label', CATEGORIES.map((k) => `${NAMES[k]} ${num(by[k])}`).join(', '));
     this.bar.replaceChildren(...CATEGORIES.filter((k) => by[k]).map((k) => h('span', { class: `ci-k-${k}`, style: `width:${(by[k] / width) * 100}%` })),
       h('span', { class: 'ci-reserve', style: `width:${((width - room) / width) * 100}%` }));
