@@ -2001,9 +2001,17 @@
         {
           "id": "10-agents/tool-design-inputs-and-errors",
           "title": "Tools 2: inputs, outputs and error messages",
-          "build": "Schemas that prevent mistakes, small results, and errors that tell the model what to do next",
-          "status": "planned",
-          "moving": false
+          "build": "One tool that is hard to misuse. A schema that turns away seven of eight bad calls, a page of results 25 times smaller than the raw answer, and errors that say what to send next.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "json-schema",
+            "tool-calling-basics",
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/react",
