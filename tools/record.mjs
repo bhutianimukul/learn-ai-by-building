@@ -3,15 +3,25 @@
 // Job file: { model, revision, dtype, max_new_tokens, items: [{ id, messages | text, max_new_tokens?, scores? }] }
 //   messages  uses the model's own chat template.   text  is sent as it is, with no template.
 //   scores    strings whose first token's raw score (logit) is wanted at the first step, before anything is picked.
+// A job with `texts: [...]` instead of items records one embedding per text (mean pooling, length 1, 5 decimals).
 // Decoding is always greedy, so the same files on the same kind of machine give the same text.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename } from 'node:path';
-import { AutoModelForCausalLM, AutoTokenizer, env } from '@huggingface/transformers';
+import { AutoModelForCausalLM, AutoTokenizer, env, pipeline } from '@huggingface/transformers';
 
 const [jobPath, outPath] = process.argv.slice(2);
 const job = JSON.parse(readFileSync(jobPath, 'utf8'));
 if (!/^[0-9a-f]{40}$/.test(job.revision || '')) throw new Error('Pin the model: revision must be a full commit id.');
+const machine = `GitHub Actions runner, CPU (${cpus()[0].model}, ${cpus().length} threads)`;
+if (job.texts) {
+  const embed = await pipeline('feature-extraction', job.model, { revision: job.revision, dtype: job.dtype, device: 'cpu' });
+  const vectors = {};
+  for (const t of job.texts) vectors[t] = Array.from((await embed(t, { pooling: 'mean', normalize: true })).data, (x) => +x.toFixed(5));
+  writeFileSync(outPath, JSON.stringify({ job: basename(jobPath), model: job.model, revision: job.revision, dtype: job.dtype, library: `@huggingface/transformers ${env.version}`, machine, date: new Date().toISOString().slice(0, 10), vectors }));
+  console.log(`${Object.keys(vectors).length} embeddings`);
+  process.exit(0);
+}
 if (new Set(job.items.map((i) => i.id)).size !== job.items.length) throw new Error('Two items share an id.');
 
 const at = { revision: job.revision };
@@ -22,7 +32,7 @@ const eos = Number(tok.eos_token_id);
 const done = {};
 const save = () => writeFileSync(outPath, JSON.stringify({
   job: basename(jobPath), model: job.model, revision: job.revision, dtype: job.dtype, decoding: 'greedy', library: `@huggingface/transformers ${env.version}`,
-  machine: `GitHub Actions runner, CPU (${cpus()[0].model}, ${cpus().length} threads)`, date: new Date().toISOString().slice(0, 10), replies: done,
+  machine, date: new Date().toISOString().slice(0, 10), replies: done,
 }, null, 1));
 
 for (const [n, item] of job.items.entries()) {
