@@ -1247,9 +1247,17 @@
         {
           "id": "8-building/first-api-call",
           "title": "Your first API call",
-          "build": "One request by raw HTTP, then with the SDK; read every field of the response, including usage and stop reason",
-          "status": "planned",
-          "moving": true
+          "build": "One request built by hand, every field of the reply read, and an ask() function that checks the stop reason before it trusts the text.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "messages-list",
+            "token-pricing",
+            "stateless-api"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/choosing-a-model",

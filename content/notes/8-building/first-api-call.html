@@ -1,0 +1,45 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of the lesson. A model is an HTTP endpoint: you POST JSON with model, max_tokens and messages, and the key goes in a header. JSON comes back with four things: id and model, content, stop_reason and usage. The text is one field. Check in this order: the HTTP status, then the stop reason, then the text. Only end_turn is a finished answer; max_tokens is cut off, refusal passes on no text, tool_use means run a function. A status of 200 is not an answer. Before the first call: the key lives in the environment, never in code, a browser, a log or a prompt, and a spending cap is set at the vendor. Log the model, stop reason, tokens, time and request id, never the key.">
+  <text x="20" y="42" font-size="30">Your first API call</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 262 54"/>
+
+  <text x="20" y="96" font-size="21">1. you send JSON</text>
+  <path class="ink" d="M38 110 h404 v92 h-404 Z"/>
+  <text x="52" y="134" font-size="18">POST /v1/messages</text>
+  <text x="262" y="134" font-size="16" class="soft">key: in a header</text>
+  <text x="52" y="162" font-size="19">model</text>
+  <text x="150" y="162" font-size="19">max_tokens</text>
+  <text x="300" y="162" font-size="19">messages</text>
+  <text x="52" y="188" font-size="16" class="soft">which one</text>
+  <text x="150" y="188" font-size="16" class="soft">cap on the reply</text>
+  <text x="300" y="188" font-size="16" class="soft">the chat</text>
+
+  <text x="20" y="246" font-size="21">2. you get JSON back: four things</text>
+  <path class="ink" d="M38 260 h92 v34 h-92 Z M142 260 h92 v34 h-92 Z M350 260 h92 v34 h-92 Z"/>
+  <path class="ink hl" d="M246 260 h92 v34 h-92 Z"/>
+  <text x="50" y="283" font-size="17">id, model</text>
+  <text x="158" y="283" font-size="17">content</text>
+  <text x="252" y="283" font-size="15">stop_reason</text>
+  <text x="372" y="283" font-size="17">usage</text>
+  <text x="38" y="318" font-size="16" class="soft">the text is ONE field. the others: trust it? cost? what next?</text>
+
+  <text x="20" y="366" font-size="21">3. check in this order</text>
+  <text x="38" y="398" font-size="19">status 200?</text>
+  <path class="ink" d="M150 392 L186 392 M178 386 L188 392 L178 398"/>
+  <text x="198" y="398" font-size="19">end_turn?</text>
+  <path class="ink" d="M296 392 L332 392 M324 386 L334 392 L324 398"/>
+  <text x="344" y="398" font-size="19">the text</text>
+  <text x="38" y="430" font-size="17">max_tokens = cut off · refusal = no text</text>
+  <text x="38" y="454" font-size="17">tool_use = run a function · unknown = not ok</text>
+
+  <text x="38" y="496" font-size="20">status 200 means it is an answer</text>
+  <path class="ink no" d="M32 491 L338 484"/>
+  <text x="38" y="526" font-size="20">200 = processed. the stop reason decides.</text>
+  <path class="ink hl" d="M36 535 Q210 543 404 533"/>
+
+  <text x="20" y="582" font-size="21">4. before the first call</text>
+  <text x="38" y="610" font-size="18">key: in the environment. never in code,</text>
+  <text x="38" y="634" font-size="18">a browser, a log or a prompt. set a spend cap.</text>
+
+  <text x="20" y="676" font-size="21">Watch out</text>
+  <text x="38" y="704" font-size="18">log model, stop reason, tokens, time. never the key.</text>
+</svg>

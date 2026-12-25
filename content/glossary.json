@@ -85,7 +85,7 @@
     "id": "baseline",
     "term": "Baseline",
     "short": "The simplest thing that could work, measured first, so every dearer option has a number to beat.",
-    "example": "A dozen keywords sort 14 of 20 support messages for free. A model that costs money must do better than that.",
+    "example": "17 keywords sort 14 of 20 support messages with no API bill. A model that costs money must do better than that.",
     "lesson": "8-building/choosing-a-model~step-1-score-one-candidate"
   },
   {
@@ -585,7 +585,7 @@
   {
     "id": "leaderboard",
     "term": "Leaderboard",
-    "short": "A public ranking of models by their average score on a fixed set of tests chosen by someone else.",
+    "short": "A public ranking of models, usually by their average score on a fixed set of tests chosen by someone else.",
     "example": "A model can be first on a leaderboard and pass 0 of your 4 Hinglish messages. The average does not show it.",
     "lesson": "8-building/choosing-a-model~break-it"
   },

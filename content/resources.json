@@ -1396,7 +1396,7 @@
     "url": "https://engineering.grab.com/llm-powered-data-classification",
     "kind": "article",
     "cost": "free",
-    "adds": "A production system designed around a 4,000-token window and a shared per-minute quota: queue, mini-batches, rate limiter.",
+    "adds": "A production system designed around a 4,000-token window and a shared per-minute quota: queue, mini-batches, rate limiter. Also why they chose a prompted model over training a classifier.",
     "date": "2024-07-15",
     "lessons": [
       "0-start/context-window-and-limits",
@@ -1709,7 +1709,7 @@
     "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
     "kind": "docs",
     "cost": "free",
-    "adds": "Every Claude model's status and retirement date, the 60-day notice rule, and how to find old model IDs in your own usage.",
+    "adds": "Current and recently retired Claude models with their retirement dates, the 60-day notice rule, and how to find old model IDs in your own usage.",
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/choosing-a-model"
@@ -1733,7 +1733,7 @@
     "url": "https://aistudio.google.com/docs/deprecations",
     "kind": "docs",
     "cost": "free",
-    "adds": "Shutdown dates for Gemini models, and the cases where requests to an old model are sent to a newer one at the newer price.",
+    "adds": "Shutdown dates for Gemini models, and the cases where requests to an old model are sent to a newer one, billed at its rates.",
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/choosing-a-model"
@@ -1757,7 +1757,7 @@
     "url": "https://arxiv.org/abs/2504.04277",
     "kind": "paper",
     "cost": "free",
-    "adds": "A full comparison on one company's data in which a small trained classifier beat prompting large models on accuracy, speed and cost.",
+    "adds": "A full comparison on one company's data in which a small trained classifier beat zero-shot prompting of GPT-4o mini on accuracy, speed and cost.",
     "date": "2025-11-11",
     "lessons": [
       "8-building/choosing-a-model"
