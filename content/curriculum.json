@@ -1393,9 +1393,18 @@
         {
           "id": "8-building/structured-output",
           "title": "Structured output",
-          "build": "Get JSON three ways (ask nicely, validate and retry, schema-constrained) and count failures in 100 runs",
-          "status": "planned",
-          "moving": true
+          "build": "JSON from a model three ways (ask, validate and retry, a grammar that removes invalid tokens), with a mask you write yourself and the failures of each way counted on 100 recorded runs.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "json-schema",
+            "generate-loop",
+            "probability-distribution-basics",
+            "stop-reason"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/tool-calling",
