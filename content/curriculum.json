@@ -10,9 +10,13 @@
         {
           "id": "0-start/run-a-tiny-model",
           "title": "Run a tiny model",
-          "build": "Load a small open model in the browser, type a prompt, see the top next-token probabilities, and write the generate loop that picks one and repeats",
-          "status": "planned",
-          "moving": false
+          "build": "The generate loop: the dozen lines of code that turn what a model returns into text.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/just-enough-python",
@@ -2924,7 +2928,7 @@
       "lesson": "0-start/sampling~softmax-scores-become-probabilities"
     },
     "stateless-api": {
-      "title": "The API keeps nothing between requests",
+      "title": "The model starts from nothing on every request",
       "lesson": "0-start/messages~the-desk-is-cleared"
     },
     "system-prompt": {

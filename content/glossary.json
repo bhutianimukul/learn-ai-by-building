@@ -105,7 +105,7 @@
     "id": "checkpoint",
     "term": "Checkpoint",
     "short": "A model's numbers saved to a file. A checkpoint made for resuming training also holds the training program's own state.",
-    "example": "Our count model's checkpoint is 267 bytes of JSON. A published one is usually a .safetensors file of many gigabytes.",
+    "example": "Our count model's checkpoint is 267 bytes of JSON. A published one is usually a .safetensors file, from megabytes to hundreds of gigabytes.",
     "loose": "Often used simply to mean “a released version of a model”.",
     "lesson": "0-start/training-vs-inference~what-a-checkpoint-file-contains"
   },
@@ -357,7 +357,7 @@
     "id": "input-tokens",
     "term": "Input tokens",
     "short": "The tokens you send in one request: the system prompt, every message so far, and any tool descriptions. You pay for them on every request.",
-    "example": "A second request that carries the first message, the reply and a new question cost 64 input tokens where the first cost 15.",
+    "example": "By the stand-in's rough count, a second request that carries the first message, the reply and a new question cost 64 input tokens where the first cost 15.",
     "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {
@@ -541,7 +541,7 @@
     "id": "prefill",
     "term": "Prefill",
     "short": "Ending the list with a half-written assistant message, so that the model continues your words.",
-    "example": "Ending the list with an assistant message that holds only { was a way to make a model start its answer as JSON. Claude 4.6 and later models refuse a list that ends with an assistant message.",
+    "example": "Ending the list with an assistant message that holds only { was a way to make a model start its answer as JSON. Claude 4.6 and later models refuse a prefill.",
     "lesson": "0-start/messages~prefill-and-what-happened-to-it"
   },
   {
@@ -701,9 +701,9 @@
   {
     "id": "system-prompt",
     "term": "System prompt",
-    "short": "Instructions from the developer of an app, placed in front of the conversation and sent again with every request.",
+    "short": "Instructions from the developer of an app, placed in front of the conversation. By default they are sent again with every request, and the model reads them every time.",
     "example": "\"You are a support agent for Acme. Keep replies short.\" The user never typed it, but the model reads it first, every time.",
-    "loose": "It is often described as a setting. It is input text: it costs tokens on every request, and a model can be talked out of it.",
+    "loose": "It is often described as a setting. It is input text: it costs tokens, and a model can be talked out of it.",
     "lesson": "0-start/messages~one-more-piece-the-system-prompt"
   },
   {

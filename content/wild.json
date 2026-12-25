@@ -107,7 +107,7 @@
     "id": "projectdiscovery-resend-cost",
     "company": "ProjectDiscovery",
     "industry": "Security tooling",
-    "country": "USA",
+    "country": "",
     "topics": [
       "messages",
       "cost",
@@ -117,9 +117,9 @@
     "lessons": [
       "0-start/messages"
     ],
-    "problem": "Their security agent, Neo, makes many model calls for one task. They report that an average task runs 26 steps with 40 tool calls, and that system prompts are over 20,000 tokens per agent. Every step sends everything before it again: “Each step re-sends the entire conversation: system prompt, tool definitions, and all prior messages.” They report that a single complex task could use 60 million tokens.",
+    "problem": "Their security agent, Neo, makes many model calls for one task. They report that an average task runs 26 steps with 40 tool calls, and that system prompts are over 20,000 tokens per agent. Every step sends everything before it again: “Each step re-sends the entire conversation: system prompt, tool definitions, and all prior messages.” They report that a single complex task could use 60 million tokens with Opus 4.5.",
     "built": "They kept sending the whole list and made the repeated part cheap with prompt caching. The parts that never change (the system prompt and the tool definitions) stay at the front. Text that changes on almost every step had been sitting in the middle of the request. They moved it to the end, as a user message.",
-    "happened": "They report the share of input tokens served from cache rising from 7% to 84%, and an LLM cost 59% lower than the same tokens would have cost at the full input price.",
+    "happened": "They report the cache hit rate rising from 7% to 84% over the last 10 days they measured (69% over the whole period), and an LLM cost 59% lower overall than the same tokens would have cost at the full input price (70% lower over those last 10 days).",
     "surprise": "One block of changing text in the middle had been spoiling the cache for everything after it. Our reading: when every request repeats the one before, the order of the list is a cost decision. They also put the arithmetic of this lesson in one line: “step N re-sends everything from steps 1 through N-1”.",
     "turn": "Your agent needs about 26 model calls to finish one task. Each call resends a 20,000-token system prompt and everything said so far, and the bill is many times the size of the conversation. You may not make the task shorter. What do you change?",
     "source": {
@@ -129,32 +129,6 @@
       "type": "engineering blog"
     },
     "as_of": "reported in April 2026"
-  },
-  {
-    "id": "cursor-history-as-file",
-    "company": "Cursor",
-    "industry": "Developer tools",
-    "country": "USA",
-    "topics": [
-      "messages",
-      "context window",
-      "summarisation",
-      "agents"
-    ],
-    "lessons": [
-      "0-start/messages"
-    ],
-    "problem": "A coding agent's conversation grows until it fills the model's context window. Then it has to be shortened, and a summary loses things. In their words, summarisation is “a lossy compression of the context” and the agent “might have forgotten crucial details about its task”.",
-    "built": "They summarise, and they also keep the full chat history as a file. After a summary, “we give the agent a reference to the history file”. If the agent needs a detail that the summary left out, “it can search through the history to recover” it.",
-    "happened": "They give no number for this technique. For another change in the same post (loading tool descriptions only when a task needs them) they report 46.9% fewer total agent tokens in an A/B test, in runs that called such a tool.",
-    "surprise": "The list sent to the model and the record of the conversation became two different things: a short one to send and a complete one to search. That is the opposite choice to ProjectDiscovery, which kept sending everything and made it cheaper.",
-    "source": {
-      "title": "Dynamic context discovery",
-      "url": "https://cursor.com/blog/dynamic-context-discovery",
-      "date": "2026-01-06",
-      "type": "engineering blog"
-    },
-    "as_of": "reported in January 2026"
   },
   {
     "id": "github-copilot-fewer-tools",

@@ -561,7 +561,7 @@
     "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
     "kind": "video",
     "cost": "free",
-    "adds": "Trains the same kind of count table on letters (chapter at 12:45), samples from it (24:02), then reaches the same table by nudging numbers (from 1:02:57). 1 hour 58 minutes, in PyTorch.",
+    "adds": "Trains the same kind of count table on letters (chapter at 12:45), samples from it (24:02), then reaches nearly the same table by nudging numbers (from 1:02:57). 1 hour 58 minutes, in PyTorch.",
     "date": "2022-09-07",
     "lessons": [
       "0-start/training-vs-inference"
@@ -593,7 +593,7 @@
   },
   {
     "id": "smollm2-paper",
-    "title": "Allal et al.: SmolLM2: When Smol Goes Big",
+    "title": "Ben Allal et al.: SmolLM2: When Smol Goes Big",
     "url": "https://arxiv.org/abs/2502.02737",
     "kind": "paper",
     "cost": "free",
@@ -750,10 +750,10 @@
   {
     "id": "gemini-interactions-api",
     "title": "Google: Interactions API",
-    "url": "https://ai.google.dev/gemini-api/docs/interactions",
+    "url": "https://aistudio.google.com/docs/interactions-overview",
     "kind": "docs",
     "cost": "free",
-    "adds": "A third design: state is kept on the server by default, for 55 days on the paid tier, and stateless mode is the option.",
+    "adds": "A third design: state is kept on the server by default, for 55 days by default on the paid tier, and stateless mode is the option.",
     "date": "2026-12-25",
     "lessons": [
       "0-start/messages"
@@ -778,7 +778,7 @@
     "kind": "code",
     "cost": "free",
     "adds": "The real template used in this lesson, one line near the end of the file. Compare it with the Python you wrote in Go deeper.",
-    "date": "2024-10-31",
+    "date": "2025-01-07",
     "lessons": [
       "0-start/messages"
     ]

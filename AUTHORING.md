@@ -350,6 +350,8 @@ await localModel.embed(texts)                // [Float32Array(384)], after load(
 
 The tiny model was trained on children's stories. It continues "Once upon a time" well and knows nothing about the world, so choose prompts that suit it and say so to the reader. Backends differ in the last digit, so write "about 67%", never an exact probability. `next` reads at most the last 256 tokens.
 
+`embed` runs one text per forward pass, so a sentence always gets the same vector, whatever else is in the list.
+
 ## Adding a lesson
 
 1. Write `lessons/<module>/<slug>.md`, `code/<module>/<slug>.py`, the summary note in `content/notes/<module>/<slug>.html`, and at most one `widgets/<name>.js`.

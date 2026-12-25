@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 660" style="max-width:34rem" role="img" aria-label="Summary of the lesson. A language model is a function: tokens so far go in, one probability for every token in the vocabulary comes out, and it never picks one. Text comes from a loop that is your code: call the model with all the tokens, pick one token, append it, repeat until the end token or a length limit. The model has no memory, so you resend everything, and what the model wrote is only what was sampled.">
+  <text x="20" y="42" font-size="30">Run a tiny model</text>
+  <path class="ink hl" d="M18 52 C96 58 180 48 250 54"/>
+
+  <text x="20" y="96" font-size="21">1. a model is a function</text>
+  <text x="38" y="128" font-size="19">tokens so far</text>
+  <path class="ink" d="M160 122 L196 122 M188 115 L198 122 L188 129"/>
+  <path class="ink hl" d="M208 104 Q202 122 210 140 L292 141 Q300 122 294 104 Q250 98 208 104 Z"/>
+  <text x="222" y="129" font-size="21">model</text>
+  <path class="ink" d="M304 122 L340 122 M332 115 L342 122 L332 129"/>
+  <text x="352" y="116" font-size="17">girl 67%</text>
+  <text x="352" y="138" font-size="17">boy 22%</text>
+  <text x="352" y="160" font-size="17" class="soft">… 50,255 more</text>
+  <text x="38" y="188" font-size="17" class="soft">one probability per token. they add up to 1.</text>
+  <text x="38" y="211" font-size="17" class="soft">it never picks one. it never writes.</text>
+
+  <text x="20" y="246" font-size="21">2. the loop is YOUR code</text>
+  <text x="56" y="280" font-size="19">call the model with ALL the tokens</text>
+  <text x="56" y="308" font-size="19">pick one</text>
+  <text x="150" y="308" font-size="17" class="soft">top = greedy · random r = sampled</text>
+  <text x="56" y="336" font-size="19">append it to the tokens</text>
+  <text x="56" y="364" font-size="19">end token, or length limit? stop</text>
+  <path class="ink hl" d="M44 370 Q22 366 22 322 Q22 280 42 274 M34 266 L46 274 L36 284"/>
+  <text x="56" y="392" font-size="17" class="soft">otherwise go round again: one call per token</text>
+
+  <text x="20" y="444" font-size="21">3. no memory</text>
+  <text x="38" y="476" font-size="20">the model remembers our chat</text>
+  <path class="ink no" d="M32 471 L300 464"/>
+  <text x="38" y="506" font-size="20">the text is the only memory: resend it</text>
+  <path class="ink hl" d="M36 515 Q200 522 388 513"/>
+
+  <text x="20" y="562" font-size="21">Watch out</text>
+  <text x="38" y="592" font-size="20">"the model wrote X" = X was sampled</text>
+  <text x="38" y="620" font-size="20">fluent is not the same as true</text>
+  <text x="38" y="646" font-size="17" class="soft">it never refuses: any tokens in, probabilities out</text>
+</svg>

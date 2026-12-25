@@ -328,9 +328,10 @@ async function embed(texts) {
   const list = Array.isArray(texts) ? texts.map(String) : [String(texts)];
   if (!list.length) return [];
   return enqueue(m, async () => {
-    const out = await m.pipe(list, { pooling: 'mean', normalize: true });
-    const [n, d] = out.dims;
-    return Array.from({ length: n }, (_, i) => Float32Array.from(out.data.subarray(i * d, (i + 1) * d)));
+    // One text per pass: in a batch, padding changes the quantised model's numbers, so a sentence would not always get the same vector.
+    const vectors = [];
+    for (const text of list) vectors.push(Float32Array.from((await m.pipe(text, { pooling: 'mean', normalize: true })).data));
+    return vectors;
   });
 }
 

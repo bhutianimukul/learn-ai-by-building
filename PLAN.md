@@ -12,7 +12,7 @@ Every lesson follows `AUTHORING.md`. Every module ends with a project lesson, an
 
 Goal: by the end the reader has run a model, built an agent loop, and can use every basic word correctly.
 
-- [ ] `run-a-tiny-model` **Run a tiny model** — build: load a small open model in the browser, type a prompt, see the top next-token probabilities, and write the generate loop that picks one and repeats · source: Transformers.js docs
+- [x] `run-a-tiny-model` **Run a tiny model** — build: load a small open model in the browser, type a prompt, see the top next-token probabilities, and write the generate loop that picks one and repeats · source: Transformers.js docs
 - [x] `just-enough-python` **Just enough Python** — build: the ten Python constructs every later lesson uses (lists, dicts, comprehensions, functions, classes, f-strings, slicing), each as a fill-the-gap cell · source: Python tutorial, docs.python.org
 - [x] `just-enough-numpy` **Just enough NumPy** — build: arrays, shapes, broadcasting and `@`, by rewriting three loops as one-line array operations and timing both · source: NumPy quickstart
 - [ ] `agent-loop-in-40-lines` **An agent in 40 lines** — build: a loop that calls a model, runs the tool it asks for, returns the result and stops; runs on the local model or a real API with a key · source: Anthropic, Building effective agents (2024)
