@@ -2132,9 +2132,17 @@
         {
           "id": "10-agents/workflow-or-agent",
           "title": "When a plain workflow beats an agent",
-          "build": "The same task as fixed code and as an agent; compare success rate, cost and variance",
-          "status": "planned",
-          "moving": false
+          "build": "One refund desk, three times. As fixed code with one question for the model, as an agent that picks every step, and as a router that uses both. Then a fair comparison over 20 runs: success, cost, and how much both move.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "eval-basics",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-1-why",

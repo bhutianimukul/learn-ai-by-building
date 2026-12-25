@@ -815,7 +815,9 @@
       "0-start/agent-loop-in-40-lines",
       "10-agents/the-loop",
       "10-agents/stopping-safely",
-      "10-agents/workflow-or-agent"
+      "10-agents/workflow-or-agent",
+      "10-agents/pattern-chaining-and-routing",
+      "10-agents/pattern-orchestrator"
     ]
   },
   {
@@ -2473,7 +2475,8 @@
     "lessons": [
       "8-building/tool-calling",
       "10-agents/subagents",
-      "10-agents/workflow-or-agent"
+      "10-agents/workflow-or-agent",
+      "10-agents/pattern-orchestrator"
     ]
   },
   {
@@ -4896,6 +4899,31 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "11-evals/agent-evals-path-and-tools"
+    ]
+  },
+  {
+    "id": "langgraph-workflows-agents",
+    "title": "LangChain: Workflows and agents (LangGraph docs)",
+    "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same patterns, chaining, parallel calls, routing, orchestrator and workers, written as code for one framework. Compare it with your own few lines before you add a dependency.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/pattern-chaining-and-routing",
+      "10-agents/pattern-orchestrator"
+    ]
+  },
+  {
+    "id": "python-asyncio-tasks",
+    "title": "Python documentation: Coroutines and tasks",
+    "url": "https://docs.python.org/3/library/asyncio-task.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What gather does with an error, with and without return_exceptions, how wait_for ends a slow call, and when a TaskGroup is the better choice.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/pattern-orchestrator"
     ]
   }
 ]

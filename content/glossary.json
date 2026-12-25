@@ -912,6 +912,13 @@
     "lesson": "12-production/fallbacks-and-outages~step-1-the-chain"
   },
   {
+    "id": "fallback-route",
+    "term": "Fallback route",
+    "short": "Where a request goes when the router's answer is not on the list. It should be the safest place, often a person.",
+    "example": "The model answers \"Refunds.\" There is no such desk, so a person gets the message.",
+    "lesson": "10-agents/pattern-chaining-and-routing~the-idea"
+  },
+  {
     "id": "false-alarm",
     "term": "False alarm",
     "short": "A check goes red although nothing is broken. The opposite mistake, green although something is broken, is a miss.",
@@ -980,6 +987,13 @@
     "short": "A check that must pass before a release is allowed. Here: the version has an eval result, and it breaks no input that passes today.",
     "example": "Version #5 fails currency and search, which pass in #4. The gate refuses to move production to #5.",
     "lesson": "8-building/prompt-versioning~step-2-the-gate"
+  },
+  {
+    "id": "chain-gate",
+    "term": "Gate (in a chain)",
+    "short": "A check in ordinary code between two model calls. It compares the reply with something it can trust and lets it pass, sends it back, or stops the chain.",
+    "example": "The facts say the incident ended at 09:48. The gate finds no line in the notes that says resolved at 09:48, and refuses.",
+    "lesson": "10-agents/pattern-chaining-and-routing~the-idea"
   },
   {
     "id": "generalization",
@@ -1681,6 +1695,14 @@
     "lesson": "0-start/kinds-of-models~open-and-closed"
   },
   {
+    "id": "orchestrator-workers",
+    "term": "Orchestrator and workers",
+    "short": "One model call splits a job into parts for this one input, workers do the parts, often at the same time, and the results are put together.",
+    "example": "A question about price and uptime gets two workers, one for each page. A question about price alone gets one.",
+    "loose": "The orchestrator is also called the lead agent, and a worker that is an agent itself is a subagent.",
+    "lesson": "10-agents/pattern-orchestrator~the-idea"
+  },
+  {
     "id": "end-state",
     "term": "Outcome",
     "short": "The state of the world when an agent's attempt is over: what is really in the database, whatever the agent says about it.",
@@ -1981,6 +2003,13 @@
     "lesson": "0-start/tokens-and-cost~when-does-a-cache-write-pay-for-itself"
   },
   {
+    "id": "prompt-chaining",
+    "term": "Prompt chaining",
+    "short": "Several model calls in a fixed order, where each one works on the reply of the one before.",
+    "example": "Notes become facts, facts become an update, the update becomes a headline. A wrong fact in the first reply is in all three texts.",
+    "lesson": "10-agents/pattern-chaining-and-routing~the-idea"
+  },
+  {
     "id": "prompt-extraction",
     "term": "Prompt extraction",
     "short": "Getting an app's hidden instructions out of the model by asking for them in some form. Also called prompt leaking.",
@@ -2268,6 +2297,14 @@
     "short": "A step that looks at an input and sends it down one of several paths. It can be code or a model.",
     "example": "A message with exactly one order number goes to the fixed workflow, and all others go to the agent.",
     "lesson": "10-agents/workflow-or-agent~step-4-use-both"
+  },
+  {
+    "id": "prompt-routing",
+    "term": "Routing",
+    "short": "One step reads the input and picks which prompt, model or person deals with it.",
+    "example": "\"Why was my card charged twice?\" goes to the billing prompt. \"Checkout is down\" goes to the incident prompt.",
+    "loose": "Also used for picking a cheap or a strong model for each request.",
+    "lesson": "10-agents/pattern-chaining-and-routing~the-idea"
   },
   {
     "id": "sampler",

@@ -1,0 +1,35 @@
+# Exam: When a plain workflow beats an agent
+
+Lessons the learner may read: `lessons/10-agents/workflow-or-agent.md` and the catch-up cards `content/catchups/agent-loop.md`, `content/catchups/eval-basics.md` and `content/catchups/token-pricing.md`. Nothing else.
+
+Pass mark: 10 of 12 right, and none wrong on questions 2, 5 and 9.
+
+## Questions
+
+1. **Name it.** A program reads an invoice. Code finds the supplier, a model is asked "is this a credit note, yes or no?", and code books it. A colleague calls it an agent because it uses a model. Is it one, by the lesson's definition? Say what would have to change to make it the other kind.
+2. **Ten steps.** (a) Each of 10 decisions is right 95% of the time and one slip spoils the task. How often does the task succeed? (b) Which assumption makes this figure too low for many real agents?
+3. **Two order numbers.** A workflow takes the first order number in a message and handles it. A message names two. What does the customer experience, what appears in the error log, and which line in the lesson's workflow prevents it?
+4. **Three results.** A dashboard says "workflow: 98% success". You learn that messages handed to people are left out. In the lesson's toy, 33.45 of 40 were right, 0.55 wrong and 6 handed over. What would that dashboard show for the toy, and what should be reported?
+5. **Yesterday 38, today 33.** An agent scored 38 of 40 yesterday and 33 today with no change in code. What do you do first, and which numbers of the lesson show why?
+6. **Who won?** Use the lesson's table after step 3. Give one goal for which the workflow is the better choice and one for which the agent is. Then say what the router changed and why.
+7. **New traffic.** The share of unusual messages rises from 6 to 24 of 40. What happens to the router's lead over the agent, and why? Name two things that the lesson tells you to do.
+8. **Price of a mistake.** A person costs $3 for each message. With the toy's numbers, which of workflow and router is cheaper when one wrong refund costs $5, and when it costs $40? Where do they cost the same, and how is that number found?
+9. **The trap.** "So agents cost 13 times as much as workflows, and make about ten times as many mistakes." Your manager wants to put this sentence on a slide about Claude. What do you say?
+10. **Right every time.** The agent has a higher average than the workflow, and yet it is right in 8 of 8 tries on only 12 of 40 messages, against 31. Explain how both can be true. What is this measure called, and when does it matter most?
+11. **Misread, no harm.** The stand-in misreads the reason in about 1.4 of 34 usual messages in each run, and only 0.55 come out wrong. Why? What does the lesson make of this as a design tool?
+12. **Cumulative trace.** The message "Refund for my last order, please: it arrived broken." arrives at the router. Trace it from arrival to grade: each step, who decides it, the number of model decisions, and the chance that all go right at 4% error. Then say how a small change to the workflow could handle it without the agent.
+
+## Rubric
+
+1. No. In a workflow code picks the next step, and a workflow may contain model calls. Here the model answers one narrow question. It would be an agent if the model chose which step or tool comes next, and when to stop. Wrong if the answer is "agent because it calls a model".
+2. (a) About 60% (0.95^10 = 0.599). (b) That a slip is never noticed or repaired. Feedback from tools, errors and tests lets a real agent repair some. An answer that names independence of the errors is also acceptable for (b) if explained.
+3. The customer gets an answer about one order and silence about the other. Nothing appears in the log. The guard `if len(ids) != 1: return None` hands such a message to a person. "At least one" is not enough.
+4. 33.45 of 34 answered, about 98%. Report right, wrong and handed over, all out of 40: 84% right, about 1% wrong, 15% to a person. They must add up to all messages. Right needs the 34 as the hidden denominator and three results.
+5. Run it many times (the lesson uses 20) and look at the spread before searching for a cause. The toy agent ranged from 31 to 38 with nothing changed but the dice. If 33 is inside the spread there is nothing to explain. If outside, check inputs and the model version. Wrong if it starts by debugging or rolling back.
+6. Workflow: few wrong refunds (0.55 against 5.20) or low cost ($0.034 against $0.451 per 1,000). Agent: most messages answered correctly without a person (34.80 against 33.45, and nobody is handed anything). The router got 38.00 right, 2.00 wrong, at $0.135, because usual messages get one decision and only the 6 unusual ones get the agent's freedom.
+7. It shrinks to about half, from 3.2 to 1.65, because more messages now go through the agent. Do: measure and watch the share of unusual messages; write a path for a kind that has become common. "The router becomes worse than the agent" is wrong.
+8. $5: the router. $40: the workflow. They cost the same at about $12.41: what the router saves on people (6 × $3, less a little model cost) divided by its extra wrong actions (2.00 − 0.55). Right needs both winners and the idea of savings divided by extra mistakes. A result of about $12 is fine.
+9. It must not go on the slide. The model in the lesson is a stand-in: dice with an error rate and token counts that the authors chose. The numbers follow from those settings and are no finding about Claude or any real model. The lesson says it found no public measurement of one task both ways on a current model. The one published token figure compares agents with chat (about 4×), not with workflows. What to do: run both designs on your own messages. Wrong if it accepts the sentence or only asks for a footnote.
+10. The average counts one try of each message. "All of 8" multiplies: a usual message needs 3 × 8 = 24 right decisions for the agent, 0.96^24 ≈ 0.38. The workflow hands over 6 messages, so they are never right, and it is steady on the rest. pass^k. It matters most where customers expect the same good result every time.
+11. The policy gives the same action for both reasons when the order is recent enough (30 days or less) or too old (over 90 days). So a misread reason often does not change the result. Design tool: ask for each model decision whether a mistake changes the result and whether anybody would notice, then move the harmful ones into code or put a check behind them.
+12. (i) Code looks for order numbers and finds none. (ii) The workflow returns None, with no model decision. (iii) The router calls the agent. (iv) Decision 1: `find_orders` with the email. (v) Decision 2: `get_order`. (vi) Decision 3: refund or decline. (vii) Decision 4: finish. Code runs each tool. (viii) The grade compares the actions with the wanted ones: exactly equal is right. 4 decisions, 0.96^4 ≈ 0.85. Change: a path in the workflow for "no number, and exactly one order under this email", which leaves one model question. Right needs the order, 4 decisions, about 85%, and the new path.
