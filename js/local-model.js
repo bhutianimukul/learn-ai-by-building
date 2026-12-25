@@ -203,6 +203,9 @@ async function tokenize(kind, text) {
   return { ids, pieces: ids.map((id) => pieceOf(m, id)) };
 }
 
+/** The text of one token id, as it is: a space stays a space. No forward pass. */
+async function piece(kind, id) { return pieceOf(await need(kind), Number(id)); }
+
 /** One forward pass. Returns the scores after the last token. */
 async function forward(m, ids) {
   const { Tensor } = m.T;
@@ -341,6 +344,6 @@ function cosine(a, b) {
 
 export const localModel = {
   info, probe, cached, load, isReady: (kind = 'tiny') => ready.has(kind),
-  tokenize, next, softmax, sample, rng, generate, embed, cosine,
+  tokenize, piece, next, softmax, sample, rng, generate, embed, cosine,
 };
 LA.model = localModel;

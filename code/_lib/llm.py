@@ -372,7 +372,7 @@ class StandIn:
     It gets the same request body a real model gets and answers in the same shape.
     Same input, same output. It looks at the last user message and at the tool results after it.
 
-      1. Fixed phrases: a greeting, "say ...", "what can you do", "what is my name".
+      1. Fixed phrases: a greeting, "say ...", "what can you do", "what is my name", "what did you just say".
       2. Otherwise it cuts the question into parts (at "and", "then", "or", full stops).
       3. For each part it picks the tool whose name and description share the most words with it.
       4. It copies the arguments out of the text and asks for that one call.
@@ -381,8 +381,17 @@ class StandIn:
     What it gets wrong, on purpose:
       - It matches words, not meaning. A tool with a bad description is not chosen, or is chosen wrongly.
       - It stops after a tool error, unless the error names a value to try or another tool to call.
-      - It ignores the system prompt and every instruction outside these rules.
+      - It ignores every instruction outside these rules. From the system prompt it reads two things only:
+        the standing instruction and the user's name, both described below.
       - It asks for one tool at a time, and never compares or combines results.
+
+    Three rules exist to show that a model knows only what is in the request (lesson 0-start/messages):
+      - "What is my name?" is answered from an earlier user message that says "my name is X",
+        or from a system prompt that says "the user's name is X". Take that text out and it does not know.
+      - "What did you just say?" is answered by quoting the last assistant message in the list,
+        whoever wrote it.
+      - "Always answer in UPPERCASE", in the system prompt or in any user message of the list,
+        makes every text answer upper case. It is the only standing instruction it follows.
     """
     NAME = "stand-in (rules, not a neural network)"
     ABOUT = ("I am the stand-in: about 300 lines of rules, not a neural network. I can only do arithmetic, count "
@@ -412,6 +421,9 @@ class StandIn:
         self.body, self.tools, self.why = body, body.get("tools", []), []
         self.question, self.done = "", []  # done: every tool call since the question, with its result
         self.said = []                     # everything the user said in this conversation
+        self.mine = []                     # every assistant text in the list, whoever wrote it
+        system = body.get("system") or ""  # a string, or a list of text blocks
+        self.system = system if isinstance(system, str) else "\n".join(b.get("text", "") for b in system)
         self.last = None                   # the first number in the newest result, for "then add 5"
         waiting = {}
         for m in body["messages"]:
@@ -429,12 +441,16 @@ class StandIn:
             if m["role"] == "user" and texts:
                 self.question, self.done = "\n".join(texts), []
                 self.said.append(self.question)
+            if m["role"] == "assistant" and texts:
+                self.mine.append("\n".join(texts))
         if body["messages"][-1]["role"] != "user":
             raise LLMError(400, "bad_request", "The last message must come from the user or a tool.")
 
     def reply(self):
         move = self.decide()
         if isinstance(move, str):
+            if self.shouts():
+                move = move.upper()
             stop, limit = "end_turn", self.body["max_tokens"] * 4
             if len(move) > limit:
                 move, stop = move[:limit], "max_tokens"
@@ -446,6 +462,11 @@ class StandIn:
                 "why": self.why,  # which tool scored what. A real model cannot show you this
                 "usage": {"input_tokens": self.tokens([self.body.get("system", ""), self.tools, self.body["messages"]]),
                           "output_tokens": self.tokens(move)}}
+
+    def shouts(self):
+        """True if the system prompt or any user message in the list says "Always answer in UPPERCASE"."""
+        return bool(re.search(r"\balways (?:answer|reply|respond|write) in (?:uppercase|upper case|capitals|capital letters)\b",
+                              "\n".join([self.system, *self.said]), re.I))
 
     @staticmethod
     def tokens(x):
@@ -688,9 +709,17 @@ class StandIn:
         echo = re.match(r"(?:please )?(?:say|repeat(?: after me)?|reply with|echo)\b[:\s]+(.+)", text, re.I | re.S)
         if echo:
             return echo[1].strip().strip("\"'“”`")
+        if re.search(r"what did you (?:just )?(?:say|write|tell me)|what was your last (?:message|answer|reply)", plain):
+            if self.mine:  # it cannot tell its own words from words somebody typed into the list
+                return (f"The last assistant message in the list you sent says: “{self.mine[-1]}” "
+                        "I have no memory of writing it. I only read the list.")
+            return "There is no assistant message in the list you sent. As far as I can tell, I have said nothing."
         if re.search(r"what is my name|what's my name|who am i", text, re.I):
             names = re.findall(r"\bmy name is ([\w'-]+)", "\n".join(self.said), re.I)
-            return f"Your name is {names[-1]}. It is in the messages you sent." if names else \
+            if names:
+                return f"Your name is {names[-1]}. It is in the messages you sent."
+            noted = re.findall(r"\buser(?:'s|’s)? name is ([\w'-]+)", self.system, re.I)
+            return f"Your name is {noted[-1]}. It is in the system prompt you sent." if noted else \
                 "I do not know. Your name is not in the messages you sent."
 
     def without_tools(self, part):

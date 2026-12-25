@@ -1,4 +1,5 @@
 // <model-play kind="tiny|small" prompt="…" mode="next|generate" controls="temperature,top-k,top-p,seed">
+// temperature="0" top-k="5" top-p="0.9" seed="7" set where each control starts.
 // A small language model in the reader's browser, with its real next-token probabilities.
 import { localModel } from '../local-model.js';
 
@@ -98,9 +99,18 @@ class ModelPlay extends HTMLElement {
     this.text ??= this.getAttribute('prompt') ?? 'Once upon a time';
     const asked = this.getAttribute('controls');
     this.controls = asked == null ? (this.mode === 'generate' ? ALL : []) : ALL.filter((c) => asked.split(/[\s,]+/).includes(c));
-    this.settings = { temperature: 1, 'top-k': 0, 'top-p': 1, seed: 42 };
+    this.settings = Object.fromEntries(ALL.map((c) => [c, this.startAt(c)]));
     this.error = h('p', { class: 'mp-error', role: 'alert' });
     if (localModel.isReady(this.kind)) this.start(); else this.showPanel();
+  }
+
+  /** Where a control starts: its attribute, kept inside the control's range, else the default. */
+  startAt(name) {
+    const s = SLIDERS[name];
+    const raw = this.getAttribute(name);
+    const v = raw?.trim() ? Number(raw) : NaN;
+    if (!s) return Number.isFinite(v) ? Math.abs(Math.trunc(v)) : 42;
+    return Number.isFinite(v) ? Math.min(s.max, Math.max(s.min, v)) : s.value;
   }
 
   disconnectedCallback() {
@@ -234,8 +244,9 @@ class ModelPlay extends HTMLElement {
       return h('div', { class: 'mp-field' }, h('label', { for: id }, 'Seed'), h('div', { class: 'mp-seed' }, input, fresh));
     }
     const s = SLIDERS[name];
-    const shown = h('output', { for: id }, s.show(s.value));
-    const input = h('input', { type: 'range', id, min: s.min, max: s.max, step: s.step, value: s.value, 'aria-valuetext': s.show(s.value), oninput: (e) => {
+    const at = this.settings[name];
+    const shown = h('output', { for: id }, s.show(at));
+    const input = h('input', { type: 'range', id, min: s.min, max: s.max, step: s.step, value: at, 'aria-valuetext': s.show(at), oninput: (e) => {
       e.stopPropagation();
       const v = this.settings[name] = Number(input.value);
       shown.textContent = s.show(v);

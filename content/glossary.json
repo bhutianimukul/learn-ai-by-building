@@ -1,10 +1,91 @@
 [
   {
+    "id": "agent",
+    "term": "Agent",
+    "short": "A program that runs a model in a loop. The model asks for tools, the program runs them and sends back the results, until the model answers in plain text or a limit is hit.",
+    "example": "Asked for an order's total plus tax, the loop calls the model three times: it asks for get_order, then for calculator, then it answers.",
+    "loose": "People also say “agent” for any product with a chat box, and for fixed pipelines in which code, not the model, chooses each step. Anthropic calls those workflows.",
+    "lesson": "0-start/agent-loop-in-40-lines~the-idea"
+  },
+  {
+    "id": "agent-loop",
+    "term": "Agent loop",
+    "short": "The loop at the centre of an agent: send the conversation and the tool descriptions, run any tool the reply asks for, append the result, repeat.",
+    "example": "for turn in range(max_turns): reply = chat(messages, tools=tools) … and stop when the reply is not a tool request.",
+    "lesson": "0-start/agent-loop-in-40-lines~the-idea"
+  },
+  {
+    "id": "alias",
+    "term": "Alias",
+    "short": "A second name for the same object. A change made through one name shows up through the other.",
+    "example": "After b = a, b.append(4) also changes a, because a and b are one list.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "array",
+    "term": "Array",
+    "short": "A grid of numbers, all of the same type, with a shape. NumPy's main object; its full name is ndarray.",
+    "example": "np.array([[1, 2, 3], [4, 5, 6]]) is an array with 2 rows and 3 columns.",
+    "loose": "PyTorch calls the same thing a tensor. People also say vector for one axis and matrix for two.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "assert",
+    "term": "assert",
+    "short": "A line that states something that must be true. If it is false, the program stops and shows the message.",
+    "example": "assert total > 0, 'no words were counted' stops with that message when total is 0.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
     "id": "attention",
     "term": "Attention",
     "short": "The step inside a language model where every token is compared with every other token in the text. Its work grows with the square of the number of tokens.",
     "example": "For 4 tokens that is 16 pairs. For 8 tokens it is 64.",
     "lesson": ""
+  },
+  {
+    "id": "autoregressive",
+    "term": "Autoregressive",
+    "short": "Generating one token at a time, each from all the tokens before it, including the ones just generated.",
+    "example": "The model's own output \" girl\" becomes part of its input for the next token.",
+    "lesson": "0-start/run-a-tiny-model~the-contract-written-down"
+  },
+  {
+    "id": "axis",
+    "term": "Axis",
+    "short": "One direction of an array. A table has two: axis 0 runs down the rows, axis 1 runs across the columns. An operation given axis=0 collapses that axis.",
+    "example": "For shape (4, 3), x.sum(axis=0) has shape (3,): one total per column.",
+    "loose": "PyTorch spells it dim. axis=-1 means the last axis.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "batch",
+    "term": "Batch",
+    "short": "A group of training examples handled together in one step. Their adjustments are averaged and applied once.",
+    "example": "With a batch of all three examples (adjustments −3, −12 and −27, average −14) and a learning rate of 0.1, w moves from 0 to 1.4 in one step.",
+    "lesson": "0-start/training-vs-inference~the-words-of-a-training-loop"
+  },
+  {
+    "id": "batch-api",
+    "term": "Batch API",
+    "short": "A way to send many requests at once and collect the answers later, for about half the usual price.",
+    "example": "A nightly job that classifies a million support tickets, where nobody is waiting for any single answer.",
+    "lesson": "0-start/tokens-and-cost~the-idea"
+  },
+  {
+    "id": "beam-search",
+    "term": "Beam search",
+    "short": "A way to choose text without dice: keep several candidate texts alive at each step and return the one with the highest total probability.",
+    "example": "With 2 beams, the two best partial texts are extended at every step, and the weaker ones are dropped.",
+    "loose": "It sounds like it should give the best text. For open-ended writing it gives bland, repetitive text, so chat models sample instead.",
+    "lesson": "0-start/sampling~beam-search-and-why-chat-models-do-not-use-it"
+  },
+  {
+    "id": "broadcasting",
+    "term": "Broadcasting",
+    "short": "How NumPy does arithmetic on arrays of different shapes: line the shapes up on the right; sizes must be equal or 1; a size of 1 is stretched to fit.",
+    "example": "(4, 3) divided by (4, 1) works and gives (4, 3). (4, 3) divided by (4,) is an error.",
+    "lesson": "0-start/just-enough-numpy"
   },
   {
     "id": "bpe",
@@ -14,11 +95,33 @@
     "lesson": "2-language-models/tokenization-bpe~the-idea"
   },
   {
+    "id": "chat-template",
+    "term": "Chat template",
+    "short": "The recipe that turns a list of messages into the one text a model reads, with a marker around each message.",
+    "example": "SmolLM2's template writes a user message as <|im_start|>user, a new line, the text, then <|im_end|>.",
+    "lesson": "0-start/messages~flatten-the-list-yourself"
+  },
+  {
+    "id": "checkpoint",
+    "term": "Checkpoint",
+    "short": "A model's numbers saved to a file. A checkpoint made for resuming training also holds the training program's own state.",
+    "example": "Our count model's checkpoint is 267 bytes of JSON. A published one is usually a .safetensors file of many gigabytes.",
+    "loose": "Often used simply to mean “a released version of a model”.",
+    "lesson": "0-start/training-vs-inference~what-a-checkpoint-file-contains"
+  },
+  {
     "id": "code-point",
     "term": "Code point",
     "short": "The number Unicode gives to one character. Python's len() counts code points. One shape on screen can be built from several of them.",
     "example": "\"नमस्ते\" is 6 code points and 18 bytes, and on screen it joins into fewer shapes.",
     "lesson": "2-language-models/tokenization-bpe~play"
+  },
+  {
+    "id": "comprehension",
+    "term": "Comprehension",
+    "short": "A loop written inside brackets that builds a new list or dict in one expression.",
+    "example": "[x * 10 for x in [5, 6, 7] if x > 5] is [60, 70].",
+    "lesson": "0-start/just-enough-python"
   },
   {
     "id": "context-window",
@@ -29,12 +132,204 @@
     "lesson": ""
   },
   {
+    "id": "contrastive-learning",
+    "term": "Contrastive learning",
+    "short": "Training on pairs that belong together: the model is nudged so that each text scores higher with its true partner than with the other texts in the batch.",
+    "example": "all-MiniLM-L6-v2 was trained this way on about 1.17 billion pairs, such as a question and its answer.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "corpus",
+    "term": "Corpus",
+    "short": "The text a model is built from. Also called the training text.",
+    "example": "The count table in the first module is built from a corpus of 90 words.",
+    "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
+  },
+  {
+    "id": "cosine-similarity",
+    "term": "Cosine similarity",
+    "short": "A score for how alike two rows of numbers are: their dot product divided by the length of each. 1 means they point the same way, 0 means they share nothing, -1 means they point opposite ways.",
+    "example": "[3, 4] against [3, 4] scores 1.0; against [1, 0] it scores 0.6.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "cost-per-successful-task",
+    "term": "Cost per successful task",
+    "short": "What you pay for the attempts, divided by the number that worked. The price to compare models on.",
+    "example": "$0.0045 an attempt at a 40% success rate is $0.01125 per success, more than $0.009 an attempt at 90%, which is $0.01.",
+    "lesson": "0-start/tokens-and-cost~step-5-cost-per-successful-task"
+  },
+  {
+    "id": "dict",
+    "term": "Dict",
+    "short": "Python's key-to-value table, short for dictionary. It keeps keys in the order they were first added.",
+    "example": "counts = {'cat': 2, 'mat': 1}. counts['cat'] is 2, and counts.get('dog', 0) is 0.",
+    "loose": "Other languages call it a map, a hash map or an associative array.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "dimension",
+    "term": "Dimension",
+    "short": "One of the positions in a vector. The number of dimensions is how many numbers the vector holds.",
+    "example": "[0.9, 0.1] has 2 dimensions. The small embedding model in the course gives 384; hosted embedding models give 1,024 to 3,072 by default.",
+    "loose": "In NumPy and PyTorch, \"dimension\" can also mean an axis of an array, which is a different thing: an array of shape (10, 384) has 2 axes and holds 10 vectors of 384 dimensions.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "dot-product",
+    "term": "Dot product",
+    "short": "Take two lists of the same length, multiply the numbers in matching positions, and add the results. One number comes out.",
+    "example": "[1, 2, 3] and [4, 5, 6] give 1*4 + 2*5 + 3*6 = 32. In NumPy: a @ b.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "dtype",
+    "term": "dtype",
+    "short": "The type of every cell in an array, such as float32 or int64. All cells share one type, so memory is cells times bytes per cell.",
+    "example": "np.array([1.0, 2.5]).dtype is float64: 8 bytes per number.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "dunder-method",
+    "term": "Dunder method",
+    "short": "A method whose name begins and ends with two underscores. Python calls it for you at a set moment.",
+    "example": "__init__ runs when an object is made, __repr__ when it is printed, and __add__ when you write a + b.",
+    "loose": "Also called a special method or a magic method.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "elementwise",
+    "term": "Elementwise",
+    "short": "An operation applied to every cell on its own, or to matching cells of two arrays.",
+    "example": "[1, 2, 3] * 2 + 1 gives [3, 5, 7]. In NumPy, * between two arrays is elementwise; @ is not.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
     "id": "embedding",
     "term": "Embedding",
-    "short": "The list of numbers a model stores for one token id. It is the form in which the model works with that token.",
-    "example": "A model with 259 token ids stores 259 such lists, one per id, in a table.",
-    "loose": "Also used for a list of numbers that stands for a whole sentence or document, as in search.",
-    "lesson": ""
+    "short": "A list of numbers that a model produces for a piece of text, placed so that texts with similar meaning get lists pointing in similar directions.",
+    "example": "A small model gives \"The bank approved my loan.\" 384 numbers. Against \"She asked a lender for money to buy a house.\" the cosine similarity is about 0.48; against a sentence about the weather it is about 0.04.",
+    "loose": "Also the list of numbers a language model stores for one token id. And people say an embedding \"is the meaning\" of a text: it is a learned position for comparing texts, only as good as the data it was learned from.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "embedding-model",
+    "term": "Embedding model",
+    "short": "A model that takes text in and gives one vector out. It writes nothing. It is a different model from the one you chat with.",
+    "example": "all-MiniLM-L6-v2 turns any text into 384 numbers. Documents and questions must go through the same embedding model to be comparable.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "embedding-table",
+    "term": "Embedding table",
+    "short": "A table with one row of numbers per token id. Looking tokens up means picking rows by a list of ids.",
+    "example": "With table E of shape (4, 3), E[[3, 0, 3]] is the rows for ids 3, 0 and 3: shape (3, 3).",
+    "loose": "In model code it is often named wte.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "end-token",
+    "term": "End token",
+    "short": "A special token that means “the text is finished”. The generate loop stops when it is picked.",
+    "example": "In the GPT-2 vocabulary it is <|endoftext|>, with id 50256.",
+    "lesson": "0-start/run-a-tiny-model~step-3-the-loop"
+  },
+  {
+    "id": "entropy",
+    "term": "Entropy",
+    "short": "One number for how spread out a list of probabilities is. In bits: 0 for a certain outcome, 1 for a fair coin, 3 for eight equally likely choices.",
+    "example": "A next-token list of 0.9 and 0.1 has about 0.47 bits. Raising the temperature raises the entropy.",
+    "lesson": "0-start/sampling~how-spread-out-entropy"
+  },
+  {
+    "id": "epoch",
+    "term": "Epoch",
+    "short": "One full pass over the training data.",
+    "example": "Three examples and three epochs, updating after every example, is nine training steps.",
+    "lesson": "0-start/training-vs-inference~the-words-of-a-training-loop"
+  },
+  {
+    "id": "f-string",
+    "term": "f-string",
+    "short": "A string with an f in front. Anything inside curly brackets is worked out and put into the text, with an optional format after a colon.",
+    "example": "With p = 0.6667, f'{p:.2f}' is '0.67'.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "fine-tuning",
+    "term": "Fine-tuning",
+    "short": "More training, on a smaller chosen set of data, starting from a model that is already trained. It makes a new file of weights.",
+    "example": "Continuing a count model on three sentences about servers moved the probability of “cat” after “the” from 0.25 to 0.143.",
+    "loose": "People say “we fine-tuned it on our documents” when they only put the documents in the prompt. That changes no weights.",
+    "lesson": "0-start/training-vs-inference~break-it"
+  },
+  {
+    "id": "float32",
+    "term": "float32",
+    "short": "A decimal number stored in 32 bits (4 bytes), with about 6 reliable decimal digits. float64 uses 8 bytes and has about 15.",
+    "example": "50,000 rows of 768 float32 numbers take 153.6 MB; as float64 they take 307.2 MB.",
+    "loose": "Also called single precision. PyTorch's default; NumPy's default is float64.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "generalization",
+    "term": "Generalisation",
+    "short": "Giving a sensible answer for an input that was not in the training text.",
+    "example": "A small story network gave \" boat\" about 62% after a sentence with the made-up name Zorblat. A count table had no row for that sentence and said nothing.",
+    "loose": "Also spelled generalization.",
+    "lesson": "0-start/what-an-llm-is~break-it"
+  },
+  {
+    "id": "generate-loop",
+    "term": "Generate loop",
+    "short": "The code around a model that makes text: call the model, pick one token from its probabilities, add it to the text, and repeat until a stop rule fires.",
+    "example": "To write 20 tokens, the loop calls the model 20 times, each time with everything written so far.",
+    "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
+  },
+  {
+    "id": "generator",
+    "term": "Generator",
+    "short": "A function that hands back values one at a time with yield and pauses in between, instead of building a whole list first.",
+    "example": "A generator of batches gives [0, 1, 2], then [3, 4, 5], then [6], each only when the loop asks for it.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "gpu",
+    "term": "GPU",
+    "short": "A chip built to do very many small calculations at the same moment. Models are trained and run on GPUs.",
+    "example": "DeepSeek-V3 was trained on a cluster of 2,048 GPUs. A “GPU hour” is one GPU working for one hour.",
+    "lesson": "0-start/training-vs-inference~in-real-models"
+  },
+  {
+    "id": "greedy-decoding",
+    "term": "Greedy picking (greedy decoding)",
+    "short": "Always taking the token with the highest probability. The same input then gives the same text every time.",
+    "example": "From girl 0.6, boy 0.3, dog 0.1, greedy picking takes \"girl\", every time.",
+    "loose": "Greedy text is not the most likely text overall: the best first token can lead to a worse rest.",
+    "lesson": "0-start/run-a-tiny-model~step-2-pick-the-top-token"
+  },
+  {
+    "id": "hallucination",
+    "term": "Hallucination",
+    "short": "Fluent text from a model that no source supports. It is produced by the same steps as a correct answer.",
+    "example": "A count table built from a story about Tom's blue kite wrote \"tom loved the red ball\", by joining pairs of words that were never together.",
+    "loose": "Some people use it for any wrong answer. It is most useful for answers that are made up and stated with confidence.",
+    "lesson": "0-start/what-an-llm-is~break-it"
+  },
+  {
+    "id": "harness",
+    "term": "Harness",
+    "short": "The program around a model that runs the agent loop, provides the tools and decides what the model sees.",
+    "example": "Claude Code and Codex CLI are harnesses. The 40 lines in “An agent in 40 lines” are a very small one.",
+    "lesson": "0-start/agent-loop-in-40-lines~in-real-models"
+  },
+  {
+    "id": "conversation-history",
+    "term": "History",
+    "short": "The earlier messages of a conversation, which your program keeps and sends again with each new request.",
+    "example": "At the fifth question, the history is the four earlier questions and their four replies.",
+    "loose": "“The model's memory” usually means this list. It lives in the app, not in the model.",
+    "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {
     "id": "hyperparameter",
@@ -44,12 +339,129 @@
     "lesson": "2-language-models/tokenization-bpe~choosing-the-vocabulary-size"
   },
   {
+    "id": "idempotent",
+    "term": "Idempotent",
+    "short": "Safe to repeat: running the operation again with the same request has no further effect.",
+    "example": "Looking up an order is idempotent. Charging a card is not, unless the tool remembers which requests it has already done.",
+    "lesson": "0-start/agent-loop-in-40-lines~side-effects-and-running-twice"
+  },
+  {
+    "id": "inference",
+    "term": "Inference",
+    "short": "Using a trained model to get an output. The model's numbers are read and never changed.",
+    "example": "Looking up the row for “the” and dividing each count by the total is one inference call. A thousand calls change 0 numbers.",
+    "loose": "Vendors also say “serving” or “running” the model.",
+    "lesson": "0-start/training-vs-inference~life-two-inference-reads-them"
+  },
+  {
+    "id": "input-tokens",
+    "term": "Input tokens",
+    "short": "The tokens you send in one request: the system prompt, every message so far, and any tool descriptions. You pay for them on every request.",
+    "example": "A second request that carries the first message, the reply and a new question cost 64 input tokens where the first cost 15.",
+    "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "json-schema",
+    "term": "JSON Schema",
+    "short": "A standard way to describe the shape of JSON data: which fields exist, their types, and which are required. Tool arguments are described with it.",
+    "example": "{\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\"}}, \"required\": [\"order_id\"]}",
+    "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
+  },
+  {
+    "id": "keyword-argument",
+    "term": "Keyword argument",
+    "short": "An argument passed by its name instead of its position.",
+    "example": "In next_words(counts, 'the', k=2), k=2 is a keyword argument.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "knowledge-cutoff",
+    "term": "Knowledge cutoff",
+    "short": "The date where a model's training text ends. The model knows nothing written after it.",
+    "example": "A model with a cutoff of June, asked in December for the newest version of a library, names the newest one in its training text.",
+    "loose": "Vendors may give two dates: one for when knowledge is reliable and one for the last data used at all.",
+    "lesson": "0-start/training-vs-inference~the-file-in-between"
+  },
+  {
+    "id": "lambda",
+    "term": "Lambda",
+    "short": "A small function without a name, written in one expression.",
+    "example": "sorted(words, key=lambda w: len(w)) sorts words by their length.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "language-model",
+    "term": "Language model",
+    "short": "A function that takes the tokens so far and returns a probability for every token in its vocabulary: how likely each one is to come next.",
+    "example": "After \"Once upon a time, there was a little\", a small story model gives \" girl\" about 67% and \" boy\" about 22%.",
+    "loose": "People say “the model” for a whole product. The model itself only returns probabilities. Other code picks tokens and builds the text.",
+    "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "learning-rate",
+    "term": "Learning rate",
+    "short": "How far one training step moves the weights. Also called the step size.",
+    "example": "With w = 0, an error of −6, x = 2 and a learning rate of 0.1, the step moves w by 0.1 × 6 × 2 = 1.2.",
+    "loose": "“The loss exploded” usually means the learning rate was too high.",
+    "lesson": "0-start/training-vs-inference~why-a-step-can-be-too-big"
+  },
+  {
+    "id": "vector-length",
+    "term": "Length of a vector (norm)",
+    "short": "How long the arrow is: square each number, add them up, take the square root.",
+    "example": "The length of [3, 4] is the square root of 9 + 16, which is 5. Libraries call it the norm.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
     "id": "llm",
     "term": "LLM",
     "short": "Large language model: a neural network trained on a lot of text to predict the next token, then run in a loop to write.",
     "example": "Given \"The sky is\", it gives every token a probability, picks one such as \" blue\", adds it, and repeats.",
     "loose": "Often used for a whole product such as a chat app, which is a model plus prompts, tools and other software.",
-    "lesson": ""
+    "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
+  },
+  {
+    "id": "logit-bias",
+    "term": "Logit bias",
+    "short": "A number you add to chosen tokens' scores before sampling, to make those tokens more likely, less likely or impossible.",
+    "example": "A bias of -100 on one token id means that token is never picked.",
+    "lesson": "0-start/sampling~logit-bias-edit-the-scores-yourself"
+  },
+  {
+    "id": "logits",
+    "term": "Logits",
+    "short": "The raw scores a model gives every possible next token, before softmax turns them into probabilities.",
+    "example": "Logits [2, 1, 0] become probabilities of about 0.665, 0.245 and 0.090.",
+    "lesson": "0-start/sampling~scores-in-one-token-out"
+  },
+  {
+    "id": "loss",
+    "term": "Loss",
+    "short": "One number that says how wrong a model's predictions are. Training exists to push it down.",
+    "example": "For a prediction of 2 and a right answer of 10, the squared-error loss is (2 − 10)² = 64.",
+    "lesson": "0-start/training-vs-inference~loss-and-where-error-x-comes-from"
+  },
+  {
+    "id": "markov-assumption",
+    "term": "Markov assumption",
+    "short": "The decision to predict the next word from only the last few words, and to ignore everything before them.",
+    "example": "A model that looks one word back treats \"saw the\" and \"loved the\" as the same situation, because both end in \"the\".",
+    "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
+  },
+  {
+    "id": "matrix-multiplication",
+    "term": "Matrix multiplication",
+    "short": "A @ B: the dot product of every row of A with every column of B, laid out as a grid. Shapes follow (n, k) @ (k, m) -> (n, m).",
+    "example": "A (5, 8) array @ an (8, 2) array gives a (5, 2) array. The inner sizes, 8 and 8, must match.",
+    "loose": "Often shortened to matmul. Not the same as *, which multiplies matching cells.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "mean-pooling",
+    "term": "Mean pooling",
+    "short": "Making one vector for a whole text by averaging the vectors of its tokens, position by position.",
+    "example": "Four token vectors [1, 0], [0, 1], [0, 1], [0, 1] pool to [0.25, 0.75]. One sentence about passwords inside five sentences is a fifth of the average, which is why long texts match badly.",
+    "lesson": "0-start/embeddings-map"
   },
   {
     "id": "merge",
@@ -59,11 +471,256 @@
     "lesson": "2-language-models/tokenization-bpe~the-idea"
   },
   {
+    "id": "message",
+    "term": "Message",
+    "short": "One item in a conversation sent to a chat model: who wrote it (the role) and what they wrote (the content).",
+    "example": "{\"role\": \"user\", \"content\": \"My name is Ada.\"} is one message.",
+    "loose": "People also say “message” for a whole request, or for the model's reply.",
+    "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "min-p",
+    "term": "Min-p",
+    "short": "A cut that keeps a token only if its probability is at least a set fraction of the top token's probability.",
+    "example": "With min-p 0.1 and a top token at 60%, every token below 6% is removed.",
+    "lesson": "0-start/sampling~min-p-and-other-ways-to-cut"
+  },
+  {
+    "id": "mtok",
+    "term": "MTok",
+    "short": "One million tokens. Model prices are quoted in US dollars per million tokens, written per MTok or per 1M tokens.",
+    "example": "$2 per MTok means 1,000 tokens cost $0.002.",
+    "lesson": "0-start/tokens-and-cost~the-idea"
+  },
+  {
+    "id": "mutable",
+    "term": "Mutable",
+    "short": "Able to be changed in place. Lists and dicts are mutable. Numbers, strings and tuples are not.",
+    "example": "a.append(4) changes the list a. There is no way to change the tuple (1, 2, 3); you make a new one.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "n-gram",
+    "term": "N-gram",
+    "short": "A run of n words (or tokens) in a row. An n-gram model predicts the next word from the n − 1 words before it, using counts from a text.",
+    "example": "\"the little girl\" is a 3-gram, also called a trigram. A trigram model predicts \"girl\" from \"the little\".",
+    "loose": "\"N-gram\" is used both for the run of words and for the model built from counting such runs.",
+    "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
+  },
+  {
+    "id": "nearest-neighbour",
+    "term": "Nearest neighbour",
+    "short": "Among a set of stored vectors, the one most similar to a given vector.",
+    "example": "For the question \"Where can I borrow money?\" the nearest neighbour among five stored sentences was \"The bank approved my loan.\", at a cosine similarity of about 0.45.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "neural-network",
+    "term": "Neural network",
+    "short": "A function made of a fixed sequence of arithmetic steps and a long list of numbers, called parameters, that a training program sets.",
+    "example": "The tiny story model in this course is a neural network with about 8 million parameters: tokens go in, a probability for every token comes out.",
+    "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
+  },
+  {
+    "id": "output-tokens",
+    "term": "Output tokens",
+    "short": "Every token a model writes in one response, including thinking you are not shown. Billed at the output price, which is higher than the input price.",
+    "example": "On a model at $2 in and $10 out per million tokens, 300 output tokens cost $0.003, more than 1,000 input tokens at $0.002.",
+    "loose": "Older APIs call them completion tokens.",
+    "lesson": "0-start/tokens-and-cost~the-idea"
+  },
+  {
+    "id": "parameter",
+    "term": "Parameter",
+    "short": "One of the numbers inside a model that training adjusts. A model's size is given as a count of them.",
+    "example": "A model named “135M” has about 135 million parameters.",
+    "loose": "In API documentation, “parameter” also means a request option such as max_tokens. That is a different thing.",
+    "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "prefill",
+    "term": "Prefill",
+    "short": "Ending the list with a half-written assistant message, so that the model continues your words.",
+    "example": "Ending the list with an assistant message that holds only { was a way to make a model start its answer as JSON. Claude 4.6 and later models refuse a list that ends with an assistant message.",
+    "lesson": "0-start/messages~prefill-and-what-happened-to-it"
+  },
+  {
+    "id": "probability-distribution",
+    "term": "Probability distribution",
+    "short": "A list of numbers, one for each possible outcome, each between 0 and 1, that together add up to 1.",
+    "example": "girl 0.6, boy 0.3, dog 0.1, and 0 for every other token: 0.6 + 0.3 + 0.1 = 1.",
+    "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "prompt",
+    "term": "Prompt",
+    "short": "The text you give a model to continue. The model sees it as tokens.",
+    "example": "With the prompt \"Once upon a time\", a small story model gives \",\" about 80% as the next token.",
+    "loose": "In a chat product, the real prompt is longer than what you typed: the app adds instructions and the earlier messages.",
+    "lesson": "0-start/run-a-tiny-model~play"
+  },
+  {
+    "id": "prompt-caching",
+    "term": "Prompt caching",
+    "short": "A provider reuses its work on the start of a request when that start exactly repeats a recent request, and bills those tokens at a small fraction of the input price.",
+    "example": "On Claude Sonnet 5.6, cached input is read at $0.10 per million tokens against $2 for fresh input. The first request pays 1.25 times the input price to write the cache.",
+    "loose": "Not the same as caching whole answers. The model still runs and still writes a new answer.",
+    "lesson": "0-start/tokens-and-cost~when-does-a-cache-write-pay-for-itself"
+  },
+  {
+    "id": "rate-limit",
+    "term": "Rate limit",
+    "short": "The most a provider lets you use in a short period, counted in requests per minute and in tokens per minute.",
+    "example": "Anthropic limits requests per minute, input tokens per minute and output tokens per minute. Going over any of them returns an error with status 429.",
+    "lesson": "0-start/tokens-and-cost~budgets-alerts-and-limits"
+  },
+  {
+    "id": "reasoning-tokens",
+    "term": "Reasoning tokens",
+    "short": "Tokens a model writes to think before it answers. You see none of them, or only a summary, and they are billed as output.",
+    "example": "A 500-token answer with 3,000 reasoning tokens is billed as 3,500 output tokens.",
+    "loose": "Anthropic and Google call them thinking tokens. OpenAI calls them reasoning tokens.",
+    "lesson": "0-start/tokens-and-cost~break-it"
+  },
+  {
+    "id": "repetition-penalty",
+    "term": "Repetition, frequency and presence penalties",
+    "short": "Sampler settings that lower the scores of tokens that were already written, to stop loops. A frequency penalty grows with each use of a token. A presence penalty is applied once.",
+    "example": "With a frequency penalty, a word used five times is pushed down five times as hard as a word used once.",
+    "lesson": "0-start/sampling~min-p-and-other-ways-to-cut"
+  },
+  {
+    "id": "role",
+    "term": "Role",
+    "short": "The label on a message that says who wrote it. In a chat it is user for the person and assistant for the model.",
+    "example": "In {\"role\": \"assistant\", \"content\": \"Hello, Ada.\"} the role says the model wrote this line. Nothing checks that it did.",
+    "loose": "Some APIs add more roles, such as system or developer for instructions and tool for results.",
+    "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "sampler",
+    "term": "Sampler",
+    "short": "The ordinary code that turns a model's scores into one chosen token: divide by the temperature, apply softmax, cut the tail, pick with a random number.",
+    "example": "The same model with temperature 0 and with temperature 2 behaves like two different products. Only the sampler differs.",
+    "lesson": "0-start/sampling~scores-in-one-token-out"
+  },
+  {
+    "id": "sampling",
+    "term": "Sampling",
+    "short": "Picking the next token at random, with each token's chance equal to its probability.",
+    "example": "From girl 0.6, boy 0.3, dog 0.1, sampling gives \"boy\" about 3 times in 10.",
+    "loose": "“The model wrote X” means X was sampled. Another run can write something else.",
+    "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
+  },
+  {
+    "id": "seed",
+    "term": "Seed",
+    "short": "A number that starts a random number generator. The same seed gives the same random numbers in the same order, so a sampled text can be repeated.",
+    "example": "random.Random(1) gives the same first number every time it is created.",
+    "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
+  },
+  {
+    "id": "semantic-search",
+    "term": "Semantic search",
+    "short": "Finding text by meaning instead of by matching words: embed the question, score it against every stored embedding, return the highest.",
+    "example": "\"borrow money\" finds \"approved my loan\", though the two share no word.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "shallow-copy",
+    "term": "Shallow copy",
+    "short": "A new outer container that still holds the same inner objects as the original.",
+    "example": "b = a[:] copies the list a. If a holds lists, b holds those same lists, so changing one of them changes it in both.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "shape",
+    "term": "Shape",
+    "short": "The size of an array along each of its axes, written as a tuple: rows first, then columns.",
+    "example": "A table with 4 rows and 3 columns has shape (4, 3). A plain list of 3 numbers has shape (3,).",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "side-effect",
+    "term": "Side effect",
+    "short": "A change a function makes outside its return value: a row written, an email sent, a card charged.",
+    "example": "cancel_order changes the order's status. get_order changes nothing.",
+    "lesson": "0-start/agent-loop-in-40-lines~side-effects-and-running-twice"
+  },
+  {
+    "id": "slice",
+    "term": "Slice",
+    "short": "A copy of part of a list or string, written a[start:stop]. The stop position is not included, and negative numbers count from the right.",
+    "example": "With a = [10, 20, 30, 40], a[1:] is [20, 30, 40] and a[:-1] is [10, 20, 30].",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "smoothing",
+    "term": "Smoothing",
+    "short": "Moving a little probability from word sequences that were seen to ones that were not, so that nothing gets exactly zero.",
+    "example": "Add-one smoothing turns a count of 4 out of 11 into 5 out of 44 when there are 33 different words.",
+    "lesson": "0-start/what-an-llm-is~zeros-and-the-two-usual-repairs"
+  },
+  {
+    "id": "softmax",
+    "term": "Softmax",
+    "short": "Turns a row of scores into probabilities: take exp of every score, then divide by the row's total. The results are positive and add up to 1.",
+    "example": "Scores [2, 1, 0] become about [0.665, 0.245, 0.090].",
+    "lesson": "0-start/sampling~softmax-scores-become-probabilities"
+  },
+  {
     "id": "special-token",
     "term": "Special token",
     "short": "A token added by hand for control, such as \"end of text\". Encoding ordinary text never produces it.",
     "example": "GPT-2 has one special token, <|endoftext|>, with id 50256.",
     "lesson": "2-language-models/tokenization-bpe~special-tokens"
+  },
+  {
+    "id": "stand-in",
+    "term": "Stand-in model",
+    "short": "This course's replacement for a real model when you have no API key: about 300 lines of rules in plain Python. It reads your question and your tool descriptions. It is not a neural network.",
+    "example": "It picks the tool whose name and description share the most words with the question, which is why a badly described tool is chosen wrongly.",
+    "loose": "Its answers show how a loop behaves. They are not what Claude or GPT would say.",
+    "lesson": "0-start/agent-loop-in-40-lines~play"
+  },
+  {
+    "id": "stateless",
+    "term": "Stateless",
+    "short": "Keeping nothing between calls. What a model returns depends only on the tokens sent in that one call.",
+    "example": "Delete \"Tom has a dog.\" from the text and, for the model, there is no dog.",
+    "loose": "A chat product feels as if it remembers, because the app sends the earlier messages again with every request.",
+    "lesson": "0-start/run-a-tiny-model~no-memory"
+  },
+  {
+    "id": "stop-reason",
+    "term": "Stop reason",
+    "short": "The field of a reply that says why the model stopped writing: it finished, it wants a tool, it hit the token limit, or it refused.",
+    "example": "In this course's chat(): end, tool_use, max_tokens or refusal. An agent loop goes round again only on tool_use.",
+    "lesson": "0-start/agent-loop-in-40-lines~step-1-one-call"
+  },
+  {
+    "id": "system-prompt",
+    "term": "System prompt",
+    "short": "Instructions from the developer of an app, placed in front of the conversation and sent again with every request.",
+    "example": "\"You are a support agent for Acme. Keep replies short.\" The user never typed it, but the model reads it first, every time.",
+    "loose": "It is often described as a setting. It is input text: it costs tokens on every request, and a model can be talked out of it.",
+    "lesson": "0-start/messages~one-more-piece-the-system-prompt"
+  },
+  {
+    "id": "temperature",
+    "term": "Temperature",
+    "short": "A setting of the code that picks the next token, not of the model. Every score is divided by it before softmax. Below 1 the probabilities get sharper, above 1 flatter, and 0 means always take the top token.",
+    "example": "Scores 2, 1, 0 give the top token 0.87 at temperature 0.5, 0.67 at 1 and 0.51 at 2.",
+    "loose": "People call it a creativity dial. It only reshapes the probabilities the model already gave, and at high values it lets nonsense tokens in.",
+    "lesson": "0-start/sampling~temperature-stretch-or-shrink-the-gaps"
+  },
+  {
+    "id": "tensor",
+    "term": "Tensor",
+    "short": "In AI code, an array with any number of axes. PyTorch's name for what NumPy calls an array.",
+    "example": "A batch of 32 sentences of 10 tokens, each as 768 numbers, is a tensor of shape (32, 10, 768).",
+    "loose": "Mathematicians use the word more strictly. In model code it just means a grid of numbers.",
+    "lesson": "0-start/just-enough-numpy"
   },
   {
     "id": "token",
@@ -88,6 +745,113 @@
     "lesson": "2-language-models/tokenization-bpe"
   },
   {
+    "id": "tool",
+    "term": "Tool",
+    "short": "A function your program offers to a model, with a name, a description and the shape of its arguments. The model can ask for it. Your program runs it.",
+    "example": "get_order, described as “Look up one order by its id. Returns its total, item count and status.”",
+    "loose": "A few tools, such as a provider's own web search, run on the provider's servers. Every tool you define runs in your code.",
+    "lesson": "0-start/agent-loop-in-40-lines~the-idea"
+  },
+  {
+    "id": "tool-call",
+    "term": "Tool call",
+    "short": "A model's request to run a tool: a name, arguments and an id, written by the model as structured text. When it arrives, nothing has run.",
+    "example": "{\"id\": \"call_1\", \"name\": \"get_order\", \"input\": {\"order_id\": \"17\"}}",
+    "loose": "“The model called the function” is loose. The model asked, and the application called it. OpenAI's name for the same thing is a function call.",
+    "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
+  },
+  {
+    "id": "tool-result",
+    "term": "Tool result",
+    "short": "The message your program sends back after running a tool. It carries the id of the request it answers. A failure is also a result, marked as an error.",
+    "example": "After get_order(\"17\") runs, the result {\"total\": 1250, …} is appended to the conversation with the id of the request.",
+    "lesson": "0-start/agent-loop-in-40-lines~step-3-run-the-tool-yourself-and-send-the-result-back"
+  },
+  {
+    "id": "top-k",
+    "term": "Top-k",
+    "short": "A cut made before a token is picked: keep the k most likely tokens, remove the rest, and rescale the kept ones so that they add up to 1.",
+    "example": "With k = 2 and probabilities 0.5, 0.3, 0.2, the last token is removed and the others become 0.625 and 0.375.",
+    "lesson": "0-start/sampling~top-k-and-top-p-cut-the-tail"
+  },
+  {
+    "id": "top-p",
+    "term": "Top-p (nucleus sampling)",
+    "short": "A cut made before a token is picked: keep the smallest set of most likely tokens whose probabilities add up to at least p, and remove the rest. The number kept changes at every step.",
+    "example": "With p = 0.9 and probabilities 0.67, 0.22, 0.025, …, three tokens are kept: the first two reach only 0.89.",
+    "loose": "Top-p 0.1 does not mean a random tenth of the tokens. It usually means one token: the top one, if it alone holds 10%.",
+    "lesson": "0-start/sampling~top-k-and-top-p-cut-the-tail"
+  },
+  {
+    "id": "traceback",
+    "term": "Traceback",
+    "short": "The report Python prints when a program stops with an error: the list of calls that were in progress, and on the last line the kind of error.",
+    "example": "A traceback ending in KeyError: 'dog' means a dict was asked for the key 'dog' and did not have it.",
+    "loose": "Other languages call it a stack trace.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "training",
+    "term": "Training",
+    "short": "The program that reads data and changes a model's numbers so that its predictions get less wrong. It is slow, costly and run rarely.",
+    "example": "Training a count model on 22 words adds 1 to a number 21 times. Training DeepSeek-V3 read 14.8 trillion tokens on 2,048 GPUs.",
+    "loose": "People say a chat model is “training on” what they type. During a chat nothing is trained: the numbers are only read.",
+    "lesson": "0-start/training-vs-inference~life-one-training-writes-the-numbers"
+  },
+  {
+    "id": "truthiness",
+    "term": "Truthiness",
+    "short": "The rule for what counts as true or false in an if. In Python, None, 0, an empty string, an empty list and an empty dict all count as false.",
+    "example": "if not counts: runs when the dict counts is empty.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "tuple",
+    "term": "Tuple",
+    "short": "A small fixed group of values in round brackets. It cannot be changed after it is made, and it is compared by its contents.",
+    "example": "(5, 6) can be a dict key: counts[(5, 6)] = 2.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "turn",
+    "term": "Turn",
+    "short": "One message from the user and the model's reply to it.",
+    "example": "After three turns a conversation holds six messages, and the fourth request will carry seven.",
+    "loose": "Some documents call each single message a turn.",
+    "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "type-hint",
+    "term": "Type hint",
+    "short": "A note next to a name saying what kind of value is expected. Tools read it. Python itself does not check it when the code runs.",
+    "example": "def scale(x: float) -> float says x and the result should be decimal numbers.",
+    "loose": "Also called a type annotation.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "unit-vector",
+    "term": "Unit vector",
+    "short": "A vector whose length is exactly 1. Dividing a vector by its own length makes it one; this is called normalising.",
+    "example": "[3, 4] normalised is [0.6, 0.8]. For two unit vectors, the dot product is the cosine similarity.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "unpacking",
+    "term": "Unpacking",
+    "short": "Splitting a tuple or list into separate names in one step.",
+    "example": "for i, x in enumerate(['a', 'b']) gives i = 0, x = 'a' and then i = 1, x = 'b'.",
+    "loose": "JavaScript calls it destructuring.",
+    "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "usage",
+    "term": "Usage",
+    "short": "The field in a model's API response that reports how many tokens the request was billed for.",
+    "example": "{\"input_tokens\": 1000, \"output_tokens\": 300}. On a model that thinks, output_tokens includes the hidden thinking.",
+    "loose": "People also say usage for total spend over a month.",
+    "lesson": "0-start/tokens-and-cost~where-the-counts-come-from"
+  },
+  {
     "id": "utf-8",
     "term": "UTF-8",
     "short": "The usual way to store text as bytes. Each character takes 1 to 4 bytes.",
@@ -95,10 +859,40 @@
     "lesson": "2-language-models/tokenization-bpe~step-1-text-becomes-bytes"
   },
   {
+    "id": "vector",
+    "term": "Vector",
+    "short": "A list of numbers of a fixed size, read as a position, or as an arrow from zero to that position.",
+    "example": "[3, 4] is the point 3 along and 4 up. Its length is 5. In Python it is a plain list; in NumPy an array with one axis.",
+    "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "vectorization",
+    "term": "Vectorization",
+    "short": "Replacing a Python loop over numbers with one operation on a whole array, so the loop runs in compiled code.",
+    "example": "Instead of looping to compute w[i] - lr * g[i], write w - lr * g.",
+    "loose": "In other fields the word also means turning text into vectors (embedding). In this course it means removing loops.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "view",
+    "term": "View",
+    "short": "An array that shares memory with another array. Slices, .T and most reshapes return views, so writing to one changes the other.",
+    "example": "batch = data[0:2]; batch -= 1 also changes the first two rows of data. data[0:2].copy() does not.",
+    "lesson": "0-start/just-enough-numpy"
+  },
+  {
     "id": "vocabulary",
     "term": "Vocabulary",
     "short": "The full list of tokens a tokenizer knows, each with its id. Its length is the vocabulary size.",
     "example": "A byte-level BPE tokenizer with 3 merges has a vocabulary of 259: ids 0 to 255 for the bytes, then 256, 257 and 258.",
     "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "weights",
+    "term": "Weights",
+    "short": "The numbers inside a model that training sets. Saved to disk, they are the model file.",
+    "example": "SmolLM2-135M has 134,515,008 weights. At 2 bytes each they make a file of about 269 MB.",
+    "loose": "“Weights” and “parameters” are used for the same thing. “Open weights” means the file can be downloaded.",
+    "lesson": "0-start/training-vs-inference~life-one-training-writes-the-numbers"
   }
 ]

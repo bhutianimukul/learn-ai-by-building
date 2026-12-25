@@ -49,5 +49,268 @@
       "type": "vendor documentation"
     },
     "as_of": "documented in December 2026"
+  },
+  {
+    "id": "chrome-built-in-model",
+    "company": "Google Chrome",
+    "industry": "Web browsers",
+    "country": "United States",
+    "topics": [
+      "on-device models",
+      "browsers",
+      "privacy"
+    ],
+    "lessons": [
+      "0-start/run-a-tiny-model"
+    ],
+    "problem": "A web page that wants a language model has two choices. It can send the user's text to a server. Or it can make every visitor download a model, as this lesson does, and then every site that does so costs the visitor another download.",
+    "built": "A model API that is built into the browser. Chrome's Prompt API gives a page a session with Gemini Nano, a model that runs on the user's own machine. They document that the model “is downloaded separately the first time an origin uses the API”, and that after that “No data is sent to Google or any third party when using the model.” A session object keeps the conversation and feeds it back to the model. When its context window is full, the oldest exchanges are removed.",
+    "happened": "They list it as shipped for web pages from Chrome 148 and for extensions from Chrome 138 (page last updated 21 October 2026). The page gives no usage figures.",
+    "surprise": "The cost moved to the user's hardware. The documented requirements are at least 22 GB of free disk space, and either a GPU with more than 4 GB of memory or 16 GB of RAM and 4 CPU cores. Chrome on Android and iOS is not supported yet. If free space falls under 10 GB, the model is removed. A web page also gets no temperature number: the documented option is a named sampling mode, from “most-predictable” to “most-creative”, still in an origin trial.",
+    "turn": "You want a “summarise this page” button that works offline and sends nothing to a server. You could ship your own small model, like the 23 MB one in this lesson, or call the browser's built-in one. What would you check before you choose?",
+    "source": {
+      "title": "The Prompt API (Chrome for Developers)",
+      "url": "https://developer.chrome.com/docs/ai/prompt-api",
+      "date": "last updated 2026-10-21",
+      "type": "vendor documentation"
+    },
+    "as_of": "documented in October 2026"
+  },
+  {
+    "id": "gboard-ngram-to-neural",
+    "company": "Google (Gboard)",
+    "industry": "Mobile keyboards",
+    "country": "United States",
+    "topics": [
+      "count tables",
+      "n-gram models",
+      "on-device models",
+      "next-word prediction"
+    ],
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ],
+    "problem": "A phone keyboard suggests the next word as you type. They report over 1 billion installs as of 2019. The model has to run on cheap phones: they write that users expect a visible response within 20 milliseconds, and that keyboard language models are usually limited to tens of megabytes. Until this work the suggestions came from a count table: a 5-gram model, which looks four words back, holding 1.25 million n-grams.",
+    "built": "A small neural network for next-word prediction, to take the table's place. It has a vocabulary of 10,000 words and 1.4 million parameters. They report that the model shipped to devices is 1.4 megabytes.",
+    "happened": "They report that the network's top suggestion was right more often. On logged text: 16.5% of the time against 13.0% for the count table, and 27.1% against 22.1% when any of the three suggestions counts. In experiments on live user traffic it also beat the table, and they report its suggestions were 10% more likely to be clicked.",
+    "surprise": "The count table had more going for it than the network. They write that it used \"an order of magnitude larger vocabulary\" and included personal parts built from the user's own history and contacts. A function with 1.4 million numbers still predicted better than a table with 1.25 million entries. Even the better model's top guess was right only about one time in six: next-word prediction is hard.",
+    "turn": "Your phone keyboard predicts the next word with a count table that looks four words back. It is fast and small, but its suggestions are poor whenever the user types a phrase it has not seen. You have about 20 milliseconds and a few megabytes on the phone. What would you try?",
+    "source": {
+      "title": "Federated Learning for Mobile Keyboard Prediction (Hard et al., Google)",
+      "url": "https://arxiv.org/abs/1811.03604",
+      "date": "2018-11-08, revised 2019-02-28",
+      "type": "company paper"
+    },
+    "as_of": "reported in 2018 and 2019"
+  },
+  {
+    "id": "projectdiscovery-resend-cost",
+    "company": "ProjectDiscovery",
+    "industry": "Security tooling",
+    "country": "USA",
+    "topics": [
+      "messages",
+      "cost",
+      "agents",
+      "prompt caching"
+    ],
+    "lessons": [
+      "0-start/messages"
+    ],
+    "problem": "Their security agent, Neo, makes many model calls for one task. They report that an average task runs 26 steps with 40 tool calls, and that system prompts are over 20,000 tokens per agent. Every step sends everything before it again: “Each step re-sends the entire conversation: system prompt, tool definitions, and all prior messages.” They report that a single complex task could use 60 million tokens.",
+    "built": "They kept sending the whole list and made the repeated part cheap with prompt caching. The parts that never change (the system prompt and the tool definitions) stay at the front. Text that changes on almost every step had been sitting in the middle of the request. They moved it to the end, as a user message.",
+    "happened": "They report the share of input tokens served from cache rising from 7% to 84%, and an LLM cost 59% lower than the same tokens would have cost at the full input price.",
+    "surprise": "One block of changing text in the middle had been spoiling the cache for everything after it. Our reading: when every request repeats the one before, the order of the list is a cost decision. They also put the arithmetic of this lesson in one line: “step N re-sends everything from steps 1 through N-1”.",
+    "turn": "Your agent needs about 26 model calls to finish one task. Each call resends a 20,000-token system prompt and everything said so far, and the bill is many times the size of the conversation. You may not make the task shorter. What do you change?",
+    "source": {
+      "title": "How We Cut LLM Costs by 59% With Prompt Caching",
+      "url": "https://projectdiscovery.io/blog/how-we-cut-llm-cost-with-prompt-caching",
+      "date": "2026-04-10",
+      "type": "engineering blog"
+    },
+    "as_of": "reported in April 2026"
+  },
+  {
+    "id": "cursor-history-as-file",
+    "company": "Cursor",
+    "industry": "Developer tools",
+    "country": "USA",
+    "topics": [
+      "messages",
+      "context window",
+      "summarisation",
+      "agents"
+    ],
+    "lessons": [
+      "0-start/messages"
+    ],
+    "problem": "A coding agent's conversation grows until it fills the model's context window. Then it has to be shortened, and a summary loses things. In their words, summarisation is “a lossy compression of the context” and the agent “might have forgotten crucial details about its task”.",
+    "built": "They summarise, and they also keep the full chat history as a file. After a summary, “we give the agent a reference to the history file”. If the agent needs a detail that the summary left out, “it can search through the history to recover” it.",
+    "happened": "They give no number for this technique. For another change in the same post (loading tool descriptions only when a task needs them) they report 46.9% fewer total agent tokens in an A/B test, in runs that called such a tool.",
+    "surprise": "The list sent to the model and the record of the conversation became two different things: a short one to send and a complete one to search. That is the opposite choice to ProjectDiscovery, which kept sending everything and made it cheaper.",
+    "source": {
+      "title": "Dynamic context discovery",
+      "url": "https://cursor.com/blog/dynamic-context-discovery",
+      "date": "2026-01-06",
+      "type": "engineering blog"
+    },
+    "as_of": "reported in January 2026"
+  },
+  {
+    "id": "github-copilot-fewer-tools",
+    "company": "GitHub",
+    "industry": "Developer tools",
+    "country": "USA",
+    "topics": [
+      "agents",
+      "tool design",
+      "latency"
+    ],
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ],
+    "problem": "GitHub Copilot's agent in VS Code offered the model about 40 built-in tools by default, and extra tool servers could push that into the hundreds. Every tool description travels with every request. They report that with the full built-in set the agent was slower and solved fewer benchmark tasks: it \"ends up ignoring explicit instructions, using tools incorrectly, and calling tools that are unnecessary to the task at hand\".",
+    "built": "They cut the default list from 40 tools to 13 core ones: reading the repository's structure, reading and editing files, searching, and using the terminal. The other built-in tools went into four groups that the model can open when it needs one. For very large tool sets they also score every tool against the user's request with embeddings (a way to measure how alike two texts are) and show the model the likely tools first.",
+    "happened": "They report success rates 2 to 5 percentage points higher on the SWE-Lancer and SWEbench-Verified benchmarks, with GPT-5 and with Sonnet 4.5. In online tests the shorter list cut the wait for the first token by 190 milliseconds on average, and the time to the end of the response by 400 milliseconds.",
+    "surprise": "A cheap similarity lookup picked tools better than asking a model to pick. They report that the tool the agent needed was already visible 94.5% of the time with embeddings, 87.5% with model-based selection and 69.0% with the fixed default list.",
+    "turn": "Your agent offers the model 40 tools, and every description is sent with every request. It has become slower and it picks the wrong tool more often. You cannot change the model. What do you change?",
+    "source": {
+      "title": "How we're making GitHub Copilot smarter with fewer tools",
+      "url": "https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/",
+      "date": "2025-11-19",
+      "type": "engineering blog"
+    },
+    "as_of": "reported in November 2025"
+  },
+  {
+    "id": "vercel-d0-one-tool",
+    "company": "Vercel",
+    "industry": "Developer platform",
+    "country": "USA",
+    "topics": [
+      "agents",
+      "tool design",
+      "text-to-SQL"
+    ],
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ],
+    "problem": "d0 is Vercel's internal agent that answers data questions in Slack by writing SQL. The first version had many specialised tools (the code they published lists 17, for looking up the schema, validating a query, recovering from errors and more) and a heavily engineered prompt. They describe it as \"fragile, slow, and required constant maintenance\".",
+    "built": "They deleted most of the tools. The post says they \"stripped the agent down to a single tool: execute arbitrary bash commands\", run in a sandbox. The model reads the files that describe the data with grep, cat, find and ls, as an analyst would. The code they show keeps one more tool, which runs the SQL.",
+    "happened": "On 5 test questions they report: 5 of 5 answered correctly, against 4 of 5 before; 77.4 seconds on average, against 274.8; about 61,000 tokens, against about 102,000; about 7 steps, against about 12.",
+    "surprise": "GitHub kept a short list of specific tools. Vercel went to one general tool. Both report better results from offering the model less. Vercel's own caveats: the test was 5 questions, and it \"only worked because our semantic layer was already good documentation\". One general tool that runs any command also needs a sandbox around it, which a lookup tool does not.",
+    "source": {
+      "title": "We removed 80% of our agent's tools",
+      "url": "https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools",
+      "date": "2025-12-22",
+      "type": "engineering blog"
+    },
+    "as_of": "reported in December 2025"
+  },
+  {
+    "id": "yelp-support-vectorstore",
+    "company": "Yelp",
+    "industry": "Local business reviews",
+    "country": "USA",
+    "topics": [
+      "embeddings",
+      "semantic search",
+      "RAG",
+      "vector storage"
+    ],
+    "lessons": [
+      "0-start/embeddings-map"
+    ],
+    "problem": "Their support chatbot for business owners walked a two-step menu or matched a typed question against a fixed set of phrases. They report that a question which did not fit got no answer. The new bot had to find, by meaning, the right ones among about 370 help articles.",
+    "turn": "You have about 370 help articles and a question such as \"reset password\". What exactly would you turn into vectors: whole articles, paragraphs, or something else? And where would you keep the vectors?",
+    "built": "They embed neither whole articles nor pieces of them. They embed short descriptions of each article as separate texts: its title, its summary, each top header, and some questions from the old bot. Each becomes a 1,536-number vector of length 1 from OpenAI's text-embedding-ada-002. The whole store is \"around 8 megabytes\". It is loaded into memory when the service starts and searched with the FAISS library. There is no vector database. A question is embedded with the same model, and the top five articles are handed, whole, to a language model that writes the answer.",
+    "happened": "They report about 94% recall@5 on their own test set (the right article was among the five returned about 94 times in 100) and that the chatbot's resolution rate doubled in an A/B test. They give no absolute rate.",
+    "surprise": "Embedding long text made matching worse: comparing \"reset password\" with \"an entire 500-word article on account management\" gave a poor score \"because the signal is diluted\". Cutting articles into short paragraphs or sentences did not work for them either: it \"may have resulted in too many false candidates\". Short descriptions of each article beat both.",
+    "source": {
+      "title": "Beyond the Menu Tree: How Yelp Built a Smarter Customer Success Chatbot with AI",
+      "url": "https://engineeringblog.yelp.com/2026/05/beyond-menu-tree.html",
+      "date": "2026-05-27",
+      "type": "engineering blog"
+    },
+    "as_of": "used in 2026"
+  },
+  {
+    "id": "swiggy-small-embedding-models",
+    "company": "Swiggy",
+    "industry": "Food delivery",
+    "country": "India",
+    "topics": [
+      "embeddings",
+      "semantic search",
+      "latency",
+      "small models",
+      "fine-tuning"
+    ],
+    "lessons": [
+      "0-start/embeddings-map"
+    ],
+    "problem": "Food searches in India mix dish names, cuisines, diets and occasions, and a customer can only order from restaurants within about 5 kilometres. They report a limit of 100 milliseconds to turn a search query into a vector, on machines without graphics cards.",
+    "built": "They started from two small open embedding models, all-mpnet-base-v2 and all-MiniLM-L6-v2 (the model that runs in this lesson), chosen as \"the smallest available models\" that met the time limit. They trained both further on their own data in two stages: first on 996,000 texts built from past orders, then on more than 300,000 pairs of a query and a matching dish. They compared the results with keyword search.",
+    "happened": "They report that all-mpnet-base-v2 trained in both stages beat every other variant on two overall scores of result quality (MAP and Precision@5), on a test set of more than 5,000 queries. The score tables in the post are images and were not read for this card. When the post was written the feature was \"in the experimental phase\", tested with \"a small cohort\".",
+    "surprise": "Skipping the first training stage made the very first result better and the overall score worse. And the model was chosen by a time budget, not by a leaderboard. Yelp called a hosted model for 370 articles. Swiggy took small models it could run itself within 100 milliseconds and taught them its own vocabulary.",
+    "source": {
+      "title": "Improving search relevance in hyperlocal food delivery using (small) language models",
+      "url": "https://medium.com/swiggy-bytes/improving-search-relevance-in-hyperlocal-food-delivery-using-small-language-models-ecda2acc24e6",
+      "date": "2024-03-13",
+      "type": "engineering blog"
+    },
+    "as_of": "tested in 2024"
+  },
+  {
+    "id": "vanta-cache-miss-fewer-tools",
+    "company": "Vanta",
+    "industry": "Compliance software",
+    "country": "United States",
+    "topics": [
+      "tokens and cost",
+      "prompt caching",
+      "agents",
+      "tools"
+    ],
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ],
+    "problem": "Their agent had over 280 tools. They report that the tool descriptions took “over 75k tokens before the LLM even starts its completion”, and that this prefix was sent on every call. Prompt caching made those tokens cheap, but not free. In their words, a cache hit “still consumes context and cache-read input”.",
+    "built": "They stopped sending every tool. The agent starts with a few core tools and one extra tool that loads the tools of a product area when a task needs them. Loading tools changes the start of the request, which breaks the cache for everything after it. They accepted that.",
+    "happened": "In production they report that the cache-hit rate dropped, cost per run fell 48%, task completion rose 5% relative to the earlier design, and median latency fell 8% (post dated 16 September 2026).",
+    "surprise": "The number they had been watching, cache-hit rate, got worse while the bill got better. Fewer tokens at full price beat many tokens at a discount. It worked because, by their data, only 3% of conversations switched topics, so the cache usually broke once, near the start, when little had been cached yet.",
+    "turn": "Your agent sends 75,000 tokens of tool descriptions on every call. Caching already bills most of them at a discount, and your cache-hit rate looks excellent. The bill is still too high. What would you try, and what would it do to the cache?",
+    "source": {
+      "title": "The cache miss that made our agent faster",
+      "url": "https://www.vanta.com/resources/the-cache-miss-that-made-our-agent-faster",
+      "date": "2026-09-16",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2026"
+  },
+  {
+    "id": "cursor-pricing-change",
+    "company": "Cursor",
+    "industry": "Developer tools",
+    "country": "United States",
+    "topics": [
+      "tokens and cost",
+      "pricing",
+      "failure"
+    ],
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ],
+    "problem": "Cursor's Pro plan was priced by the request: they describe a limit of 500 requests per month. But a request is not a unit of cost. They write that new models can spend more tokens per request on longer tasks, and that the hardest requests cost an order of magnitude more than simple ones.",
+    "built": "In June 2025 they replaced the request limit with $20 of model usage per month at API prices, plus unlimited use of an option that picks the model for you.",
+    "happened": "Customers were surprised by charges. On 4 July 2025 Cursor apologised (“we didn’t handle this pricing rollout well, and we’re sorry”) and offered refunds for unexpected usage between 16 June and 4 July. They estimated that, at median token usage, the plan covered about 225 Sonnet 4 requests, 550 Gemini requests or 650 GPT 4.1 requests.",
+    "surprise": "The same $20 buys 225 requests on one model and 650 on another, and those are medians. Once a product passes token prices on to its users, “how many requests do I get?” has no fixed answer. The meter in this lesson became their customers’ problem too.",
+    "source": {
+      "title": "Clarifying our pricing",
+      "url": "https://cursor.com/blog/june-2025-pricing",
+      "date": "2025-07-04",
+      "type": "company blog"
+    },
+    "as_of": "happened in 2025"
   }
 ]

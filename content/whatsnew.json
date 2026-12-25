@@ -106,6 +106,21 @@
     }
   },
   {
+    "date": "2026-12-25",
+    "title": "Gemini 3.5 Flash and newer ignore temperature, top_p and top_k",
+    "what": "Google's docs say these models, and all Gemini 4 models, deprecate the three sampling parameters; the API reference says the fields are silently ignored on Gemini 3.6 Flash and newer. The docs pages are undated, so this date is when they were read.",
+    "why": "A request can set temperature, get HTTP 200, and have no effect. Test a setting before you rely on it.",
+    "solidity": "Shipped",
+    "lessons": [
+      "0-start/sampling",
+      "7-inference/sampling-in-depth"
+    ],
+    "source": {
+      "title": "What's new in Gemini 3.6 Flash and 3.5 Flash-Lite",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+    }
+  },
+  {
     "date": "2026-12-23",
     "title": "vLLM disaggregated prefill and decode is still experimental",
     "what": "The guide labels the feature experimental and states that it does not improve throughput; it is for controlling latency.",
@@ -255,6 +270,22 @@
     "source": {
       "title": "Evals for AI Engineers, Google Books",
       "url": "https://books.google.co.in/books/about/Evals_for_AI_Engineers.html?id=J0Tx0QEACAAJ"
+    }
+  },
+  {
+    "date": "2026-10-21",
+    "title": "Claude API version 2026-10-21 removes temperature, top_p and top_k",
+    "what": "On the new API version a request that sends any of the three returns a 400 error on every model. Requests sample with the defaults, including a temperature of 1.0. The current SDK major versions no longer have the parameters.",
+    "why": "Code and tutorials that set temperature to 0 for consistency break on upgrade. Consistency now has to come from the prompt, a schema and stored results.",
+    "solidity": "Shipped",
+    "lessons": [
+      "0-start/sampling",
+      "7-inference/sampling-in-depth",
+      "8-building/first-api-call"
+    ],
+    "source": {
+      "title": "Migrating to API version 2026-10-21",
+      "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
     }
   },
   {

@@ -20,7 +20,8 @@
     "adds": "A minimal reference implementation, plus a version that reproduces GPT-4's tokenizer exactly. Its exercise.md is a good next step.",
     "date": "2024-04-22",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "0-start/just-enough-python"
     ]
   },
   {
@@ -153,6 +154,1101 @@
     "date": "2024-12-13",
     "lessons": [
       "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "python-tutorial",
+    "title": "The Python Tutorial (official, Python 3.14)",
+    "url": "https://docs.python.org/3.14/tutorial/index.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The source for this lesson. Chapters 3 to 5 cover lists, slices, functions and comprehensions with many more small examples; chapter 9 covers classes and generators.",
+    "date": "2026-12-24",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "python-programming-faq",
+    "title": "Python docs: Programming FAQ",
+    "url": "https://docs.python.org/3.14/faq/programming.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Plain answers to the questions people from other languages ask, such as \"Why did changing list 'y' also change list 'x'?\" and how arguments are passed.",
+    "date": "2026-12-24",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "python-format-spec",
+    "title": "Python docs: Format Specification Mini-Language",
+    "url": "https://docs.python.org/3.14/library/string.html#formatspec",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The full table of what can follow the colon in an f-string: alignment, width, decimals, thousands separators and percentages.",
+    "date": "2026-12-24",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "python-whatsnew-314",
+    "title": "Python docs: What's new in Python 3.14",
+    "url": "https://docs.python.org/3.14/whatsnew/3.14.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What changed in the version this site runs, including t-strings and the new handling of type hints. Useful when older tutorials do not match what you see.",
+    "date": "2025-10-07",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "karpathy-microgpt",
+    "title": "Karpathy: microgpt.py",
+    "url": "https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A complete language model in about 200 lines of plain Python with no libraries. After this lesson you can read nearly every line of its syntax, even before you know what the model does.",
+    "date": "2026-02-11",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "karpathy-nanogpt-prepare",
+    "title": "Karpathy: nanoGPT, data/shakespeare_char/prepare.py",
+    "url": "https://github.com/karpathy/nanoGPT/blob/36c7db8c44486cb543dcdc101dcc897ffede6be9/data/shakespeare_char/prepare.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Under 70 lines that turn a text file into training data. It uses with, slices, enumerate and both kinds of comprehension, so it is a good first file to read on your own.",
+    "date": "2023-03-08",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "karpathy-micrograd-video",
+    "title": "Karpathy: The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "kind": "video",
+    "cost": "free",
+    "adds": "Builds the Value class from step 5 into a working neural network, typing every line. The chapter at 19:09 starts the class with __init__, __repr__ and __add__.",
+    "date": "2022-08-16",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "anthropic-sdk-python",
+    "title": "Anthropic: Python library README",
+    "url": "https://github.com/anthropics/anthropic-sdk-python/blob/main/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The shortest real example of calling a model from Python: keyword arguments and a list of dicts. The library is free; calls to the model are paid.",
+    "date": "2026-12-20",
+    "lessons": [
+      "0-start/just-enough-python"
+    ]
+  },
+  {
+    "id": "numpy-absolute-beginners",
+    "title": "NumPy 2.4 manual: the absolute basics for beginners",
+    "url": "https://numpy.org/doc/2.4/user/absolute_beginners.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The official first tutorial, with pictures for indexing, axes and broadcasting. Read it for a second explanation of anything here that did not land.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "numpy-quickstart",
+    "title": "NumPy 2.4 manual: quickstart",
+    "url": "https://numpy.org/doc/2.4/user/quickstart.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Faster and denser than the beginners' guide: every basic operation with a short example, including stacking and splitting, which this lesson leaves out.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "numpy-broadcasting-guide",
+    "title": "NumPy 2.4 manual: Broadcasting",
+    "url": "https://numpy.org/doc/2.4/user/basics.broadcasting.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The rule in the authors' own words, with shape tables for cases up to four axes and a worked example (finding the closest point in a set, called vector quantization).",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "numpy-copies-and-views",
+    "title": "NumPy 2.4 manual: Copies and views",
+    "url": "https://numpy.org/doc/2.4/user/basics.copies.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Exactly which operations share memory and which copy, and how to check with .base. Worth reading the day a dataset changes under you.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "cs231n-numpy-tutorial",
+    "title": "Stanford CS231n: Python Numpy Tutorial",
+    "url": "https://cs231n.github.io/python-numpy-tutorial/",
+    "kind": "course",
+    "cost": "free",
+    "adds": "One long page that goes from Python basics to arrays, indexing and broadcasting. Karpathy recommends it for practice under his first makemore video.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "alammar-visual-numpy",
+    "title": "Jay Alammar: A Visual Intro to NumPy and Data Representation",
+    "url": "https://jalammar.github.io/visual-numpy/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The same ideas as drawings, then how tables, audio, images and text are each stored as arrays.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "mody-gpt-60-lines-numpy",
+    "title": "Jay Mody: GPT in 60 Lines of NumPy",
+    "url": "https://jaykmody.com/blog/gpt-from-scratch/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Walks through picoGPT, the NumPy GPT-2 quoted in this lesson, one function at a time. You can already read the code; this explains why each line is there.",
+    "date": "2023-01-30",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-1-video",
+    "title": "Karpathy: The spelled-out intro to language modeling: building makemore",
+    "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "kind": "video",
+    "cost": "free",
+    "adds": "1 hour 58 minutes, in PyTorch. The chapter at 36:17, \"efficiency! vectorized normalization of the rows, tensor broadcasting\", covers the operation from Break it, experiment 1.",
+    "date": "2022-09-07",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "rougier-from-python-to-numpy",
+    "title": "Nicolas Rougier: From Python to Numpy",
+    "url": "https://www.labri.fr/perso/nrougier/from-python-to-numpy/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "A whole book on turning loops into array code, with a chapter on memory layout, views and copies. For when the easy cases here are no longer enough.",
+    "date": "2017-05",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "harris-array-programming-numpy",
+    "title": "Harris et al.: Array programming with NumPy (Nature 585, 357)",
+    "url": "https://arxiv.org/abs/2006.10256",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The NumPy team's own overview of the array ideas in this lesson, and why other libraries copied the interface.",
+    "date": "2020-06-18",
+    "lessons": [
+      "0-start/just-enough-numpy"
+    ]
+  },
+  {
+    "id": "3b1b-llms-explained-briefly",
+    "title": "3Blue1Brown: Large Language Models explained briefly",
+    "url": "https://www.3blue1brown.com/lessons/mini-llm",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The same idea as an animated explainer: a function that will “assign a probability to all possible next words”, run again and again. A good recap after this lesson.",
+    "date": "2024-11-20",
+    "lessons": [
+      "0-start/run-a-tiny-model",
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "karpathy-intro-to-llms",
+    "title": "Karpathy: [1hr Talk] Intro to Large Language Models",
+    "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "kind": "video",
+    "cost": "free",
+    "adds": "A one-hour talk for a general audience. By title, the chapters “LLM Inference” (0:20) and “LLM dreams” (8:58) are the nearest to this lesson. It dates from November 2023, so its product examples are old.",
+    "date": "2023-11-22",
+    "lessons": [
+      "0-start/run-a-tiny-model",
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "karpathy-llama2c-run",
+    "title": "Karpathy: llama2.c, run.c",
+    "url": "https://github.com/karpathy/llama2.c/blob/master/run.c",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The generate loop in 973 lines of C with nothing hidden. Read generate() near the end: forward, then sample, then token = next.",
+    "date": "2023-11-28",
+    "lessons": [
+      "0-start/run-a-tiny-model"
+    ]
+  },
+  {
+    "id": "transformer-explainer",
+    "title": "Transformer Explainer (Georgia Tech)",
+    "url": "https://poloclub.github.io/transformer-explainer/",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "Opens the box this lesson kept closed: a live GPT-2 small, 124 million parameters, running in your browser, with every stage drawn from your text to the output probabilities.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/run-a-tiny-model"
+    ]
+  },
+  {
+    "id": "bycroft-llm-visualization",
+    "title": "Bycroft: LLM Visualization",
+    "url": "https://bbycroft.net/llm",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "A 3D walk through every number in a GPT of 85,000 parameters as it predicts one token and feeds it back in. For when you want to see inside.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/run-a-tiny-model"
+    ]
+  },
+  {
+    "id": "tinystories-paper",
+    "title": "Eldan and Li: TinyStories",
+    "url": "https://arxiv.org/abs/2305.07759",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where the model in this lesson comes from, and why training only on stories for small children lets a model under 10 million parameters write fluent English.",
+    "date": "2023-05-12",
+    "lessons": [
+      "0-start/run-a-tiny-model",
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "transformers-js-docs",
+    "title": "Transformers.js documentation",
+    "url": "https://huggingface.co/docs/transformers.js/index",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The library that runs the models in this page. Start here to run a small model in a web page of your own.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/run-a-tiny-model"
+    ]
+  },
+  {
+    "id": "openai-logprobs-cookbook",
+    "title": "OpenAI Cookbook: Using logprobs",
+    "url": "https://developers.openai.com/cookbook/examples/using_logprobs",
+    "kind": "notebook",
+    "cost": "free",
+    "adds": "What you can do with token probabilities from an API, such as a confidence score for a classifier. Archived, and written for older models and an older API.",
+    "date": "2023-12-20",
+    "lessons": [
+      "0-start/run-a-tiny-model"
+    ]
+  },
+  {
+    "id": "jurafsky-martin-ngram-chapter",
+    "title": "Jurafsky and Martin: Speech and Language Processing, chapter 3, N-gram Language Models",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The textbook chapter on what you built: counting, the Markov assumption, sampling, why the tables are sparse, smoothing and back-off. About 20 pages. Its closing historical notes say in two sentences why neural models replaced n-grams.",
+    "date": "2026-08-19",
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-1-counting",
+    "title": "Karpathy: building makemore, the bigram counting chapters",
+    "url": "https://www.youtube.com/watch?v=PaCmpygFfXo&t=564s",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The same arc as this lesson, with single characters as tokens and in PyTorch: counting bigrams in a Python dictionary (9:24), sampling from the model (24:02), then the same model as a neural network (1:02:57).",
+    "date": "2022-09-07",
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "shannon-1948-communication",
+    "title": "Shannon: A Mathematical Theory of Communication",
+    "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 3, \"The series of approximations to English\", is two pages and needs no mathematics. It has the first published samples from count models, made by hand with a book.",
+    "date": "1948-07",
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "shannon-1951-prediction",
+    "title": "Shannon: Prediction and Entropy of Printed English",
+    "url": "https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Shannon uses people as the language model: they guess the next letter of a text. Section 3 describes the experiment. A scan, so some pages are hard to read.",
+    "date": "1951-01",
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "infini-gram-paper",
+    "title": "Liu et al.: Infini-gram: Scaling Unbounded n-gram Language Models to a Trillion Tokens",
+    "url": "https://arxiv.org/abs/2401.17377",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What happens when a count model is given 5 trillion tokens and allowed any context length, with back-off. Shows what counting can still do, and where it stops.",
+    "date": "2024-01-30",
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "gboard-federated-keyboard-paper",
+    "title": "Hard et al.: Federated Learning for Mobile Keyboard Prediction",
+    "url": "https://arxiv.org/abs/1811.03604",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The source of the keyboard case study: a production n-gram model and the small neural network that replaced it, with recall measured on live traffic. Seven pages.",
+    "date": "2018-11-08",
+    "lessons": [
+      "0-start/what-an-llm-is"
+    ]
+  },
+  {
+    "id": "karpathy-intro-llms-talk",
+    "title": "Karpathy: [1hr Talk] Intro to Large Language Models",
+    "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "kind": "video",
+    "cost": "free",
+    "adds": "Opens with this lesson's split. Chapters: “LLM Inference” at 0:20, “LLM Training” at 4:17 and “Finetuning into an Assistant” at 14:14. From November 2023, so its numbers are for scale only.",
+    "date": "2023-11-22",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-1-count-table",
+    "title": "Karpathy: The spelled-out intro to language modeling: building makemore",
+    "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "kind": "video",
+    "cost": "free",
+    "adds": "Trains the same kind of count table on letters (chapter at 12:45), samples from it (24:02), then reaches the same table by nudging numbers (from 1:02:57). 1 hour 58 minutes, in PyTorch.",
+    "date": "2022-09-07",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "karpathy-nanochat",
+    "title": "Karpathy: nanochat",
+    "url": "https://github.com/karpathy/nanochat",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A complete training and inference pipeline you can read in an evening and run for about the price of a meal. Its README tracks how fast a GPT-2-grade model can be trained: 168 hours in 2019, under 2 hours on 8 GPUs in 2026.",
+    "date": "2026-07-03",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "deepseek-v3-report",
+    "title": "DeepSeek-V3 Technical Report",
+    "url": "https://arxiv.org/abs/2412.19437",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A rare full account of what one large training run cost: tokens read, GPUs, days and GPU hours. Read the introduction and the cost table. The rest needs modules 3 to 5.",
+    "date": "2024-12-27",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "smollm2-paper",
+    "title": "Allal et al.: SmolLM2: When Smol Goes Big",
+    "url": "https://arxiv.org/abs/2502.02737",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How a small open model was trained, stage by stage, with the data, the hardware (256 GPUs) and the bill (about $250,000). Readable without much maths.",
+    "date": "2025-02-04",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "llama31-model-card",
+    "title": "Meta: Llama 3.1 model card",
+    "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A model card that states the data cutoff, the release date and the GPU hours of training for each size. Good practice in reading one.",
+    "date": "2024-07-23",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "smollm2-135m-files",
+    "title": "Hugging Face: SmolLM2-135M, files",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/main",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "The real repository from Go deeper. Open config.json, then look at the size of model.safetensors beside everything else.",
+    "date": "2025-02-06",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "safetensors-format",
+    "title": "Hugging Face: safetensors, the file format",
+    "url": "https://github.com/huggingface/safetensors/blob/main/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The format of a weights file in ten lines: 8 bytes, a JSON header, then raw numbers. After this lesson you can parse one by hand.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "pytorch-saving-loading",
+    "title": "PyTorch: Saving and Loading Models",
+    "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a checkpoint holds when it is meant for resuming training and not only for inference, with code.",
+    "date": "2025-06-26",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "anthropic-model-ids-versioning",
+    "title": "Anthropic: Model IDs and versioning",
+    "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The vendor's own statement that a model ID is a pinned snapshot and that new weights get a new ID.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "anthropic-data-use-commercial",
+    "title": "Anthropic Privacy Center: Is my data used for model training? (commercial products)",
+    "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The API and business rule in a few short paragraphs, with a link to the different page for consumer plans.",
+    "date": "2026-08-18",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "openai-data-controls",
+    "title": "OpenAI: Data controls in the OpenAI platform",
+    "url": "https://developers.openai.com/api/docs/guides/your-data",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What the API stores, for how long, and the sentence on training. Also explains zero data retention.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "gemini-api-terms",
+    "title": "Google: Gemini API Additional Terms of Service",
+    "url": "https://aistudio.google.com/docs/terms",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The clearest example of one API with two data rules: read the sections “Unpaid Services” and “Paid Services” side by side.",
+    "date": "2026-03-23",
+    "lessons": [
+      "0-start/training-vs-inference"
+    ]
+  },
+  {
+    "id": "anthropic-using-messages-api",
+    "title": "Anthropic: Using the Messages API",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The official statement that the API is stateless, with a multi-turn example in every language, plus prefill and mid-conversation system messages. Free to read; calls are paid.",
+    "date": "2026-12-25",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "anthropic-messages-reference",
+    "title": "Anthropic: Create a Message (API reference)",
+    "url": "https://platform.claude.com/docs/en/api/messages/create",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every field of the request and response. Read the entry for `messages`: it gives the rules on roles and on consecutive turns in two paragraphs.",
+    "date": "2026-12-25",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "anthropic-message-threads",
+    "title": "Anthropic: Message threads (beta)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/message-threads",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What server-side conversation state looks like when it is honest about its limits: five minutes, replay on a 404, and your copy stays the source of truth.",
+    "date": "2026-12-25",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "openai-conversation-state",
+    "title": "OpenAI: Conversation state",
+    "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The three ways to carry a conversation with the Responses API (resend it, previous_response_id, a Conversation object), with retention and the line on billing.",
+    "date": "2026-12-25",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "gemini-interactions-api",
+    "title": "Google: Interactions API",
+    "url": "https://ai.google.dev/gemini-api/docs/interactions",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A third design: state is kept on the server by default, for 55 days on the paid tier, and stateless mode is the option.",
+    "date": "2026-12-25",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "hf-chat-templates",
+    "title": "Hugging Face: Chat templates",
+    "url": "https://huggingface.co/docs/transformers/chat_templating",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Shows the same list of messages flattened by two different models' templates, and what add_generation_prompt does. The best short proof that a chat is one token sequence.",
+    "date": "2026-12-25",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "smollm2-instruct-chat-template",
+    "title": "SmolLM2-135M-Instruct: tokenizer_config.json",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/main/tokenizer_config.json",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The real template used in this lesson, one line near the end of the file. Compare it with the Python you wrote in Go deeper.",
+    "date": "2024-10-31",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "projectdiscovery-prompt-caching-post",
+    "title": "ProjectDiscovery: How We Cut LLM Costs by 59% With Prompt Caching",
+    "url": "https://projectdiscovery.io/blog/how-we-cut-llm-cost-with-prompt-caching",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A team's own numbers for what resending the conversation costs an agent of 20 to 40 steps, and how they reordered the request to make the repeats cheap.",
+    "date": "2026-04-10",
+    "lessons": [
+      "0-start/messages"
+    ]
+  },
+  {
+    "id": "anthropic-building-effective-agents",
+    "title": "Anthropic: Building effective agents",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Where this lesson's definition comes from. It separates workflows, where your code picks each step, from agents, where the model does, and argues for the simplest design that works. A note at its top says the tools it names have changed since 2024.",
+    "date": "2024-12-19",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "anthropic-how-tool-use-works",
+    "title": "Anthropic: How tool use works",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The loop written as five steps, and which tools run in your code and which on Anthropic's servers. Short, and the clearest official statement that the model never runs anything.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "anthropic-handle-tool-calls",
+    "title": "Anthropic: Handle tool calls",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The exact JSON of a tool request and a tool result, the ordering rules, and how to report a failed tool. Read it when a real API answers your loop with status 400.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "openai-function-calling-guide",
+    "title": "OpenAI: Function calling guide",
+    "url": "https://developers.openai.com/api/docs/guides/function-calling",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same loop in OpenAI's format, with complete examples in several languages, and plain advice to set a deadline and a maximum number of calls.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "openai-unrolling-codex-agent-loop",
+    "title": "OpenAI: Unrolling the Codex agent loop",
+    "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A production coding agent's loop, explained by the people who built it: what is in the first request, how the list grows, why the cost is quadratic and how caching and compaction deal with that. The best next read after this lesson.",
+    "date": "2026-01-23",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "claude-code-how-it-works",
+    "title": "Anthropic: How Claude Code works",
+    "url": "https://code.claude.com/docs/en/how-claude-code-works",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a shipped coding agent describes its own loop and its tools, and what the word harness means.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "anthropic-writing-tools-for-agents",
+    "title": "Anthropic: Writing effective tools for agents",
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What to do after Experiment 2: how to name, describe and test tools so that a model chooses them correctly. Module 10 builds on it.",
+    "date": "2025-09-11",
+    "lessons": [
+      "0-start/agent-loop-in-40-lines"
+    ]
+  },
+  {
+    "id": "sbert-paper-2019",
+    "title": "Reimers and Gurevych: Sentence-BERT",
+    "url": "https://arxiv.org/abs/1908.10084",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that made one-vector-per-sentence practical. Read the abstract and section 3 for why comparing 10,000 sentences fell from about 65 hours to about 5 seconds.",
+    "date": "2019-08-27",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "all-minilm-l6-v2-card",
+    "title": "all-MiniLM-L6-v2 model card",
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The model this lesson runs. Shows what a model card tells you: language, dimensions, the training recipe and the full list of the 1.17 billion training pairs.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "sbert-semantic-search-docs",
+    "title": "Sentence Transformers: Semantic Search",
+    "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same search in a few lines of Python with the real library, and the difference between matching similar sentences and matching a short question to a long answer.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "3b1b-transformers-embeddings",
+    "title": "3Blue1Brown: Transformers, the tech behind LLMs",
+    "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+    "kind": "video",
+    "cost": "free",
+    "adds": "27 minutes, animated. The chapters at 12:27 (Word embeddings) and 18:25 (Embeddings beyond words) draw vectors as directions and show the dot product as a measure of agreement.",
+    "date": "2024-04-01",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "alammar-illustrated-word2vec",
+    "title": "Jay Alammar: The Illustrated Word2vec",
+    "url": "https://jalammar.github.io/illustrated-word2vec/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Pictures of word vectors as rows of coloured cells, starting from a personality test scored as a short list of numbers. The gentlest account of how such vectors are trained.",
+    "date": "2019-03-27",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "boykis-what-are-embeddings",
+    "title": "Vicki Boykis: What are embeddings?",
+    "url": "https://vickiboykis.com/what_are_embeddings/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "A free PDF for a general technical reader on how we get \"from a single word to a BERT representation\", and why, written by an engineer who found everything else either too academic or a vendor's sales page.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "google-mlcc-embeddings",
+    "title": "Google Machine Learning Crash Course: Embeddings",
+    "url": "https://developers.google.com/machine-learning/crash-course/embeddings",
+    "kind": "course",
+    "cost": "free",
+    "adds": "A 45-minute module with interactive pictures of an embedding space. It assumes the earlier modules of that course on neural networks.",
+    "date": "2025-08-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "openai-embeddings-guide",
+    "title": "OpenAI: Vector embeddings guide",
+    "url": "https://developers.openai.com/api/docs/guides/embeddings",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a hosted embedding API is called, with search, clustering and classification examples. Its FAQ answers which distance to use and why a score is not a probability. Calling the API costs money.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "anthropic-embeddings-guide",
+    "title": "Anthropic: Embeddings",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "States that Anthropic has no embedding model of its own, then walks through Voyage AI's: the query and document input types, shortened vectors and storing vectors as small integers.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "mteb-leaderboard",
+    "title": "MTEB leaderboard",
+    "url": "https://huggingface.co/spaces/mteb/leaderboard",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "The public scoreboard for embedding models, by language and by task. Use it to shortlist models, then test on your own text.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "matryoshka-paper-2022",
+    "title": "Kusupati et al.: Matryoshka Representation Learning",
+    "url": "https://arxiv.org/abs/2205.13147",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The source of shortened embeddings: how to train so that the first numbers of a vector are a usable embedding by themselves.",
+    "date": "2022-05-26",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "hf-matryoshka-intro",
+    "title": "Hugging Face: Introduction to Matryoshka Embedding Models",
+    "url": "https://huggingface.co/blog/matryoshka",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The Matryoshka idea explained for text models, with code to train and to cut vectors short using the Sentence Transformers library.",
+    "date": "2024-02-23",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "word2vec-paper-2013",
+    "title": "Mikolov et al.: Efficient Estimation of Word Representations in Vector Space",
+    "url": "https://arxiv.org/abs/1301.3781",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The word2vec paper. Short, and the origin of the idea that directions between word vectors carry meaning.",
+    "date": "2013-01-16",
+    "lessons": [
+      "0-start/embeddings-map"
+    ]
+  },
+  {
+    "id": "holtzman-nucleus-sampling",
+    "title": "Holtzman et al.: The Curious Case of Neural Text Degeneration",
+    "url": "https://arxiv.org/abs/1904.09751",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that introduced top-p. Table 1 compares greedy, beam search, top-k and nucleus sampling against human text on GPT-2 Large. Sections 3.1 to 3.3 define all three settings in a page.",
+    "date": "2019-04-22",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "karpathy-nanogpt-generate",
+    "title": "Karpathy: nanoGPT, model.py (the generate method)",
+    "url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Your pipeline in PyTorch, in the last 25 lines of the file: divide the logits by the temperature, cut to top-k, softmax, draw one.",
+    "date": "2023-06-14",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-sampling-chapters",
+    "title": "Karpathy: building makemore, the sampling and softmax chapters",
+    "url": "https://www.youtube.com/watch?v=PaCmpygFfXo&t=1442s",
+    "kind": "video",
+    "cost": "free",
+    "adds": "Two chapters match this lesson: “sampling from the model” at 24:02 (a seeded generator and a weighted draw) and “transforming neural net outputs into probabilities: the softmax” at 1:18:46. In PyTorch.",
+    "date": "2022-09-07",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "hf-generation-strategies",
+    "title": "Hugging Face: Generation strategies",
+    "url": "https://huggingface.co/docs/transformers/generation_strategies",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Greedy search, sampling and beam search side by side, each with runnable code on an open model. Shows where the settings from this lesson go in a real library.",
+    "date": "2026-07-31",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "llamacpp-server-sampling",
+    "title": "llama.cpp: server README (sampling parameters)",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every sampler setting of a widely used local runtime, with its default, and the `samplers` list that sets the order of the stages. Search the page for `temperature`.",
+    "date": "2026-12-24",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "minp-paper",
+    "title": "Nguyen et al.: Turning Up the Heat: Min-p Sampling",
+    "url": "https://arxiv.org/abs/2407.01082",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case for a cut that scales with the top token's probability, tested at high temperatures on Mistral and Llama 3 models. Read it after you have seen top-p fail at temperature 2.",
+    "date": "2024-07-01",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "anthropic-api-2026-10-21",
+    "title": "Anthropic: Migrating to API version 2026-10-21",
+    "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The section “Sampling parameters are removed” is the primary source for what happens to temperature, top_p and top_k on the Claude API, and what to do with code that set them.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "vllm-reproducibility",
+    "title": "vLLM: Reproducibility",
+    "url": "https://docs.vllm.ai/en/latest/usage/reproducibility/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A serving engine's own account of why the same request can give different results, and which settings make it repeatable on the same hardware and version.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/sampling"
+    ]
+  },
+  {
+    "id": "anthropic-pricing",
+    "title": "Anthropic: Pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The current Claude price table, with cache, batch, long-prompt and tool prices on one page, and a worked example.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "openai-pricing",
+    "title": "OpenAI: API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The current GPT price table. Switch the tabs to see batch and long-context rates.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "gemini-pricing",
+    "title": "Google: Gemini Developer API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The current Gemini price tables, including which models have a free tier and the dated price changes that are coming.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "openai-counting-tokens-help",
+    "title": "OpenAI: Understanding and counting tokens",
+    "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A short plain-language page on input, output, cached and reasoning tokens, with the rules of thumb for English and the free counting endpoint.",
+    "date": "2026-12",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "anthropic-thinking-pricing",
+    "title": "Anthropic: Thinking pricing",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How hidden thinking is billed and where the response reports it, with a worked example in which thinking is the largest line.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "anthropic-prompt-caching",
+    "title": "Anthropic: Prompt caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How cache writes and reads work, the minimum prompt lengths, and how to read the three input counts in a response.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "openai-prompt-caching",
+    "title": "OpenAI: Prompt caching",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Explains what is stored in a prompt cache and why only an exact matching start of the request can be reused, with a worked input-cost calculation.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "indic-token-tax-preprint",
+    "title": "Arimbur, Ghosh, Sam: The Indic Token Tax in 2026 (preprint)",
+    "url": "https://arxiv.org/abs/2611.13058",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Measures how many more tokens 25 Indian languages need than English on nine tokenizers, with a rupee cost example. Not yet peer reviewed.",
+    "date": "2026-11-09",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "rbi-reference-rate",
+    "title": "Reserve Bank of India: Reference Rate Archive",
+    "url": "https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "The official rupee rate for the US dollar on any working day, for dating the exchange rate in a cost estimate.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/tokens-and-cost"
+    ]
+  },
+  {
+    "id": "vanta-cache-miss-post",
+    "title": "Vanta: The cache miss that made our agent faster",
+    "url": "https://www.vanta.com/resources/the-cache-miss-that-made-our-agent-faster",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A production account of a bill made mostly of tool descriptions, and why sending fewer tokens beat a high cache-hit rate. Explains prefill and prompt caching in a few paragraphs.",
+    "date": "2026-09-16",
+    "lessons": [
+      "0-start/tokens-and-cost"
     ]
   }
 ]

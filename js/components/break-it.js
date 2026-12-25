@@ -1,4 +1,5 @@
 // <break-it>: an experiment. Its "why" opens after the reader has predicted and run.
+// "Run" is a py-cell run or, in an experiment without a py-cell, a <model-play> that generated (mode="next": predicted).
 import { getLA } from '../py/client.js';
 
 class BreakIt extends HTMLElement {
@@ -9,6 +10,13 @@ class BreakIt extends HTMLElement {
     this.done = { predicted: false, ran: false };
     this.addEventListener('predict-q:answered', () => this.mark('predicted'));
     this.addEventListener('py-cell:run', () => this.mark('ran'));
+    const played = (e) => {
+      if (this.querySelector('py-cell')) return;
+      const wanted = e.target.getAttribute('mode') === 'generate' ? 'model-play:generated' : 'model-play:next';
+      if (e.type === wanted) this.mark('ran');
+    };
+    this.addEventListener('model-play:generated', played);
+    this.addEventListener('model-play:next', played);
 
     const LA = (this.LA = await getLA());
     this.lesson = this.closest('[data-lesson]')?.dataset.lesson || LA.lesson?.id || 'page';
@@ -17,7 +25,7 @@ class BreakIt extends HTMLElement {
     const saved = this.id ? LA.store.get(this.key) : null;
     this.done = {
       predicted: this.done.predicted || saved?.predicted || !this.querySelector('predict-q'),
-      ran: this.done.ran || saved?.ran || !this.querySelector('py-cell'),
+      ran: this.done.ran || saved?.ran || !this.querySelector('py-cell, model-play'),
     };
     const title = document.createElement('p');
     title.className = 'bi-title';
@@ -47,8 +55,9 @@ class BreakIt extends HTMLElement {
   update() {
     this.why.hidden = !this.open;
     this.wait.hidden = this.open;
-    this.wait.textContent = this.done.predicted ? 'Run the cell to see why.'
-      : this.done.ran ? 'Write your prediction to see why.' : 'Predict, then run the cell. The reason opens after that.';
+    const run = this.querySelector('py-cell') || !this.querySelector('model-play') ? 'run the cell' : 'run the model';
+    this.wait.textContent = this.done.predicted ? `R${run.slice(1)} to see why.`
+      : this.done.ran ? 'Write your prediction to see why.' : `Predict, then ${run}. The reason opens after that.`;
   }
 }
 

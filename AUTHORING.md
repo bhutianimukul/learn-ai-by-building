@@ -307,8 +307,8 @@ Tokens (in `css/site.css`): `--bg #0c0c0d`, `--surface #151516`, `--line #262628
 - **Predict** ticks when every `<predict-q>` inside the `## Predict` section is answered. Questions elsewhere (in The idea, in a `<break-it>`, in a flow) never tick it.
 - **Play** ticks on the first real input or click in that section. **The idea, In real models, Go deeper, Summary note** tick when the end of the section has been on screen. **Code along** ticks when every cell with a check has passed. **Break it** ticks when every "why" is open. **Recall** ticks when every question is marked.
 - **`<predict-q>`**: `kind="text"` needs `accept` (a `|`-separated list); `answer` alone is only displayed. `tolerance` works for numbers. It fires `predict-q:answered` `{id, value, correct}` and stores `predict:<lesson>:<id>`.
-- **`<py-cell>`**: every cell needs an `id`. `saves="name"` stores the reader's passing code (with its prelude) as their own version of a supplied library; `expect-error` marks a cell that is meant to fail and must really fail in CI. Order of execution, in the browser and in CI: `uses`, `setup`, the `needs` chain, the code, the check. `needs` uses the reader's code only if that exact code passed, otherwise the solution, and says which. It fires `py-cell:run` `{id, ok, stdout, stopped}` and `py-cell:pass` `{id}`. Store keys: `code:`, `passed:`, `mine:<name>`, `use-mine:<name>`. `input()` and threads do not work in the browser; `asyncio.run()` does.
-- **`<break-it>`** needs an `id` and a `<div slot="why">`. The why opens after the reader has answered its predict-q and run its cell once.
+- **`<py-cell>`**: every cell needs an `id`. `saves="name"` stores the reader's passing code (with its prelude) as their own version of a supplied library; `expect-error` marks a cell that is meant to fail and must really fail in CI. Order of execution, in the browser and in CI: `uses`, `setup`, the `needs` chain, the code, the check. `needs` uses the reader's code only if that exact code passed, otherwise the solution, and says which. It fires `py-cell:run` `{id, ok, stdout, stopped}` and `py-cell:pass` `{id}`. Store keys: `code:`, `passed:`, `mine:<name>`, `use-mine:<name>`. `input()` and threads do not work in the browser; `asyncio.run()` does. In the browser, recursion deeper than 200 raises `RecursionError` (CI keeps Python's 1000), so keep a lesson's own recursion under about 190 calls.
+- **`<break-it>`** needs an `id` and a `<div slot="why">`. The why opens after the reader has answered its predict-q and run its cell once. Without a `<py-cell>`, a `<model-play>` inside counts as run when it fires `model-play:generated` (`model-play:next` when its mode is `next`).
 - **Recall**: only missed questions are queued, at 1, 3, 7 and 21 days, and return on `#/review`.
 - **Hand notes**: `<text class="soft">` is quiet, muted ink for secondary labels.
 - **Maths**: `$…$` and `$$…$$` render with KaTeX; a dollar amount such as "$3 in, $15 out" stays text.
@@ -328,6 +328,7 @@ Tokens (in `css/site.css`): `--bg #0c0c0d`, `--surface #151516`, `--line #262628
 | `prompt` | Starting text. |
 | `mode` | `next` (default: the top next tokens as bars; clicking a bar appends it) or `generate` (bars plus a generate loop). |
 | `controls` | Any of `temperature,top-k,top-p,seed`. |
+| `temperature`, `top-k`, `top-p`, `seed` | Where that control starts, e.g. `temperature="0"`. Defaults: 1, 0 (off), 1 (off), 42. |
 | `id` | Lets `<flow-player input-from="#id">` read `.value`. |
 
 Nothing downloads until the reader presses Load. Members: `el.value`, `el.setPrompt(str)`, `await el.next()`. Events (bubbling): `input`, `model-play:ready` `{kind, backend}`, `model-play:next` `{prompt, top}`, `model-play:generated` `{text}`. Several on one page share one model.
@@ -338,6 +339,7 @@ Widgets use the same model through `LA.model` (or `import { localModel } from '.
 localModel.info(kind)                        // {id, sizeMB, label}; kinds: tiny, small, embed
 await localModel.load(kind, {onProgress})    // -> {kind, backend, id}
 await localModel.tokenize(kind, text)        // {ids, pieces}
+await localModel.piece(kind, id)             // the text of one token id, no forward pass
 await localModel.next(kind, textOrIds, {topN = 50})   // {ids, pieces, logits, probs, top:[{id, piece, logit, prob}], ms, truncated}
 localModel.softmax(logits, temperature = 1)
 localModel.sample(logits, {temperature = 1, topK = 0, topP = 1, rng})   // {id, probs, kept}; temperature 0 is greedy
@@ -438,12 +440,13 @@ What it can do:
 - **Use an error**, if the error text says what to do: `did you mean "Paris"`, `try "…"`, or the name of another offered tool.
 - **Answer from the results**: short results in full, matching fields of a JSON object, or the best matching sentences of a long text.
 - **Without tools**: arithmetic, "how many r's in strawberry", "how many words in …", "say …", "hello", "what can you do", and "what is my name" if an earlier message says it. The last one shows that a model knows only what is in `messages`.
+- **Read the request, and nothing else.** Three rules, used by `0-start/messages`. "What is my name?" is answered from an earlier user message that says "my name is X", or from a system prompt that says "the user's name is X"; without that text it says it does not know. "What did you just say?" quotes the last assistant message in the list, whoever wrote it. "Always answer in UPPERCASE", in the system prompt or in any user message of the list, makes every text answer upper case; delete that message and it stops.
 
 What it gets wrong, on purpose. Lessons may rely on these:
 
 - It matches words, not meaning. "Is it raining in Paris?" does not find a tool described as "current weather in a city". A bad description leads to no call or the wrong call, and a better one fixes it. If nothing matches, a question goes to a tool with `search`, `find` or `retrieve` in its name.
 - It stops after a tool error, unless the error says what to do next.
-- It ignores the system prompt, and any instruction outside its rules. That includes instructions hidden in a tool result, so it cannot show prompt injection.
+- It ignores the system prompt, apart from the two forms above (a user's name and "Always answer in UPPERCASE"), and any other instruction outside its rules. That includes instructions hidden in a tool result, so it cannot show prompt injection. It gives a system prompt no more weight than a user message, which a real model does.
 - It asks for one tool at a time, and does not compare or summarise results.
 - Outside its rules it says what it is and what it can do.
 

@@ -14,6 +14,13 @@ from asyncio import base_events, events, runners
 
 MAX_LINES, MAX_CHARS, MAX_STEPS = 2000, 200_000, 500
 CODE = "your code"
+# Python's default limit of 1000 is too high in a browser: a method that calls itself through an operator
+# (an __add__ that returns self + other) overflows the JavaScript stack first, and Python stops with no
+# traceback. Measured in Chromium with Pyodide 314.0.8, the highest limit that still gave RecursionError:
+# 1000 for a plain function, 460 for __add__, 400 for __radd__, 300 for a __repr__ that formats self,
+# 200 for the same inside a printed list. So 200, set again before every run. A real recursion can go
+# about 195 calls deep. Rarer, deeper chains of built-in calls can still overflow: the JavaScript below reports those as a crash.
+RECURSION_LIMIT = 200
 
 
 # ---------- API keys ----------
@@ -263,6 +270,7 @@ class Tracer:
 
 def run(payload, emit, keys="{}"):
     p = json.loads(payload)
+    sys.setrecursionlimit(RECURSION_LIMIT)       # every run, in case the last one changed it
     KEYS.clear()
     KEYS.update({name: key for name, key in json.loads(keys).items() if key})
     holder = sys.modules["_la_keys"] = types.ModuleType("_la_keys")     # code/_lib/llm.py asks it for the key
@@ -389,7 +397,7 @@ async function run(msg) {
       ok: false, fatal: true,
       error: {
         type: 'Crash', where: 'load', line: null, traceback: '',
-        message: `Python itself stopped (${reason}). Press Run to start it again.`,
+        message: `Python itself stopped (${reason}).${/call stack|recursion/i.test(reason) ? ' That usually means a function or method calls itself without end.' : ''} Press Run to start it again.`,
       },
     });
   }

@@ -17,16 +17,27 @@
         {
           "id": "0-start/just-enough-python",
           "title": "Just enough Python",
-          "build": "The ten Python constructs every later lesson uses (lists, dicts, comprehensions, functions, classes, f-strings, slicing), each as a fill-the-gap cell",
-          "status": "planned",
-          "moving": false
+          "build": "The Python that every later lesson uses, in five fill-the-gap cells that end in a word-pair counter that guesses the next word.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/just-enough-numpy",
           "title": "Just enough NumPy",
-          "build": "Arrays, shapes, broadcasting and @, by rewriting three loops as one-line array operations and timing both",
-          "status": "planned",
-          "moving": false
+          "build": "Three Python loops rewritten as one-line array operations, each timed against the loop it replaces.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "python-slicing",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/agent-loop-in-40-lines",
@@ -2820,13 +2831,137 @@
     "16-frontier"
   ],
   "catchups": {
+    "agent-loop": {
+      "title": "The agent loop",
+      "lesson": "0-start/agent-loop-in-40-lines~the-idea"
+    },
     "bytes-and-unicode": {
       "title": "Bytes and Unicode",
       "lesson": "2-language-models/tokenization-bpe~the-idea"
     },
+    "cosine-similarity": {
+      "title": "Cosine similarity",
+      "lesson": "0-start/embeddings-map~length-then-cosine"
+    },
+    "count-table-language-model": {
+      "title": "A language model made by counting",
+      "lesson": "0-start/what-an-llm-is~count-what-comes-next"
+    },
+    "dot-product": {
+      "title": "Dot product",
+      "lesson": "0-start/embeddings-map~the-dot-product"
+    },
+    "embedding": {
+      "title": "Embedding",
+      "lesson": "0-start/embeddings-map~from-toy-to-real"
+    },
+    "generate-loop": {
+      "title": "The generate loop",
+      "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
+    },
+    "knowledge-cutoff": {
+      "title": "Knowledge cutoff",
+      "lesson": "0-start/training-vs-inference~the-file-in-between"
+    },
+    "messages-list": {
+      "title": "A chat is a list of messages",
+      "lesson": "0-start/messages~a-chat-is-a-list"
+    },
     "next-token-prediction": {
       "title": "Next-token prediction",
       "lesson": "0-start/what-an-llm-is~the-idea"
+    },
+    "numpy-axis": {
+      "title": "axis and keepdims",
+      "lesson": "0-start/just-enough-numpy~which-axis-disappears"
+    },
+    "numpy-broadcasting": {
+      "title": "Broadcasting",
+      "lesson": "0-start/just-enough-numpy~broadcasting"
+    },
+    "numpy-indexing": {
+      "title": "Picking rows, columns and cells",
+      "lesson": "0-start/just-enough-numpy~picking-cells-rows-and-columns"
+    },
+    "numpy-matmul": {
+      "title": "The @ operator",
+      "lesson": "0-start/just-enough-numpy~multiply-and-add-with"
+    },
+    "numpy-shapes": {
+      "title": "Arrays and shapes",
+      "lesson": "0-start/just-enough-numpy~a-grid-of-numbers-with-a-shape"
+    },
+    "parameters": {
+      "title": "Parameters",
+      "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
+    },
+    "probability-distribution-basics": {
+      "title": "Probability distribution",
+      "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+    },
+    "python-assert": {
+      "title": "assert",
+      "lesson": "0-start/just-enough-python~step-5-f-strings-and-assert"
+    },
+    "python-classes-dunder": {
+      "title": "Python classes and dunder methods",
+      "lesson": "0-start/just-enough-python~a-class-with-dunder-methods"
+    },
+    "python-comprehensions": {
+      "title": "Python comprehensions",
+      "lesson": "0-start/just-enough-python~comprehensions"
+    },
+    "python-slicing": {
+      "title": "Python slices",
+      "lesson": "0-start/just-enough-python~slices"
+    },
+    "python-zip-enumerate": {
+      "title": "zip, enumerate and range",
+      "lesson": "0-start/just-enough-python~zip-enumerate-and-range"
+    },
+    "softmax": {
+      "title": "Softmax",
+      "lesson": "0-start/sampling~softmax-scores-become-probabilities"
+    },
+    "stateless-api": {
+      "title": "The API keeps nothing between requests",
+      "lesson": "0-start/messages~the-desk-is-cleared"
+    },
+    "system-prompt": {
+      "title": "System prompt",
+      "lesson": "0-start/messages~one-more-piece-the-system-prompt"
+    },
+    "temperature": {
+      "title": "Temperature",
+      "lesson": "0-start/sampling~temperature-stretch-or-shrink-the-gaps"
+    },
+    "token-pricing": {
+      "title": "How model usage is priced",
+      "lesson": "0-start/tokens-and-cost~the-idea"
+    },
+    "token": {
+      "title": "Token",
+      "lesson": "0-start/tokens-and-cost~the-idea"
+    },
+    "tool-calling-basics": {
+      "title": "Tool calling: the model asks, your code runs",
+      "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
+    },
+    "top-p": {
+      "title": "Top-p (nucleus sampling)",
+      "lesson": "0-start/sampling~top-k-and-top-p-cut-the-tail"
+    },
+    "training-vs-inference": {
+      "title": "Training and inference",
+      "lesson": "0-start/training-vs-inference~the-idea"
+    },
+    "vectors": {
+      "title": "Vectors",
+      "lesson": "0-start/embeddings-map~a-list-of-numbers-is-a-position"
+    },
+    "weights": {
+      "title": "Weights",
+      "lesson": "0-start/training-vs-inference~life-one-training-writes-the-numbers"
     }
   }
 }

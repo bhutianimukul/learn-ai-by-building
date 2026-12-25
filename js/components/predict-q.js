@@ -31,14 +31,23 @@ export function markPart(part) {
 /** Resolves when window.LA is ready; at once when no shell is present (dev pages). */
 export const laReady = () => Promise.resolve(window.LAReady).catch(() => {});
 
-export const normalise = (s) =>
-  String(s ?? '').normalize('NFKC').toLowerCase()
-    .replace(/[\u2018\u2019\u201c\u201d"'`[\](){}]/g, '')
-    .replace(/\u2212/g, '-')
+/**
+ * An answer in the form that is compared. Ordinary text is forgiving: case, quotes, brackets, spacing and a
+ * trailing full stop do not count. An answer with no letter or digit in it ("," or "." or "->") is kept as
+ * written, so that two punctuation marks stay two different answers.
+ */
+export const normalise = (s) => {
+  const t = String(s ?? '').normalize('NFKC')
+    .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u2212/g, '-')
+    .replace(/\s+/g, ' ').trim();
+  if (t && !/[\p{L}\p{N}]/u.test(t)) return t;
+  return t.toLowerCase()
+    .replace(/["'`[\](){}]/g, '')
     .replace(/\s*,\s*/g, ',')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[.!?]+$/, '');
+};
 
 /** One number out of what a person typed ("1,024 tokens", "$0.05", "−3"), or null when there is not exactly one. */
 export function parseNumber(s) {

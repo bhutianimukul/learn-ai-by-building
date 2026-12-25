@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 750" style="max-width:34rem" role="img" aria-label="Summary of NumPy: an array is a grid of numbers with a shape; the axis you name disappears; broadcasting lines shapes up on the right; the at operator needs matching inner sizes; a slice shares memory with the original">
+  <text x="20" y="42" font-size="30">Just enough NumPy</text>
+  <path class="ink hl" d="M18 52 C100 58 200 48 290 54"/>
+
+  <text x="20" y="96" font-size="20">1. array = a grid of numbers + a shape</text>
+  <path class="ink" d="M40 112 H142 V164 H40 Z M40 138 H142 M74 112 V164 M108 112 V164"/>
+  <g font-size="18">
+    <text x="52" y="132">1</text><text x="86" y="132">2</text><text x="120" y="132">3</text>
+    <text x="52" y="158">4</text><text x="86" y="158">5</text><text x="120" y="158">6</text>
+  </g>
+  <text x="166" y="134" font-size="20">shape (2, 3)</text>
+  <text x="166" y="158" font-size="17" class="soft">rows first, then columns</text>
+  <text x="40" y="192" font-size="17" class="soft">(3,) is not (3, 1)</text>
+
+  <text x="20" y="238" font-size="20">2. the axis you name disappears</text>
+  <text x="40" y="268" font-size="19">(4, 3) .sum(axis=0)  →  (3,)</text>
+  <text x="290" y="268" font-size="16" class="soft">down the rows</text>
+  <text x="40" y="296" font-size="19">(4, 3) .sum(axis=1)  →  (4,)</text>
+  <text x="290" y="296" font-size="16" class="soft">across the columns</text>
+  <text x="40" y="324" font-size="19">   ... keepdims=True  →  (4, 1)</text>
+  <path class="ink hl" d="M36 333 C100 339 190 329 300 335"/>
+
+  <text x="20" y="378" font-size="20">3. broadcasting: line up on the RIGHT</text>
+  <text x="40" y="404" font-size="18">sizes fit if equal, or one of them is 1</text>
+  <text x="40" y="436" font-size="19">(4, 3) / (4,)</text>
+  <path class="ink no" d="M36 430 L150 422"/>
+  <text x="180" y="430" font-size="16" class="soft">3 against 4: error</text>
+  <text x="180" y="450" font-size="16" class="soft">(or wrong numbers, if square)</text>
+  <text x="40" y="482" font-size="19">(4, 3) / (4, 1)</text>
+  <text x="180" y="482" font-size="17">the 1 stretches to 3</text>
+
+  <text x="20" y="530" font-size="20">4. (n, k) @ (k, m)  →  (n, m)</text>
+  <path class="ink hl" d="M74 536 L90 514 M138 536 L154 514"/>
+  <text x="40" y="558" font-size="17">inner sizes match, and vanish</text>
+  <text x="40" y="582" font-size="17" class="soft">* pairs cells and keeps the grid.</text>
+  <text x="40" y="604" font-size="17" class="soft">@ multiplies and adds.</text>
+
+  <text x="20" y="650" font-size="20">Watch out</text>
+  <text x="40" y="678" font-size="18">a slice is a view: writing to it</text>
+  <text x="40" y="700" font-size="18">changes the original  (.copy())</text>
+  <text x="40" y="728" font-size="18">test with a different size on every axis</text>
+</svg>

@@ -61,7 +61,10 @@ async function lesson({ app, id, isCurrent }) {
   let text;
   try {
     if (!/^[\w-]+(\/[\w.-]+)+$/.test(id) || id.includes('..')) throw Object.assign(new Error('bad id'), { status: 404 });
-    if (map.get(id)?.status === 'planned') throw Object.assign(new Error('planned'), { status: 404 }); // no request that is bound to fail
+    // On the live site a planned lesson has no file, so skip a request that is bound to fail.
+    // On a local server a draft may exist before it is indexed: try the file, so it can be tested.
+    const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (map.get(id)?.status === 'planned' && !local) throw Object.assign(new Error('planned'), { status: 404 });
     text = await fetchText(`lessons/${id}.md`);
   } catch (e) {
     if (e.status !== 404) throw e;
@@ -401,8 +404,12 @@ async function glossaryPage({ app, anchor, isCurrent }) {
   if (anchor) app.querySelector(`[data-anchor="${CSS.escape(anchor)}"]`)?.classList.add('target');
 }
 
+/* An entry added by a lesson that is still a draft has not been checked yet: leave it off the public lists. */
+const published = (entry, all) => !entry.lessons?.length || entry.lessons.some((id) => all.get(id)?.status === 'written');
+
 async function wildPage({ app, isCurrent }) {
-  const [cards, all] = [await wild(), await titles()];
+  const all = await titles();
+  const cards = (await wild()).filter((c) => published(c, all));
   if (!isCurrent()) return;
   app.replaceChildren(filterable({
     title: 'In the wild', lead: 'What real teams built, what happened, and what it cost them.', none: cards.length ? 'No card matches.' : 'No cards yet.',
@@ -414,7 +421,8 @@ async function wildPage({ app, isCurrent }) {
 }
 
 async function resourcesPage({ app, isCurrent }) {
-  const list = await resources();
+  const all = await titles();
+  const list = (await resources()).filter((r) => published(r, all));
   if (!isCurrent()) return;
   app.replaceChildren(filterable({
     title: 'Resources', lead: 'Worth your time, each with what it adds.', none: list.length ? 'Nothing matches.' : 'No resources yet.',

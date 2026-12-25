@@ -592,7 +592,7 @@ class PyCell extends HTMLElement {
     } else if (error.check) {
       this.say('bad', 'Not yet', error.message);
     } else if (error.where === 'load') {
-      this.say('bad', 'Python did not run', error.message);
+      this.say('bad', error.type === 'Crash' ? 'Python stopped' : 'Python did not run', error.message);
     } else if (error.where === 'code') {
       const { line } = error;
       this.markLine(line, code);

@@ -1,0 +1,45 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of just enough Python: slice a list, pair items with zip, count in a dict, pick with key, build with a comprehension, wrap a number in a class, show with an f-string and guard with assert. Then four traps: an alias is not a copy, a default list is shared, a repeated row is one row, and a missing key is an error.">
+  <text x="20" y="42" font-size="30">Just enough Python</text>
+  <path class="ink hl" d="M18 52 C100 58 190 48 262 54"/>
+
+  <text x="20" y="96" font-size="21">1. slice</text>
+  <text x="124" y="96" font-size="21">a[start:stop:step]</text>
+  <text x="38" y="122" font-size="17" class="soft">stop is not included · negative counts from the right</text>
+  <text x="38" y="148" font-size="19">a[1:]   a[:-1]   a[-2:]   a[::-1]</text>
+
+  <text x="20" y="194" font-size="21">2. pair up</text>
+  <text x="124" y="194" font-size="21">zip(a, a[1:])</text>
+  <text x="38" y="220" font-size="17" class="soft">each item with the next · stops at the shorter list</text>
+  <text x="38" y="244" font-size="17" class="soft">enumerate(a) gives (position, item)</text>
+
+  <text x="20" y="290" font-size="21">3. count</text>
+  <text x="124" y="290" font-size="21">d[k] = d.get(k, 0) + 1</text>
+  <text x="38" y="316" font-size="17" class="soft">a tuple can be a key · the order added is kept</text>
+
+  <text x="20" y="362" font-size="21">4. pick</text>
+  <text x="124" y="362" font-size="21">max(d, key=d.get)</text>
+  <path class="ink hl" d="M196 371 L292 371"/>
+  <text x="38" y="390" font-size="17" class="soft">key = a function of one item</text>
+
+  <text x="20" y="436" font-size="21">5. build</text>
+  <text x="124" y="436" font-size="21">[f(x) for x in a if ok(x)]</text>
+  <text x="38" y="462" font-size="17" class="soft">{k: v for …} builds a dict</text>
+
+  <text x="20" y="508" font-size="21">6. wrap</text>
+  <text x="124" y="508" font-size="19">__init__ builds · __repr__ prints</text>
+  <text x="124" y="532" font-size="19">__add__ is +</text>
+
+  <text x="20" y="578" font-size="21">7. show</text>
+  <text x="124" y="578" font-size="21">f"{w:&gt;6} {p:.2f}"</text>
+  <text x="20" y="606" font-size="21">8. guard</text>
+  <text x="124" y="606" font-size="21">assert ok, "what went wrong"</text>
+
+  <text x="20" y="654" font-size="21">Watch out</text>
+  <text x="38" y="682" font-size="19">b = a  copies the list</text>
+  <path class="ink no" d="M34 676 L212 676"/>
+  <text x="228" y="682" font-size="19">a second name. Copy: a[:]</text>
+  <text x="38" y="708" font-size="19">def f(x, seen=[])  one list for every call. Use None.</text>
+  <text x="38" y="734" font-size="19">[[0]*3]*2  the same row twice</text>
+  <text x="38" y="760" font-size="19">d[k] on a missing key is KeyError</text>
+  <text x="38" y="782" font-size="17" class="soft">None, 0, "", [] and {} count as false. Test: x is None</text>
+</svg>
