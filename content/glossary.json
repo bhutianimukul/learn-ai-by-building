@@ -303,7 +303,7 @@
   {
     "id": "greedy-decoding",
     "term": "Greedy picking (greedy decoding)",
-    "short": "Always taking the token with the highest probability. The same input then gives the same text every time.",
+    "short": "Always taking the token with the highest probability. It uses no random number, so on one machine the same input gives the same text. Hosted models can still vary.",
     "example": "From girl 0.6, boy 0.3, dog 0.1, greedy picking takes \"girl\", every time.",
     "loose": "Greedy text is not the most likely text overall: the best first token can lead to a worse rest.",
     "lesson": "0-start/run-a-tiny-model~step-2-pick-the-top-token"

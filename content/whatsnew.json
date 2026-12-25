@@ -107,8 +107,8 @@
   },
   {
     "date": "2026-12-25",
-    "title": "Gemini 3.5 Flash and newer ignore temperature, top_p and top_k",
-    "what": "Google's docs say these models, and all Gemini 4 models, deprecate the three sampling parameters; the API reference says the fields are silently ignored on Gemini 3.6 Flash and newer. The docs pages are undated, so this date is when they were read.",
+    "title": "Gemini 3.5 Flash and newer deprecate temperature, top_p and top_k",
+    "what": "Google's docs deprecate the three sampling parameters on these models and on all Gemini 4 models. What happens if you still send them depends on the API. On the Interactions API, an in-range temperature or top_p is silently ignored with HTTP 200, while top_k or an out-of-range value returns HTTP 400. The generateContent reference says the fields are silently ignored on Gemini 3.6 Flash and newer. The docs pages are undated, so this date is when they were read.",
     "why": "A request can set temperature, get HTTP 200, and have no effect. Test a setting before you rely on it.",
     "solidity": "Shipped",
     "lessons": [

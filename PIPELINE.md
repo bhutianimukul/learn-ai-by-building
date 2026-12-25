@@ -9,6 +9,7 @@ The standing briefs for the agents that build this course. An orchestrator start
 - Browser work uses only the built-in preview browser, in your own tab, closed when you finish. Prefer reading state with a script over large snapshots.
 - No personal names, emails, employers, local file paths or secrets in any file. Do not commit; the orchestrator commits.
 - Keep scratch files in your own sub-folder of the scratchpad, named after your lesson and stage, so agents do not overwrite each other.
+- What's new and glossary entries are public as soon as the next lesson is published, even while your lesson is a draft. Put a What's new entry in your claims sheet instead of adding it; the orchestrator adds it after the claim check.
 - Touch only the files your stage owns. Report bugs elsewhere instead of fixing them, unless your brief says otherwise.
 - Write plainly: short sentences, concrete words, no hype, no filler. Explain each ML or maths term the first time it appears.
 - Do the work yourself. Start no subagents.
@@ -58,4 +59,4 @@ Open every link in the lesson, every front-matter source, every resource and eve
 
 ## Stage 6 · Orchestrator
 
-Apply the check file and exam fixes, run `python3 tools/index.py`, commit, tick the lesson in `PLAN.md`, push, confirm the "Check lessons" workflow is green, open the live lesson at desktop and phone width, and update `PROGRESS.md`. Then start the next lesson.
+Prepare the exam with `python3 tools/exam_kit.py <id> <folder>`. After a pass, write the result file and run `sh tools/publish.sh <id> "<Title>"` (ticks the plan, indexes, stages the lesson's files, refuses private details, commits, pushes). Then confirm the "Check lessons" workflow is green, open the live lesson at desktop and phone width, and update `PROGRESS.md`. Then start the next lesson.
