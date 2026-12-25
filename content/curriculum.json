@@ -1441,9 +1441,17 @@
         {
           "id": "8-building/errors-and-retries",
           "title": "Errors, timeouts and retries",
-          "build": "A client wrapper with timeouts, exponential backoff with jitter and idempotency, tested against a fault-injecting fake server",
-          "status": "planned",
-          "moving": false
+          "build": "A client wrapper with a timeout, a deadline and capped backoff with jitter, tested against a simulated server that fails on purpose, plus an idempotency key in Go deeper.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "api-request",
+            "rate-limits",
+            "stop-reason"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/testing-code-that-calls-a-model",

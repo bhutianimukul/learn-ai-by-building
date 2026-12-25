@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Errors, timeouts and retries: a retry is a new request; sort every outcome into use, retry, stop or handle; wait the server's retry-after, or a random time under a ceiling that doubles to a cap; stop at an attempt limit and a deadline; in the simulation 100 clients without jitter got 60 answers and with full jitter 73, and the tallest burst of retries fell from 80 to 15; a timeout shorter than the reply gives three requests and no answer; three attempts times three is nine; name the work and check the name before calling.">
+  <text x="20" y="42" font-size="30">A retry is a new request</text>
+  <path class="ink hl" d="M18 52 C110 58 230 48 352 54"/>
+
+  <text x="20" y="92" font-size="20">timeout → send it again</text>
+  <path class="ink no" d="M14 87 L236 80"/>
+  <text x="20" y="120" font-size="20">timeout → is it shorter than the reply?</text>
+  <text x="38" y="144" font-size="16" class="soft">120 s reply, 60 s timeout: 3 requests, 0 answers (simulated)</text>
+
+  <text x="20" y="188" font-size="21">1. sort the outcome</text>
+  <text x="38" y="216" font-size="18">use</text>
+  <text x="120" y="216" font-size="16" class="soft">200 + finished (can still be wrong)</text>
+  <text x="38" y="242" font-size="18">retry</text>
+  <text x="120" y="242" font-size="16" class="soft">429, 529 / 503, 500, no reply</text>
+  <path class="ink hl" d="M34 250 Q66 256 98 249"/>
+  <text x="38" y="270" font-size="18">stop</text>
+  <text x="120" y="270" font-size="16" class="soft">400, 401, spend cap, x-should-retry: false</text>
+  <text x="38" y="296" font-size="18">handle</text>
+  <text x="120" y="296" font-size="16" class="soft">200 + refusal, cut off, error in the stream</text>
+
+  <text x="20" y="342" font-size="21">2. wait</text>
+  <text x="38" y="370" font-size="18">retry-after, if the server sent it</text>
+  <text x="38" y="396" font-size="18">else random(0, min(cap, base × 2^(fails−1)))</text>
+  <text x="38" y="420" font-size="16" class="soft">ceilings 1, 2, 4, 8, 8 s · the random part is jitter</text>
+
+  <text x="20" y="464" font-size="21">3. two limits</text>
+  <text x="38" y="492" font-size="18">attempts (what you spend)</text>
+  <text x="38" y="518" font-size="18">deadline (what the caller waits)</text>
+
+  <text x="20" y="562" font-size="21">100 clients fail together (simulated)</text>
+  <path class="ink" d="M40 632 L230 632"/>
+  <path class="ink no" d="M52 632 L52 578 M100 632 L100 590 M196 632 L196 600"/>
+  <text x="40" y="652" font-size="15" class="soft">no jitter: 60 answered</text>
+  <path class="ink" d="M260 632 L450 632"/>
+  <path class="ink" d="M272 632 L272 578"/>
+  <path class="ink hl" d="M288 632 L288 620 M302 632 L302 618 M318 632 L318 622 M334 632 L334 616 M352 632 L352 622 M372 632 L372 624 M394 632 L394 620 M418 632 L418 625"/>
+  <text x="260" y="652" font-size="15" class="soft">full jitter: 73, burst 80 → 15</text>
+
+  <text x="20" y="696" font-size="19">retry in ONE layer: 3 × 3 = 9 requests.</text>
+  <text x="20" y="724" font-size="19">name the work, check the name, then call.</text>
+  <path class="ink hl" d="M18 733 Q210 740 420 732"/>
+</svg>
