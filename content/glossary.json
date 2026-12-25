@@ -1192,6 +1192,13 @@
     "lesson": "8-building/choosing-a-model~how-the-small-classifier-learns"
   },
   {
+    "id": "tool-namespace",
+    "term": "Namespace (tools)",
+    "short": "A shared label for the tools of one service, so that similar tools from different systems can be told apart. It can be a prefix in the name or a named group around the tools.",
+    "example": "asana_search and jira_search instead of two tools called search.",
+    "lesson": "10-agents/tool-design-names-and-descriptions~names"
+  },
+  {
     "id": "nearest-neighbour",
     "term": "Nearest neighbour",
     "short": "Among a set of stored vectors, the one most similar to a given vector.",
@@ -1940,6 +1947,13 @@
     "short": "The message your program sends back after running a tool. It carries the id of the request it answers. A failure is also a result, marked as an error.",
     "example": "After get_order(\"17\") runs, the result {\"total\": 1250, …} is appended to the conversation with the id of the request.",
     "lesson": "0-start/agent-loop-in-40-lines~step-3-run-the-tool-yourself-and-send-the-result-back"
+  },
+  {
+    "id": "tool-search",
+    "term": "Tool search",
+    "short": "A way to offer many tools without sending every definition. The model first sees a search tool, asks for what it needs, and only the matching definitions are loaded.",
+    "example": "Of 200 tools, the model searches for “parcel status” and gets the definitions of the few that match.",
+    "lesson": "10-agents/tool-design-names-and-descriptions~when-the-list-is-long"
   },
   {
     "id": "top-k",

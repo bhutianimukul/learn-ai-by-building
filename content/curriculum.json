@@ -1494,9 +1494,17 @@
         {
           "id": "8-building/prompt-attacks",
           "title": "Prompt attacks: extraction, jailbreaks, injection",
-          "build": "Extract a system prompt and inject an instruction into your own app, then add the first defences and measure them",
-          "status": "planned",
-          "moving": true
+          "build": "Two attacks on your own toy app (pull a code word out of its system prompt, and steer its ticket router with a line hidden in a ticket), then the first defences, each scored twice: how many attacks still work, and how many honest users it breaks.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "system-prompt",
+            "chat-template",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "8-building/images-and-files",

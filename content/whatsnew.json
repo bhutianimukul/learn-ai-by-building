@@ -285,6 +285,20 @@
     }
   },
   {
+    "date": "2026-11-30",
+    "title": "An audit of 217 papers on defences against jailbreaks and prompt injection",
+    "what": "A preprint by Alotaibi and colleagues coded 217 papers. Of the 198 that evaluate a defence, most test it only against fixed attacks (63% of the highly cited papers, 68% of a random arXiv sample), and few use an attack designed against the defence (16% and 11%). Repeated runs are reported in about a quarter.",
+    "why": "An attack success rate means little without knowing which attacks were tried. Ask of any defence, including your own: was it tested by someone who had read it, and what did it do to honest inputs?",
+    "solidity": "Single paper",
+    "lessons": [
+      "8-building/prompt-attacks"
+    ],
+    "source": {
+      "title": "arXiv 2612.00254",
+      "url": "https://arxiv.org/abs/2612.00254"
+    }
+  },
+  {
     "date": "2026-11-23",
     "title": "Claude Opus 4.5 retires on 22 January 2027",
     "what": "Anthropic deprecated `claude-opus-4-5-20251101` on 23 November 2026, with `claude-opus-5-6` or `claude-opus-5-5` as replacements.",

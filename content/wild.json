@@ -1212,5 +1212,32 @@
       "type": "company engineering blog"
     },
     "as_of": "used in 2026"
+  },
+  {
+    "id": "anthropic-web-search-year",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "tool design",
+      "tool descriptions",
+      "agents",
+      "evals"
+    ],
+    "lessons": [
+      "10-agents/tool-design-names-and-descriptions"
+    ],
+    "problem": "When Anthropic launched Claude's web search tool, the team found that Claude was calling the right tool with a slightly wrong argument. They write that it \"was needlessly appending 2025 to the tool's query parameter, biasing search results and degrading performance\".",
+    "built": "They changed the words of the tool, not the search code: \"we steered Claude in the right direction by improving the tool description\". The post tells the story in its section on analysing results, next to advice to read the raw transcripts of tool calls and responses.",
+    "happened": "The post says the description solved it and gives no numbers: not how often the year was added, nor how much results improved, nor which model it was.",
+    "surprise": "Nothing had failed. The search ran and returned results, so no error rate would have shown it. It was visible only to someone who read what the model had typed into the argument.",
+    "turn": "Your search tool is chosen correctly and never returns an error, but answers about older topics have become worse. Every call looks normal in your dashboard. Where do you look, and what would you change first?",
+    "source": {
+      "title": "Writing effective tools for AI agents — with agents",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "date": "2025-09-11",
+      "type": "company engineering blog"
+    },
+    "as_of": "reported in September 2025"
   }
 ]

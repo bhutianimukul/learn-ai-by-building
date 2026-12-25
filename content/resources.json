@@ -852,7 +852,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "8-building/tool-calling"
+      "8-building/tool-calling",
+      "10-agents/tool-design-names-and-descriptions"
     ]
   },
   {
@@ -892,7 +893,9 @@
     "date": "2025-09-11",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "8-building/tool-calling"
+      "8-building/tool-calling",
+      "10-agents/tool-design-names-and-descriptions",
+      "10-agents/tool-design-inputs-and-errors"
     ]
   },
   {
@@ -2391,7 +2394,8 @@
     "adds": "What a definition holds, a good and a poor description side by side, and the four tool choice settings with the list of models that refuse a forced call.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/tool-calling"
+      "8-building/tool-calling",
+      "10-agents/tool-design-names-and-descriptions"
     ]
   },
   {
@@ -3401,6 +3405,31 @@
     "date": "2021-04-17",
     "lessons": [
       "9-rag/keyword-search-bm25"
+    ]
+  },
+  {
+    "id": "anthropic-advanced-tool-use",
+    "title": "Anthropic: Introducing advanced tool use",
+    "url": "https://www.anthropic.com/engineering/advanced-tool-use",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What a large set of tools costs in tokens, service by service, and three features built for it: tool search, calling tools from code, and example inputs. The numbers are the company's own internal tests.",
+    "date": "2025-11-24",
+    "lessons": [
+      "10-agents/tool-design-names-and-descriptions",
+      "10-agents/tool-design-inputs-and-errors"
+    ]
+  },
+  {
+    "id": "anthropic-tool-search-tool",
+    "title": "Anthropic: Tool search tool",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to offer hundreds of tools and load only a few: what is searched, the two search methods, and when the vendor says it is worth it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/tool-design-names-and-descriptions"
     ]
   }
 ]
