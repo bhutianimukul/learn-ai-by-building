@@ -1,0 +1,75 @@
+{
+ "about": "Structured output, first retry: every first reply of structured-output-ask that failed the lesson's validator, with the validator's line sent back. One of the 200 replies on the 100 messages failed (turns-ship3e); none failed with the plain prompt. One probe reply failed too.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 48,
+ "items": [
+  {
+   "id": "turns-ship3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please send my next parcel to my new address. It is urgent, please help today."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"urgent\", \"order_id\": null, \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "That reply was not accepted: category must be one of billing, bug, account, shipping. Reply with the JSON object only."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order D7702 is three days late."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"delay\", \"order_id\": \"D7702\", \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "That reply was not accepted: category must be one of billing, bug, account, shipping. Reply with the JSON object only."
+    }
+   ]
+  }
+ ]
+}
