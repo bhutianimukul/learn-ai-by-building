@@ -248,7 +248,8 @@
       "tools"
     ],
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "10-agents/context-engineering-what-fills-the-window"
     ],
     "problem": "Their agent had over 280 tools. They report that the tool descriptions took “over 75k tokens before the LLM even starts its completion”, and that this prefix was sent on every call. Prompt caching made those tokens cheap, but not free. In their words, a cache hit “still consumes context and cache-read input”.",
     "built": "They stopped sending every tool. The agent starts with a few core tools and one extra tool that loads the tools of a product area when a task needs them. Loading tools changes the start of the request, which breaks the cache for everything after it. They accepted that.",

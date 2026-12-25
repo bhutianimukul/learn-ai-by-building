@@ -130,7 +130,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "2-language-models/tokenization-bpe",
-      "0-start/context-window-and-limits"
+      "0-start/context-window-and-limits",
+      "10-agents/context-engineering-what-fills-the-window"
     ]
   },
   {
@@ -870,7 +871,8 @@
     "lessons": [
       "0-start/agent-loop-in-40-lines",
       "0-start/project-tiny-assistant",
-      "10-agents/the-loop"
+      "10-agents/the-loop",
+      "10-agents/context-engineering-what-fills-the-window"
     ]
   },
   {
@@ -1277,7 +1279,8 @@
     "adds": "A production account of a request made heavy by 280 tool descriptions, and why sending fewer tokens beat a high cache-hit rate. Explains prefill and prompt caching in a few paragraphs.",
     "date": "2026-09-16",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "10-agents/context-engineering-what-fills-the-window"
     ]
   },
   {
@@ -1396,7 +1399,8 @@
     "date": "2025-07-14",
     "lessons": [
       "0-start/context-window-and-limits",
-      "8-building/prompting-long-documents"
+      "8-building/prompting-long-documents",
+      "10-agents/context-engineering-what-fills-the-window"
     ]
   },
   {
@@ -3682,6 +3686,32 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/stopping-safely"
+    ]
+  },
+  {
+    "id": "anthropic-effective-context-engineering",
+    "title": "Anthropic: Effective context engineering for AI agents",
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What belongs in each part of the window, when to attach and when to fetch, and three techniques for long tasks: compaction, notes and sub-agents. The best next read after this lesson.",
+    "date": "2025-09-29",
+    "lessons": [
+      "10-agents/context-engineering-what-fills-the-window",
+      "10-agents/compaction-build-it"
+    ]
+  },
+  {
+    "id": "claude-code-context-window",
+    "title": "Claude Code docs: Explore the context window",
+    "url": "https://code.claude.com/docs/en/context-window",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A session you can step through, with an example token count for everything that enters the window, and a table of what survives compaction.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/context-engineering-what-fills-the-window",
+      "10-agents/compaction-build-it"
     ]
   }
 ]

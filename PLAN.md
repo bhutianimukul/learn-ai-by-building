@@ -110,7 +110,7 @@ One project that grows: question answering over your own documents.
 
 ## 10 · Agents and harnesses — `10-agents`
 
-- [ ] `the-loop` **The loop** — build: an agent from scratch: call the model, run the tool, return the result, repeat · source: Anthropic, Building effective agents (2024)
+- [x] `the-loop` **The loop** — build: an agent from scratch: call the model, run the tool, return the result, repeat · source: Anthropic, Building effective agents (2024)
 - [ ] `stopping-safely` **Stopping safely** — build: turn limits, token budgets, loop detection and a clean final answer when the budget runs out · source: OpenAI, Unrolling the Codex agent loop (2026)
 - [ ] `tool-design-names-and-descriptions` **Tools 1: names and descriptions** — build: fix a bad tool description and watch the agent start choosing correctly, measured over 20 tasks · source: Anthropic, Writing effective tools for agents (2025)
 - [ ] `tool-design-inputs-and-errors` **Tools 2: inputs, outputs and error messages** — build: schemas that prevent mistakes, small results, and errors that tell the model what to do next · source: Anthropic, Writing effective tools for agents (2025)

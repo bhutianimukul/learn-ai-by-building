@@ -1946,9 +1946,18 @@
         {
           "id": "10-agents/the-loop",
           "title": "The loop",
-          "build": "An agent from scratch: call the model, run the tool, return the result, repeat",
-          "status": "planned",
-          "moving": false
+          "build": "An agent from scratch on the real message format. It keeps every reply whole, returns one result per request under its own id, passes failures back to the model, and can be stopped, saved and continued, because all of its state is one list.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "stateless-api",
+            "stop-reason"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/stopping-safely",

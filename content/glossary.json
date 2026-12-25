@@ -357,6 +357,14 @@
     "lesson": "10-agents/the-loop~the-idea"
   },
   {
+    "id": "context-engineering",
+    "term": "Context engineering",
+    "short": "Deciding what goes into a model's window on each request: which tools, instructions, files, history and tool results, and what is left out.",
+    "example": "An agent's log result is 1,428 tokens and is sent with six requests. Returning only its last ten lines, 206 tokens, is context engineering.",
+    "loose": "Often used as a newer word for prompt engineering. That is about writing instructions, and instructions are one of the parts that fill the window.",
+    "lesson": "10-agents/context-engineering-what-fills-the-window~the-idea"
+  },
+  {
     "id": "context-rot",
     "term": "Context rot",
     "short": "The drop in a model's accuracy and recall as its input gets longer, even when the input still fits the context window.",
