@@ -3,7 +3,8 @@ const cache = new Map();
 
 export function fetchText(path) {
   if (!cache.has(path)) {
-    const p = fetch(path).then((r) => {
+    // The host lets browsers reuse a file for 10 minutes; 'no-cache' asks if it changed (a small 304 when it has not).
+    const p = fetch(path, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw Object.assign(new Error(`${path}: ${r.status}`), { status: r.status });
       return r.text();
     });

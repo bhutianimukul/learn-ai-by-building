@@ -25,7 +25,7 @@ const button = (label, cls, onclick) => el('button', { type: 'button', class: `p
 
 function loadLib(name) {
   if (!libs.has(name)) {
-    const wanted = fetch(new URL(`${name}.py`, LIB)).then((r) => {
+    const wanted = fetch(new URL(`${name}.py`, LIB), { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`The supplied code "${name}" could not be loaded.`);
       return r.text();
     });
