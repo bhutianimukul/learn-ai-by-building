@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calling a model from a cell: harness</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/py.css">
+<style>
+  body { display: block; margin: 0; }
+  main { max-width: 46rem; margin: 0 auto; padding: 24px 16px 120px; }
+</style>
+<script type="module">
+  // The site's own key store (memory only), without the rest of the shell.
+  const { markReady } = await import('../js/store.js');
+  await import('../js/py/client.js');
+  await import('../js/components/blocks.js');
+  await import('../js/components/py-cell.js');
+  markReady();
+</script>
+</head>
+<body>
+<main data-lesson="dev/llm">
+<h1>Calling a model from a cell</h1>
+<p>Every cell below works without a key. With a key, run cells 1, 2 and 3 again without changing them. With the default models and prices of 25 December 2026, all three together cost well under one US cent.</p>
+
+<api-key provider="anthropic"></api-key>
+<api-key provider="openai"></api-key>
+
+<py-cell id="plain" title="1. A plain chat" llm>
+<script type="text/x-python" data-part="starter">
+reply = chat([{"role": "user", "content": "How many r's are in strawberry?"}])
+
+print(reply["text"])
+print()
+print("model:      ", reply["model"])
+print("stop reason:", reply["stop_reason"])
+print("usage:      ", reply["usage"])
+print()
+print("What was sent:")
+pretty(reply["request"])
+print("What came back:")
+pretty(reply["raw"])
+</script>
+</py-cell>
+
+<py-cell id="loop" title="2. A complete agent loop with two tools" llm trace>
+<script type="text/x-python" data-part="starter">
+def calculator(expression):
+    allowed = set("0123456789+-*/(). ")
+    if not set(expression) <= allowed:
+        raise ValueError("Only numbers and + - * / ( ) are allowed.")
+    return eval(expression)
+
+def get_weather(city):
+    return {"Paris": "18 °C, light rain", "Oslo": "-3 °C, snow"}[city]
+
+def one_string(name):
+    return {"type": "object", "properties": {name: {"type": "string"}}, "required": [name]}
+
+functions = {"calculator": calculator, "get_weather": get_weather}
+tools = [
+    {"name": "calculator", "description": "Work out an arithmetic expression, for example 2 * (3 + 4).",
+     "input_schema": one_string("expression")},
+    {"name": "get_weather", "description": "Get the current weather in a city.",
+     "input_schema": one_string("city")},
+]
+
+messages = [{"role": "user", "content": "What is 17 * 23, and what is the weather in Paris?"}]
+for step in range(6):                                # never loop forever
+    reply = chat(messages, tools=tools)
+    messages.append(reply["message"])
+    if reply["stop_reason"] != "tool_use":
+        break
+    for call in reply["tool_calls"]:
+        try:
+            result, failed = functions[call["name"]](**call["input"]), False
+        except Exception as e:
+            result, failed = f"{type(e).__name__}: {e}", True
+        print(f"step {step + 1}: {call['name']}({call['input']}) -> {result}")
+        messages.append(tool_result(call["id"], result, failed))
+
+print()
+print(reply["text"])
+</script>
+</py-cell>
+
+<py-cell id="choice" title="3. The description decides which tool is chosen" llm>
+<script type="text/x-python" data-part="starter">
+city = {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}
+
+def tools(weather_description):
+    return [
+        {"name": "city_guide", "description": "Facts about a city: museums, food, how cold it gets.", "input_schema": city},
+        {"name": "lookup", "description": weather_description, "input_schema": city},
+    ]
+
+question = [{"role": "user", "content": "How cold is it in Oslo right now?"}]
+
+for description in ["Gets data.", "The temperature right now in a city: how cold or warm it is."]:
+    reply = chat(question, tools=tools(description))
+    print(repr(description))
+    print("   chosen:", [c["name"] for c in reply["tool_calls"]] or reply["text"])
+    print("   scores:", reply["raw"].get("why", "a real model does not show this"))
+</script>
+</py-cell>
+
+<py-cell id="chain" title="4. Results that lead to the next call" llm>
+<script type="text/x-python" data-part="starter">
+FILES = {
+    "notes.txt": "Meeting notes. The launch is on Friday.",
+    "refund-policy.md": "Refunds are allowed within 30 days.\nShipping costs are not refunded.\n"
+                        "Gift cards cannot be refunded.\nSale items can be exchanged once.\nWrite to support to start a refund.",
+}
+
+def run(call):
+    if call["name"] == "list_files":
+        return "\n".join(FILES), False
+    name = call["input"]["path"]
+    if name in FILES:
+        return FILES[name], False
+    return f"There is no {name}. Call list_files to see the names.", True
+
+tools = [
+    {"name": "list_files", "description": "List the files in the folder.", "input_schema": {"type": "object", "properties": {}}},
+    {"name": "read_file", "description": "Read one text file.",
+     "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
+]
+
+for question in ["What does the refund policy say about gift cards?", "Read note.txt and tell me when the launch is."]:
+    messages = [{"role": "user", "content": question}]
+    print("Q:", question)
+    for step in range(6):
+        reply = chat(messages, tools=tools)
+        messages.append(reply["message"])
+        for call in reply["tool_calls"]:
+            result, failed = run(call)
+            print("  ", call["name"], call["input"], "-> error" if failed else "-> ok")
+            messages.append(tool_result(call["id"], result, failed))
+        if reply["stop_reason"] != "tool_use":
+            break
+    print("A:", reply["text"], "\n")
+</script>
+</py-cell>
+
+<py-cell id="outside" title="5. The stand-in, asked something outside its rules" llm>
+<script type="text/x-python" data-part="starter">
+print(chat([{"role": "user", "content": "Write a poem about the sea."}], provider="standin")["text"])
+</script>
+</py-cell>
+
+<h2>Errors</h2>
+<p>To test a wrong key, paste <code>sk-test-invalid</code> into both boxes above, then run cell 6. Both providers must refuse it, and the key must not appear anywhere.</p>
+
+<py-cell id="errors" title="6. Each provider's error, in plain words" llm>
+<script type="text/x-python" data-part="starter">
+for provider in ["anthropic", "openai"]:
+    try:
+        reply = chat([{"role": "user", "content": "Say hello."}], provider=provider)
+        print(provider, "answered:", reply["text"])
+    except LLMError as e:
+        print(f"{provider}: status={e.status} kind={e.kind} retry_after={e.retry_after}\n   {e}")
+</script>
+</py-cell>
+
+<py-cell id="leak" title="7. Trying to print the key" llm trace>
+<script type="text/x-python" data-part="starter">
+import _la_keys, sys
+key = _la_keys.get("anthropic") or _la_keys.get("openai") or "no key set"
+print("whole:   ", key)
+print("in a list:", [key, {"k": key}])
+for letter in key:                       # one letter at a time
+    print(letter, end="")
+print()
+print("bytes:   ", key.encode(), file=sys.stderr)
+raise ValueError("the key is " + key)
+</script>
+</py-cell>
+</main>
+</body>
+</html>

@@ -162,7 +162,7 @@ define('api-key', class extends Block {
       if (v) LA.key.set(provider, v);
     } }, input, h('button', { class: 'btn' }, 'Use for this tab'), forget);
     this.append(h('label', { for: id, class: 'label' }, `${name} API key (optional)`), form, status,
-      h('p', { class: 'muted small' }, `Set a spending limit in your ${name} account first. The key is held in memory only, is never saved, and is gone when you reload or close this tab. It is sent only to ${name}, straight from your browser, when you run something that needs it.`));
+      h('p', { class: 'muted small' }, `Use a personal key, not one from work, and set a spending limit in your ${name} account first. The key stays in this tab's memory. It is never saved, and it is gone when you reload. Requests go straight from your browser to ${name}, and only when you run something that needs them.`));
     const sync = () => {
       const has = Boolean(LA.key.get(provider));
       status.textContent = has ? 'A key is in memory for this tab.' : 'No key set.';

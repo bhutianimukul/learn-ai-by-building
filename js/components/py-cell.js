@@ -19,6 +19,8 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 const list = (value) => (value || '').split(',').map((s) => s.trim()).filter(Boolean);
+const MODELS = { anthropic: 'Claude via your key', openai: 'GPT via your key' };
+const keysNow = () => Object.fromEntries(Object.keys(MODELS).map((p) => [p, LA.key?.get(p) ?? null]));
 const button = (label, cls, onclick) => el('button', { type: 'button', class: `pc-btn ${cls}`.trim(), onclick }, label);
 
 function loadLib(name) {
@@ -288,6 +290,7 @@ class PyCell extends HTMLElement {
     this.confirmBox = el('div', { class: 'pc-confirm', hidden: true, role: 'group' });
     this.notes = el('p', { class: 'pc-note', hidden: true });
     this.mineBox = el('div', { class: 'pc-mine', hidden: true });
+    this.modelLine = this.hasAttribute('llm') ? el('p', { class: 'pc-note' }) : null;
     this.hintList = el('ol', { class: 'pc-hints', hidden: true, 'aria-live': 'polite' });
     this.solutionBox = el('div', { class: 'pc-solution', hidden: true });
     this.status = el('p', { class: 'pc-status', role: 'status' });
@@ -306,7 +309,7 @@ class PyCell extends HTMLElement {
       this.view.root,
       el('div', { class: 'pc-bar' }, this.runButton, this.stopButton, this.stepButton,
         el('span', { class: 'pc-gap' }), this.hintButton, this.solutionButton, this.resetButton),
-      this.confirmBox, this.mineBox, this.hintList, this.solutionBox, this.notes, this.status, this.stdout, this.result, this.stepBox);
+      ...(this.modelLine ? [this.modelLine] : []), this.confirmBox, this.mineBox, this.hintList, this.solutionBox, this.notes, this.status, this.stdout, this.result, this.stepBox);
 
     if (this.view.area) {
       this.insert = editorKeys(this.view.area, () => this.run());
@@ -317,6 +320,27 @@ class PyCell extends HTMLElement {
     this.showHintLabel();
     this.showMine();
     this.showState();
+    if (this.modelLine) {
+      this.showModel();
+      document.addEventListener('la:key', () => { if (this.isConnected) this.showModel(); });
+    }
+  }
+
+  /** Cells with the llm attribute: which model chat() will call, in the order code/_lib/llm.py picks one. */
+  showModel() {
+    const keys = keysNow();
+    const used = Object.keys(MODELS).find((p) => keys[p]);
+    const box = document.querySelector(used ? `api-key[provider="${used}"]` : 'api-key') || document.querySelector('api-key');
+    const label = used ? 'Change key' : 'Use a real model';
+    // Without a key box on the page, the one in the site's settings does the same job.
+    const link = box
+      ? el('a', { href: '#', onclick: (e) => {
+        e.preventDefault();
+        box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        box.querySelector('input')?.focus({ preventScroll: true });
+      } }, label)
+      : el('a', { href: '#/settings' }, label);
+    this.modelLine.replaceChildren(`Model: ${used ? MODELS[used] : 'stand-in (no key)'} · `, link);
   }
 
   /* ---------- Editing and saving ---------- */
@@ -421,11 +445,17 @@ class PyCell extends HTMLElement {
     };
   }
 
-  /** Order: uses, own setup, then each needed cell with its own prelude. tools/check_lessons.py does the same. */
+  /** Order: llm.py, uses, own setup, then each needed cell with its own prelude. tools/check_lessons.py does the same. */
   async prelude(seen = new Set([this.id])) {
     const segments = [];
     const notes = [];
     const packages = new Set(list(this.getAttribute('packages')));
+    let llm = this.hasAttribute('llm');
+    if (llm && !seen.has('lib llm')) {
+      seen.add('lib llm');
+      segments.push({ label: 'supplied llm.py', code: await loadLib('llm') });
+      notes.push('the supplied llm.py');
+    }
     for (const name of list(this.getAttribute('uses'))) {
       if (seen.has(`lib ${name}`)) continue;
       seen.add(`lib ${name}`);
@@ -445,8 +475,9 @@ class PyCell extends HTMLElement {
       segments.push(...before.segments, { label: own.label, code: own.code });
       notes.push(...before.notes, own.note);
       before.packages.forEach((p) => packages.add(p));
+      llm ||= before.llm;
     }
-    return { segments, notes, packages };
+    return { segments, notes, packages, llm };
   }
 
   /* ---------- Running ---------- */
@@ -484,6 +515,7 @@ class PyCell extends HTMLElement {
         setup: before.segments,
         check: this.parts.check,
         packages: [...before.packages],
+        keys: before.llm ? keysNow() : undefined, // read now, kept nowhere
         trace,
         signal,
         onStatus: (text) => { this.status.textContent = text; },

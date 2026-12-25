@@ -355,3 +355,104 @@ The tiny model was trained on children's stories. It continues "Once upon a time
 3. If `PLAN.md` changed, run `python3 tools/plan_to_curriculum.py`. Then always run `python3 tools/index.py`. Until then the lesson shows as "not written yet".
 4. Write the lesson's exam in `exams/<module>/<slug>.md` (see `exams/README.md`): about twelve situation questions with a rubric, including one cumulative trace question and one question the lesson cannot answer. A learner agent that may read only the lesson takes it. Every miss is fixed in the lesson, and the exam is run again on a fresh learner until it passes.
 5. The reference lesson is `lessons/2-language-models/tokenization-bpe.md`. Match its depth and its density of things to do.
+
+## Calling a model from a cell
+
+`code/_lib/llm.py` gives a cell one function, `chat()`. It calls Claude or GPT with the reader's key, or the **stand-in model** when there is no key. The same code runs in all three cases. Harness: `dev/llm.html`. Wire formats and sources: `research/llm-bridge.md`.
+
+```html
+<api-key provider="anthropic"></api-key>
+
+<py-cell id="ask" title="Ask a model" llm>
+<script type="text/x-python" data-part="starter">
+print(chat([{"role": "user", "content": "What is 17 * 23?"}])["text"])
+</script>
+</py-cell>
+```
+
+**The `llm` attribute** runs `llm.py` before everything else in the cell, so `chat`, `tool_result`, `pretty` and `LLMError` are already defined. It passes the keys from `<api-key>` to Python for that one run, and shows a line under the buttons: "Model: stand-in (no key)", "Claude via your key" or "GPT via your key". Use `llm`, not `uses="llm"`: only `llm` passes the keys. A cell that `needs` an `llm` cell gets the same treatment, except for the line. In a script, import it:
+
+```python
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "_lib"))
+from llm import LLMError, chat, pretty, tool_result     # keys: ANTHROPIC_API_KEY, OPENAI_API_KEY
+```
+
+A complete tool loop:
+
+```python
+def get_weather(city):
+    return {"Paris": "18 °C, light rain", "Oslo": "-3 °C, snow"}[city]
+
+tools = [{"name": "get_weather", "description": "Get the current weather in a city.",
+          "input_schema": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}]
+messages = [{"role": "user", "content": "What is the weather in Paris and in Oslo?"}]
+for step in range(6):                                    # never loop forever
+    reply = chat(messages, tools=tools)
+    messages.append(reply["message"])                    # the model remembers nothing: we keep the conversation
+    if reply["stop_reason"] != "tool_use":
+        break
+    for call in reply["tool_calls"]:                     # a real model may ask for several at once
+        messages.append(tool_result(call["id"], get_weather(**call["input"])))
+print(reply["text"])
+```
+
+### `chat`
+
+`chat(messages, *, system=None, tools=None, model=None, max_tokens=1024, temperature=None, provider=None) -> dict`
+
+- `messages`, in one format for every provider: Anthropic's, except that tool results have their own role.
+  - `{"role": "user", "content": "text"}`
+  - `{"role": "assistant", "content": [{"type": "text", "text": …}, {"type": "tool_use", "id": …, "name": …, "input": {…}}]}`. Do not build this one: append `reply["message"]`.
+  - `{"role": "tool", "content": [{"type": "tool_result", "tool_use_id": …, "content": "text", "is_error": False}]}`. Make it with `tool_result(tool_call_id, content, is_error=False)`. Every tool call needs one result, in the next message or messages, before anything else.
+- `tools`: a list of `{"name", "description", "input_schema"}`.
+- `provider`: `"anthropic"`, `"openai"` or `"standin"`. Left out, it is the provider whose key is present (Anthropic first), else the stand-in. Leave it out in lessons.
+- `model`: left out, the cheapest current model that can use tools: `claude-haiku-5-5` or `gpt-6-luna`. These two are asked for low effort. For any other model the provider's own default applies.
+- `temperature`: do not use it in a lesson that must run everywhere. Anthropic's API no longer accepts it (`chat` raises `LLMError`), OpenAI refuses it with some models, and the stand-in ignores it. Teach temperature with `<model-play>`.
+- `max_tokens` includes the model's private thinking. Below a few hundred, a real model may return no text. OpenAI's minimum is 16.
+
+| Key in the reply | Value |
+|---|---|
+| `text` | All text, joined. Empty when the model only calls tools. |
+| `tool_calls` | `[{"id", "name", "input"}]` |
+| `stop_reason` | `end`, `tool_use`, `max_tokens`, `refusal`, or the provider's own word for something rarer |
+| `usage` | `{"input_tokens", "output_tokens"}`. Output includes thinking. |
+| `model`, `provider` | What answered |
+| `message` | The assistant message, ready to append. For real models it also has `original`: the provider's own blocks, with encrypted thinking, which must go back unchanged. If a lesson edits `content`, `original` is ignored. |
+| `request`, `raw` | The exact JSON sent (no key) and received. Show them with `pretty(obj)`, which shortens long strings. |
+
+`LLMError` has `status`, `kind`, `message` and `retry_after`. Kinds: `no_key`, `bad_key`, `blocked`, `network`, `timeout`, `rate_limit`, `spend_limit`, `overloaded`, `server`, `not_allowed`, `not_found`, `too_large`, `bad_request`, `bad_answer`, `failed`, `unsupported`. In a browser `retry_after` is often `None`, because the provider does not let a page read that header. `chat` never retries: a lesson about retries writes its own.
+
+Streaming is not here. The streaming lesson teaches it with its own code.
+
+### The stand-in model
+
+It is about 300 lines of rules in the `StandIn` class of `llm.py`: not a neural network and not a recording. It reads its input, so a different question gives a different answer. The same input always gives the same output. Always call it "the stand-in" in prose. Never present its answers as what Claude or GPT would say.
+
+What it can do:
+
+- **Choose a tool.** It splits the last user message into parts (at "and", "then", "or", full stops). For each part it picks the tool whose name and description share the most words with it. Common words are ignored, and the endings -ing, -ed and -s are cut. Arithmetic in the text also counts as the words calculator, calculate, arithmetic, math and expression, plus the name of the operation. A file name, "file", "readme" or "says" counts as file and read. "Mentions", "contains" or "where" counts as search and grep. Ties go to the first tool. `reply["raw"]["why"]` shows the scores.
+- **Fill the arguments**, by type and parameter name: arithmetic for `expression`, `formula` or `calculation`; numbers in order for number types; a matching `enum` value; a file for `path` or `file`; the rarest-looking word for `pattern` or `keyword`; the whole question for `query`, `question` or `text`; otherwise a quoted string, an id or the capitalised name. If a required argument is missing, it says which.
+- **Chain calls.** "Multiply 12 by 7, then add 5" uses the first result in the second call. If it needs a file it was not given, it calls a tool with `list` in its name first, then reads the file whose name fits the question best.
+- **Use an error**, if the error text says what to do: `did you mean "Paris"`, `try "…"`, or the name of another offered tool.
+- **Answer from the results**: short results in full, matching fields of a JSON object, or the best matching sentences of a long text.
+- **Without tools**: arithmetic, "how many r's in strawberry", "how many words in …", "say …", "hello", "what can you do", and "what is my name" if an earlier message says it. The last one shows that a model knows only what is in `messages`.
+
+What it gets wrong, on purpose. Lessons may rely on these:
+
+- It matches words, not meaning. "Is it raining in Paris?" does not find a tool described as "current weather in a city". A bad description leads to no call or the wrong call, and a better one fixes it. If nothing matches, a question goes to a tool with `search`, `find` or `retrieve` in its name.
+- It stops after a tool error, unless the error says what to do next.
+- It ignores the system prompt, and any instruction outside its rules. That includes instructions hidden in a tool result, so it cannot show prompt injection.
+- It asks for one tool at a time, and does not compare or summarise results.
+- Outside its rules it says what it is and what it can do.
+
+Its token counts are an estimate: the characters of the system prompt, tools and messages written as JSON, divided by 4 and rounded up. Say so when a cost exercise uses them. It obeys `max_tokens` with the same rule.
+
+### Rules for lessons that use it
+
+1. The lesson works from start to end without a key, and every check passes with the stand-in. A check that needs the stand-in's exact words passes `provider="standin"`. Prefer checks on the reader's own code: the messages list, the loop, the error handling.
+2. Before the first cell that can use a real key, show the likely cost: tokens in and out, the price per million in a `<right-now>` box, and the total for the whole lesson.
+3. Put one `<api-key>` above the first `llm` cell. Without one, the link under the cell goes to Settings.
+4. Never ask the reader to put a key in code. Edits to a cell are saved in the browser. Printed output, errors and the step-through view replace the key with `[key hidden]`, but that is a safety net, not a guarantee: code that takes the key apart can still show it.
+5. Give every loop a limit. The page waits up to 120 seconds for one answer; Stop ends the wait, but the provider may still charge for the call.

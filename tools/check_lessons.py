@@ -72,7 +72,7 @@ def read_cells(text):
 def prelude(cell, by_id, seen):
     """Everything that runs before the cell's own code, as [name, source] pairs."""
     out = []
-    for name in names(cell["attrs"].get("uses")):
+    for name in (["llm"] if "llm" in cell["attrs"] else []) + names(cell["attrs"].get("uses")):
         if f"lib {name}" in seen:
             continue
         seen.add(f"lib {name}")

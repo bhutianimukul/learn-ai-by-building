@@ -2,7 +2,8 @@
 // Started by client.js on the first run. The client sends one run at a time.
 //
 // in:  {type:'init', index, cached}
-//      {type:'run', id, code, setup:[{label, code}], check, packages, files, trace}
+//      {type:'run', id, code, setup:[{label, code}], check, packages, files, trace, keys}
+//      keys: {anthropic, openai} or nothing. They exist in Python only during this run, and never appear in anything sent back.
 // out: {type:'status', id, text}
 //      {type:'stdout', id, text}
 //      {type:'result', id, ok, error, trace, fatal}
@@ -13,6 +14,31 @@ from asyncio import base_events, events, runners
 
 MAX_LINES, MAX_CHARS, MAX_STEPS = 2000, 200_000, 500
 CODE = "your code"
+
+
+# ---------- API keys ----------
+
+KEYS = {}                                       # provider -> key, only while a cell with the llm attribute runs
+HIDDEN_KEY = "[key hidden]"
+
+
+def redact(s):
+    """Hides each key, and any piece that begins like one (a long key may have been cut for display)."""
+    for key in KEYS.values():
+        head = key[:16]
+        at = s.find(head)
+        while at >= 0:
+            end = at + len(head)
+            while end < len(s) and s[at:end + 1] == key[: end + 1 - at]:
+                end += 1
+            s = s[:at] + HIDDEN_KEY + s[end:]
+            at = s.find(head, at + len(HIDDEN_KEY))
+    return s
+
+
+def unfinished(s):
+    """How many characters at the end of s could be the start of a key that is still being printed."""
+    return max((n for key in KEYS.values() for n in range(1, len(key)) if s.endswith(key[:n])), default=0)
 
 
 class Out(io.TextIOBase):
@@ -33,8 +59,9 @@ class Out(io.TextIOBase):
         n = len(s)
         if self.mute or self.full or not n:
             return n
+        s = redact(s)
         newlines = s.count("\n")
-        if self.lines + newlines >= MAX_LINES or self.chars + n > MAX_CHARS:
+        if self.lines + newlines >= MAX_LINES or self.chars + len(s) > MAX_CHARS:
             s = "\n".join(s.split("\n")[: MAX_LINES - self.lines])[: MAX_CHARS - self.chars]
             s += "\n… output truncated\n"
             self.full = True
@@ -48,11 +75,21 @@ class Out(io.TextIOBase):
             self.flush()
         return n
 
-    def flush(self):
+    def flush(self, final=False):
         if getattr(self, "pending", None):
             text = "".join(self.pending)
             self.pending.clear()
             self.size = 0
+            if KEYS:
+                text = redact(text)             # a key printed in several pieces
+                n = unfinished(text)
+                if n and final:
+                    text = text[:-n] + HIDDEN_KEY if n > 7 else text
+                elif n:
+                    self.pending.append(text[-n:])
+                    self.size, text = n, text[:-n]
+                if not text:
+                    return
             self.posts += 1
             self.last = time.monotonic()
             self.emit(text)
@@ -136,10 +173,10 @@ def describe(exc, phase, files):
         where, line = "code", mine[-1]
     else:
         where, line = files.get(last[0], phase), last[1]
-    text = "" if plain else "".join(tbx.format())
+    text = "" if plain else redact("".join(tbx.format()))
     if len(text) > 6000:
         text = text[:2000] + "\n  …\n" + text[-4000:]
-    return {"type": type(exc).__name__, "message": message, "line": line, "where": where,
+    return {"type": type(exc).__name__, "message": redact(message), "line": line, "where": where,
             "label": last[0], "phase": phase, "check": plain, "traceback": text}
 
 
@@ -154,6 +191,8 @@ HIDDEN = (types.FunctionType, types.BuiltinFunctionType, types.ModuleType, type)
 
 def short(v):
     try:
+        if KEYS and isinstance(v, (str, bytes)):    # before it is cut short
+            v = redact(v) if isinstance(v, str) else redact(v.decode("latin-1")).encode("latin-1")
         n = len(v) if isinstance(v, (str, bytes, list, tuple, dict, set, frozenset)) else 0
         if n > 60:
             if isinstance(v, dict):
@@ -162,7 +201,7 @@ def short(v):
                 v = set(itertools.islice(v, 40))
             else:
                 v = v[:90]
-        s = " ".join(repr(v).split()) if not isinstance(v, (str, bytes)) else repr(v)
+        s = " ".join(redact(repr(v)).split()) if not isinstance(v, (str, bytes)) else repr(v)
     except Exception:
         return "(cannot be shown yet)"
     if len(s) > 80 or n > 60:
@@ -222,8 +261,12 @@ class Tracer:
 
 # ---------- one run ----------
 
-def run(payload, emit):
+def run(payload, emit, keys="{}"):
     p = json.loads(payload)
+    KEYS.clear()
+    KEYS.update({name: key for name, key in json.loads(keys).items() if key})
+    holder = sys.modules["_la_keys"] = types.ModuleType("_la_keys")     # code/_lib/llm.py asks it for the key
+    holder.get = KEYS.get
     out.start(emit)
     old = sys.stdout, sys.stderr, sys.modules.get("__main__")
     main = types.ModuleType("__main__")          # fresh globals for every run
@@ -271,7 +314,9 @@ def run(payload, emit):
                 error = describe(exc, phase, files)
                 break
     finally:
-        out.flush()
+        out.flush(final=True)
+        KEYS.clear()
+        sys.modules.pop("_la_keys", None)
         sys.stdout, sys.stderr = old[:2]
         if old[2] is not None:
             sys.modules["__main__"] = old[2]
@@ -304,7 +349,7 @@ async function boot(id) {
 }
 
 async function run(msg) {
-  const { id, code, setup, check, packages = [], files = {}, trace } = msg;
+  const { id, code, setup, check, packages = [], files = {}, trace, keys = {} } = msg;
   let python;
   try {
     booting ??= boot(id);
@@ -334,15 +379,17 @@ async function run(msg) {
       python.py.FS.writeFile(path, content);
     }
     post('status', id, { text: 'Running…' });
-    const json = python.run(JSON.stringify({ code, setup, check, trace }), (text) => post('stdout', id, { text }));
+    const json = python.run(JSON.stringify({ code, setup, check, trace }), (text) => post('stdout', id, { text }), JSON.stringify(keys));
     post('result', id, JSON.parse(json));
   } catch (e) {
+    let reason = String(e.message || e).split('\n').filter(Boolean).pop();
+    for (const k of Object.values(keys)) if (k) reason = reason.replaceAll(k, '[key hidden]');
     // Not a Python exception from the reader's code (those are caught in run()): the interpreter itself failed.
     post('result', id, {
       ok: false, fatal: true,
       error: {
         type: 'Crash', where: 'load', line: null, traceback: '',
-        message: `Python itself stopped (${String(e.message || e).split('\n').filter(Boolean).pop()}). Press Run to start it again.`,
+        message: `Python itself stopped (${reason}). Press Run to start it again.`,
       },
     });
   }

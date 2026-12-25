@@ -1,8 +1,9 @@
 // LA.py: runs Python in a worker, one run at a time.
 //
-// LA.py.run(code, {onStdout, onStatus, files, packages, setup, check, trace, signal})
+// LA.py.run(code, {onStdout, onStatus, files, packages, setup, check, trace, signal, keys})
 //   -> Promise<{ok, error, stdout, trace, stopped}>
 //   setup: [{label, code}] runs silently first; check: code that runs after; signal: AbortSignal for this run only.
+//   keys: {anthropic, openai}: API keys for code/_lib/llm.py. Python has them during this run only, and output that shows one is redacted.
 //   error: {type, message, line, where:'code'|'setup'|'check'|'load', label, phase, check, traceback}
 // LA.py.stop()  terminates the worker and drops queued runs; the next run starts a new worker.
 // LA.py.ready   true once Python has started.
@@ -81,6 +82,7 @@ async function pump() {
     made.postMessage({ type: 'init', index: LA.cdn?.pyodideIndex || PYODIDE_INDEX, cached: loadedOnce });
   }
   worker.postMessage({ type: 'run', id: job.id, ...job.payload });
+  delete job.payload; // it may hold an API key
 }
 
 function receive(msg) {
@@ -110,11 +112,11 @@ function stopJob(job) {
 }
 
 const py = {
-  run(code, { onStdout, onStatus, files, packages, setup, check, trace, signal } = {}) {
+  run(code, { onStdout, onStatus, files, packages, setup, check, trace, signal, keys } = {}) {
     return new Promise((resolve) => {
       const job = {
         id: nextId++, resolve, onStdout, onStatus, stdout: '',
-        payload: { code, setup, check, files, packages, trace: !!trace },
+        payload: { code, setup, check, files, packages, trace: !!trace, keys },
       };
       if (current) onStatus?.('Waiting for another cell to finish…');
       queue.push(job);
