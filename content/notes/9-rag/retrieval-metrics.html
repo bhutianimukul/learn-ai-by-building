@@ -1,0 +1,49 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of retrieval metrics. Recall at k: share of the relevant documents in the first k. Reciprocal rank: 1 divided by the position of the first relevant one. nDCG at k: labels divided by log2 of position plus 1, added up, over the best possible order. Example: labels 0, 2, 1 give recall at 3 of 1, reciprocal rank 0.5 and nDCG 0.67. On 30 questions BM25 has 25 in the first three and meaning 27; 9 to 4 on first place happens by luck 27 times in 100. Two traps: a large k, and labels made from one search.">
+  <text x="20" y="42" font-size="30">Is the search any good?</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 330 54"/>
+
+  <text x="20" y="92" font-size="20">recall@k</text>
+  <text x="150" y="92" font-size="18">relevant ones in the first k</text>
+  <path class="ink" d="M150 100 L372 100"/>
+  <text x="190" y="120" font-size="18">all relevant ones</text>
+
+  <text x="20" y="164" font-size="20">RR</text>
+  <text x="150" y="164" font-size="18">1 / position of the first relevant one</text>
+  <text x="150" y="186" font-size="16" class="soft">MRR: the mean over questions. not found = 0</text>
+
+  <text x="20" y="228" font-size="20">nDCG@k</text>
+  <text x="150" y="228" font-size="18">sum of label / log2(position + 1)</text>
+  <path class="ink" d="M150 236 L400 236"/>
+  <text x="150" y="256" font-size="18">the same for the best order of ALL labels</text>
+
+  <text x="20" y="306" font-size="20">one ranking, labels 0, 2, 1</text>
+  <text x="38" y="336" font-size="18">recall@1 = 0     recall@3 = 1     RR = 1/2</text>
+  <text x="38" y="362" font-size="18">0/1 + 2/1.58 + 1/2 = 1.76</text>
+  <text x="38" y="388" font-size="18">best: 2/1 + 1/1.58 = 2.63     nDCG = 0.67</text>
+  <path class="ink hl" d="M270 397 Q322 402 372 396"/>
+
+  <text x="20" y="438" font-size="20">our handbook, 30 questions</text>
+  <text x="190" y="464" font-size="16" class="soft">recall@3</text>
+  <text x="290" y="464" font-size="16" class="soft">MRR</text>
+  <text x="370" y="464" font-size="16" class="soft">nDCG@3</text>
+  <text x="38" y="490" font-size="18">BM25</text>
+  <text x="190" y="490" font-size="18">25 of 30</text>
+  <text x="290" y="490" font-size="18">0.729</text>
+  <text x="370" y="490" font-size="18">0.713</text>
+  <text x="38" y="516" font-size="18">meaning</text>
+  <text x="190" y="516" font-size="18">27 of 30</text>
+  <text x="290" y="516" font-size="18">0.843</text>
+  <text x="370" y="516" font-size="18">0.832</text>
+  <text x="38" y="542" font-size="16" class="soft">right one first: meaning wins 9 questions, BM25 wins 4.</text>
+  <text x="38" y="562" font-size="16" class="soft">luck alone splits 13 like that 27 times in 100: not proven</text>
+
+  <text x="20" y="610" font-size="21">Two ways to fool yourself</text>
+  <text x="38" y="640" font-size="18">recall@25 with 25 documents = 1.00</text>
+  <path class="ink no" d="M34 635 L330 628"/>
+  <text x="38" y="662" font-size="16" class="soft">k = the number of documents the next step reads</text>
+  <text x="38" y="694" font-size="18">labels made from the old search's results</text>
+  <path class="ink no" d="M34 689 L356 682"/>
+  <text x="38" y="716" font-size="16" class="soft">unlabelled counts as wrong. pool all searches, judge blind</text>
+
+  <text x="20" y="748" font-size="17" class="soft">always: the k, the number of questions, and which ones changed</text>
+</svg>

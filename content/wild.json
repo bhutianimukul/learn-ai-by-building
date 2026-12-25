@@ -1353,5 +1353,32 @@
       "type": "company engineering blog"
     },
     "as_of": "March 2026"
+  },
+  {
+    "id": "claude-code-prefix-path-hole",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "permissions",
+      "paths",
+      "agents",
+      "security"
+    ],
+    "lessons": [
+      "10-agents/permissions"
+    ],
+    "problem": "Claude Code keeps its file access to the folder it was started in. In versions before 0.2.111 the check used \"prefix matching instead of canonical path comparison\". So \"it was possible to bypass directory restrictions and access files outside the CWD\", the current working directory.",
+    "turn": "Your agent may only touch the folder it was started in, and your check compares the beginning of the path. An outside researcher shows that a folder next to it gets through. What do you change, and which test do you add?",
+    "built": "A fix in version 0.2.111. The advisory names the comparison that was missing: canonical paths, which means paths followed to their real end. Users on automatic updates received it without doing anything.",
+    "happened": "Published on 1 August 2025 and rated High, 7.7 of 10. An attacker needed two things: a folder whose name begins like the working folder, and a way to get their own text in front of the agent. The advisory does not say that anyone was attacked.",
+    "surprise": "No strange input is needed for this one, only a neighbour whose name begins the same way. And the second condition is ordinary for an agent: it reads files and pages that other people wrote.",
+    "source": {
+      "title": "Security advisory GHSA-pmw4-pwvc-3hx2",
+      "url": "https://github.com/anthropics/claude-code/security/advisories/GHSA-pmw4-pwvc-3hx2",
+      "date": "2025-08-01",
+      "type": "company security advisory"
+    },
+    "as_of": "August 2025, fixed"
   }
 ]

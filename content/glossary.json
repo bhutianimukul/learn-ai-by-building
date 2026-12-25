@@ -1561,6 +1561,14 @@
     "lesson": "12-production/measuring-latency~step-2-a-percentile"
   },
   {
+    "id": "permission-rule",
+    "term": "Permission rule",
+    "short": "One line that tells an agent's guard what to do with a kind of request: allow it, ask a person, or deny it.",
+    "example": "deny read_file .env. The agent can ask for the file in any spelling, and the guard refuses.",
+    "loose": "People also call an instruction in the prompt a rule. The model may ignore that one. A permission rule is enforced by code.",
+    "lesson": "10-agents/permissions~the-idea"
+  },
+  {
     "id": "poka-yoke",
     "term": "Poka-yoke",
     "short": "Shaping something so that it is hard to use wrongly. A word from Japanese manufacturing. For a tool: arguments that leave few ways to make a mistake.",
@@ -1723,6 +1731,14 @@
     "example": "The reply starts with <quote>They are kept for 35 days and then deleted.</quote>, and one line of code confirms that this sentence is in the notes.",
     "loose": "A quote that exists shows where the answer came from. It does not show that the answer follows from it.",
     "lesson": "8-building/prompting-long-documents~step-3-check-a-quote-in-code"
+  },
+  {
+    "id": "check-use-race",
+    "term": "Race between check and use",
+    "short": "A program checks something and uses it a moment later. If it changes in between, the check was about something else.",
+    "example": "The guard sees a link to app.py and says yes. The link is changed to .env, and the tool opens .env.",
+    "loose": "Often called TOCTOU: time of check to time of use.",
+    "lesson": "10-agents/permissions~the-path-changed-after-the-check"
   },
   {
     "id": "rag",
@@ -2118,6 +2134,14 @@
     "example": "{\"category\": \"billing\", \"order_id\": \"H5623\", \"urgent\": false} in place of the sentence \"This looks like a billing problem with order H5623.\"",
     "loose": "People use it both for the goal (a reply code can parse) and for the vendor feature that guarantees the shape of a finished reply, with documented exceptions. Ask which one is meant.",
     "lesson": "8-building/structured-output~the-idea"
+  },
+  {
+    "id": "symlink",
+    "term": "Symbolic link",
+    "short": "A name in a folder that leads to another file or folder, possibly somewhere else. Programs that open the name get the target.",
+    "example": "project/src/notes leads to project-secrets. Reading src/notes/keys.txt reads project-secrets/keys.txt.",
+    "loose": "Usually called a symlink.",
+    "lesson": "10-agents/permissions~step-2-where-does-the-path-lead"
   },
   {
     "id": "system-prompt",

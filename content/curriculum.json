@@ -1864,9 +1864,17 @@
         {
           "id": "9-rag/retrieval-metrics",
           "title": "Measuring 1: recall@k, MRR, nDCG",
-          "build": "Each metric from scratch on a labelled set",
-          "status": "planned",
-          "moving": false
+          "build": "Write recall@k, reciprocal rank and nDCG in plain Python, and score two real searches on 30 labelled questions.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "eval-basics",
+            "python-slicing",
+            "python-zip-enumerate"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/faithfulness",

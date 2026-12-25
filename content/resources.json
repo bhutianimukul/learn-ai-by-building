@@ -4011,5 +4011,53 @@
     "lessons": [
       "12-production/rate-limits-and-timeouts"
     ]
+  },
+  {
+    "id": "codex-rules",
+    "title": "OpenAI: Codex, Rules",
+    "url": "https://learn.chatgpt.com/docs/agent-configuration/rules",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Command rules with their own tests, and exactly which shell lines are split and which are left whole.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/permissions"
+    ]
+  },
+  {
+    "id": "opencode-permissions",
+    "title": "OpenCode: Permissions",
+    "url": "https://opencode.ai/docs/permissions/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The other design: the last matching rule wins. Read it next to Claude Code's page to see how the same lines change their meaning.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/permissions"
+    ]
+  },
+  {
+    "id": "claude-code-advisory-path-prefix",
+    "title": "Anthropic: Claude Code advisory, path prefix matching",
+    "url": "https://github.com/anthropics/claude-code/security/advisories/GHSA-pmw4-pwvc-3hx2",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The mistake from Predict in a shipped product, in one paragraph.",
+    "date": "2025-08-01",
+    "lessons": [
+      "10-agents/permissions"
+    ]
+  },
+  {
+    "id": "claude-code-advisory-command-parsing",
+    "title": "Anthropic: Claude Code advisory, command parsing",
+    "url": "https://github.com/anthropics/claude-code/security/advisories/GHSA-x56v-x2h6-7j34",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The same for commands: an error in reading the line let a command run without the prompt.",
+    "date": "2025-08-01",
+    "lessons": [
+      "10-agents/permissions"
+    ]
   }
 ]
