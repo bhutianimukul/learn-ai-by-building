@@ -24,6 +24,7 @@ The request shapes were copied from the providers' docs on 2026-12-25.
 research/llm-bridge.md lists the pages.
 """
 import ast
+import hashlib
 import json
 import math
 import os
@@ -70,7 +71,10 @@ def chat(messages, *, system=None, tools=None, model=None, max_tokens=1024, temp
             "anthropic-version": "2026-10-21",
             "anthropic-dangerous-direct-browser-access": "true",  # without it, calls from a web page are refused
         }, body)
-    return _anthropic_reply(raw, body, provider)
+    reply = _anthropic_reply(raw, body, provider)
+    if "original" in reply["message"]:
+        reply["message"]["original"]["after"] = _fingerprint(system, tools, messages)
+    return reply
 
 
 def tool_result(tool_call_id, content, is_error=False):
@@ -151,13 +155,24 @@ def _original(message, provider, read):
         return kept["content"]
 
 
+def _fingerprint(system, tools, messages):
+    """One short string for everything that comes before a reply."""
+    before = [system or "", tools or [], [[m["role"], _blocks(m["content"])] for m in messages]]
+    return hashlib.sha256(json.dumps(before, sort_keys=True, default=str).encode()).hexdigest()
+
+
 # ---------- Anthropic: Messages API ----------
 
 def _anthropic_request(messages, system, tools, model, max_tokens):
     wire = []
-    for m in messages:
+    for i, m in enumerate(messages):
         role = "assistant" if m["role"] == "assistant" else "user"  # tool results travel in a user message
-        content = _original(m, "anthropic", _anthropic_content) or m["content"]
+        content = _original(m, "anthropic", _anthropic_content)
+        # Claude's private reasoning is tied to everything before it. If you cut or changed that, the API can refuse
+        # the request (400), so the message then goes back without its reasoning.
+        if content and m["original"].get("after") != _fingerprint(system, tools, messages[:i]):
+            content = None
+        content = content or m["content"] or "(no text)"  # an empty message is refused
         if wire and wire[-1]["role"] == role == "user":  # all results of one turn must be in one message
             wire[-1]["content"] = _blocks(wire[-1]["content"]) + _blocks(content)
         else:

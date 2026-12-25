@@ -14,6 +14,7 @@ sources:
   - Anthropic, Stop reasons and fallback | https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons | opened 2026-12-25
   - Anthropic, Rate limits | https://platform.claude.com/docs/en/api/rate-limits | opened 2026-12-25
   - Anthropic, Claude API errors | https://platform.claude.com/docs/en/api/errors | opened 2026-12-25
+  - Anthropic, Change tools or instructions (trimming and thinking) | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions | opened 2026-12-25
   - Anthropic, Compaction overview | https://platform.claude.com/docs/en/build-with-claude/compaction | opened 2026-12-25
   - Anthropic, Token counting | https://platform.claude.com/docs/en/build-with-claude/token-counting | opened 2026-12-25
   - Anthropic, Handle tool calls | https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls | opened 2026-12-25
@@ -802,6 +803,8 @@ A better design avoids the cut. Do not ask for a 3,000-line file in one reply. A
 | Good for | batch jobs, strict pipelines | chit-chat, where recent turns matter most | long tasks with a goal set at the start |
 
 Real systems mix them. A common shape: pin the system prompt and the first user message (the task), keep the newest turns word for word, and summarise the middle. Cursor's post in In real models adds a fourth move: keep the full history in a file outside the window and let the agent search it.
+
+**One more rule when you cut.** On Claude 5.5 and later models, a reply comes back with thinking blocks that are tied to everything before them: the system prompt, the tools and the earlier messages. Cut or reword any of that and those blocks no longer fit, and the request can be refused with status 400. Anthropic's advice, if your own code cuts older turns, is to remove the thinking from the turns you keep, and to "cut rarely, in large steps" ([trimming older turns](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#trim-or-summarize-older-turns)). <claim-tag kind="documented"></claim-tag> The course's `chat()` removes it for you. The stand-in has no thinking, so it cannot show you this error, and we have not tested it with a real key.
 
 Write the summarising policy. The summariser is passed in as a function, so the cell can use a fake one and you can check exactly what it did.
 

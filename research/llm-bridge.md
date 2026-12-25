@@ -114,3 +114,7 @@ So when a POST to OpenAI comes back unreadable, `llm.py` asks `GET /v1/models` w
 We found no OpenAI page that says whether browser calls are allowed. The official JavaScript SDK blocks them unless `dangerouslyAllowBrowser` is set (https://github.com/openai/openai-node, README). The preflight allows them. Whether a **successful** answer has the header is not known until somebody runs it with a key.
 
 OpenAI's 401 message repeats the start and end of the key. `llm.py` does not show that message, and removes anything that looks like a key from every other provider message.
+
+## Thinking tied to its history (added 2026-12-25)
+
+Anthropic's prefix check (https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks): a thinking block is valid only while `system`, `tools` and every earlier message are what they were when Claude wrote it. After a cut or a change, Claude Haiku 5.5 may answer 400 and Opus 5.6 does. So `chat()` stores a fingerprint of what came before each reply, and sends the reply's thinking back only while the fingerprint still matches. Otherwise the text and tool blocks go back alone. `tools/check_llm.py` checks this with a fake endpoint, in CI. Not tested with a real key. When the cut falls inside an open tool call, the thinking of that turn is lost too: trim between turns, not inside one.
