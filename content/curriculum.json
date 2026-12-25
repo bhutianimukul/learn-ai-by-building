@@ -2589,9 +2589,16 @@
         {
           "id": "11-evals/repeated-runs",
           "title": "Trusting the number 2: repeated runs, pass@k and pass^k",
-          "build": "Run one task ten times; compute both and see why they tell opposite stories",
-          "status": "planned",
-          "moving": false
+          "build": "A repeated-run report for an agent. Ten attempts per task, the chance that at least one of k attempts passes, the chance that all k pass, and an average over tasks that does not hide which kind of agent you have.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "temperature"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/comparing-two-versions",
