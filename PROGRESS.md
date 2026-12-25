@@ -6,13 +6,11 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 **Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
 
-1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 12:15 IST:
-   - **Live:** `run-a-tiny-model` (exam 11 right, 1 partly), `just-enough-python` (13/13), `just-enough-numpy` (12 right, 1 partly).
-   - `messages`: Stages 1 to 4 done; learner exam running, then publish.
-   - `what-an-llm-is`, `training-vs-inference`, `embeddings-map`: Stages 1, 2, 4 done; Stage 3 running.
-   - `agent-loop-in-40-lines`: Stages 1, 4 done; Stage 2 running.
-   - `sampling` (consider `moving: true`): Stage 1 done; Stage 2 running; Stage 4 not started.
-   - `tokens-and-cost`: Stage 1 done; Stages 2 and 4 not started.
+1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 12:50 IST:
+   - **Live (6 of 14):** `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `what-an-llm-is`, `training-vs-inference`, `messages`. Exam scores are in `exams/results/`.
+   - `embeddings-map`, `agent-loop-in-40-lines`, `sampling`: Stages 1, 2, 4 done; Stage 3 running. `agent-loop-in-40-lines` has no `--build.md`: the builder's write was denied, and its findings were passed to the walk-through directly.
+   - `tokens-and-cost`: Stage 1 done; Stages 2 and 4 running.
+   - Publish with `sh tools/publish.sh <id> "<Title>"`. It needs `.private-words`, a local uncommitted list of strings that must never be published (the employer's name and local paths).
    - Not started: `kinds-of-models`, `context-window-and-limits`, `follow-an-ai-conversation`, `project-tiny-assistant`.
    - Stage 6 for a lesson: tick it `[x]` in `PLAN.md`, run `python3 tools/index.py` (only ticked lessons become "written"; the rest print as drafts), commit that lesson's files plus shared files, push, check the "Check lessons" workflow, open the live page at desktop and phone width.
    - **Pacing.** One lesson costs about 1.6 million subagent tokens across its stages. With about 14 agents at once the 5-hour usage window lasted about 50 minutes (06:18 to 07:10 IST), and twelve agents were cut off mid-stage. Finish lessons that are close to publishing before starting new authors, and keep to about six agents at once.
