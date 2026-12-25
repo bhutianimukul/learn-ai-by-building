@@ -43,10 +43,10 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [ ] `tool-calling` **Tool calling** — build: define two tools, parse the model's tool request, run it, return the result; handle parallel calls and a tool error · source: Anthropic tool use docs
 - [ ] `streaming` **Streaming** — build: parse server-sent events by hand, render tokens as they arrive, and measure time to first token against total time · source: Anthropic streaming docs; WHATWG SSE
 - [ ] `errors-and-retries` **Errors, timeouts and retries** — build: a client wrapper with timeouts, exponential backoff with jitter and idempotency, tested against a fault-injecting fake server · source: AWS Architecture Blog, Exponential Backoff and Jitter (2015); vendor error docs
-- [ ] `testing-code-that-calls-a-model` **Testing code that calls a model** — build: unit tests with a fake model, record and replay, and the line between a test and an eval · source: Chip Huyen, AI Engineering ch. 10 (2025)
+- [ ] `testing-code-that-calls-a-model` **Testing code that calls a model** — build: unit tests with a fake model, record and replay, and the line between a test and an eval · source: Chip Huyen, AI Engineering ch. 4 (2025); the vendors' SDK testing docs, opened on the day of writing
 - [ ] `prompt-attacks` **(m) Prompt attacks: extraction, jailbreaks, injection** — build: extract a system prompt and inject an instruction into your own app, then add the first defences and measure them · source: Chip Huyen, AI Engineering ch. 5 (2025); OWASP Top 10 for LLM Applications
 - [ ] `images-and-files` **(m) Images, PDFs and files as input** — build: send an image and a PDF, see how they are counted in tokens, and extract a table from each · source: Anthropic vision and PDF docs
-- [ ] `first-eval` **Your first eval** — build: 20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `first-eval` **Your first eval** — build: 20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `project-document-extraction` **Project: document extraction** — build: invoices to validated JSON, with a schema, retries and an eval · source: this module
 - [ ] `project-classification-at-scale` **(m) Project: classification at scale** — build: classify 10,000 support tickets with batching, caching and a confusion matrix; compare with a logistic-regression baseline · source: vendor batch API docs
 - [ ] `project-summarising` **Project: summarising** — build: summarise a long document with stuff, map-reduce and refine, and check each for missing facts · source: Chip Huyen, AI Engineering (2025)
@@ -94,7 +94,7 @@ One project that grows: question answering over your own documents.
 - [ ] `multimodal-documents` **(m) Better RAG 8: multimodal documents** — build: retrieve page images directly and compare with OCR-then-text · source: ColPali (2024)
 - [ ] `retrieval-metrics` **Measuring 1: recall@k, MRR, nDCG** — build: each metric from scratch on a labelled set · source: Manning et al., Introduction to Information Retrieval ch. 8 (2008)
 - [ ] `faithfulness` **Measuring 2: faithfulness** — build: split an answer into claims and check each against the retrieved text · source: Es et al., RAGAS (2023)
-- [ ] `retrieval-or-generation` **Measuring 3: did retrieval or generation fail?** — build: a triage script that labels every wrong answer as retrieval miss, ranking miss or generation error · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `retrieval-or-generation` **Measuring 3: did retrieval or generation fail?** — build: a triage script that labels every wrong answer as retrieval miss, ranking miss or generation error · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `langchain` **(m) The same project in LangChain** — build: rebuild the assistant with the current API and line it up against your version · source: LangChain docs
 - [ ] `llamaindex` **(m) The same project in LlamaIndex** — build: rebuild it again; what each framework hides, saves and costs · source: LlamaIndex docs
 - [ ] `agentic-search` **(m) RAG today 1: agentic search** — build: give the model a search tool and let it issue several queries · source: Anthropic, Effective context engineering for AI agents (2025)
@@ -163,15 +163,15 @@ One project that grows: question answering over your own documents.
 
 ## 11 · Evals — `11-evals`
 
-- [ ] `error-analysis-read-the-outputs` **Error analysis 1: read the outputs** — build: open-code 50 real traces with free-text notes · source: Husain and Shankar, Evals for AI Engineers (2026)
-- [ ] `error-analysis-name-and-count` **Error analysis 2: name, group and count** — build: turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first · source: Husain and Shankar, Evals for AI Engineers (2026)
-- [ ] `golden-datasets` **Golden datasets** — build: a labelled set with coverage across features, scenarios and personas · source: Husain and Shankar, Evals for AI Engineers (2026)
-- [ ] `synthetic-eval-data` **Synthetic test inputs** — build: generate inputs along dimensions, and review them before trusting them · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `error-analysis-read-the-outputs` **Error analysis 1: read the outputs** — build: open-code 50 real traces with free-text notes · source: Shankar and Husain, Evals for AI Engineers (2026)
+- [ ] `error-analysis-name-and-count` **Error analysis 2: name, group and count** — build: turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first · source: Shankar and Husain, Evals for AI Engineers (2026)
+- [ ] `golden-datasets` **Golden datasets** — build: a labelled set with coverage across features, scenarios and personas · source: Shankar and Husain, Evals for AI Engineers (2026)
+- [ ] `synthetic-eval-data` **Synthetic test inputs** — build: generate inputs along dimensions, and review them before trusting them · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `code-checks-first` **Code checks before model checks** — build: ten assertions that catch real failures at no cost · source: Hamel Husain, Your AI product needs evals (2024)
 - [ ] `reference-metrics` **Reference metrics: exact match, BLEU, ROUGE, embedding similarity** — build: each from scratch, and three answers where each one misleads · source: Papineni et al., BLEU (2002); Lin, ROUGE (2004)
 - [ ] `llm-as-judge` **LLM as judge** — build: a binary judge prompt with a rubric and examples · source: Zheng et al., Judging LLM-as-a-Judge (2023)
-- [ ] `does-the-judge-agree` **Does the judge agree with a human?** — build: true-positive and true-negative rates and Cohen's kappa against your own labels; correct the pass rate for judge error · source: Husain and Shankar, Evals for AI Engineers (2026)
-- [ ] `a-review-interface` **A review interface for your traces** — build: a one-file viewer that shows one trace at a time with keyboard labels, because spreadsheets stop people reading · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `does-the-judge-agree` **Does the judge agree with a human?** — build: true-positive and true-negative rates and Cohen's kappa against your own labels; correct the pass rate for judge error · source: Shankar and Husain, Evals for AI Engineers (2026)
+- [ ] `a-review-interface` **A review interface for your traces** — build: a one-file viewer that shows one trace at a time with keyboard labels, because spreadsheets stop people reading · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `just-enough-statistics` **Just enough statistics for evals** — build: mean, variance, a binomial by simulation, and a standard error you can compute by hand · source: Miller, Adding Error Bars to Evals (2024)
 - [ ] `sample-size-and-confidence` **Trusting the number 1: sample size and confidence intervals** — build: a bootstrap and a Wilson interval; how many examples you need to see a 5-point change · source: Miller, Adding Error Bars to Evals (2024)
 - [ ] `repeated-runs` **Trusting the number 2: repeated runs, pass@k and pass^k** — build: run one task ten times; compute both and see why they tell opposite stories · source: Yao et al., τ-bench (2024)
@@ -210,7 +210,7 @@ One project that grows: question answering over your own documents.
 - [ ] `traces` **Observe 1: traces** — build: OpenTelemetry spans for a request through retrieval, model and tools · source: OpenTelemetry GenAI semantic conventions
 - [ ] `quality-monitoring-and-drift` **Observe 2: quality monitoring and drift** — build: a daily judged sample, input drift detection and a dashboard · source: DataTalksClub MLOps Zoomcamp, monitoring
 - [ ] `alerts-worth-waking-for` **Observe 3: alerts worth waking up for** — build: service-level objectives for an AI service and three alerts that pass the 3 a.m. test · source: Google SRE Workbook, alerting on SLOs
-- [ ] `the-feedback-loop` **Learn: edits, ratings and silent failures become evals and training data** — build: a pipeline from production logs to new eval cases · source: Husain and Shankar, Evals for AI Engineers (2026)
+- [ ] `the-feedback-loop` **Learn: edits, ratings and silent failures become evals and training data** — build: a pipeline from production logs to new eval cases · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `gpu-serving-and-autoscaling` **(m) Scale 1: GPU serving and autoscaling** — build: an autoscaling policy on queue depth and tokens per second, simulated · source: vLLM production docs
 - [ ] `queues-serverless-and-always-on` **Scale 2: queues, serverless against always-on** — build: a cost and cold-start model for both · source: cloud provider docs
 - [ ] `kubernetes-for-model-servers` **(m) Scale 3: Kubernetes basics for model servers** — build: a deployment, a service and a GPU node pool manifest, explained line by line · source: Kubernetes docs; vLLM production stack
@@ -220,7 +220,7 @@ One project that grows: question answering over your own documents.
 - [ ] `bias-and-fairness` **Protect 3b: bias and fairness** — build: measure a classifier's error rates across groups and see why the fairness definitions cannot all hold at once · source: Barocas, Hardt and Narayanan, Fairness and Machine Learning (2023)
 - [ ] `licences-and-regulation` **(m) Protect 4: model and data licences; rules in India, the EU and the US** — build: a compliance checklist for the assistant · source: EU AI Act; India DPDP Act and AI governance guidelines; NIST AI RMF
 - [ ] `incident-drill` **Break it on purpose** — build: diagnose a broken service (cost spike, quality drop or outage) from its traces and write the postmortem · source: Google SRE Book, postmortem culture
-- [ ] `working-on-an-ai-team` **Working on an AI team** — build: the roles, the project lifecycle, why AI projects fail, and a weekly rhythm built around error analysis · source: Chip Huyen, AI Engineering ch. 10 (2025); Full Stack Deep Learning (2022)
+- [ ] `working-on-an-ai-team` **Working on an AI team** — build: the roles, the project lifecycle, why AI projects fail, and a weekly rhythm built around error analysis · source: Chip Huyen, AI Engineering ch. 1 (2025); Full Stack Deep Learning (2022)
 - [ ] `the-ai-engineer-interview` **The AI engineer interview** — build: a mock loop: implement top-p and attention from memory, debug a trace, design an eval, defend a design · source: this course
 - [ ] `system-design-production` **System design: a multi-tenant AI gateway** — build: your design, then a scoring guide · source: this module
 - [ ] `project-assistant-in-production` **Project: the assistant in production** — build: the portfolio service, version 4: deployed, monitored, with a cost and latency report and a postmortem · source: this module
@@ -234,7 +234,7 @@ One project that grows: question answering over your own documents.
 - [ ] `compaction-in-claude-code-and-codex` **(m) Compaction in both** — build: trigger compaction in each and compare what survives · source: openai/codex repository; Claude Code docs
 - [ ] `sandbox-and-approvals-compared` **(m) Sandboxes and approvals compared** — build: a table of what each allows by default, verified by trying · source: both docs
 - [ ] `claude-code-against-codex` **(m) Claude Code against Codex CLI** — build: the same three tasks in both, with traces side by side · source: both docs
-- [ ] `other-harnesses` **(m) Other harnesses: Gemini CLI and open-source agents** — build: run the same task in one more harness and map its loop, tools and context handling onto what you built · source: each project's repository and docs
+- [ ] `other-harnesses` **(m) Other harnesses: Google's command-line agent and open-source agents** — build: run the same task in one more harness and map its loop, tools and context handling onto what you built · source: each project's repository and docs
 - [ ] `what-is-documented-and-what-is-not` **(m) What is documented, inferred and not public** — build: an evidence table for ten common claims about closed models · source: vendor docs and system cards
 
 ## 1 · Neural networks — `1-neural-networks`
@@ -347,7 +347,7 @@ One project that grows: question answering over your own documents.
 - [ ] `lora` **LoRA** — build: a low-rank adapter on a linear layer from scratch; count trainable parameters · source: Hu et al., LoRA (2021)
 - [ ] `qlora` **QLoRA** — build: fine-tune a 4-bit model with adapters (Colab) · source: Dettmers et al., QLoRA (2023)
 - [ ] `adapters-beyond-lora` **Other ways to adapt a model: freezing, soft prompts, merging** — build: freeze layers, train a soft prompt and merge two fine-tunes; compare with LoRA · source: Lester et al., Prompt Tuning (2021); Chip Huyen, AI Engineering ch. 7 (2025)
-- [ ] `hosted-fine-tuning` **(m) Fine-tuning a hosted model, and fine-tuning for tool calls** — build: prepare a file, read a hosted job's metrics, and decide from the price whether it pays · source: vendor fine-tuning docs
+- [ ] `hosted-fine-tuning` **(m) Fine-tuning a hosted model, and fine-tuning for tool calls** — build: prepare a file, read a hosted job's metrics, and decide from the price whether it pays; OpenAI closed its self-serve fine-tuning on 15 December 2026, so use a vendor that still offers it on the day of writing and teach the closure as a lesson in depending on a hosted feature · source: vendor fine-tuning docs
 - [ ] `distillation` **Distillation** — build: train a small student on a teacher's soft outputs · source: Hinton et al. (2015)
 - [ ] `when-fine-tuning-hurts` **When fine-tuning makes the model worse** — build: cause catastrophic forgetting and overfitting on purpose, then detect both · source: Chip Huyen, AI Engineering ch. 7 (2025)
 - [ ] `one-model-end-to-end` **One chat model, end to end** — build: follow a small model from tokenizer to pretraining, SFT and a chat UI, with the cost of each stage · source: Karpathy, nanochat (2025)

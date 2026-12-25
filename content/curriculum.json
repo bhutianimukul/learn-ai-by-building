@@ -832,7 +832,7 @@
         {
           "id": "5-training/hosted-fine-tuning",
           "title": "Fine-tuning a hosted model, and fine-tuning for tool calls",
-          "build": "Prepare a file, read a hosted job's metrics, and decide from the price whether it pays",
+          "build": "Prepare a file, read a hosted job's metrics, and decide from the price whether it pays; OpenAI closed its self-serve fine-tuning on 15 December 2026, so use a vendor that still offers it on the day of writing and teach the closure as a lesson in depending on a hosted feature",
           "status": "planned",
           "moving": true
         },
@@ -2527,7 +2527,7 @@
         },
         {
           "id": "13-inside-claude-codex/other-harnesses",
-          "title": "Other harnesses: Gemini CLI and open-source agents",
+          "title": "Other harnesses: Google's command-line agent and open-source agents",
           "build": "Run the same task in one more harness and map its loop, tools and context handling onto what you built",
           "status": "planned",
           "moving": true
