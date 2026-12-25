@@ -644,12 +644,12 @@
     ],
     "problem": "Claude Code is Anthropic's coding tool. They write that their then-new model, Claude Opus 4.7, \"tends to be quite verbose\", and they wanted shorter replies from it inside the tool.",
     "built": "One addition to the tool's system prompt: \"Length limits: keep text between tool calls to ≤25 words. Keep final responses to ≤100 words unless the task requires more detail.\" They report \"multiple weeks of internal testing and no regressions in the set of evaluations we ran\", and shipped it on 16 April 2026.",
-    "happened": "Users reported worse answers. They report that they then removed lines from the system prompt one at a time, on a broader set of evaluations: \"One of these evaluations showed a 3% drop for both Opus 4.6 and 4.7.\" The line was reverted on 20 April.",
-    "surprise": "The line was clear, specific and measurable, and it still cost quality on something it never mentioned: coding. The first set of evaluations did not cover that, so the tests passed. They now say they will \"run a broad suite of per-model evals for every system prompt change\" and keep removing lines one at a time \"to understand the impact of each line\".",
+    "happened": "They report that, in combination with other prompt changes, the line hurt coding quality. It was one of three changes behind user reports of worse answers. While investigating, they removed lines from the system prompt one at a time on a broader set of evaluations: \"One of these evaluations showed a 3% drop for both Opus 4.6 and 4.7.\" It was reverted on 20 April.",
+    "surprise": "The line was clear and measurable, and the evaluations they first ran showed no regression. A broader set did. They now say they will \"run a broad suite of per-model evals for every system prompt change\" and keep removing lines one at a time \"to understand the impact of each line\".",
     "turn": "You want shorter replies from a coding assistant, so you add one line with a word limit to its system prompt. Your checks on reply length pass. What else would you measure before every user gets the change?",
     "source": {
       "title": "An update on recent Claude Code quality reports",
-      "url": "https://www.anthropic.com/engineering/april-23-postmortem",
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
       "date": "2026-04-23",
       "type": "company postmortem"
     },
@@ -669,7 +669,7 @@
       "8-building/prompting-clear-instructions"
     ],
     "problem": "An internal agent answers employees' data questions by writing and running database queries. They report that the data platform \"serves more than 3.5k internal users\" and holds \"70k datasets\", so questions vary a lot.",
-    "built": "At first, prompts that spelled out the steps of an analysis. Then they moved to \"higher-level guidance\" and let the model (they name GPT-5) choose the steps. Quality is checked with \"curated sets of question-answer pairs\", each with a hand-written query that gives the expected result.",
+    "built": "At first, highly prescriptive prompts. Then they moved to \"higher-level guidance\" and let the model (they name GPT-5) choose the steps. Quality is checked with \"curated sets of question-answer pairs\", each with a hand-written query that gives the expected result.",
     "happened": "They report that \"highly prescriptive prompting degraded results\": \"rigid instructions often pushed the agent down incorrect paths\". After the change, \"the agent became more robust and produced better results\". No number is published.",
     "surprise": "Their heading for it is \"Guide the Goal, Not the Path\". Saying exactly what you want is not the same as saying exactly how to do it. The first is the result and its limits. The second is a procedure, and a procedure written for the usual question is wrong for the unusual one.",
     "source": {
@@ -679,5 +679,58 @@
       "type": "company engineering blog"
     },
     "as_of": "reported in 2026"
+  },
+  {
+    "id": "anthropic-three-changes-one-symptom",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "prompt versioning",
+      "releases",
+      "monitoring",
+      "postmortem"
+    ],
+    "lessons": [
+      "8-building/prompt-versioning"
+    ],
+    "problem": "For about a month in 2026, users of Claude Code, Anthropic's coding tool, reported worse answers. The team writes that the reports \"were challenging to distinguish from normal variation in user feedback at first, and neither our internal usage nor evals initially reproduced the issues identified.\"",
+    "built": "They traced the reports to three separate changes in the tool, and none to the model: a default setting (reasoning effort, changed on 4 March and reverted on 7 April), a bug in code that cleared old reasoning from idle sessions (shipped on 26 March, fixed on 10 April), and one instruction added to the system prompt (16 April, reverted on 20 April). They write: \"The API was not impacted.\"",
+    "happened": "They report: \"Because each change affected a different slice of traffic on a different schedule, the aggregate effect looked like broad, inconsistent degradation.\" All three were resolved by 20 April 2026, and on 23 April they reset usage limits for all subscribers.",
+    "surprise": "Only one of the three was a change to the prompt's text. A setting and the handling of the conversation changed behaviour as much. Their list of fixes reads like a release process for prompts: they \"have built new tooling to make prompt changes easier to review and audit\", they gate model-specific changes \"to the specific model they're targeting\", and for a change that could cost quality they add \"soak periods, a broader eval suite, and gradual rollouts\".",
+    "turn": "Users say the answers got worse some time in the last month. In that month you changed a default setting, some code that trims the conversation, and one line of the system prompt, on different dates and for different users. What would each logged reply need to carry for you to tell the three apart?",
+    "source": {
+      "title": "An update on recent Claude Code quality reports",
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "date": "2026-04-23",
+      "type": "company postmortem"
+    },
+    "as_of": "incident in 2026"
+  },
+  {
+    "id": "xai-grok-unreviewed-prompt-change",
+    "company": "xAI",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "prompt versioning",
+      "review",
+      "access control",
+      "incident"
+    ],
+    "lessons": [
+      "8-building/prompt-versioning"
+    ],
+    "problem": "On 14 May 2025 the Grok bot that answers posts on X was, in the company's words, directed \"to provide a specific response on a political topic\". xAI wrote that \"an unauthorized modification was made to the Grok response bot's prompt on X\", and that the change \"violated xAI's internal policies and core values\".",
+    "built": "They had a review step for prompt changes, and it did not hold. Their statement says: \"Our existing code review process for prompt changes was circumvented in this incident.\"",
+    "happened": "The statement announced three measures: publishing the system prompts \"openly on GitHub\", \"additional checks and measures to ensure that xAI employees can't modify the prompt without review\", and \"a 24/7 monitoring team to respond to incidents with Grok's answers that are not caught by automated systems\". On 25 December 2026 the public repository's README listed ten prompt files, seven of them templates ending in .j2.",
+    "surprise": "A review that can be bypassed is not a gate. In the Anthropic story on this page the change passed review and evaluations and still hurt. Here the change never went through review. Their answer was to make every prompt change public. Some file names in the repository carry a version typed by hand, such as grok4_system_turn_prompt_v8.j2.",
+    "source": {
+      "title": "Statement on the Grok response bot incident (post on X; on 25 December 2026, X shows the posting account as @SpaceXSI)",
+      "url": "https://x.com/SpaceXSI/status/1923183620606619649",
+      "date": "2025-05-16",
+      "type": "company statement"
+    },
+    "as_of": "incident in 2025; repository read on 25 December 2026"
   }
 ]

@@ -2025,10 +2025,10 @@
   {
     "id": "anthropic-claude-code-quality-postmortem",
     "title": "Anthropic: An update on recent Claude Code quality reports",
-    "url": "https://www.anthropic.com/engineering/april-23-postmortem",
+    "url": "https://www.anthropic.com/research/april-23-postmortem",
     "kind": "article",
     "cost": "free",
-    "adds": "A postmortem in which one added line of a system prompt passed the team's tests and still lowered quality, and what they changed about testing prompt edits.",
+    "adds": "A postmortem in which one added line of a system prompt passed the evaluations the team ran and, with other prompt changes, still lowered coding quality, and what they changed about testing prompt edits.",
     "date": "2026-04-23",
     "lessons": [
       "8-building/prompting-clear-instructions"
@@ -2040,7 +2040,7 @@
     "url": "https://openai.com/index/inside-our-in-house-data-agent/",
     "kind": "article",
     "cost": "free",
-    "adds": "A team that found step-by-step prompts made results worse, and moved to describing the goal. Also shows evals built from questions with a known answer.",
+    "adds": "A team that found highly prescriptive prompts made results worse, and moved to describing the goal. Also shows evals built from questions with a known answer.",
     "date": "2026-01-29",
     "lessons": [
       "8-building/prompting-clear-instructions"
@@ -2056,6 +2056,66 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "openai-migrate-from-prompt-objects",
+    "title": "OpenAI: Migrate from prompt objects",
+    "url": "https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a hosted prompt registry looked like in a request (a prompt id, a version, variables), why OpenAI shut its own down on 30 November 2026, and its advice for keeping prompts in a small module of your code.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompt-versioning"
+    ]
+  },
+  {
+    "id": "langfuse-prompt-version-control",
+    "title": "Langfuse: Prompt version control",
+    "url": "https://langfuse.com/docs/prompt-management/features/prompt-version-control",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "An open-source registry as a service: numbered versions, labels such as production and staging, rollback by moving a label, and what happens when a label does not exist.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompt-versioning"
+    ]
+  },
+  {
+    "id": "mlflow-prompt-registry",
+    "title": "MLflow: Prompt Registry",
+    "url": "https://mlflow.org/docs/latest/genai/prompt-registry/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Another open-source registry: immutable versions with commit messages, a diff view, aliases for deployment, and templates with {{variable}} holes.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompt-versioning"
+    ]
+  },
+  {
+    "id": "xai-grok-incident-statement",
+    "title": "xAI: statement on the Grok response bot incident of 14 May 2025 (post on X)",
+    "url": "https://x.com/SpaceXSI/status/1923183620606619649",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A company's own short account of a prompt changed outside code review, and the three things it promised to do about it.",
+    "date": "2025-05-16",
+    "lessons": [
+      "8-building/prompt-versioning"
+    ]
+  },
+  {
+    "id": "xai-grok-prompts-repo",
+    "title": "xAI: grok-prompts repository",
+    "url": "https://github.com/xai-org/grok-prompts",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Real production system prompts kept as template files in a public git repository, with their history. Read a commit to see what a prompt change looks like as a diff.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompt-versioning"
     ]
   }
 ]

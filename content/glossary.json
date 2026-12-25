@@ -298,7 +298,7 @@
     "term": "Delimiter",
     "short": "A marker placed around one part of a prompt, such as <report> and </report>, so the model and your own code can tell where that part starts and ends.",
     "example": "The instructions say \"the bug report between the <report> tags\", and the customer's text goes between <report> and </report>.",
-    "lesson": "8-building/prompting-clear-instructions~step-1-build-the-prompt-from-parts"
+    "lesson": "8-building/prompting-clear-instructions~tags-mark-the-data-and-do-not-protect-it"
   },
   {
     "id": "dense-model",
@@ -470,12 +470,27 @@
     "lesson": "0-start/training-vs-inference~break-it"
   },
   {
+    "id": "fingerprint",
+    "term": "Fingerprint",
+    "short": "A short id computed from content with a hash. The same content always gives the same id, and any change gives another.",
+    "example": "The template of version #3, the model name and the settings hash to 4cace8dd2b. Add one space to the template and the id is 7bbbec5648.",
+    "loose": "Also called a content hash or a content id. Git's commit ids are made the same way.",
+    "lesson": "8-building/prompt-versioning~step-1-one-id-for-everything-that-decides-the-reply"
+  },
+  {
     "id": "float32",
     "term": "float32",
     "short": "A decimal number stored in 32 bits (4 bytes), with about 6 reliable decimal digits. float64 uses 8 bytes and has about 15.",
     "example": "50,000 rows of 768 float32 numbers take 153.6 MB; as float64 they take 307.2 MB.",
     "loose": "Also called single precision. PyTorch's default; NumPy's default is float64.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "release-gate",
+    "term": "Gate",
+    "short": "A check that must pass before a release is allowed. Here: the version has an eval result, and it breaks no input that passes today.",
+    "example": "Version #5 fails currency and search, which pass in #4. The gate refuses to move production to #5.",
+    "lesson": "8-building/prompt-versioning~step-3-the-gate"
   },
   {
     "id": "generalization",
@@ -519,6 +534,14 @@
     "short": "A chip built to do very many small calculations at the same moment. Models are trained and run on GPUs.",
     "example": "DeepSeek-V3 was trained on a cluster of 2,048 GPUs. A “GPU hour” is one GPU working for one hour.",
     "lesson": "0-start/training-vs-inference~in-real-models"
+  },
+  {
+    "id": "gradual-rollout",
+    "term": "Gradual rollout",
+    "short": "Giving a new version to a small share of users first, and raising the share while you watch the results.",
+    "example": "Each user id is hashed to a bucket from 0 to 99. At 10%, users in buckets 0 to 9 get the candidate: 105 of 1,000 test ids.",
+    "loose": "Also called a canary release or a staged release.",
+    "lesson": "8-building/prompt-versioning~who-gets-the-new-version-first"
   },
   {
     "id": "greedy-decoding",
@@ -596,6 +619,13 @@
     "lesson": "0-start/agent-loop-in-40-lines~side-effects-and-running-twice"
   },
   {
+    "id": "immutable",
+    "term": "Immutable",
+    "short": "Never changed after it is made. To change something immutable you make a new one.",
+    "example": "A registered prompt version is immutable: a one-word edit becomes a new version with a new id, and the old one stays as it was.",
+    "lesson": "8-building/prompt-versioning~the-idea"
+  },
+  {
     "id": "inference",
     "term": "Inference",
     "short": "Using a trained model to get an output. The model's numbers are read and never changed.",
@@ -638,6 +668,14 @@
     "example": "A model with a cutoff of June, asked in December for the newest version of a library, names the newest one in its training text.",
     "loose": "Vendors may give two dates: one for when knowledge is reliable and one for the last data used at all.",
     "lesson": "0-start/training-vs-inference~the-file-in-between"
+  },
+  {
+    "id": "release-label",
+    "term": "Label (for a version)",
+    "short": "A name such as production that points at one version. Releasing means moving the label to another version.",
+    "example": "production points at #3. After a release it points at #4. Requests ask for production and get whatever it points at.",
+    "loose": "Langfuse calls it a label, MLflow an alias, git a tag or a branch. A feature flag does the same job.",
+    "lesson": "8-building/prompt-versioning~the-idea"
   },
   {
     "id": "labelled-example",
@@ -785,6 +823,14 @@
     "short": "The exact string you send to an API to say which model should answer, such as claude-haiku-5-5. Pin it, and log the one that answered.",
     "example": "Anthropic says each of its model IDs is a pinned version. Google's gemini-flash-latest is an alias that is moved to each new release.",
     "lesson": "8-building/choosing-a-model~what-the-vendors-say-today"
+  },
+  {
+    "id": "model-snapshot",
+    "term": "Model snapshot",
+    "short": "One fixed version of a hosted model, with its own id, that the vendor promises not to change.",
+    "example": "claude-haiku-4-5-20251001 names one snapshot. Sending that id always reaches the same weights, until the vendor retires it.",
+    "loose": "An alias is a shorter name that a vendor may move to a newer snapshot. Check which one you are sending.",
+    "lesson": "8-building/prompt-versioning~what-is-inside-the-id-and-what-cannot-be"
   },
   {
     "id": "mtok",
@@ -951,6 +997,30 @@
     "lesson": "8-building/prompting-clear-instructions~predict"
   },
   {
+    "id": "prompt-registry",
+    "term": "Prompt registry",
+    "short": "A store of prompt versions that are never edited, each with an id, a note and an eval result, plus labels that say which one is live.",
+    "example": "The registry holds versions #0 to #5 of bug-title. The label production points at #4.",
+    "loose": "Also called prompt management. It can be a module in your repository or a separate service such as Langfuse or MLflow.",
+    "lesson": "8-building/prompt-versioning~step-2-register-and-never-change"
+  },
+  {
+    "id": "prompt-template",
+    "term": "Prompt template",
+    "short": "A prompt with a named hole for each value that changes per request, such as the customer's text.",
+    "example": "\"Write a title for this bug report. … {{text}}\" is a template. Filling {{text}} with one customer's report gives the prompt that is sent.",
+    "loose": "People often say \"the prompt\" for the template. The template is what you version. The filled prompt is what the model reads.",
+    "lesson": "8-building/prompt-versioning~the-idea"
+  },
+  {
+    "id": "prompt-version",
+    "term": "Prompt version",
+    "short": "One fixed bundle of everything you send that decides a reply: the template, the model and the settings.",
+    "example": "The same template on SmolLM2-1.7B and on SmolLM2-360M is two versions. In this course's recording they score 5 of 6 and 0 of 6.",
+    "loose": "Many tools and teams version the text alone. Then a change of model leaves the version unchanged.",
+    "lesson": "8-building/prompt-versioning~the-idea"
+  },
+  {
     "id": "quality-bar",
     "term": "Quality bar",
     "short": "The pass rate a candidate must reach on your examples, decided before you look at the results.",
@@ -1010,7 +1080,7 @@
     "short": "An input that passed before a change and fails after it.",
     "example": "A prompt edit takes the score from 5 of 6 to 3 of 6: two inputs that passed now fail. Those two are regressions.",
     "loose": "In statistics, regression means fitting a line or curve to data. In software and in evals it means something that used to work and no longer does.",
-    "lesson": "8-building/prompting-clear-instructions~step-4-compare-two-versions"
+    "lesson": "8-building/prompting-clear-instructions~step-3-compare-two-versions"
   },
   {
     "id": "regular-expression",
@@ -1041,6 +1111,13 @@
     "example": "In {\"role\": \"assistant\", \"content\": \"Hello, Ada.\"} the role says the model wrote this line. Nothing checks that it did.",
     "loose": "Some APIs add more roles, such as system or developer for instructions and tool for results.",
     "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "rollback",
+    "term": "Rollback",
+    "short": "Going back to the version that was live before. For a prompt: moving the label back, with no build and no model call.",
+    "example": "A customer reports a wrong title. The label moves from #4 back to #3, and the next request uses #3. Replies already sent stay as they are.",
+    "lesson": "8-building/prompt-versioning~step-4-stamp-every-reply"
   },
   {
     "id": "sampler",

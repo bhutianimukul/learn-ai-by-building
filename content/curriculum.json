@@ -1327,9 +1327,17 @@
         {
           "id": "8-building/prompting-clear-instructions",
           "title": "Prompting 1: say exactly what you want",
-          "build": "Turn a vague prompt into a specific one in five measured edits",
-          "status": "planned",
-          "moving": false
+          "build": "A vague prompt turned into a specification in five edits, each one scored on six fixed inputs with checks you write as code.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "messages-list",
+            "eval-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/prompting-examples",
@@ -3063,6 +3071,10 @@
     "probability-distribution-basics": {
       "title": "Probability distribution",
       "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+    },
+    "prompt-eval-set": {
+      "title": "The title task and its six inputs",
+      "lesson": "8-building/prompting-clear-instructions~play"
     },
     "python-assert": {
       "title": "assert",
