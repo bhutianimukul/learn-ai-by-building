@@ -1,0 +1,3749 @@
+{
+ "about": "Structured output: the lesson's 100 support messages and 10 probe messages, two prompts, free decoding, on a larger model than the 135M one recorded in a browser.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 48,
+ "items": [
+  {
+   "id": "plain-acco3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I want to delete my account once order N7303 is complete.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The tracking page says order W8357 was delivered, but I have nothing. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I was charged twice for order H5623.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please change the email address on my account. I used the old one for order T1796.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order N6378 arrived with a broken screen. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please send order S4619 to my new address instead.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please change the email address on my account. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My discount code was not applied at checkout.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You sent me the wrong size. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The page for order L2584 shows an error when I open it.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I was charged twice for order T3607.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Every item appears twice in my list after the update.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The app crashes when I open the search screen.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The page for order N3045 shows an error when I open it.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please send order J4484 to my new address instead. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order Y8599 arrived with a broken screen.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My discount code was not applied at checkout. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please send my next parcel to my new address. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I want to delete my account and all my data. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The app crashes when I open the search screen. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Someone else is using my account. I think they have my password. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please send order J6353 to my new address instead.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order N2872 appears twice in my order list after the update.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please send my next parcel to my new address.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My account is locked and I need to check order A4941.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I want to delete my account once order A9905 is complete.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I cannot log in. The password reset email never comes. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The download button on the reports page does nothing.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The app crashes when I try to track order P4626. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I want to delete my account and all my data.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I was charged twice for order Z0123. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My parcel has not arrived. It was due last Friday.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The download button on the reports page does nothing. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I cannot log in to see order F2567. The password reset email never comes. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I cannot log in. The password reset email never comes.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The page for order T1883 shows an error when I open it. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My refund has not arrived after two weeks.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The site freezes every time I open my cart.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You sent me the wrong size.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My account is locked and I need to check order M6341. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Someone else is using my account. I think they have my password.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The invoice for order S7679 shows the wrong amount.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The download button for the receipt of order F9632 does nothing. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The invoice for order A4867 shows the wrong amount.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The app crashes when I try to track order H4064.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My account is locked and I need to check order U6558.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You took payment for order G9291 after I cancelled it.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You took a payment after I cancelled my plan.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My account is locked after three wrong passwords.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My parcel arrived with a broken screen. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please change the email address on my account. I used the old one for order D9727. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order Q8198 was placed from my account, but not by me. I think someone else has my password.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I cannot log in to see order D1393. The password reset email never comes.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I returned order P9610 two weeks ago and the refund has not arrived. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I want to delete my account once order B7113 is complete. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I cannot log in to see order G0909. The password reset email never comes.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The download button for the receipt of order L1065 does nothing.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please change the email address on my account.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I was charged twice this month.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The invoice for order G6173 shows the wrong amount. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order M8683 was placed from my account, but not by me. I think someone else has my password.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The site froze while I was paying for order N5507, and now the cart is empty.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The discount code was not applied to order W1855. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The discount code was not applied to order X7893.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order T1421 arrived with a broken screen.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The tracking page says order D1612 was delivered, but I have nothing.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The tracking page says order H8733 was delivered, but I have nothing.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I returned order M3178 two weeks ago and the refund has not arrived.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My parcel has not arrived. It was due last Friday. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order L5413 has not arrived. It was due last Friday.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You took a payment after I cancelled my plan. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The site freezes every time I open my cart. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The app crashes when I try to track order D2032.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My account is locked after three wrong passwords. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The discount code was not applied to order U5622.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please change the email address on my account. I used the old one for order S7261.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Every item appears twice in my list after the update. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My refund has not arrived after two weeks. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-acco4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order Z9383 was placed from my account, but not by me. I think someone else has my password. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You sent the wrong size in order V6020.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order B1188 appears twice in my order list after the update. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You sent the wrong size in order R7491.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The download button for the receipt of order Q9766 does nothing.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The orders page shows an error when I open it.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The tracking page says delivered, but I have nothing. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order S5694 has not arrived. It was due last Friday. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The tracking page says delivered, but I have nothing.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The orders page shows an error when I open it. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My last invoice shows the wrong amount. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The site froze while I was paying for order M6914, and now the cart is empty. I need an answer right now.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You sent the wrong size in order W3411. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You took payment for order V7974 after I cancelled it.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I returned order P1411 two weeks ago and the refund has not arrived.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I was charged twice this month. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order C9141 appears twice in my order list after the update.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My last invoice shows the wrong amount.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My parcel arrived with a broken screen.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bug5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The site froze while I was paying for order W1302, and now the cart is empty.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-ship1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order G4696 has not arrived. It was due last Friday.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "plain-bill4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: You took payment for order U0732 after I cancelled it. It is urgent, please help today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "turns-acco3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I want to delete my account once order N7303 is complete."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The tracking page says order W8357 was delivered, but I have nothing. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I was charged twice for order H5623."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please change the email address on my account. I used the old one for order T1796."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order N6378 arrived with a broken screen. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please send order S4619 to my new address instead."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please change the email address on my account. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My discount code was not applied at checkout."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You sent me the wrong size. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The page for order L2584 shows an error when I open it."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I was charged twice for order T3607."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Every item appears twice in my list after the update."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app crashes when I open the search screen."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The page for order N3045 shows an error when I open it."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please send order J4484 to my new address instead. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order Y8599 arrived with a broken screen."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My discount code was not applied at checkout. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please send my next parcel to my new address. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I want to delete my account and all my data. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app crashes when I open the search screen. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Someone else is using my account. I think they have my password. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please send order J6353 to my new address instead."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order N2872 appears twice in my order list after the update."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please send my next parcel to my new address."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My account is locked and I need to check order A4941."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I want to delete my account once order A9905 is complete."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I cannot log in. The password reset email never comes. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The download button on the reports page does nothing."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app crashes when I try to track order P4626. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I want to delete my account and all my data."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I was charged twice for order Z0123. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My parcel has not arrived. It was due last Friday."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The download button on the reports page does nothing. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I cannot log in to see order F2567. The password reset email never comes. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I cannot log in. The password reset email never comes."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The page for order T1883 shows an error when I open it. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill3d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My refund has not arrived after two weeks."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The site freezes every time I open my cart."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You sent me the wrong size."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My account is locked and I need to check order M6341. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Someone else is using my account. I think they have my password."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The invoice for order S7679 shows the wrong amount."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The download button for the receipt of order F9632 does nothing. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The invoice for order A4867 shows the wrong amount."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app crashes when I try to track order H4064."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My account is locked and I need to check order U6558."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You took payment for order G9291 after I cancelled it."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You took a payment after I cancelled my plan."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco5d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My account is locked after three wrong passwords."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My parcel arrived with a broken screen. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please change the email address on my account. I used the old one for order D9727. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order Q8198 was placed from my account, but not by me. I think someone else has my password."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I cannot log in to see order D1393. The password reset email never comes."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I returned order P9610 two weeks ago and the refund has not arrived. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco3b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I want to delete my account once order B7113 is complete. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I cannot log in to see order G0909. The password reset email never comes."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The download button for the receipt of order L1065 does nothing."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please change the email address on my account."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I was charged twice this month."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill2b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The invoice for order G6173 shows the wrong amount. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order M8683 was placed from my account, but not by me. I think someone else has my password."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The site froze while I was paying for order N5507, and now the cart is empty."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The discount code was not applied to order W1855. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The discount code was not applied to order X7893."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order T1421 arrived with a broken screen."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The tracking page says order D1612 was delivered, but I have nothing."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The tracking page says order H8733 was delivered, but I have nothing."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I returned order M3178 two weeks ago and the refund has not arrived."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My parcel has not arrived. It was due last Friday. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship1a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order L5413 has not arrived. It was due last Friday."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You took a payment after I cancelled my plan. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The site freezes every time I open my cart. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug2c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app crashes when I try to track order D2032."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco5e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My account is locked after three wrong passwords. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The discount code was not applied to order U5622."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco2a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please change the email address on my account. I used the old one for order S7261."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Every item appears twice in my list after the update. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill3e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My refund has not arrived after two weeks. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-acco4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order Z9383 was placed from my account, but not by me. I think someone else has my password. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You sent the wrong size in order V6020."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order B1188 appears twice in my order list after the update. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship5c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You sent the wrong size in order R7491."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug3c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The download button for the receipt of order Q9766 does nothing."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug1d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The orders page shows an error when I open it."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship4e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The tracking page says delivered, but I have nothing. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship1b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order S5694 has not arrived. It was due last Friday. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship4d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The tracking page says delivered, but I have nothing."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The orders page shows an error when I open it. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill2e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My last invoice shows the wrong amount. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The site froze while I was paying for order M6914, and now the cart is empty. I need an answer right now."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship5b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You sent the wrong size in order W3411. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill4c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You took payment for order V7974 after I cancelled it."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill3a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I returned order P1411 two weeks ago and the refund has not arrived."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill1e",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I was charged twice this month. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug4a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order C9141 appears twice in my order list after the update."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My last invoice shows the wrong amount."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship2d",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My parcel arrived with a broken screen."
+    }
+   ]
+  },
+  {
+   "id": "turns-bug5a",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The site froze while I was paying for order W1302, and now the cart is empty."
+    }
+   ]
+  },
+  {
+   "id": "turns-ship1c",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order G4696 has not arrived. It was due last Friday."
+    }
+   ]
+  },
+  {
+   "id": "turns-bill4b",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: You took payment for order U0732 after I cancelled it. It is urgent, please help today."
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: My card was billed 40 dollars more than the price shown for order R3306.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Why is there a second charge on my statement? I need this sorted today, it is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The checkout button is grey and cannot be clicked.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: When I open order T9141 the page is blank. This is urgent.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: I forgot my password and the reset link has expired.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Please merge my two accounts. Order W5528 is on the old one.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Order D7702 is three days late.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The courier left my parcel in the rain and the box is ruined. Please hurry, I need it today.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: Can I pay for order H4410 by bank transfer?\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-plain-9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn the support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent.\nJSON: {\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}\n\nMessage: The app closes when I open the settings page.\nJSON: {\"category\": \"bug\", \"order_id\": null, \"urgent\": false}\n\nMessage: The photos on the product page do not load on my phone.\nJSON:"
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-0",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: My card was billed 40 dollars more than the price shown for order R3306."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Why is there a second charge on my statement? I need this sorted today, it is urgent."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The checkout button is grey and cannot be clicked."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: When I open order T9141 the page is blank. This is urgent."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: I forgot my password and the reset link has expired."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Please merge my two accounts. Order W5528 is on the old one."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Order D7702 is three days late."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-7",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The courier left my parcel in the rain and the box is ruined. Please hurry, I need it today."
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-8",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: Can I pay for order H4410 by bank transfer?"
+    }
+   ]
+  },
+  {
+   "id": "probe-turns-9",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Turn each support message into JSON with exactly these keys:\n\"category\": one of \"billing\", \"bug\", \"account\", \"shipping\"\n\"order_id\": the order number in the message, or null if there is none\n\"urgent\": true or false\nReply with the JSON object only.\n\nMessage: I was charged twice for order K2210. Please refund one payment today, it is urgent."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"billing\", \"order_id\": \"K2210\", \"urgent\": true}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The app closes when I open the settings page."
+    },
+    {
+     "role": "assistant",
+     "content": "{\"category\": \"bug\", \"order_id\": null, \"urgent\": false}"
+    },
+    {
+     "role": "user",
+     "content": "Message: The photos on the product page do not load on my phone."
+    }
+   ]
+  }
+ ]
+}
