@@ -832,7 +832,8 @@
     "adds": "The exact JSON of a tool request and a tool result, the ordering rules, and how to report a failed tool. Read it when a real API answers your loop with status 400.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "0-start/project-tiny-assistant"
     ]
   },
   {
@@ -856,7 +857,8 @@
     "adds": "A production coding agent's loop, explained by the people who built it: what is in the first request, how the list grows, why the cost is quadratic and how caching and compaction deal with that. The best next read after this lesson.",
     "date": "2026-01-23",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "0-start/project-tiny-assistant"
     ]
   },
   {
@@ -868,7 +870,8 @@
     "adds": "How a shipped coding agent describes its own loop and its tools, and what the word harness means.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "0-start/project-tiny-assistant"
     ]
   },
   {
@@ -1144,7 +1147,8 @@
     "adds": "The current Claude price table, with cache, batch, long-prompt and tool prices on one page, and a worked example.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "0-start/project-tiny-assistant"
     ]
   },
   {
@@ -1241,7 +1245,8 @@
     "adds": "The official rupee rate for the US dollar on any working day, for dating the exchange rate in a cost estimate.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "0-start/project-tiny-assistant"
     ]
   },
   {
@@ -1700,7 +1705,8 @@
     "adds": "How to turn “good” into a measurable target, with worked examples of exact-match and other automatic checks.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "8-building/is-this-worth-building"
     ]
   },
   {
@@ -1769,10 +1775,287 @@
     "url": "https://github.com/chiphuyen/aie-book/blob/main/ToC.md",
     "kind": "book",
     "cost": "paid",
-    "adds": "Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. The table of contents is free. The book is not.",
+    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. The table of contents is free. The book is not.",
     "date": "2025",
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "8-building/is-this-worth-building"
+    ]
+  },
+  {
+    "id": "claude-code-costs",
+    "title": "Anthropic: Claude Code, Manage costs effectively",
+    "url": "https://code.claude.com/docs/en/costs",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a shipped agent shows its bill: a dollar figure computed from token counts at list price, and why usage climbs in a long session. Compare it with your ledger.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/project-tiny-assistant"
+    ]
+  },
+  {
+    "id": "claude-code-permissions",
+    "title": "Anthropic: Claude Code, Configure permissions",
+    "url": "https://code.claude.com/docs/en/permissions",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which tools a shipped agent asks about before it runs them, and the order in which deny, ask and allow rules are applied. The full version of the gate in this lesson's second extension.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/project-tiny-assistant"
+    ]
+  },
+  {
+    "id": "codex-developer-commands",
+    "title": "OpenAI: Codex developer commands",
+    "url": "https://learn.chatgpt.com/docs/developer-commands?surface=cli",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The command list of the Codex CLI. Look up /status, /compact, /permissions and codex resume, and match each one to a part of your program.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/project-tiny-assistant"
+    ]
+  },
+  {
+    "id": "codex-approvals-security",
+    "title": "OpenAI: Codex, Agent approvals & security",
+    "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What Codex may do without asking, by default and in each mode: where it can write, when it asks, and that network access starts switched off.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/project-tiny-assistant"
+    ]
+  },
+  {
+    "id": "openai-codex-repo",
+    "title": "openai/codex on GitHub",
+    "url": "https://github.com/openai/codex",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The source of a real command-line agent, under the Apache-2.0 licence. Large. Look in it for the loop, compaction and approvals.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "0-start/project-tiny-assistant"
+    ]
+  },
+  {
+    "id": "google-rules-of-ml",
+    "title": "Martin Zinkevich: Rules of Machine Learning (Google for Developers)",
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Forty-three rules from Google's engineers, written for classic machine learning. Rules 1 to 3 are this lesson in three sentences: launch without a model, measure first, and move to a model when the heuristics get complex.",
+    "date": "2025-08-25",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "huyen-ai-engineering-ch1",
+    "title": "Chip Huyen: AI Engineering (O'Reilly Media, 2025), chapter 1, Planning AI Applications",
+    "url": "https://github.com/chiphuyen/aie-book/blob/main/ToC.md",
+    "kind": "book",
+    "cost": "paid",
+    "adds": "Chapter 1 has a section on evaluating a use case before building it. The link is the free table of contents. The book is not free.",
+    "date": "2025",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "thumbtack-trust-safety-llm-post",
+    "title": "Thumbtack Engineering: Using Gen AI to Enhance Trust and Safety at Thumbtack",
+    "url": "https://medium.com/thumbtack-engineering/using-genai-to-enhance-trust-and-safety-at-thumbtack-2b8355556f1f",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A production system with keyword rules running beside a two-step cascade: an older model as a filter, then a fine-tuned language model that sees about a fifth of the messages. Flagged messages go to human review.",
+    "date": "2025-01-02",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "slack-enzyme-rtl-post",
+    "title": "Slack Engineering: AI-Powered Conversion From Enzyme to React Testing Library",
+    "url": "https://slack.engineering/balancing-old-tricks-with-new-feats-ai-powered-conversion-from-enzyme-to-react-testing-library-at-slack/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Deterministic code alone, a language model alone, then both, with a success rate for each. It includes the prompt, and how the codemod's output was used to keep the model on track.",
+    "date": "2024-05-22",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "intercom-fin-language-detection",
+    "title": "Intercom: Building a Better Language Detection Model for Fin",
+    "url": "https://fin.ai/research/building-a-better-language-detection-model-for-fin",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Why a team that sells a language-model product trained a small classifier for one step instead of adding a model call, and how a language model labelled the training data.",
+    "date": "2025-09-11",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "sklearn-naive-bayes",
+    "title": "scikit-learn user guide: Naive Bayes",
+    "url": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The formula behind the lesson's classifier, the variants you would use in a real project, and the warning that its probabilities should not be taken too seriously.",
+    "date": "2026-12-25",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "conventional-commits-spec",
+    "title": "Conventional Commits 1.0.0",
+    "url": "https://www.conventionalcommits.org/en/v1.0.0/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "The commit format the lesson's rule parses. It is one page, and an example of making text regular so that plain code can read it.",
+    "date": "2026-12-25",
+    "lessons": [
+      "8-building/when-not-to-use-an-llm"
+    ]
+  },
+  {
+    "id": "honeycomb-shipped-ai-product",
+    "title": "Honeycomb: So We Shipped an AI Product. Did it Work?",
+    "url": "https://www.honeycomb.io/blog/we-shipped-ai-product",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A company measuring its own AI feature after launch and publishing the results that were weak or unclear as well as the good ones, with the monthly running cost.",
+    "date": "updated 2023-10-02",
+    "lessons": [
+      "8-building/is-this-worth-building"
+    ]
+  },
+  {
+    "id": "zillow-offers-wind-down-release",
+    "title": "Zillow Group: third-quarter 2021 results and the plan to wind down Zillow Offers",
+    "url": "https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The company's own account of ending a business that acted on price forecasts at its own risk, with the size of the write-down. A press release, so it says what happened and little about why.",
+    "date": "2021-11-02",
+    "lessons": [
+      "8-building/is-this-worth-building"
+    ]
+  },
+  {
+    "id": "moffatt-v-air-canada",
+    "title": "Moffatt v. Air Canada, 2024 BCCRT 149 (tribunal decision)",
+    "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The full text of a small-claims decision that held a company responsible for a wrong answer from its website chatbot. Short and readable, and it shows who pays when nobody checks.",
+    "date": "2024-02-14",
+    "lessons": [
+      "8-building/is-this-worth-building"
+    ]
+  },
+  {
+    "id": "rand-ai-project-failure",
+    "title": "RAND: The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed",
+    "url": "https://www.rand.org/pubs/research_reports/RRA2680-1.html",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Five causes of failure drawn from interviews with 65 practitioners. Read it for the causes. Its “more than 80 percent” is borrowed from another article, not measured in the report, and projects that only prompted a pretrained model were out of scope.",
+    "date": "2024-08-13",
+    "lessons": [
+      "8-building/is-this-worth-building"
+    ]
+  },
+  {
+    "id": "anthropic-prompting-best-practices",
+    "title": "Anthropic: Prompting best practices",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The vendor's living reference for current Claude models: clarity, context, format, XML tags, and a page per model for what differs. Read the section on migration to see which older advice it withdraws.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "anthropic-prompt-engineering-overview",
+    "title": "Anthropic: Prompt engineering overview",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One short page on what to have before you edit a prompt: success criteria, a way to test against them, and a first draft.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "openai-prompt-engineering-guide",
+    "title": "OpenAI: Prompt engineering",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Message roles and their priority, prompts kept in code with tests, Markdown and XML to mark sections, and how prompting a reasoning model differs.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "openai-using-gpt-6-3",
+    "title": "OpenAI: Using GPT-6.3",
+    "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A current example of advice that removes instructions: take broad lines out of an existing prompt one at a time and compare on the same tasks.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "anthropic-claude-code-quality-postmortem",
+    "title": "Anthropic: An update on recent Claude Code quality reports",
+    "url": "https://www.anthropic.com/engineering/april-23-postmortem",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A postmortem in which one added line of a system prompt passed the team's tests and still lowered quality, and what they changed about testing prompt edits.",
+    "date": "2026-04-23",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "openai-in-house-data-agent",
+    "title": "OpenAI: Inside OpenAI's in-house data agent",
+    "url": "https://openai.com/index/inside-our-in-house-data-agent/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A team that found step-by-step prompts made results worse, and moved to describing the goal. Also shows evals built from questions with a known answer.",
+    "date": "2026-01-29",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
+    ]
+  },
+  {
+    "id": "smollm2-1-7b-instruct-card",
+    "title": "SmolLM2-1.7B-Instruct model card",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "kind": "model card",
+    "cost": "free",
+    "adds": "The model behind this lesson's recording: how it was trained, what it is meant for, and its stated limits. The files to run it yourself are in the same repository.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-clear-instructions"
     ]
   }
 ]

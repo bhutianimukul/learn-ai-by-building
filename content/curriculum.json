@@ -1285,9 +1285,16 @@
         {
           "id": "8-building/when-not-to-use-an-llm",
           "title": "When a problem does not need an LLM",
-          "build": "Solve one task three ways (regex, a small classifier, an LLM) and compare accuracy, cost and latency",
-          "status": "planned",
-          "moving": false
+          "build": "One release-notes task solved three ways (a regular expression, a small classifier trained in the page, a language model), then layered so that each tool does only the part it wins.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "token-pricing"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "8-building/is-this-worth-building",
@@ -2971,6 +2978,10 @@
     "eval-basics": {
       "title": "What an eval is",
       "lesson": "8-building/choosing-a-model~the-idea"
+    },
+    "expected-value": {
+      "title": "Expected value",
+      "lesson": "8-building/is-this-worth-building~the-idea"
     },
     "generate-loop": {
       "title": "The generate loop",

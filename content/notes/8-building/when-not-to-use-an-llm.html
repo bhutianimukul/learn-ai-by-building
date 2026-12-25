@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 812" style="max-width:34rem" role="img" aria-label="Summary of when a problem does not need an LLM. Sort the answers first: an exact value comes from code, one of a few labels from a small classifier, new text from a language model. Layer them: of 40 commits the rule handled 16, the classifier 17, and 7 were passed on. Each layer has its own test. Rules stop at shapes nobody pictured, a classifier stops without labels or outside its list, a language model must not be trusted with exact values. A share is not a promise. A test set changed after a score is no longer clean, and the lesson's own was. Measure again when volume, labels, format or prices change.">
+  <text x="20" y="42" font-size="29">Does it need an LLM?</text>
+  <path class="ink hl" d="M18 52 C100 58 200 48 300 54"/>
+
+  <text x="20" y="90" font-size="20">new problem → call the LLM</text>
+  <path class="ink no" d="M14 85 L268 78"/>
+  <text x="20" y="120" font-size="21">first: what KIND of answer?</text>
+
+  <text x="20" y="162" font-size="21">1. sort the answers</text>
+  <text x="38" y="192" font-size="19">exact value</text>
+  <text x="38" y="212" font-size="15" class="soft">id · sum · lookup · permission</text>
+  <path class="ink" d="M258 186 L284 186 M277 180 L286 186 L277 192"/>
+  <text x="298" y="192" font-size="19">code + tests</text>
+  <text x="38" y="244" font-size="19">one of a few labels</text>
+  <text x="38" y="264" font-size="15" class="soft">from fuzzy text</text>
+  <path class="ink" d="M258 238 L284 238 M277 232 L286 238 L277 244"/>
+  <text x="298" y="244" font-size="19">small classifier</text>
+  <text x="38" y="296" font-size="19">new text, judgement</text>
+  <path class="ink" d="M258 290 L284 290 M277 284 L286 290 L277 296"/>
+  <text x="298" y="296" font-size="19">language model</text>
+  <text x="298" y="316" font-size="15" class="soft">with code checks</text>
+
+  <text x="20" y="360" font-size="21">2. layer them: cheapest first</text>
+  <path class="ink" d="M40 376 L300 376 L282 406 L58 406 Z"/>
+  <text x="84" y="397" font-size="17">rule: format followed?</text>
+  <text x="314" y="397" font-size="17">16 of 40</text>
+  <path class="ink" d="M62 414 L278 414 L262 444 L78 444 Z"/>
+  <text x="92" y="435" font-size="17">classifier: share ≥ 0.6?</text>
+  <text x="296" y="435" font-size="17">17</text>
+  <path class="ink hl" d="M82 452 L258 452 L244 482 L96 482 Z"/>
+  <text x="112" y="473" font-size="17">language model</text>
+  <text x="276" y="473" font-size="17">7 left</text>
+  <text x="38" y="506" font-size="15" class="soft">each layer answers only what it is sure of. each has its own test.</text>
+
+  <text x="20" y="548" font-size="21">Where each one stops</text>
+  <text x="38" y="576" font-size="17">rule: a shape nobody pictured (UTF-8 is not a ticket)</text>
+  <text x="38" y="602" font-size="17">classifier: few labels, or nothing on its list fits</text>
+  <text x="38" y="628" font-size="17">language model: exact values, volume, a network call</text>
+
+  <text x="20" y="672" font-size="21">Watch out</text>
+  <text x="38" y="700" font-size="17">a share of 0.87 can still be wrong</text>
+  <text x="38" y="726" font-size="17">score only on examples nobody tuned on</text>
+  <text x="38" y="752" font-size="17">a test set changed after a score is no longer clean</text>
+  <text x="38" y="776" font-size="15" class="soft">our 16 · 17 · 7 come from such a test: a shape, not a forecast</text>
+  <text x="38" y="800" font-size="15" class="soft">measure again when volume, labels, format or prices change</text>
+</svg>
