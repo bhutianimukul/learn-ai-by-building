@@ -6,17 +6,17 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
 
 **Live site:** https://bhutianimukul.github.io/learn-ai-by-building/ · **Repository:** https://github.com/bhutianimukul/learn-ai-by-building (public, personal account, Pages from `main` root).
 
-1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 13:15 IST:
-   - **Live (10 of 14):** `sampling`, `tokens-and-cost`, `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `messages`, `embeddings-map`. Exam scores are in `exams/results/`.
-   - `context-window-and-limits`, `follow-an-ai-conversation`: Stages 1, 2, 4 done; Stage 3 running.
-   - `kinds-of-models`: Stages 1, 4 done; Stage 2 running.
-   - `8-building/first-api-call`: Stage 1 done; Stages 2 and 4 running.
-   - `8-building/choosing-a-model`: Stage 1 done; Stage 2 running; Stage 4 not started.
-   - Not started: `project-tiny-assistant` (write it last: it uses the other thirteen).
+1. **Module 0 is in progress.** Drafts are NOT committed until they pass every stage of `PIPELINE.md`; they sit untracked under `lessons/0-start/`, `code/0-start/`, `exams/0-start/`, `content/notes/0-start/`, `widgets/`, `research/lessons/`. A stage is finished when its file exists: claims sheet `research/lessons/0-start--<slug>.md` with a "Widget and flow spec" section at its end (Stage 1), `--build.md` (Stage 2), `--walkthrough.md` (Stage 3), `--check.md` (Stage 4), `exams/results/0-start--<slug>.md` (Stage 5). For each lesson, start whichever stage is missing; a stage with no file was interrupted and must be started again by a fresh agent (agent ids do not survive a new session). State on 2026-12-25 12:58 IST:
+   - **Live (12 of 14):** `sampling`, `tokens-and-cost`, `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `messages`, `embeddings-map`, `context-window-and-limits`, `follow-an-ai-conversation`. Exam scores are in `exams/results/`.
+   - `kinds-of-models`: Stages 1, 2, 4 done; Stage 3 running.
+   - `project-tiny-assistant`: Stage 1 running. Its folder `code/0-start/project-tiny-assistant/` must be staged by hand at publish.
+   - `8-building/first-api-call`, `8-building/choosing-a-model`: Stages 1, 2, 4 done; Stage 3 running.
+   - `8-building/when-not-to-use-an-llm`: Stage 1 running.
+   - Shared code: every local model now runs in its own web worker (`js/model-worker.js`); cells can name one vendor (`llm="anthropic"`). Checked locally on the tiny and embedding models and on the agent-loop cells.
    - Publish with `sh tools/publish.sh <id> "<Title>"`. It needs `.private-words`, a local uncommitted list of strings that must never be published.
    - **Pacing.** One lesson costs about 1.6 million subagent tokens. Fourteen agents at once used up a 5-hour window in 50 minutes; about six at a time has been safe.
    - The local server (port 8800) and `caffeinate` are background commands with a two-hour limit. Start them again when a browser check cannot connect.
-2. Then the rest of module 0 in `PLAN.md` order: `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `kinds-of-models`, `tokens-and-cost`, `context-window-and-limits`, `messages`, `sampling`, `embeddings-map`, `follow-an-ai-conversation`, `project-tiny-assistant`. Up to three lessons in flight at once.
+2. Then finish module 0, check the whole module live at desktop and phone width, and go on with module 8 in `PLAN.md` order.
 3. Then modules 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16. After each module: push, check the live site at desktop and phone width, and record here what was verified and what was not.
 4. Open small items: re-run the tokenization exam on a fresh learner now that its two gaps are fixed; a passing cell says only "Passed"; the tokenization core measured 22 to 27 minutes before one cell moved to Go deeper (re-time it); a full keyboard tab-through of a lesson has not been done.
 

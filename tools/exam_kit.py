@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 lesson, out = sys.argv[1], Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 exam = (ROOT / "exams" / f"{lesson}.md").read_text(encoding="utf-8")
-q, r = exam.index("## Questions"), exam.index("## Rubric")
+# From the first heading on: material the questions refer to may come before "## Questions".
+q, r = exam.index("\n## ") + 1, exam.index("## Rubric")
 (out / "questions.md").write_text(exam[q:r], encoding="utf-8")
 cards = [c for c in json.loads((ROOT / "content/wild.json").read_text(encoding="utf-8")) if lesson in c.get("lessons", [])]
 (out / "cards.json").write_text(json.dumps(cards, indent=1, ensure_ascii=False), encoding="utf-8")
