@@ -124,7 +124,7 @@ One project that grows: question answering over your own documents.
 - [ ] `code-as-action` **(m) Patterns 5c: code as the action** — build: let the agent write and run a short program instead of ten tool calls; compare tokens and success rate · source: Wang et al., CodeAct (2024); Anthropic, Code execution with MCP (2025)
 - [ ] `human-approval` **Patterns 6: human approval** — build: pause before a risky tool call, show the exact action, resume or reject · source: Claude Code permissions docs
 - [ ] `workflow-or-agent` **When a plain workflow beats an agent** — build: the same task as fixed code and as an agent; compare success rate, cost and variance · source: Anthropic, Building effective agents (2024)
-- [ ] `mcp-1-why` **(m) MCP 1: why it exists** — build: connect three tools to two apps by hand (six integrations), then through one protocol (five) · source: MCP specification 2026-07-28, architecture
+- [x] `mcp-1-why` **(m) MCP 1: why it exists** — build: connect three tools to two apps by hand (six integrations), then through one protocol (five) · source: MCP specification 2026-07-28, architecture
 - [ ] `mcp-2-messages-by-hand` **(m) MCP 2: the messages by hand** — build: a tiny server and client in plain Python that exchange real JSON-RPC · source: MCP specification 2026-07-28
 - [ ] `mcp-3-a-real-server` **(m) MCP 3: a real server with the SDK** — build: tools, resources and prompts over stdio · source: MCP Python SDK docs
 - [ ] `mcp-4-inspect-and-connect` **(m) MCP 4: Inspector, Claude Code and Codex** — build: test the server with MCP Inspector, then connect it to both coding agents · source: MCP Inspector docs; Claude Code and Codex MCP docs

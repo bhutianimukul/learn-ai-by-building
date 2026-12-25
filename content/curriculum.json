@@ -2086,9 +2086,16 @@
         {
           "id": "10-agents/mcp-1-why",
           "title": "MCP 1: why it exists",
-          "build": "Connect three tools to two apps by hand (six integrations), then through one protocol (five)",
-          "status": "planned",
-          "moving": true
+          "build": "Three tools connected to two apps, twice. First by hand, with an adapter for every pair (six). Then through one protocol, with a server for each tool and a client for each app (five).",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "tool-calling-basics",
+            "json-schema"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-2-messages-by-hand",
