@@ -1363,9 +1363,16 @@
         {
           "id": "8-building/prompt-versioning",
           "title": "Prompts are code: versioning",
-          "build": "A prompt registry with ids, hashes, templates and a changelog, wired to the eval from this module",
-          "status": "planned",
-          "moving": false
+          "build": "A prompt registry with content ids, templates and a changelog, where a recorded eval decides whether the production label may move.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "prompt-eval-set",
+            "eval-basics"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/prompt-optimisation",
@@ -3015,6 +3022,10 @@
     "generate-loop": {
       "title": "The generate loop",
       "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
+    },
+    "json-schema": {
+      "title": "JSON Schema",
+      "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
     },
     "knowledge-cutoff": {
       "title": "Knowledge cutoff",

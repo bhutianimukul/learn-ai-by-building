@@ -1,0 +1,43 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of Prompts are code, versioning: a version is the template, the model and the settings hashed into one id; versions never change; a production label points at one of them and moves only through a gate that needs an eval result and no broken input; every reply is stamped with the id; in the recording the same text scored 5 of 6 on one model and 0 of 6 on a smaller one; a rollback moves the label back and does not undo replies already sent">
+  <text x="20" y="42" font-size="30">Version the bundle</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 286 54"/>
+
+  <text x="20" y="92" font-size="20">version = the text of the prompt</text>
+  <path class="ink no" d="M14 87 L316 80"/>
+  <text x="20" y="124" font-size="21">version = template + model + settings</text>
+  <path class="ink" d="M196 132 L196 150 M189 143 L196 152 L203 143"/>
+  <text x="120" y="176" font-size="21">hash → one id</text>
+  <text x="270" y="176" font-size="16" class="soft">4cace8dd2b</text>
+
+  <text x="20" y="222" font-size="18" class="soft">same text · 1.7B model</text>
+  <text x="300" y="222" font-size="20">5 of 6</text>
+  <text x="20" y="248" font-size="18" class="soft">same text · 360M model</text>
+  <text x="300" y="248" font-size="20">0 of 6</text>
+  <path class="ink hl" d="M292 228 Q286 252 300 258 L356 258 Q366 244 360 228 Q326 222 292 228 Z"/>
+  <text x="20" y="272" font-size="15" class="soft">a recording of small open models. the diff of the text: empty.</text>
+
+  <g class="ink">
+    <rect x="22" y="326" width="58" height="36" rx="6"/><rect x="96" y="326" width="58" height="36" rx="6"/><rect x="170" y="326" width="58" height="36" rx="6"/><rect x="244" y="326" width="58" height="36" rx="6"/>
+  </g>
+  <text x="40" y="350" font-size="17">#1</text><text x="114" y="350" font-size="17">#2</text><text x="188" y="350" font-size="17">#3</text><text x="262" y="350" font-size="17">#4</text>
+  <text x="136" y="302" font-size="18">production</text>
+  <path class="ink hl" d="M198 306 L198 322 M191 314 L198 324 L205 314"/>
+  <path class="ink" d="M214 312 Q246 300 268 320 M258 318 L270 322 L268 308" stroke-dasharray="5 4"/>
+  <text x="280" y="304" font-size="16">gate</text>
+  <text x="322" y="340" font-size="16" class="soft">versions never</text>
+  <text x="322" y="360" font-size="16" class="soft">change</text>
+  <text x="22" y="388" font-size="16" class="soft">only the label moves. rollback = move it back.</text>
+
+  <text x="20" y="434" font-size="21">The gate</text>
+  <text x="38" y="462" font-size="19">1. no eval result → does not ship</text>
+  <text x="38" y="488" font-size="19">2. breaks an input that passes today → blocked</text>
+  <text x="38" y="512" font-size="16" class="soft">register freely. gate the label.</text>
+
+  <text x="20" y="556" font-size="21">Stamp every reply with the id</text>
+  <text x="38" y="582" font-size="17" class="soft">reply → id → template, model, note, eval</text>
+
+  <text x="20" y="626" font-size="21">Git cannot see</text>
+  <text x="38" y="652" font-size="18">a new model · a rerun that differs ·</text>
+  <text x="38" y="676" font-size="18">old replies in conversations · a cold cache</text>
+  <path class="ink hl" d="M18 690 Q230 697 452 689"/>
+</svg>

@@ -696,8 +696,8 @@
     ],
     "problem": "For about a month in 2026, users of Claude Code, Anthropic's coding tool, reported worse answers. The team writes that the reports \"were challenging to distinguish from normal variation in user feedback at first, and neither our internal usage nor evals initially reproduced the issues identified.\"",
     "built": "They traced the reports to three separate changes in the tool, and none to the model: a default setting (reasoning effort, changed on 4 March and reverted on 7 April), a bug in code that cleared old reasoning from idle sessions (shipped on 26 March, fixed on 10 April), and one instruction added to the system prompt (16 April, reverted on 20 April). They write: \"The API was not impacted.\"",
-    "happened": "They report: \"Because each change affected a different slice of traffic on a different schedule, the aggregate effect looked like broad, inconsistent degradation.\" All three were resolved by 20 April 2026, and on 23 April they reset usage limits for all subscribers.",
-    "surprise": "Only one of the three was a change to the prompt's text. A setting and the handling of the conversation changed behaviour as much. Their list of fixes reads like a release process for prompts: they \"have built new tooling to make prompt changes easier to review and audit\", they gate model-specific changes \"to the specific model they're targeting\", and for a change that could cost quality they add \"soak periods, a broader eval suite, and gradual rollouts\".",
+    "happened": "They report: \"Because each change affected a different slice of traffic on a different schedule, the aggregate effect looked like broad, inconsistent degradation.\" They write that all three were resolved \"as of April 20 (v2.1.116)\": two by reverting the change and one by a fix, between 4 and 34 days after each was released (our count from their dates). On 23 April they reset usage limits for all subscribers.",
+    "surprise": "Only one of the three was a change to the prompt's text. A setting and the handling of the conversation changed behaviour too. Their list of fixes reads like a release process for prompts: they \"have built new tooling to make prompt changes easier to review and audit\", they gate model-specific changes \"to the specific model they're targeting\", and for any change that could trade off against intelligence they say they will add \"soak periods, a broader eval suite, and gradual rollouts\".",
     "turn": "Users say the answers got worse some time in the last month. In that month you changed a default setting, some code that trims the conversation, and one line of the system prompt, on different dates and for different users. What would each logged reply need to carry for you to tell the three apart?",
     "source": {
       "title": "An update on recent Claude Code quality reports",
@@ -724,7 +724,7 @@
     "problem": "On 14 May 2025 the Grok bot that answers posts on X was, in the company's words, directed \"to provide a specific response on a political topic\". xAI wrote that \"an unauthorized modification was made to the Grok response bot's prompt on X\", and that the change \"violated xAI's internal policies and core values\".",
     "built": "They had a review step for prompt changes, and it did not hold. Their statement says: \"Our existing code review process for prompt changes was circumvented in this incident.\"",
     "happened": "The statement announced three measures: publishing the system prompts \"openly on GitHub\", \"additional checks and measures to ensure that xAI employees can't modify the prompt without review\", and \"a 24/7 monitoring team to respond to incidents with Grok's answers that are not caught by automated systems\". On 25 December 2026 the public repository's README listed ten prompt files, seven of them templates ending in .j2.",
-    "surprise": "A review that can be bypassed is not a gate. In the Anthropic story on this page the change passed review and evaluations and still hurt. Here the change never went through review. Their answer was to make every prompt change public. Some file names in the repository carry a version typed by hand, such as grok4_system_turn_prompt_v8.j2.",
+    "surprise": "A review that can be bypassed is not a gate. In the Anthropic story on this page the change passed review and evaluations and still hurt. Here the change never went through review. Their answer was a promise to publish the prompts. On 25 December 2026 the newest commit in the repository was dated 17 November 2025, so do not read it as what runs today. Some file names in the repository carry a version typed by hand, such as grok4_system_turn_prompt_v8.j2.",
     "source": {
       "title": "Statement on the Grok response bot incident (post on X; on 25 December 2026, X shows the posting account as @SpaceXSI)",
       "url": "https://x.com/SpaceXSI/status/1923183620606619649",
@@ -732,5 +732,32 @@
       "type": "company statement"
     },
     "as_of": "incident in 2025; repository read on 25 December 2026"
+  },
+  {
+    "id": "anthropic-effort-default",
+    "company": "Anthropic",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "reasoning",
+      "effort",
+      "latency",
+      "defaults"
+    ],
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ],
+    "problem": "Claude Code is Anthropic's coding tool. They write that with the default reasoning effort at high, one model \"would occasionally think for too long, causing the UI to appear frozen and leading to disproportionate latency and token usage for those users.\"",
+    "built": "On 4 March 2026 they changed the tool's default effort from high to medium. They report that in their internal tests \"medium effort achieved slightly lower intelligence with significantly less latency for the majority of tasks\", and they told users about the change in the product.",
+    "happened": "They report: \"Soon after rolling out, users began reporting that Claude Code felt less intelligent.\" They added notices and an effort selector, \"but most users retained the medium effort default.\" On 7 April they reversed it. They call the change \"the wrong tradeoff\".",
+    "surprise": "Their own tests had measured the trade correctly: a little less quality, much less waiting. Users weighed it differently, and most never changed the setting they were given. The default was the product. After the reversal the defaults went up: \"xhigh effort for Opus 4.7, and high effort for all other models.\"",
+    "turn": "Your coding assistant sometimes thinks so long that the screen looks frozen. Your tests say a lower effort setting costs a little quality and saves a lot of waiting. Do you change the default for everyone?",
+    "source": {
+      "title": "An update on recent Claude Code quality reports",
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "date": "2026-04-23",
+      "type": "company postmortem"
+    },
+    "as_of": "incident in 2026"
   }
 ]

@@ -36,6 +36,13 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "answer-extraction",
+    "term": "Answer extraction",
+    "short": "The code that finds the final answer in a reply that also contains working. It is part of the test: a right answer the code cannot find is scored as wrong.",
+    "example": "A reply ends with the line Answer: <number>. The marker is there and no number follows it, so the parser returns nothing.",
+    "lesson": "8-building/prompting-reasoning~step-1-find-the-answer-in-a-reply"
+  },
+  {
     "id": "api-key",
     "term": "API key",
     "short": "A secret string that tells a vendor's API who is calling and whose account pays. It travels in a request header.",
@@ -181,6 +188,14 @@
     "short": "Of the wrong answers a reviewer sees, the share they stop.",
     "example": "30 drafts in 100 are wrong and the agent stops 95% of them. 1.5 wrong drafts in 100 reach a customer.",
     "lesson": "8-building/is-this-worth-building~the-idea"
+  },
+  {
+    "id": "chain-of-thought",
+    "term": "Chain of thought (written steps)",
+    "short": "Asking a model to write its working before its answer, so that the answer is computed from the working. Often shortened to CoT.",
+    "example": "Asked to work step by step, a small model got the tank problem right in 198 tokens. Made to answer at once, it said 125.",
+    "loose": "People also call a reasoning model's hidden thinking its chain of thought.",
+    "lesson": "8-building/prompting-reasoning~the-idea"
   },
   {
     "id": "chat-model",
@@ -462,6 +477,13 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "reasoning-faithfulness",
+    "term": "Faithfulness (of written reasoning)",
+    "short": "Whether the working a model writes is how it really got its answer. Often it is not, so read working as a clue to check, not as a log.",
+    "example": "A reply commits to 12, works the problem through to 18, and ends by repeating 12.",
+    "lesson": "8-building/prompting-reasoning~break-it"
+  },
+  {
     "id": "fine-tuning",
     "term": "Fine-tuning",
     "short": "More training, on a smaller chosen set of data, starting from a model that is already trained. It makes a new file of weights.",
@@ -474,7 +496,7 @@
     "term": "Fingerprint",
     "short": "A short id computed from content with a hash. The same content always gives the same id, and any change gives another.",
     "example": "The template of version #3, the model name and the settings hash to 4cace8dd2b. Add one space to the template and the id is 7bbbec5648.",
-    "loose": "Also called a content hash or a content id. Git's commit ids are made the same way.",
+    "loose": "Also called a content hash or a content id. Git also names content by its hash. A commit id covers the author and time as well, so it is not only the content.",
     "lesson": "8-building/prompt-versioning~step-1-one-id-for-everything-that-decides-the-reply"
   },
   {
@@ -490,7 +512,7 @@
     "term": "Gate",
     "short": "A check that must pass before a release is allowed. Here: the version has an eval result, and it breaks no input that passes today.",
     "example": "Version #5 fails currency and search, which pass in #4. The gate refuses to move production to #5.",
-    "lesson": "8-building/prompt-versioning~step-3-the-gate"
+    "lesson": "8-building/prompt-versioning~step-2-the-gate"
   },
   {
     "id": "generalization",
@@ -915,6 +937,13 @@
     "lesson": "8-building/when-not-to-use-an-llm~patching-rules-by-reading-their-failures"
   },
   {
+    "id": "overthinking",
+    "term": "Overthinking",
+    "short": "A reasoning model that keeps re-checking a finished answer. It spends tokens, and can talk itself out of a right answer or reach the output limit with no answer.",
+    "example": "A thinking run reached 240, wrote \"But that seems odd\", started again, and hit its 1,000-token limit still thinking.",
+    "lesson": "8-building/prompting-reasoning~predict"
+  },
+  {
     "id": "p95",
     "term": "p95",
     "short": "The time that 95 of every 100 requests finish within. One request in twenty is slower.",
@@ -1002,7 +1031,7 @@
     "short": "A store of prompt versions that are never edited, each with an id, a note and an eval result, plus labels that say which one is live.",
     "example": "The registry holds versions #0 to #5 of bug-title. The label production points at #4.",
     "loose": "Also called prompt management. It can be a module in your repository or a separate service such as Langfuse or MLflow.",
-    "lesson": "8-building/prompt-versioning~step-2-register-and-never-change"
+    "lesson": "8-building/prompt-versioning~register-and-never-change"
   },
   {
     "id": "prompt-template",
@@ -1117,7 +1146,7 @@
     "term": "Rollback",
     "short": "Going back to the version that was live before. For a prompt: moving the label back, with no build and no model call.",
     "example": "A customer reports a wrong title. The label moves from #4 back to #3, and the next request uses #3. Replies already sent stay as they are.",
-    "lesson": "8-building/prompt-versioning~step-4-stamp-every-reply"
+    "lesson": "8-building/prompt-versioning~step-3-stamp-every-reply"
   },
   {
     "id": "sampler",
@@ -1148,6 +1177,13 @@
     "short": "A number that starts a random number generator. The same seed gives the same random numbers in the same order, so a sampled text can be repeated.",
     "example": "random.Random(1) gives the same first number every time it is created.",
     "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
+  },
+  {
+    "id": "self-consistency",
+    "term": "Self-consistency (voting)",
+    "short": "Run the same step-by-step prompt several times with sampling and take the answer that comes up most often. It costs one full run for every vote.",
+    "example": "Five sampled replies end on 10063, 10063, 11063, 9963 and 10063. The vote is 10063.",
+    "lesson": "8-building/prompting-reasoning~exercise-vote-over-several-samples"
   },
   {
     "id": "semantic-search",

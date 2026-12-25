@@ -1308,7 +1308,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/context-window-and-limits",
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "8-building/prompting-reasoning"
     ]
   },
   {
@@ -1525,7 +1526,8 @@
     "adds": "A table of Gemini models with each one's default thinking level and the levels it accepts, plus thought summaries and how thinking is priced.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "8-building/prompting-reasoning"
     ]
   },
   {
@@ -1775,11 +1777,12 @@
     "url": "https://github.com/chiphuyen/aie-book/blob/main/ToC.md",
     "kind": "book",
     "cost": "paid",
-    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. The table of contents is free. The book is not.",
+    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. Chapter 5 has a part on organising and versioning prompts. The table of contents is free. The book is not.",
     "date": "2025",
     "lessons": [
       "8-building/choosing-a-model",
-      "8-building/is-this-worth-building"
+      "8-building/is-this-worth-building",
+      "8-building/prompt-versioning"
     ]
   },
   {
@@ -1983,7 +1986,8 @@
     "adds": "The vendor's living reference for current Claude models: clarity, context, format, XML tags, and a page per model for what differs. Read the section on migration to see which older advice it withdraws.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/prompting-clear-instructions"
+      "8-building/prompting-clear-instructions",
+      "8-building/prompting-reasoning"
     ]
   },
   {
@@ -2031,7 +2035,8 @@
     "adds": "A postmortem in which one added line of a system prompt passed the evaluations the team ran and, with other prompt changes, still lowered coding quality, and what they changed about testing prompt edits.",
     "date": "2026-04-23",
     "lessons": [
-      "8-building/prompting-clear-instructions"
+      "8-building/prompting-clear-instructions",
+      "8-building/prompting-reasoning"
     ]
   },
   {
@@ -2112,10 +2117,142 @@
     "url": "https://github.com/xai-org/grok-prompts",
     "kind": "code",
     "cost": "free",
-    "adds": "Real production system prompts kept as template files in a public git repository, with their history. Read a commit to see what a prompt change looks like as a diff.",
+    "adds": "System prompts xAI published as files in a public git repository, last updated 17 November 2025 when read. Read a commit to see what a prompt change looks like as a diff.",
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/prompt-versioning"
+    ]
+  },
+  {
+    "id": "karpathy-deep-dive-tokens-to-think",
+    "title": "Karpathy: Deep Dive into LLMs like ChatGPT, chapter \"models need tokens to think\"",
+    "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI&t=6416s",
+    "kind": "video",
+    "cost": "free",
+    "adds": "Optional viewing. The chapter that starts at 1:46:56 shows, on a chat model, why an answer written before the working is worse than one written after it. The next chapter starts at 2:01:11.",
+    "date": "2025-02-05",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "wei-chain-of-thought",
+    "title": "Wei et al.: Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that named the technique. It puts worked examples with their steps into the prompt, and reports gains on arithmetic, commonsense and symbolic tasks.",
+    "date": "2022-01-28",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "kojima-zero-shot-cot",
+    "title": "Kojima et al.: Large Language Models are Zero-Shot Reasoners",
+    "url": "https://arxiv.org/abs/2205.11916",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Shows that one added sentence, \"Let's think step by step\", is enough without examples. The source of the 17.7% to 78.7% figure.",
+    "date": "2022-05-24",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "sprague-to-cot-or-not",
+    "title": "Sprague et al.: To CoT or not to CoT?",
+    "url": "https://arxiv.org/abs/2409.12183",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A survey of over 100 papers plus new runs on 20 datasets and 14 models. Written steps help mainly on maths and logic. Read it before adding them to a task that is neither.",
+    "date": "2024-09-18",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "meincke-decreasing-value-cot",
+    "title": "Meincke et al.: The Decreasing Value of Chain of Thought in Prompting",
+    "url": "https://arxiv.org/abs/2506.07142",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A short report for practitioners: on models that already reason, a step-by-step prompt added time and tokens and little or no accuracy.",
+    "date": "2025-06-08",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "turpin-unfaithful-cot",
+    "title": "Turpin et al.: Language Models Don't Always Say What They Think",
+    "url": "https://arxiv.org/abs/2305.04388",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Experiments in which a model's written reasoning leaves out the thing that actually decided its answer. The reason not to treat working as an audit trail.",
+    "date": "2023-05-07",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "chen-reasoning-models-say",
+    "title": "Chen et al.: Reasoning Models Don't Always Say What They Think",
+    "url": "https://arxiv.org/abs/2505.05410",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same question asked of reasoning models: when a hint in the prompt changed the answer, how often did the thinking mention it?",
+    "date": "2025-05-08",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "anthropic-adaptive-thinking",
+    "title": "Anthropic: Adaptive thinking",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How current Claude models decide whether to think, how to steer that from the prompt, and how to read how much thinking a request used.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "anthropic-effort",
+    "title": "Anthropic: Effort",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The effort levels, each model's default, and the recommended starting level by model and workload.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "openai-reasoning-best-practices",
+    "title": "OpenAI: Reasoning best practices",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "When to use a reasoning model and how to prompt one, including the advice to avoid chain-of-thought prompts. Its examples are the earlier o-series models.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-reasoning"
+    ]
+  },
+  {
+    "id": "qwen3-0-6b-card",
+    "title": "Qwen3-0.6B model card",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "kind": "model card",
+    "cost": "free",
+    "adds": "The model behind this lesson's recording: how its thinking switch works, and the sampling settings its makers recommend.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "8-building/prompting-reasoning"
     ]
   }
 ]

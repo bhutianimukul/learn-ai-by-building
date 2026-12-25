@@ -242,6 +242,20 @@
     }
   },
   {
+    "date": "2026-11-30",
+    "title": "OpenAI shut down its hosted prompt objects",
+    "what": "The /v1/prompts endpoint and reusable prompt objects stopped working on 30 November 2026, after a notice on 3 June 2026. A request could name a stored prompt by id and version. OpenAI's listed replacement is to move prompts into application code.",
+    "why": "A prompt registry you do not own can disappear, and OpenAI's migration page says old logs do not restore a template or its version history. Keep the source of truth for prompts where you control it.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/prompt-versioning"
+    ],
+    "source": {
+      "title": "OpenAI: Migrate from prompt objects",
+      "url": "https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object"
+    }
+  },
+  {
     "date": "2026-11-23",
     "title": "Claude Opus 4.5 retires on 22 January 2027",
     "what": "Anthropic deprecated `claude-opus-4-5-20251101` on 23 November 2026, with `claude-opus-5-6` or `claude-opus-5-5` as replacements.",
