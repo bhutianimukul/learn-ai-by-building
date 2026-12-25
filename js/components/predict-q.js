@@ -49,9 +49,9 @@ export const normalise = (s) => {
     .replace(/[.!?]+$/, '');
 };
 
-/** One number out of what a person typed ("1,024 tokens", "$0.05", "−3"), or null when there is not exactly one. */
+/** One number out of what a person typed ("1,024 tokens", "$0.05", "−3", "-$9,800"), or null when there is not exactly one. */
 export function parseNumber(s) {
-  const t = String(s ?? '').replace(/\u2212/g, '-').replace(/(\d),(?=\d{3}(\D|$))/g, '$1');
+  const t = String(s ?? '').replace(/\u2212/g, '-').replace(/-\s*[$₹€£]\s*/g, '-').replace(/(\d),(?=\d{3}(\D|$))/g, '$1');
   const all = t.match(/-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/gi);
   return all && all.length === 1 ? Number(all[0]) : null;
 }
