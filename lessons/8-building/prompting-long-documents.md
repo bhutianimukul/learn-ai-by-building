@@ -380,7 +380,7 @@ assert _large == 18, f"On the larger model's recording 18 quotes are really in t
 **The larger model: 37 quote tags, 18 real.** Read the last reply printed. The question was how long logs are kept. Its quote is real, so `find_quote` accepts it, and it comes from the note about the status page. The answer after it says outages can be followed "for 35 days". That is false, and it is scored as right because it contains 35. A real quote proves where the words came from. It does not prove the answer.
 
 <figure class="hand-note">
-<svg viewBox="0 0 440 150" role="img" aria-label="A quote from the reply is searched for in the notes. Found: you know which note it came from. Not found: reject the reply.">
+<svg viewBox="0 0 440 156" role="img" aria-label="A quote from the reply is searched for in the notes. Found: you know which note it came from. Not found: reject the reply.">
   <text x="10" y="30" font-size="18">reply: &lt;quote&gt; … &lt;/quote&gt;</text>
   <path class="ink" d="M120 40 L120 62 M113 54 L120 64 L127 54"/>
   <text x="10" y="86" font-size="18">is it in the notes, word for word?</text>
