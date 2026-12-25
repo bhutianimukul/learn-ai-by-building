@@ -627,7 +627,7 @@ Nothing in the requests this lesson sends says "continue conversation 42". The o
 
 ### Flatten the list yourself
 
-"The list becomes one text" is easier to believe after you have done it. This is the template published with SmolLM2-135M-Instruct, a small open model (it is the "small" model that other lessons run in your browser). It is written in a template language called Jinja:
+"The list becomes one text" is easier to believe after you have done it. This is the template published with SmolLM2-135M-Instruct, a small open model trained to chat. (The "small" model that other lessons run in your browser is its base version, which was not.) It is written in a template language called Jinja:
 
 ```
 {% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}

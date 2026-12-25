@@ -1295,9 +1295,10 @@
     "url": "https://developers.openai.com/api/docs/guides/reasoning",
     "kind": "docs",
     "cost": "free",
-    "adds": "Effort levels, how reasoning tokens are counted and billed, and the warning about a limit reached before any visible output.",
+    "adds": "How hidden reasoning tokens use the window and the output limit, with the code that detects a reply that ran out of tokens while thinking.",
     "date": "opened 2026-12-25",
     "lessons": [
+      "0-start/context-window-and-limits",
       "0-start/kinds-of-models"
     ]
   },

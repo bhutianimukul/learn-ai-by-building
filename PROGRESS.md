@@ -10,7 +10,7 @@ A fresh session continues from **Next step**. Read `PROMPT.md` (local only, not 
    - **Live (10 of 14):** `sampling`, `tokens-and-cost`, `run-a-tiny-model`, `just-enough-python`, `just-enough-numpy`, `agent-loop-in-40-lines`, `what-an-llm-is`, `training-vs-inference`, `messages`, `embeddings-map`. Exam scores are in `exams/results/`.
    - `context-window-and-limits`: Stage 1 done; Stages 2 and 4 running. Three What's new candidates are in its claims sheet, to add after the check confirms their dates.
    - Module 8 has started: `8-building/first-api-call` and `8-building/choosing-a-model` are at Stage 1.
-   - `kinds-of-models`, `follow-an-ai-conversation`: Stage 1 running.
+   - `kinds-of-models`, `follow-an-ai-conversation`: Stage 1 done; Stages 2 and 4 running.
    - Not started: `project-tiny-assistant` (write it last: it uses the other thirteen).
    - Publish with `sh tools/publish.sh <id> "<Title>"`. It needs `.private-words`, a local uncommitted list of strings that must never be published.
    - **Pacing.** One lesson costs about 1.6 million subagent tokens. Fourteen agents at once used up a 5-hour window in 50 minutes; about six at a time has been safe.
