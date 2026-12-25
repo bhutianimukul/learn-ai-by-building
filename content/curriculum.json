@@ -127,9 +127,15 @@
         {
           "id": "0-start/embeddings-map",
           "title": "Embeddings",
-          "build": "Embed your own sentences with a small local model, compute cosine similarity by hand, and place them on a 2-D map",
-          "status": "planned",
-          "moving": false
+          "build": "A similarity score and a small search by meaning, run on real embeddings of your own sentences.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/follow-an-ai-conversation",

@@ -678,7 +678,7 @@
   {
     "id": "stand-in",
     "term": "Stand-in model",
-    "short": "This course's replacement for a real model when you have no API key: about 300 lines of rules in plain Python. It reads your question and your tool descriptions. It is not a neural network.",
+    "short": "This course's replacement for a real model when you have no API key: a few hundred lines of rules in plain Python. It reads your question and your tool descriptions. It is not a neural network.",
     "example": "It picks the tool whose name and description share the most words with the question, which is why a badly described tool is chosen wrongly.",
     "loose": "Its answers show how a loop behaves. They are not what Claude or GPT would say.",
     "lesson": "0-start/agent-loop-in-40-lines~play"
@@ -817,7 +817,7 @@
     "term": "Turn",
     "short": "One message from the user and the model's reply to it.",
     "example": "After three turns a conversation holds six messages, and the fourth request will carry seven.",
-    "loose": "Some documents call each single message a turn.",
+    "loose": "Some documents call each single message a turn. In an agent loop, a turn is one trip round the loop: one call to the model plus the tools the program runs for that reply, so one user question can take many turns.",
     "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {

@@ -143,10 +143,10 @@
     "lessons": [
       "0-start/agent-loop-in-40-lines"
     ],
-    "problem": "GitHub Copilot's agent in VS Code offered the model about 40 built-in tools by default, and extra tool servers could push that into the hundreds. Every tool description travels with every request. They report that with the full built-in set the agent was slower and solved fewer benchmark tasks: it \"ends up ignoring explicit instructions, using tools incorrectly, and calling tools that are unnecessary to the task at hand\".",
+    "problem": "GitHub Copilot's agent in VS Code offered the model about 40 built-in tools by default, and extra tool servers could push that into the hundreds. They report that with the full built-in set the agent was slower and solved fewer benchmark tasks: it \"ends up ignoring explicit instructions, using tools incorrectly, and calling tools that are unnecessary to the task at hand\".",
     "built": "They cut the default list from 40 tools to 13 core ones: reading the repository's structure, reading and editing files, searching, and using the terminal. The other built-in tools went into four groups that the model can open when it needs one. For very large tool sets they also score every tool against the user's request with embeddings (a way to measure how alike two texts are) and show the model the likely tools first.",
-    "happened": "They report success rates 2 to 5 percentage points higher on the SWE-Lancer and SWEbench-Verified benchmarks, with GPT-5 and with Sonnet 4.5. In online tests the shorter list cut the wait for the first token by 190 milliseconds on average, and the time to the end of the response by 400 milliseconds.",
-    "surprise": "A cheap similarity lookup picked tools better than asking a model to pick. They report that the tool the agent needed was already visible 94.5% of the time with embeddings, 87.5% with model-based selection and 69.0% with the fixed default list.",
+    "happened": "They report success rates 2 to 5 percentage points higher on benchmarks like SWE-Lancer and SWEbench-Verified, with GPT-5 and with Sonnet 4.5. In online tests the shorter list cut the wait for the first token by 190 milliseconds on average, and the time to the end of the response by 400 milliseconds.",
+    "surprise": "A similarity lookup picked tools better than asking a model to pick. They report that, in benchmarks, the tool the agent needed was already visible 94.5% of the time with embeddings, 87.5% with model-based selection and 69.0% with the fixed default list.",
     "turn": "Your agent offers the model 40 tools, and every description is sent with every request. It has become slower and it picks the wrong tool more often. You cannot change the model. What do you change?",
     "source": {
       "title": "How we're making GitHub Copilot smarter with fewer tools",
@@ -171,8 +171,8 @@
     ],
     "problem": "d0 is Vercel's internal agent that answers data questions in Slack by writing SQL. The first version had many specialised tools (the code they published lists 17, for looking up the schema, validating a query, recovering from errors and more) and a heavily engineered prompt. They describe it as \"fragile, slow, and required constant maintenance\".",
     "built": "They deleted most of the tools. The post says they \"stripped the agent down to a single tool: execute arbitrary bash commands\", run in a sandbox. The model reads the files that describe the data with grep, cat, find and ls, as an analyst would. The code they show keeps one more tool, which runs the SQL.",
-    "happened": "On 5 test questions they report: 5 of 5 answered correctly, against 4 of 5 before; 77.4 seconds on average, against 274.8; about 61,000 tokens, against about 102,000; about 7 steps, against about 12.",
-    "surprise": "GitHub kept a short list of specific tools. Vercel went to one general tool. Both report better results from offering the model less. Vercel's own caveats: the test was 5 questions, and it \"only worked because our semantic layer was already good documentation\". One general tool that runs any command also needs a sandbox around it, which a lookup tool does not.",
+    "happened": "On 5 test questions they report: success on 5 of 5, against 4 of 5 before; 77.4 seconds on average, against 274.8; about 61,000 tokens, against about 102,000; about 7 steps, against about 12.",
+    "surprise": "GitHub kept a short list of specific tools. Vercel went to one general tool. Both report better results from offering the model less. The test was only 5 questions. Vercel adds its own caveat: it \"only worked because our semantic layer was already good documentation\". One general tool that runs any command also needs a sandbox around it, which a lookup tool does not.",
     "source": {
       "title": "We removed 80% of our agent's tools",
       "url": "https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools",
