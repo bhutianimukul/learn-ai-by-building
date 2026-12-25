@@ -1,0 +1,50 @@
+<svg viewBox="0 0 480 700" style="max-width:34rem" role="img" aria-label="Summary of choosing a model: the best model is the cheapest and fastest one that passes your own examples; for each candidate measure passes with the failures listed, dollars per 1,000 requests and the slowest of twenty calls; decide by hard limits first, then the quality bar, then the cheapest; an average hides a group that fails completely; on 20 examples five points is one message; price the mistakes; pin the model ID and run the harness again">
+  <text x="20" y="42" font-size="30">Choosing a model</text>
+  <path class="ink hl" d="M18 52 C90 58 180 48 258 54"/>
+
+  <text x="20" y="92" font-size="20">best = top of the leaderboard</text>
+  <path class="ink no" d="M14 87 L292 80"/>
+  <text x="20" y="122" font-size="21">best = cheapest + fastest that passes</text>
+  <text x="20" y="148" font-size="21">YOUR examples. run them.</text>
+
+  <text x="20" y="194" font-size="21">1. measure every candidate, same examples</text>
+  <text x="38" y="224" font-size="18" class="soft">candidate</text>
+  <text x="150" y="224" font-size="18" class="soft">passed</text>
+  <text x="240" y="224" font-size="18" class="soft">$ / 1,000</text>
+  <text x="356" y="224" font-size="18" class="soft">slowest</text>
+  <path class="ink" d="M36 232 L440 232"/>
+  <text x="38" y="256" font-size="19">rules</text>
+  <text x="150" y="256" font-size="19">14/20</text>
+  <text x="240" y="256" font-size="19">0</text>
+  <text x="356" y="256" font-size="19">0 s</text>
+  <text x="38" y="282" font-size="19">bayes</text>
+  <text x="150" y="282" font-size="19">15/20</text>
+  <text x="240" y="282" font-size="19">0</text>
+  <text x="356" y="282" font-size="19">0 s</text>
+  <text x="38" y="308" font-size="19">stand-in</text>
+  <text x="150" y="308" font-size="19">12/20</text>
+  <text x="240" y="308" font-size="19">0.03</text>
+  <text x="356" y="308" font-size="19">5 s</text>
+  <text x="38" y="332" font-size="16" class="soft">list the failures. slowest of 20, not the average.</text>
+  <text x="38" y="352" font-size="16" class="soft">none of the three is a language model. no real model was run.</text>
+
+  <text x="20" y="380" font-size="21">2. decide in this order</text>
+  <path class="ink" d="M40 396 L250 396 L222 430 L68 430 Z"/>
+  <text x="84" y="419" font-size="17">hard limits: yes / no</text>
+  <path class="ink" d="M68 438 L222 438 L200 470 L90 470 Z"/>
+  <text x="104" y="460" font-size="17">the bar</text>
+  <path class="ink hl" d="M90 478 L200 478 L182 508 L108 508 Z"/>
+  <text x="112" y="499" font-size="16">cheapest</text>
+  <text x="270" y="416" font-size="16" class="soft">language · data rule</text>
+  <text x="270" y="436" font-size="16" class="soft">latency · context</text>
+  <text x="270" y="462" font-size="16" class="soft">set before the run</text>
+  <text x="270" y="499" font-size="16" class="soft">then fastest</text>
+
+  <text x="20" y="554" font-size="21">Watch out</text>
+  <text x="38" y="582" font-size="19">70% overall can be 0 of 4 on one group</text>
+  <text x="38" y="608" font-size="19">on 20 examples, 5 points = 1 message</text>
+  <text x="38" y="634" font-size="19">mistakes can cost far more than tokens</text>
+
+  <text x="20" y="676" font-size="19">pin the model ID. keep the harness. run it again.</text>
+  <path class="ink hl" d="M18 685 Q230 692 452 684"/>
+</svg>

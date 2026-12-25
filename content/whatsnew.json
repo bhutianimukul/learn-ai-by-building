@@ -181,6 +181,20 @@
     }
   },
   {
+    "date": "2026-12-15",
+    "title": "Google routes a deprecated Gemini model to its successor",
+    "what": "From 15 December 2026, requests to `gemini-4-argon` from existing projects are answered by `gemini-4-carbon`. New projects cannot call the old model.",
+    "why": "The model ID in your code can stay the same while a different model answers. The rates match, but Carbon can spend more thinking tokens. Log the `model` field of every response and run your examples again.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ],
+    "source": {
+      "title": "Gemini API deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "pgvector reaches 1.0",
     "what": "The first 1.0 release enables iterative index scans by default for HNSW and changes the default IVFFlat probe count.",
@@ -225,6 +239,20 @@
     "source": {
       "title": "GLM-5.4 config.json",
       "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json"
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "title": "Claude Opus 4.5 retires on 22 January 2027",
+    "what": "Anthropic deprecated `claude-opus-4-5-20251101` on 23 November 2026, with `claude-opus-5-6` or `claude-opus-5-5` as replacements.",
+    "why": "60 days is the minimum notice Anthropic gives for publicly released models, and requests fail after that date.",
+    "solidity": "Shipped",
+    "lessons": [
+      "8-building/choosing-a-model"
+    ],
+    "source": {
+      "title": "Claude model deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
     }
   },
   {

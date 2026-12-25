@@ -30,7 +30,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 ## 8 · Building with models — `8-building`
 
 - [x] `first-api-call` **(m) Your first API call** — build: one request by raw HTTP, then with the SDK; read every field of the response, including usage and stop reason · source: Anthropic Messages API; OpenAI Responses API docs
-- [ ] `choosing-a-model` **(m) Choosing a model on your own task** — build: a harness that runs 20 of your own examples through three models and reports quality, cost and latency side by side · source: Chip Huyen, AI Engineering ch. 4 (2025)
+- [x] `choosing-a-model` **(m) Choosing a model on your own task** — build: a harness that runs 20 of your own examples through three models and reports quality, cost and latency side by side · source: Chip Huyen, AI Engineering ch. 4 (2025)
 - [ ] `when-not-to-use-an-llm` **When a problem does not need an LLM** — build: solve one task three ways (regex, a small classifier, an LLM) and compare accuracy, cost and latency · source: Chip Huyen, AI Engineering ch. 1 (2025)
 - [ ] `is-this-worth-building` **Is this worth building?** — build: score three product ideas on value, risk, data and a first milestone; write the one-paragraph case a non-engineer can follow · source: Chip Huyen, AI Engineering ch. 1 and 4 (2025)
 - [ ] `prompting-clear-instructions` **Prompting 1: say exactly what you want** — build: turn a vague prompt into a specific one in five measured edits · source: Anthropic prompt engineering docs

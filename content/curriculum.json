@@ -1270,9 +1270,17 @@
         {
           "id": "8-building/choosing-a-model",
           "title": "Choosing a model on your own task",
-          "build": "A harness that runs 20 of your own examples through three models and reports quality, cost and latency side by side",
-          "status": "planned",
-          "moving": true
+          "build": "A harness that runs 20 of your own examples through three candidates and reports quality, cost and latency side by side, and a rule that picks one.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "token-pricing",
+            "latency-percentile"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/when-not-to-use-an-llm",
