@@ -2202,9 +2202,18 @@
         {
           "id": "10-agents/compaction-build-it",
           "title": "Compaction 1: build it",
-          "build": "Run an agent until the window is nearly full and write the summarise-and-continue step",
-          "status": "planned",
-          "moving": true
+          "build": "The step that lets an agent outlive its window. It decides when to compact, where to cut, has the old part summarised, puts the task, the summary and the newest messages in a new list, and carries on to the end of a job that does not fit.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "context-window",
+            "agent-loop",
+            "messages-list",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/compaction-what-it-forgot",

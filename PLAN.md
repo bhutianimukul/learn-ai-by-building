@@ -135,7 +135,7 @@ One project that grows: question answering over your own documents.
 - [ ] `mcp-9-when-not-to` **(m) MCP 9: when not to use MCP** — build: the same capability as a function, a CLI, a skill and an MCP server; count tokens and moving parts · source: Anthropic skills docs
 - [x] `context-engineering-what-fills-the-window` **(m) Context engineering 1: what fills the window** — build: a context inspector that shows instructions, tools, files, history and results by token count on every turn · source: Anthropic, Effective context engineering for AI agents (2025)
 - [ ] `context-engineering-trimming` **(m) Context engineering 2: trim it** — build: cut tool definitions, results and history, and compare quality and cost · source: Anthropic, Effective context engineering for AI agents (2025)
-- [ ] `compaction-build-it` **(m) Compaction 1: build it** — build: run an agent until the window is nearly full and write the summarise-and-continue step · source: Claude Code docs; OpenAI Codex repository
+- [x] `compaction-build-it` **(m) Compaction 1: build it** — build: run an agent until the window is nearly full and write the summarise-and-continue step · source: Claude Code docs; OpenAI Codex repository
 - [ ] `compaction-what-it-forgot` **(m) Compaction 2: test what it forgot** — build: plant ten facts, compact, and quiz the agent · source: this lesson's own measurements
 - [ ] `compaction-alternatives` **(m) Compaction 3: the alternatives** — build: dropping old tool results, notes in files and subagents, compared on the same long task · source: Anthropic context editing and memory tool docs
 - [ ] `memory` **(m) Memory** — build: a file-based memory the agent reads and writes across sessions · source: Claude memory tool docs
