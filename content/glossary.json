@@ -29,6 +29,14 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "api-key",
+    "term": "API key",
+    "short": "A secret string that tells a vendor's API who is calling and whose account pays. It travels in a request header.",
+    "example": "Authorization: Bearer followed by the key. In code it is read from an environment variable such as ANTHROPIC_API_KEY, never written in the file.",
+    "loose": "Anyone who holds the key can spend on the account, so it is handled like a password.",
+    "lesson": "8-building/first-api-call~before-you-spend-anything"
+  },
+  {
     "id": "array",
     "term": "Array",
     "short": "A grid of numbers, all of the same type, with a shape. NumPy's main object; its full name is ndarray.",
@@ -68,10 +76,17 @@
   {
     "id": "base-model",
     "term": "Base model",
-    "short": "A model that has only been trained to continue text. It does not answer a question: it writes what tends to come after it.",
+    "short": "A model that has only been trained to continue text. It was not trained to answer a question: it writes what tends to come after it.",
     "example": "Sent \"What is the capital of France?\", the base model SmolLM2-135M wrote \"The capital of France is the capital of the country.\" and carried on.",
-    "loose": "Also called a pretrained or foundation model. \"Base model\" can also mean the model a fine-tune started from, whatever kind it was.",
+    "loose": "Also called a pretrained model. \"Base model\" can also mean the model a fine-tune started from, whatever kind it was.",
     "lesson": "0-start/kinds-of-models~one-machine-trained-three-ways"
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "short": "The simplest thing that could work, measured first, so every dearer option has a number to beat.",
+    "example": "A dozen keywords sort 14 of 20 support messages for free. A model that costs money must do better than that.",
+    "lesson": "8-building/choosing-a-model~step-1-score-one-candidate"
   },
   {
     "id": "batch",
@@ -125,6 +140,20 @@
     "lesson": "2-language-models/tokenization-bpe~the-idea"
   },
   {
+    "id": "candidate",
+    "term": "Candidate",
+    "short": "Anything you could put behind a feature that takes your input and returns your output: a rule, a small classifier, or a call to a large model.",
+    "example": "Three candidates sort the same 20 support messages: keyword rules, a naive Bayes classifier and a hosted model.",
+    "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "cascade",
+    "term": "Cascade",
+    "short": "Two candidates in a row: a cheap one answers first, and a dearer one is asked only when the first cannot answer.",
+    "example": "Keyword rules sort a message if a keyword matches. If none does, a classifier decides. Together they pass 18 of 20, more than either alone.",
+    "lesson": "8-building/choosing-a-model~two-candidates-in-a-row"
+  },
+  {
     "id": "chat-model",
     "term": "Chat model",
     "short": "A base model trained further on conversations written in a fixed format, and used through a chat template in that same format.",
@@ -150,8 +179,8 @@
   {
     "id": "closed-model",
     "term": "Closed model",
-    "short": "A model you can reach only through its maker's API or apps. The weights are not published.",
-    "example": "Claude, GPT and Gemini are closed: you send text and get text back, and the company sets the price and the retirement date.",
+    "short": "A model whose weights are not published. You reach it through an API or an app, from its maker or a cloud partner.",
+    "example": "Claude, Gemini and OpenAI's GPT-6 models are closed: you send text and get text back, and the company sets the price and the retirement date.",
     "loose": "Also called a proprietary or hosted model.",
     "lesson": "0-start/kinds-of-models~open-and-closed"
   },
@@ -234,6 +263,13 @@
     "short": "A model in which every parameter works on every token. The opposite of a mixture of experts.",
     "example": "A dense 27B model does 27 billion parameters' worth of arithmetic per token.",
     "lesson": "0-start/follow-an-ai-conversation~step-2-what-the-active-count-predicts"
+  },
+  {
+    "id": "deprecation",
+    "term": "Deprecation",
+    "short": "A vendor's announcement that a model will be switched off on a stated date. Until then it still works.",
+    "example": "Anthropic deprecated claude-opus-4-5-20251101 on 23 November 2026, with retirement on 22 January 2027.",
+    "lesson": "8-building/choosing-a-model~what-the-vendors-say-today"
   },
   {
     "id": "dict",
@@ -325,6 +361,14 @@
     "lesson": "0-start/run-a-tiny-model~step-3-the-loop"
   },
   {
+    "id": "endpoint",
+    "term": "Endpoint",
+    "short": "The web address a program sends a request to. A hosted model is reached through one: you POST JSON to it and JSON comes back.",
+    "example": "Anthropic's Messages API is POST https://api.anthropic.com/v1/messages. OpenAI's Responses API is POST https://api.openai.com/v1/responses.",
+    "loose": "People also say endpoint for a deployed model as a whole, as in “we put the model behind an endpoint”.",
+    "lesson": "8-building/first-api-call~one-post"
+  },
+  {
     "id": "entropy",
     "term": "Entropy",
     "short": "One number for how spread out a list of probabilities is. In bits: 0 for a certain outcome, 1 for a fair coin, 3 for eight equally likely choices.",
@@ -337,6 +381,21 @@
     "short": "One full pass over the training data.",
     "example": "Three examples and three epochs, updating after every example, is nine training steps.",
     "lesson": "0-start/training-vs-inference~the-words-of-a-training-loop"
+  },
+  {
+    "id": "eval",
+    "term": "Eval",
+    "short": "A test set for a model's answers: examples from your task, a check that says whether one answer passes, and the pass rate.",
+    "example": "20 support messages with the right queue for each. A candidate that sorts 14 correctly has a pass rate of 70%.",
+    "loose": "People also say “evals” for public benchmarks. Here it means your own examples.",
+    "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "exact-match",
+    "term": "Exact match",
+    "short": "The simplest check: an answer passes only if it equals the wanted answer.",
+    "example": "The label is delivery. The candidate answers billing. That is a failure, however reasonable it looks.",
+    "lesson": "8-building/choosing-a-model~the-idea"
   },
   {
     "id": "f-string",
@@ -429,6 +488,13 @@
     "lesson": "0-start/what-an-llm-is~break-it"
   },
   {
+    "id": "hard-limit",
+    "term": "Hard limit",
+    "short": "A requirement a candidate either meets or does not, such as a language, a data rule, a response time or an input size. Failing one removes the candidate, whatever it scores.",
+    "example": "A model that passes 20 of 20 but sends customer text to servers your contract forbids is out.",
+    "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
     "id": "harness",
     "term": "Harness",
     "short": "The program around a model that runs the agent loop, provides the tools and decides what the model sees.",
@@ -508,6 +574,20 @@
     "example": "After \"Once upon a time, there was a little\", a small story model gives \" girl\" about 67% and \" boy\" about 22%.",
     "loose": "People say “the model” for a whole product. The model itself only returns probabilities. Other code picks tokens and builds the text.",
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "latency",
+    "term": "Latency",
+    "short": "How long one request takes, from sending it to having the whole answer.",
+    "example": "Nineteen calls take about 1 second and one takes 5. The average is 1.2 seconds, and one user in twenty waited 5.",
+    "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "leaderboard",
+    "term": "Leaderboard",
+    "short": "A public ranking of models by their average score on a fixed set of tests chosen by someone else.",
+    "example": "A model can be first on a leaderboard and pass 0 of your 4 Hinglish messages. The average does not show it.",
+    "lesson": "8-building/choosing-a-model~break-it"
   },
   {
     "id": "learning-rate",
@@ -613,6 +693,13 @@
     "lesson": "0-start/follow-an-ai-conversation~predict"
   },
   {
+    "id": "model-id",
+    "term": "Model ID",
+    "short": "The exact string you send to an API to say which model should answer, such as claude-haiku-5-5. Pin it, and log the one that answered.",
+    "example": "Anthropic says each of its model IDs is a pinned version. Google's gemini-flash-latest is an alias that is moved to each new release.",
+    "lesson": "8-building/choosing-a-model~what-the-vendors-say-today"
+  },
+  {
     "id": "mtok",
     "term": "MTok",
     "short": "One million tokens. Model prices are quoted in US dollars per million tokens, written per MTok or per 1M tokens.",
@@ -633,6 +720,13 @@
     "example": "\"the little girl\" is a 3-gram, also called a trigram. A trigram model predicts \"girl\" from \"the little\".",
     "loose": "\"N-gram\" is used both for the run of words and for the model built from counting such runs.",
     "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
+  },
+  {
+    "id": "naive-bayes",
+    "term": "Naive Bayes",
+    "short": "A small classifier that learns by counting how often each word appears under each label, then picks the label whose counts fit a new text best.",
+    "example": "Trained on 36 labelled support lines, it sorts 15 of 20 new messages, and sends “I need the tracking link” to billing because billing lines said “I need” more often.",
+    "lesson": "8-building/choosing-a-model~how-the-small-classifier-learns"
   },
   {
     "id": "nearest-neighbour",
@@ -679,6 +773,14 @@
     "example": "On a model at $2 in and $10 out per million tokens, 300 output tokens cost $0.003, more than 1,000 input tokens at $0.002.",
     "loose": "Older APIs call them completion tokens.",
     "lesson": "0-start/tokens-and-cost~the-idea"
+  },
+  {
+    "id": "p95",
+    "term": "p95",
+    "short": "The time that 95 of every 100 requests finish within. One request in twenty is slower.",
+    "example": "If 95 of 100 requests finish within 2 seconds, p95 is 2 seconds, whatever the other five took.",
+    "loose": "With only 20 timings you cannot measure p95. Report the slowest of the twenty and call it that.",
+    "lesson": "8-building/choosing-a-model~the-slowest-of-twenty-is-not-p95"
   },
   {
     "id": "parameter",
@@ -733,6 +835,13 @@
     "lesson": "0-start/tokens-and-cost~when-does-a-cache-write-pay-for-itself"
   },
   {
+    "id": "quality-bar",
+    "term": "Quality bar",
+    "short": "The pass rate a candidate must reach on your examples, decided before you look at the results.",
+    "example": "With a bar of 70% on 20 examples, 14 passes clear it and 13 do not.",
+    "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
     "id": "quantization",
     "term": "Quantization",
     "short": "Storing a model's weights in fewer bits each. The file and the memory shrink, and the answers can get worse.",
@@ -772,11 +881,26 @@
     "lesson": "0-start/tokens-and-cost~break-it"
   },
   {
+    "id": "refusal",
+    "term": "Refusal",
+    "short": "A reply in which the model, or a safety check around it, declines the request. It arrives as a normal successful response, with a stop reason that says so.",
+    "example": "Anthropic: status 200, stop_reason \"refusal\", and stop_details with a category such as \"cyber\". The content may be empty or stop partway.",
+    "loose": "People also call it a refusal when a model answers “I can't help with that” in ordinary text. That case has no special stop reason.",
+    "lesson": "8-building/first-api-call~check-the-stop-reason-before-you-use-the-text"
+  },
+  {
     "id": "repetition-penalty",
     "term": "Repetition, frequency and presence penalties",
     "short": "Sampler settings that lower the scores of tokens that were already written, to stop loops. A frequency penalty grows with each use of a token. A presence penalty is applied once.",
     "example": "With a frequency penalty, a word used five times is pushed down five times as hard as a word used once.",
     "lesson": "0-start/sampling~min-p-and-other-ways-to-cut"
+  },
+  {
+    "id": "request-id",
+    "term": "Request ID",
+    "short": "An identifier the vendor gives every API request, returned in a response header. It is what their support team can look up.",
+    "example": "Anthropic: the header request-id, such as req_018EeWyXxfu5pfWkrYcMdjWG, and the field request_id in an error body. OpenAI: the header x-request-id.",
+    "lesson": "8-building/first-api-call~the-request-id"
   },
   {
     "id": "role",
@@ -800,6 +924,14 @@
     "example": "From girl 0.6, boy 0.3, dog 0.1, sampling gives \"boy\" about 3 times in 10.",
     "loose": "“The model wrote X” means X was sampled. Another run can write something else.",
     "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
+  },
+  {
+    "id": "sdk",
+    "term": "SDK",
+    "short": "A vendor's own library for calling its API. It builds the HTTP request, adds the headers, and turns the JSON reply into objects.",
+    "example": "client.messages.create(model=..., max_tokens=..., messages=[...]) in Anthropic's Python SDK sends the same POST you can write by hand.",
+    "loose": "Short for software development kit. Agent SDKs are a different thing: they run a whole tool loop.",
+    "lesson": "8-building/first-api-call~the-same-call-four-ways"
   },
   {
     "id": "seed",
@@ -865,6 +997,14 @@
     "lesson": "2-language-models/tokenization-bpe~special-tokens"
   },
   {
+    "id": "spend-limit",
+    "term": "Spending limit",
+    "short": "A cap on what an account, a project or one key may spend in a month. When it is reached the API refuses requests until the cap is raised or the month ends.",
+    "example": "OpenAI lets you set a hard monthly limit on one API key; over it, requests return 429 with the code api_key_spend_limit_exceeded.",
+    "loose": "A spend alert is not a limit: it sends a notification and traffic continues.",
+    "lesson": "8-building/first-api-call~before-you-spend-anything"
+  },
+  {
     "id": "stand-in",
     "term": "Stand-in model",
     "short": "This course's replacement for a real model when you have no API key: a few hundred lines of rules in plain Python. It reads your question and your tool descriptions. It is not a neural network.",
@@ -887,6 +1027,13 @@
     "example": "Delete \"Tom has a dog.\" from the text and, for the model, there is no dog.",
     "loose": "A chat product feels as if it remembers, because the app sends the earlier messages again with every request.",
     "lesson": "0-start/run-a-tiny-model~no-memory"
+  },
+  {
+    "id": "status-code",
+    "term": "Status code",
+    "short": "The three-digit number at the start of every HTTP response. 200 means the request was processed. 4xx means the request was at fault, 5xx that the server was.",
+    "example": "401 for a wrong key, 429 for a rate limit, 400 for a body the API cannot accept. A reply that was cut off or refused is still a 200.",
+    "lesson": "8-building/first-api-call~two-channels"
   },
   {
     "id": "stop-reason",

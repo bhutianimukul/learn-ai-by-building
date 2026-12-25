@@ -332,6 +332,20 @@
     }
   },
   {
+    "date": "2026-09-28",
+    "title": "OpenAI shut down its last text-completion models",
+    "what": "gpt-3.5-turbo-instruct, babbage-002 and davinci-002 were shut down on 28 September 2026. OpenAI's API no longer offers a model that only continues text.",
+    "why": "To see how a base model behaves, you now need open weights that you run yourself.",
+    "solidity": "Shipped",
+    "lessons": [
+      "0-start/kinds-of-models"
+    ],
+    "source": {
+      "title": "OpenAI: completions guide",
+      "url": "https://developers.openai.com/api/docs/guides/completions"
+    }
+  },
+  {
     "date": "2026-09-14",
     "title": "Claude API adds compaction on demand (beta)",
     "what": "Your code can ask the API to summarise a long conversation at a moment you choose, behind the beta header compact-2026-09-04.",

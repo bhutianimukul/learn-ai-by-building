@@ -387,7 +387,8 @@ const has = (q, ...texts) => !q || texts.flat().join(' ').toLowerCase().includes
 const is = (q, value) => !q || [value].flat().some((v) => String(v || '').toLowerCase() === q);
 
 async function glossaryPage({ app, anchor, isCurrent }) {
-  const [terms, all] = [[...await glossary()].sort((a, b) => a.term.localeCompare(b.term)), await titles()];
+  const all = await titles();
+  const terms = (await glossary()).filter((t) => !t.lesson || published({ lessons: [lessonOf(t.lesson)] }, all)).sort((a, b) => a.term.localeCompare(b.term));
   if (!isCurrent()) return;
   app.replaceChildren(filterable({
     title: 'Glossary', lead: 'Every term used on this site, in one plain sentence.', fields: [{ label: 'Search terms' }], none: 'No term matches.',
