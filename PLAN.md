@@ -167,7 +167,7 @@ One project that grows: question answering over your own documents.
 - [x] `error-analysis-name-and-count` **Error analysis 2: name, group and count** — build: turn notes into a failure taxonomy and a ranked bar chart; fix the biggest first · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `golden-datasets` **Golden datasets** — build: a labelled set with coverage across features, scenarios and personas · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `synthetic-eval-data` **Synthetic test inputs** — build: generate inputs along dimensions, and review them before trusting them · source: Shankar and Husain, Evals for AI Engineers (2026)
-- [ ] `code-checks-first` **Code checks before model checks** — build: ten assertions that catch real failures at no cost · source: Hamel Husain, Your AI product needs evals (2024)
+- [x] `code-checks-first` **Code checks before model checks** — build: ten assertions that catch real failures at no cost · source: Hamel Husain, Your AI product needs evals (2024)
 - [ ] `reference-metrics` **Reference metrics: exact match, BLEU, ROUGE, embedding similarity** — build: each from scratch, and three answers where each one misleads · source: Papineni et al., BLEU (2002); Lin, ROUGE (2004)
 - [ ] `llm-as-judge` **LLM as judge** — build: a binary judge prompt with a rubric and examples · source: Zheng et al., Judging LLM-as-a-Judge (2023)
 - [ ] `does-the-judge-agree` **Does the judge agree with a human?** — build: true-positive and true-negative rates and Cohen's kappa against your own labels; correct the pass rate for judge error · source: Shankar and Husain, Evals for AI Engineers (2026)

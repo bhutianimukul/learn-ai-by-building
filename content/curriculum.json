@@ -2482,9 +2482,16 @@
         {
           "id": "11-evals/code-checks-first",
           "title": "Code checks before model checks",
-          "build": "Ten assertions that catch real failures at no cost",
-          "status": "planned",
-          "moving": false
+          "build": "A suite of ten checks in plain Python that finds real failures in recorded replies of a help desk. Three of them are yours, with a runner that reports a reason for each fault, a score against a human reader, and two tests that show where the suite goes blind.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/reference-metrics",
