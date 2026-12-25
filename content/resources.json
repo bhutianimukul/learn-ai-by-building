@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "id": "karpathy-gpt-tokenizer-video",
+    "title": "Karpathy: Let's build the GPT Tokenizer",
+    "url": "https://www.youtube.com/watch?v=zduSFxRajkE",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The same build in 2 hours 13 minutes, with the regex split, special tokens and SentencePiece. Chapters 23:50 to 57:36 match this lesson.",
+    "date": "2024-02-20",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "karpathy-minbpe",
+    "title": "Karpathy: minbpe",
+    "url": "https://github.com/karpathy/minbpe",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A minimal reference implementation, plus a version that reproduces GPT-4's tokenizer exactly. Its exercise.md is a good next step.",
+    "date": "2024-04-22",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "sennrich-bpe-2016",
+    "title": "Sennrich, Haddow, Birch: Neural Machine Translation of Rare Words with Subword Units",
+    "url": "https://arxiv.org/abs/1508.07909",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that brought BPE into language processing. Short, and Algorithm 1 is ten lines of Python.",
+    "date": "2015-08-31",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "gpt2-paper",
+    "title": "Radford et al.: Language Models are Unsupervised Multitask Learners (GPT-2)",
+    "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 2.2 is where byte-level BPE and the split-first rule are introduced, in half a page.",
+    "date": "2019",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "hf-llm-course-tokenizers",
+    "title": "Hugging Face LLM Course, chapter 6: the Tokenizers library",
+    "url": "https://huggingface.co/learn/llm-course/chapter6/1",
+    "kind": "course",
+    "cost": "free",
+    "adds": "BPE, WordPiece and Unigram explained and implemented in three matching sections, so you can compare them directly.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "cs336-assignment1",
+    "title": "Stanford CS336, assignment 1 handout",
+    "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+    "kind": "course",
+    "cost": "free",
+    "adds": "A graded build of a fast BPE trainer on real data, with tests. Do this if you want the optimised version.",
+    "date": "2026-04-07",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "tiktokenizer",
+    "title": "Tiktokenizer",
+    "url": "https://tiktokenizer.vercel.app",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "Paste text and see token boundaries and ids for several OpenAI encodings.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "openai-tokenizer-tool",
+    "title": "OpenAI Tokenizer",
+    "url": "https://platform.openai.com/tokenizer",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "OpenAI's own page for the same thing.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "tiktoken-repo",
+    "title": "OpenAI: tiktoken",
+    "url": "https://github.com/openai/tiktoken",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The production tokenizer library. Its model.py is the authoritative table of which model uses which encoding, and it includes a small educational BPE trainer.",
+    "date": "2026-11-08",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "openai-cookbook-count-tokens",
+    "title": "OpenAI Cookbook: How to count tokens with tiktoken",
+    "url": "https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken",
+    "kind": "notebook",
+    "cost": "free",
+    "adds": "A runnable notebook for counting, including chat messages. Archived, and its model table stops at GPT-4o.",
+    "date": "2022-12-16",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "anthropic-token-counting",
+    "title": "Anthropic: Token counting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to count tokens for Claude models through the API, and what the count does and does not include.",
+    "date": "opened 2026-12-25",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "petrov-tokenizer-unfairness",
+    "title": "Petrov et al.: Language Model Tokenizers Introduce Unfairness Between Languages",
+    "url": "https://arxiv.org/abs/2305.15425",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The measurement behind 'other languages cost more', across many languages on the 2023 GPT tokenizer.",
+    "date": "2023-05-17",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  },
+  {
+    "id": "blt-paper",
+    "title": "Pagnoni et al.: Byte Latent Transformer",
+    "url": "https://arxiv.org/abs/2412.09871",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The strongest current case for removing the tokenizer. Read it to see what would replace this lesson if it wins.",
+    "date": "2024-12-13",
+    "lessons": [
+      "2-language-models/tokenization-bpe"
+    ]
+  }
+]
