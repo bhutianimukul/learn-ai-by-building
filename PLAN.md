@@ -25,7 +25,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [x] `sampling` **Sampling: temperature and top-p** — build: temperature, top-k and top-p from scratch on live probabilities from the local model · source: Holtzman et al., nucleus sampling (2019)
 - [x] `embeddings-map` **Embeddings** — build: embed your own sentences with a small local model, compute cosine similarity by hand, and place them on a 2-D map · source: Sentence-BERT (2019); Transformers.js feature-extraction docs
 - [x] `follow-an-ai-conversation` **(m) Follow an AI conversation** — build: decode a real model release announcement line by line: parameters, context length, benchmark names, quantization labels, prices · source: a current vendor release post and model card
-- [ ] `project-tiny-assistant` **Project: a tiny assistant** — build: combine the loop, messages, a token budget and sampling settings into one command-line chat script · source: this module
+- [x] `project-tiny-assistant` **Project: a tiny assistant** — build: combine the loop, messages, a token budget and sampling settings into one command-line chat script · source: this module
 
 ## 8 · Building with models — `8-building`
 

@@ -189,9 +189,23 @@
         {
           "id": "0-start/project-tiny-assistant",
           "title": "Project: a tiny assistant",
-          "build": "Combine the loop, messages, a token budget and sampling settings into one command-line chat script",
-          "status": "planned",
-          "moving": false
+          "build": "A command-line assistant of about 120 lines that keeps a conversation, uses two tools, stays inside a token budget, shows what each turn cost, stops at a spending limit and saves the chat.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "messages-list",
+            "agent-loop",
+            "tool-calling-basics",
+            "max-output-tokens",
+            "context-window",
+            "system-prompt",
+            "token-pricing",
+            "python-classes-dunder",
+            "token"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         }
       ]
     },

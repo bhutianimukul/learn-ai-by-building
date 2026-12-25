@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 716" style="max-width:34rem" role="img" aria-label="Summary of the project. A tiny assistant is five parts around one list: the list of messages, which is the record; the loop, which sends it and runs tools; the budget, which chooses what is sent; the ledger, which prices each reply and can say stop; and a file, which keeps the list and the bill. Cut only at a message from the user, so a tool request and its result stay together. Trim the request, never the record. A turn ends for five reasons: end, max_tokens and refusal from the model, and the step limit and the spending limit from your program. The limits are checked before a call, so a spending limit overshoots by at most one call. Watch out: one message can be many calls, an estimate is not the bill, and a cut-off reply is not an answer.">
+  <text x="20" y="42" font-size="30">A tiny assistant</text>
+  <path class="ink hl" d="M18 52 C100 58 180 48 252 54"/>
+
+  <text x="20" y="94" font-size="21">1. five parts around one list</text>
+  <path class="ink hl" d="M186 132 h108 v44 h-108 Z"/>
+  <text x="204" y="160" font-size="20">the list</text>
+  <text x="206" y="120" font-size="19">the loop</text>
+  <text x="80" y="160" font-size="19">budget</text>
+  <path class="ink" d="M150 154 L180 154"/>
+  <text x="330" y="160" font-size="19">ledger</text>
+  <path class="ink" d="M300 154 L324 154"/>
+  <text x="214" y="204" font-size="19">a file</text>
+  <text x="40" y="232" font-size="17" class="soft">loop: sends it, runs tools. budget: what is sent. ledger: what it cost.</text>
+
+  <text x="20" y="278" font-size="21">2. cut only at a message from the user</text>
+  <path class="ink" d="M40 296 h54 v30 h-54 Z M98 296 h54 v30 h-54 Z M156 296 h54 v30 h-54 Z M214 296 h54 v30 h-54 Z"/>
+  <path class="ink" d="M296 296 h54 v30 h-54 Z M354 296 h54 v30 h-54 Z"/>
+  <text x="50" y="317" font-size="15">user</text><text x="108" y="317" font-size="15">asks</text><text x="164" y="317" font-size="15">result</text><text x="218" y="317" font-size="15">answer</text>
+  <text x="306" y="317" font-size="15">user</text><text x="358" y="317" font-size="15">answer</text>
+  <path class="ink hl" d="M282 288 L282 334"/>
+  <text x="40" y="354" font-size="17" class="soft">a tool request and its result stay together, or go together</text>
+
+  <text x="20" y="400" font-size="21">3. trim the request, never the record</text>
+  <text x="40" y="428" font-size="18">the record keeps every message. the budget picks</text>
+  <text x="40" y="452" font-size="18">the newest whole turns that fit. only those are sent.</text>
+
+  <text x="20" y="498" font-size="21">4. five reasons a turn ends</text>
+  <text x="40" y="526" font-size="18">the model: end · max_tokens · refusal</text>
+  <text x="40" y="550" font-size="18">your code: step limit · spending limit</text>
+  <path class="ink hl" d="M38 558 Q180 566 330 557"/>
+  <text x="40" y="582" font-size="17" class="soft">checked BEFORE a call: the limit overshoots by one call at most</text>
+
+  <text x="20" y="628" font-size="21">Watch out</text>
+  <text x="40" y="656" font-size="18">one message from you can be many calls: price every one</text>
+  <text x="40" y="680" font-size="18">count() is an estimate. usage is the bill.</text>
+  <text x="40" y="702" font-size="17" class="soft">a cut-off reply is not an answer: read the stop reason, say which</text>
+</svg>
