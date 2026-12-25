@@ -2656,10 +2656,18 @@
         },
         {
           "id": "12-production/estimating-cost-and-latency",
-          "title": "Design 2: estimate cost and latency before building",
-          "build": "A back-of-envelope calculator from requests, tokens and model prices",
-          "status": "planned",
-          "moving": false
+          "title": "Estimate cost and latency before building",
+          "build": "A back-of-envelope calculator for a design on paper. It gives dollars a month, seconds to the first text and to the whole reply, the load in the busiest minute, and a range for each guess that says what to measure first.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "token-pricing",
+            "streaming-events",
+            "rate-limits"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/build-or-buy",

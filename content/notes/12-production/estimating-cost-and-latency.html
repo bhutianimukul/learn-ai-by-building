@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Estimate cost and latency before building. Three sums from one drawing. Dollars: tokens times price over every step; 40,000 questions a day at one cent is about 12,000 dollars a month. Seconds: first text after the earlier steps plus the wait for the first token, 1.95 seconds; whole reply 6.95. Load: 15 percent of the day in the busiest hour, divided by 60; at 400,000 a day that is 3.5 million tokens a minute against a limit of 2 million. Then give every guess a range and measure the widest one you can. Mean for the bill, percentile for a promise, peak for a limit. A check after the reply moves the first text from 1.95 to 7.55 seconds.">
+  <text x="20" y="42" font-size="30">Ten minutes, before any code</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 424 54"/>
+
+  <text x="20" y="94" font-size="21">Dollars: every step</text>
+  <text x="38" y="122" font-size="17">tokens × $ per million = millionths of a $</text>
+  <text x="38" y="146" font-size="17">3,500 × 2 + 300 × 10 = 1 cent</text>
+  <text x="38" y="170" font-size="17">40,000 a day × 30 = $12,000</text>
+
+  <text x="20" y="214" font-size="21">Seconds: the steps that wait</text>
+  <path class="ink" d="M38 246 L430 246 M38 236 L38 256 M430 236 L430 256"/>
+  <path class="ink hl" d="M148 228 L148 264"/>
+  <text x="38" y="230" font-size="15" class="soft">they wait</text>
+  <text x="250" y="230" font-size="15" class="soft">they read</text>
+  <text x="118" y="284" font-size="17">1.95 s</text>
+  <text x="384" y="276" font-size="17">6.95 s</text>
+  <text x="38" y="308" font-size="16" class="soft">first text = steps before + wait for first token</text>
+
+  <text x="20" y="350" font-size="21">Load: the busiest minute</text>
+  <text x="38" y="378" font-size="17">day × 0.15 ÷ 60 = questions a minute</text>
+  <text x="38" y="402" font-size="17">400,000 a day: 3.5M tokens, limit 2M</text>
+  <text x="38" y="426" font-size="16" class="soft">the average minute said 0.97M. and read the monthly cap.</text>
+
+  <text x="20" y="470" font-size="21">Guess low, likely, high</text>
+  <text x="38" y="498" font-size="17">move one at a time. widest swing first.</text>
+  <text x="38" y="522" font-size="17">$4,000 to $75,000, likely $12,000</text>
+  <text x="38" y="546" font-size="16" class="soft">twenty real calls fix tokens and speed</text>
+
+  <text x="20" y="590" font-size="21">Pick the right number</text>
+  <text x="38" y="618" font-size="17">bill: mean</text>
+  <text x="168" y="618" font-size="17">promise: percentile</text>
+  <text x="348" y="618" font-size="17">limit: peak</text>
+
+  <text x="20" y="662" font-size="21">Two ways to fool yourself</text>
+  <text x="38" y="690" font-size="18">price the typical question</text>
+  <path class="ink no" d="M32 685 L262 679"/>
+  <text x="278" y="690" font-size="16" class="soft">5 long ones held 51%</text>
+  <text x="38" y="722" font-size="18">"it's only a small check"</text>
+  <path class="ink no" d="M32 717 L252 711"/>
+  <text x="38" y="746" font-size="16" class="soft">after the reply: first text 1.95 → 7.55 s</text>
+</svg>
