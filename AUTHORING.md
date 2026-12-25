@@ -278,7 +278,7 @@ Write `[[token]]` or `[[tokens|token]]` (shown text | glossary id). Tapping show
 - `<summary-note>`: includes `content/notes/<lesson-id>.html`.
 - `<api-key provider="anthropic|openai">`: memory-only key field with the spending-limit warning.
 - `<model-play>`: a small language model running in the reader's browser, with real next-token probabilities. See "The local model" below.
-- `<design-canvas id>` and `<scoring-guide>`: interview practice.
+- `<design-canvas id>` and `<scoring-guide>`: interview practice. For a written answer that is not a design: `<design-canvas id="case" noun="paragraph" sketch="no" placeholder="What it does, what it earns…">`; the guide uses the same noun.
 - `<colab-link notebook="9-rag/pgvector">`.
 
 ## Data files

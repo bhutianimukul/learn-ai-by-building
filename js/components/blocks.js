@@ -195,7 +195,8 @@ define('design-canvas', class extends Block {
     const keyName = `design:${LA.lesson?.id || ''}:${this.id}`;
     const saved = LA.store.get(keyName, {});
     let strokes = Array.isArray(saved.strokes) ? saved.strokes : [];
-    const text = h('textarea', { rows: 12, 'aria-label': 'Your design', placeholder: 'Requirements, numbers, data flow, failure cases, how you would measure it…' });
+    const text = h('textarea', { rows: 12, 'aria-label': `Your ${this.getAttribute('noun') || 'design'}`,
+      placeholder: this.getAttribute('placeholder') || 'Requirements, numbers, data flow, failure cases, how you would measure it…' });
     text.value = saved.text || '';
     const status = h('span', { class: 'muted small', role: 'status' });
     const canvas = h('canvas', { width: 1200, height: 600, role: 'img', 'aria-label': 'Freehand sketch area. Everything can also be written in the box above.' });
@@ -245,7 +246,8 @@ define('design-canvas', class extends Block {
 
     this.hasContent = () => Boolean(text.value.trim() || strokes.length);
     const button = (label, fn) => h('button', { type: 'button', class: 'btn ghost', onclick: () => { fn(); draw(); save(); } }, label);
-    this.append(prompt, text, h('p', { class: 'label' }, 'Sketch'), canvas,
+    if (this.getAttribute('sketch') === 'no') this.append(prompt, text, status);
+    else this.append(prompt, text, h('p', { class: 'label' }, 'Sketch'), canvas,
       h('div', { class: 'row' }, button('Undo stroke', () => strokes.pop()),
         button('Clear sketch', () => { if (!strokes.length || confirm('Clear the whole sketch?')) strokes = []; }), status));
     draw();
@@ -260,13 +262,15 @@ define('scoring-guide', class extends Block {
     const all = [...document.querySelectorAll('design-canvas')];
     const canvas = document.getElementById(this.getAttribute('for'))
       || all.filter((c) => c.compareDocumentPosition(this) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+    const noun = canvas?.getAttribute('noun') || 'design';
+    const write = canvas?.getAttribute('sketch') === 'no' ? 'Write' : 'Write or sketch';
     const hint = h('p', { class: 'muted' });
-    const open = h('button', { type: 'button', class: 'btn', onclick: () => { guide.hidden = false; gate.hidden = true; } }, 'I have finished my design. Show the guide');
+    const open = h('button', { type: 'button', class: 'btn', onclick: () => { guide.hidden = false; gate.hidden = true; } }, `I have finished my ${noun}. Show the guide`);
     const gate = h('div', {}, hint, open);
     const sync = () => {
       const ok = !canvas || canvas.hasContent?.();
       open.disabled = !ok;
-      hint.textContent = ok ? 'Score yourself only after you have committed to a design.' : 'Write or sketch your design first. The scoring guide opens after that.';
+      hint.textContent = ok ? `Score yourself only after you have finished your ${noun}.` : `${write} your ${noun} first. The scoring guide opens after that.`;
     };
     document.addEventListener('la:design', () => this.isConnected && sync());
     this.append(h('p', { class: 'label' }, 'Scoring guide'), gate, guide);
