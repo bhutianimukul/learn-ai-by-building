@@ -2103,9 +2103,17 @@
         {
           "id": "10-agents/human-approval",
           "title": "Patterns 6: human approval",
-          "build": "Pause before a risky tool call, show the exact action, resume or reject",
-          "status": "planned",
-          "moving": false
+          "build": "An agent loop that stops before a risky tool call, saves itself as text, shows a person the exact action, and then runs it, or tells the model why not.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/workflow-or-agent",
