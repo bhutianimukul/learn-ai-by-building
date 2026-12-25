@@ -47,7 +47,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [x] `prompt-attacks` **(m) Prompt attacks: extraction, jailbreaks, injection** — build: extract a system prompt and inject an instruction into your own app, then add the first defences and measure them · source: Chip Huyen, AI Engineering ch. 5 (2025); OWASP Top 10 for LLM Applications
 - [x] `images-and-files` **(m) Images, PDFs and files as input** — build: send an image and a PDF, see how they are counted in tokens, and extract a table from each · source: Anthropic vision and PDF docs
 - [x] `first-eval` **Your first eval** — build: 20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it · source: Shankar and Husain, Evals for AI Engineers (2026)
-- [ ] `project-document-extraction` **Project: document extraction** — build: invoices to validated JSON, with a schema, retries and an eval · source: this module
+- [x] `project-document-extraction` **Project: document extraction** — build: invoices to validated JSON, with a schema, retries and an eval · source: this module
 - [ ] `project-classification-at-scale` **(m) Project: classification at scale** — build: classify 10,000 support tickets with batching, caching and a confusion matrix; compare with a logistic-regression baseline · source: vendor batch API docs
 - [ ] `project-summarising` **Project: summarising** — build: summarise a long document with stuff, map-reduce and refine, and check each for missing facts · source: Chip Huyen, AI Engineering (2025)
 - [x] `project-text-to-sql` **Project: text to SQL** — build: a question becomes SQL over SQLite, with schema selection, a dry run and execution checks · source: Swiggy Bytes, Hermes; BIRD benchmark

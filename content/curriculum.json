@@ -1537,9 +1537,17 @@
         {
           "id": "8-building/project-document-extraction",
           "title": "Project: document extraction",
-          "build": "Invoices to validated JSON, with a schema, retries and an eval",
-          "status": "planned",
-          "moving": false
+          "build": "A program that turns an invoice into checked JSON. It tests each reply against the invoice's own arithmetic, asks again with the reason, sends what it cannot settle to a person, and is measured on twelve invoices.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "json-schema",
+            "eval-basics",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "8-building/project-classification-at-scale",
