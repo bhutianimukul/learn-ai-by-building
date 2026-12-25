@@ -3240,7 +3240,9 @@
       "11-evals/golden-datasets",
       "11-evals/code-checks-first",
       "10-agents/workflow-or-agent",
-      "11-evals/repeated-runs"
+      "11-evals/repeated-runs",
+      "11-evals/agent-evals-final-result",
+      "11-evals/agent-evals-path-and-tools"
     ]
   },
   {
@@ -4602,7 +4604,9 @@
     "adds": "Where pass^k comes from: the share of tasks solved in every one of k tries. Its results are for models of 2024. Read it for the way of measuring.",
     "date": "2024-06-17",
     "lessons": [
-      "10-agents/workflow-or-agent"
+      "10-agents/workflow-or-agent",
+      "11-evals/agent-evals-final-result",
+      "11-evals/agent-evals-path-and-tools"
     ]
   },
   {
@@ -4843,6 +4847,55 @@
     "date": "2023-05-09",
     "lessons": [
       "12-production/routing-cheap-and-strong"
+    ]
+  },
+  {
+    "id": "tau-bench-evaluation-docs",
+    "title": "Sierra: τ-bench repository, task schema and evaluation",
+    "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a real agent benchmark decides that a task passed: which checks count, how the goal state is made by replaying actions, and when a list of required actions should not be used.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/agent-evals-final-result",
+      "11-evals/agent-evals-path-and-tools"
+    ]
+  },
+  {
+    "id": "swe-bench-paper",
+    "title": "Jimenez et al.: SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "url": "https://arxiv.org/abs/2310.06770",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same idea for code: the agent's change is applied and the project's tests decide. Read how the tests are chosen.",
+    "date": "2023-10-10",
+    "lessons": [
+      "11-evals/agent-evals-final-result"
+    ]
+  },
+  {
+    "id": "adk-evaluation-criteria",
+    "title": "Google: Agent Development Kit, evaluation criteria",
+    "url": "https://adk.dev/evaluate/criteria/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Three ways to compare an agent's tool calls with a list: exact, in order, any order. Says when each fits, and which one you get if you do not choose.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/agent-evals-path-and-tools"
+    ]
+  },
+  {
+    "id": "langchain-trajectory-evals",
+    "title": "LangChain: How to evaluate your agent with trajectory evaluations",
+    "url": "https://docs.langchain.com/langsmith/trajectory-evals",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Ready-made path comparisons with other names: strict, unordered, subset, superset. Also shows how to loosen the comparison of arguments for one tool.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/agent-evals-path-and-tools"
     ]
   }
 ]

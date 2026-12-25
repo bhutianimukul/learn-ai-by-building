@@ -1681,6 +1681,13 @@
     "lesson": "0-start/kinds-of-models~open-and-closed"
   },
   {
+    "id": "end-state",
+    "term": "Outcome",
+    "short": "The state of the world when an agent's attempt is over: what is really in the database, whatever the agent says about it.",
+    "example": "The agent writes \"refunded\", and the table of refunds is empty. The outcome is: no refund.",
+    "lesson": "11-evals/agent-evals-final-result~the-idea"
+  },
+  {
     "id": "max-output-tokens",
     "term": "Output limit (max tokens)",
     "short": "A cap on how many tokens a model may write in one reply, thinking included. You set it per request, and each model has a ceiling of its own. When it is reached the reply is cut off and the stop reason says so.",
@@ -2142,6 +2149,13 @@
     "example": "20 tickets recorded with 20 calls to the model, then replayed with 20 hits and 0 calls.",
     "loose": "The replies are real, and they are one day's replies. They do not say what the model would answer today.",
     "lesson": "8-building/testing-code-that-calls-a-model~step-3-record-once-replay-forever"
+  },
+  {
+    "id": "reference-solution",
+    "term": "Reference solution",
+    "short": "A known way to solve an eval task that passes all its checks. It proves that the task can be solved and that the checks are set up correctly.",
+    "example": "The task: refund two lamps. The reference solution: two refund requests, one per order.",
+    "lesson": "11-evals/agent-evals-final-result~where-the-goal-comes-from"
   },
   {
     "id": "refusal",
@@ -2784,6 +2798,13 @@
     "example": "Training a count model on 22 words adds 1 to a number 21 times. Training DeepSeek-V3 read 14.8 trillion tokens on 2,048 GPUs.",
     "loose": "People say a chat model is “training on” what they type. During a chat nothing is trained: the numbers are only read.",
     "lesson": "0-start/training-vs-inference~life-one-training-writes-the-numbers"
+  },
+  {
+    "id": "trajectory",
+    "term": "Trajectory",
+    "short": "The path an agent took through a task: its tool requests with their arguments and results, in order.",
+    "example": "Read the order, read the policy, refund 60 euros, send the email.",
+    "lesson": "11-evals/agent-evals-path-and-tools~the-idea"
   },
   {
     "id": "trial",

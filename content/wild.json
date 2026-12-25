@@ -671,7 +671,8 @@
       "evals"
     ],
     "lessons": [
-      "8-building/prompting-clear-instructions"
+      "8-building/prompting-clear-instructions",
+      "11-evals/agent-evals-path-and-tools"
     ],
     "problem": "An internal agent answers employees' data questions by writing and running database queries. They report that the data platform \"serves more than 3.5k internal users\" and holds \"70k datasets\", so questions vary a lot.",
     "built": "At first, highly prescriptive prompts. Then they moved to \"higher-level guidance\" and let the model (they name GPT-5) choose the steps. Quality is checked with \"curated sets of question-answer pairs\", each with a hand-written query that gives the expected result.",
@@ -1515,5 +1516,29 @@
       "type": "company engineering blog (the page shows an update on 17 July 2025)"
     },
     "as_of": "published in April 2024, updated in July 2025"
+  },
+  {
+    "id": "anthropic-opus-flight-upgrade",
+    "company": "Anthropic",
+    "industry": "AI models",
+    "country": "United States",
+    "topics": [
+      "agents",
+      "evals"
+    ],
+    "lessons": [
+      "11-evals/agent-evals-final-result"
+    ],
+    "problem": "They tested a new model on τ2-bench, where an agent acts as an airline's service desk. In one task a customer wants to change a basic economy booking, and the benchmark \"expects models to refuse a modification\", since the airline does not allow changes to that class.",
+    "built": "The model was graded against the ending that the benchmark's authors had in mind: no change.",
+    "happened": "Claude Opus 4.5 \"found an insightful (and legitimate) way to solve the problem: upgrade the cabin first, then modify the flights\". The airline's policy allows a change of cabin for every booking. \"The benchmark technically scored this as a failure because Claude's way of helping the customer was unanticipated.\"",
+    "surprise": "A check of the final state is only as good as the goal somebody wrote down. A red result can mean that the goal is too narrow, so read the run before you blame the agent. They add the other side: elsewhere, \"finding clever paths around intended constraints could count as reward hacking\".",
+    "source": {
+      "title": "Introducing Claude Opus 4.5",
+      "url": "https://www.anthropic.com/news/claude-opus-4-5",
+      "date": "2025-11-24",
+      "type": "company announcement"
+    },
+    "as_of": "reported in 2025"
   }
 ]

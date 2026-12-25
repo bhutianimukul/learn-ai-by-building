@@ -2196,9 +2196,15 @@
         {
           "id": "10-agents/mcp-7-security",
           "title": "MCP 7: security",
-          "build": "Poison a tool description, watch the attack work, then apply least privilege and review",
-          "status": "planned",
-          "moving": true
+          "build": "Five attacks on a toy MCP server and the app that uses it, each with the check that stops it. A pin for tool definitions, a look at outgoing arguments, a token check, and consent for each client.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-8-old-against-new",
