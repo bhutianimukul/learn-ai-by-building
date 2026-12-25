@@ -69,9 +69,16 @@
         {
           "id": "0-start/training-vs-inference",
           "title": "Training against inference",
-          "build": "Train the count model on a paragraph (training), then freeze it and generate (inference); measure which one costs time",
-          "status": "planned",
-          "moving": false
+          "build": "Train a count model on a paragraph, freeze it into a file, load it and use it 1,000 times without changing a number. Then nudge a one-number model the way a neural network is trained.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "count-table-language-model",
+            "generate-loop"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-06-23"
         },
         {
           "id": "0-start/kinds-of-models",

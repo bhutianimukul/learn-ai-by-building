@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 660" style="max-width:34rem" role="img" aria-label="Summary of training against inference: training turns data into numbers, slowly and rarely; inference uses the frozen numbers and a prompt to give an answer, and changes nothing; a chat sits in the context and does not change the weights; the knowledge cutoff is where the training data ends">
+  <text x="20" y="42" font-size="30">Training against inference</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 362 54"/>
+
+  <text x="20" y="98" font-size="22">1. training</text>
+  <text x="150" y="98" font-size="17" class="soft">slow · rare · a batch job</text>
+  <text x="38" y="134" font-size="21">data</text>
+  <path class="ink" d="M90 127 L150 127 M142 120 L152 127 L142 134"/>
+  <text x="170" y="134" font-size="21">numbers</text>
+  <path class="ink hl" d="M162 112 Q154 132 166 146 L258 146 Q270 130 260 112 Q210 105 162 112 Z"/>
+  <text x="282" y="126" font-size="17" class="soft">= weights</text>
+  <text x="282" y="148" font-size="17" class="soft">= the model file</text>
+  <text x="38" y="180" font-size="18">count them, or nudge them:</text>
+  <text x="38" y="206" font-size="18">w = w − step × error × x, again and again</text>
+
+  <text x="20" y="262" font-size="22">2. inference</text>
+  <text x="150" y="262" font-size="17" class="soft">fast · every request · a service</text>
+  <text x="38" y="298" font-size="21">numbers + prompt</text>
+  <path class="ink" d="M218 291 L270 291 M262 284 L272 291 L262 298"/>
+  <text x="288" y="298" font-size="21">answer</text>
+  <text x="38" y="330" font-size="19">numbers changed: 0</text>
+  <path class="ink hl" d="M36 338 Q120 345 204 337"/>
+
+  <text x="20" y="386" font-size="22">3. the knowledge cutoff</text>
+  <path class="ink" d="M38 426 L440 426 M432 419 L442 426 L432 433"/>
+  <path class="ink hl" d="M210 410 L210 442"/>
+  <text x="40" y="414" font-size="16" class="soft">training text</text>
+  <text x="170" y="462" font-size="17">cutoff</text>
+  <text x="250" y="414" font-size="16" class="soft">unknown to the model</text>
+  <text x="250" y="462" font-size="17">put it in the prompt</text>
+
+  <text x="20" y="516" font-size="22">Watch out</text>
+  <text x="38" y="548" font-size="20">"it learned from my chat"</text>
+  <path class="ink no" d="M32 543 L262 536"/>
+  <text x="38" y="578" font-size="20">your chat sits in the context.</text>
+  <text x="38" y="606" font-size="20">the weights did not change.</text>
+  <text x="38" y="640" font-size="18" class="soft">new model name = new weights = test again</text>
+</svg>
