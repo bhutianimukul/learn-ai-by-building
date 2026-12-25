@@ -8,6 +8,7 @@ The standing briefs for the agents that build this course. An orchestrator start
 - Never install packages and never run npm, builds, linters or test suites (including `tools/check_lessons.py`: it runs in GitHub Actions). A static server is already running at `http://localhost:8800/`. Do not start or stop servers.
 - Browser work uses only the built-in preview browser, in your own tab, closed when you finish. Prefer reading state with a script over large snapshots.
 - No personal names, emails, employers, local file paths or secrets in any file. Do not commit; the orchestrator commits.
+- A browser evaluate call is killed after 15 seconds, and that can also kill page code that is running, which looks like a hang. Start long work, return at once, and poll.
 - Create files with the Write tool and change them with Edit, not with shell redirection. If a call is denied, do not get the same thing done with another tool: do the rest and report it.
 - Keep scratch files in your own sub-folder of the scratchpad, named after your lesson and stage, so agents do not overwrite each other.
 - What's new and glossary entries are public as soon as the next lesson is published, even while your lesson is a draft. Put a What's new entry in your claims sheet instead of adding it; the orchestrator adds it after the claim check.
