@@ -138,7 +138,7 @@ One project that grows: question answering over your own documents.
 - [x] `compaction-build-it` **(m) Compaction 1: build it** — build: run an agent until the window is nearly full and write the summarise-and-continue step · source: Claude Code docs; OpenAI Codex repository
 - [ ] `compaction-what-it-forgot` **(m) Compaction 2: test what it forgot** — build: plant ten facts, compact, and quiz the agent · source: this lesson's own measurements
 - [ ] `compaction-alternatives` **(m) Compaction 3: the alternatives** — build: dropping old tool results, notes in files and subagents, compared on the same long task · source: Anthropic context editing and memory tool docs
-- [ ] `memory` **(m) Memory** — build: a file-based memory the agent reads and writes across sessions · source: Claude memory tool docs
+- [x] `memory` **(m) Memory** — build: a file-based memory the agent reads and writes across sessions · source: Claude memory tool docs
 - [ ] `skills` **(m) Skills** — build: a skill folder with instructions and a script, loaded only when relevant · source: Anthropic Agent Skills docs
 - [ ] `hooks` **(m) Hooks** — build: before-tool and after-tool hooks that block, log and format · source: Claude Code hooks docs
 - [ ] `subagents` **(m) Subagents** — build: a child agent with its own context that returns only a summary; measure the context saved · source: Claude Code subagents docs

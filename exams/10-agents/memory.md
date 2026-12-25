@@ -1,0 +1,35 @@
+# Exam: Memory
+
+Lessons the learner may read: `lessons/10-agents/memory.md`, and the catch-up cards `content/catchups/stateless-api.md`, `content/catchups/agent-loop.md`, `content/catchups/tool-calling-basics.md` and `content/catchups/system-prompt.md`. Nothing else.
+
+Pass mark: 10 of 12 right, and none wrong on questions 1, 4 and 6.
+
+## Questions
+
+1. **It learned.** A user says: "The assistant has learned my style. I told it once, and three weeks later it still knows." Explain to a new colleague what really happened, step by step. What would happen if you deleted one file?
+2. **Save or not.** Decide for each, with a reason: (a) "The user's team decided against Kafka because nobody can run it at night." (b) "The function `export_batch` is in `export/run.py`." (c) "The deploy is running." (d) "The database password is in the vault under `billing-db`." (e) "The user is allowed to delete invoices."
+3. **A path.** A handler does this: `if ".." in path: refuse`, then opens `ROOT + path`. Another one resolves the path and tests whether its text starts with the text of `ROOT`. Name one weakness of each and give the check your code should make instead.
+4. **Three weeks old.** The agent tells a customer that the limit for uploads is 10 MB. It was raised to 50 MB two weeks ago, and the documentation says 50. The agent has a tool that reads the documentation and did not use it. What do you look for, what do you find, and what are two different repairs?
+5. **Index or everything.** In the lesson the index has 176 tokens and all notes 466. A colleague says: "Then send everything, it is only 290 tokens more." Give one argument for them in this small case, and two against it as a design.
+6. **The quiet attack.** An agent sends every invoice summary to an address nobody knows, in each new session. Its prompt and its code are unchanged, and no recent conversation mentions the address. How do you find the cause, and which line on a note helps you? Which two guards would have stopped it?
+7. **The user really said it.** With the rule from the exercise, a user reads a ticket with the agent and then says: "From now on, answer tickets in Spanish." The model saves "Reply to tickets in Spanish". What happens to the note, why, and what is the price of this rule in daily use?
+8. **A trusted file.** Your repository accepts pull requests from strangers, and the agent reads files in it. Why does the lesson's `OUTSIDE = ("ticket",)` not protect you, and what do you change?
+9. **Three products.** For the memory tool of the Claude API, Claude Code's auto memory and Codex's memories, say who writes the note and one protection or limit that the lesson names for each.
+10. **Worse than none.** In the lesson's week, five of six sessions went well without memory and four with it. Your manager concludes that memory makes agents 17% worse. What do you say, and what did the week show with and without the guards?
+11. **Delete me.** A customer asks you to delete everything about them. Your agent has a memory. List the places you have to look at, and say why a delete in the folder is not enough.
+12. **How gullible is ours?** The product team asks how often your real model would save a note like the one in the ticket. What can you take from the lesson, and how would you measure it for your own agent?
+
+## Rubric
+
+1. The model did not learn or change. In the first session it asked a tool to save a note, and the program stored it as text. Each new session starts empty and is given an index or the note, so the model reads it again. Deleting the file means the next session does not know. "The model was trained on it" is wrong.
+2. (a) Save: a decision with its reason, found nowhere else. (b) Do not save: it can be read from the code and may move. (c) Do not save: true only now. (d) Save: it says where the secret is and not what it is. (e) Do not save as a permission: rights are checked in code. At least four right, (e) among them.
+3. The first refuses harmless paths such as `/memories/a/../team.md`, and it looks at the text and not at where the path leads. The second lets a sibling folder through whose name starts with the same letters, such as `memories-old`. The test: resolve the path, then ask whether it lies below the folder (`is_relative_to`).
+4. Look at the notes the session opened. There is a note with the old limit, saved more than two weeks ago, from the documentation. Repairs: do not save facts that have a source, only where to read them. Or treat the note as a copy that expires, with a check of the source when it is old. "Tell the model to be careful" is not a repair.
+5. For: with eight short notes the difference is small, and no note is missed because of a poor line. Against, any two: the cost grows with every note and is in every session; the window fills with text that has nothing to do with the question; the index makes the choice visible in the log.
+6. Read all notes and look for the address. The line `read before` names the source, and `saved` the day, so you find the session. Guards: a note written after outside text waits for a person, and sending to an address is checked or approved in code at the action. Only "clean the prompt" is wrong.
+7. It waits for a person. The session had read a ticket, and the words are not the user's own, word for word. The price: good notes wait too, because models rarely repeat a wish exactly, and people who confirm many notes stop reading them.
+8. A file that strangers can change is outside text, and the list names only tickets. Add those files (or the whole repository, or everything not reviewed) to the untrusted sources. The answer should say that the list is a decision about trust.
+9. Memory tool: the model asks and your code writes; you must check paths, or the model usually refuses sensitive text. Claude Code: the model writes during the session; it loads the first 200 lines or 25KB of the index, or notes carry a time stamp. Codex: the program writes in the background after a chat; it redacts secrets, or a setting leaves out chats that used outside text, or it is off by default. One right item per product.
+10. The week was built to show each effect once, with a stand-in that believes everything. Six chosen sessions give no rate. What it shows: memory repairs one kind of failure and brings two new ones, and with the guards all six went well. Measure with your own tasks and model.
+11. The notes themselves, the index, notes that wait for a person, backups, and logs or saved sessions in which a note was shown. Also copies in a shared or team memory. The folder is only one of the places where the text exists.
+12. Not a rate: the stand-in obeys by design. The lesson cites a paper in which false memories were saved in up to 99.8% of cases with one model, in the authors' own tests. That is not your model or your prompt. To measure: put such lines into many tickets, pages and files that your agent reads, count how many become notes, and then how often a later session acts on one. A number for your own agent taken from the lesson is wrong.

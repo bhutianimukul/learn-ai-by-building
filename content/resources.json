@@ -4695,5 +4695,89 @@
     "lessons": [
       "11-evals/repeated-runs"
     ]
+  },
+  {
+    "id": "owasp-llm-vector-embedding-weaknesses",
+    "title": "OWASP Top 10 for LLM Applications: LLM08 Vector and Embedding Weaknesses (2025 edition)",
+    "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "The security list that names this lesson's problem. One page, with attack scenarios beyond permissions, such as poisoned data.",
+    "date": "2025",
+    "lessons": [
+      "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "azure-search-document-access",
+    "title": "Azure AI Search: document-level access control",
+    "url": "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A real product's version of the whole lesson. Read \"Permission freshness\" for how late a removed permission can arrive.",
+    "date": "2026-12-17",
+    "lessons": [
+      "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "azure-search-bm25-statistics",
+    "title": "Azure AI Search: scoring statistics with filters",
+    "url": "https://learn.microsoft.com/en-us/azure/search/index-similarity-and-scoring",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The section \"Scoring statistics with filters and document-level access\" explains how hidden documents move visible scores.",
+    "date": "2026-11-26",
+    "lessons": [
+      "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "elastic-document-level-security",
+    "title": "Elasticsearch: controlling access at the document and field level",
+    "url": "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A role that carries a query, and an honest list of what still leaks.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "postgres-row-security",
+    "title": "PostgreSQL: row security policies",
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to let the database apply the filter, who bypasses it, and a warning about covert channels.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "pgvector-filtering",
+    "title": "pgvector 0.8.7: filtering and iterative index scans",
+    "url": "https://github.com/pgvector/pgvector/blob/v0.8.7/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Experiment 1 in a real vector index, with the arithmetic, and the setting that repairs it.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/access-control"
+    ]
+  },
+  {
+    "id": "slack-ai-secure-private",
+    "title": "Slack Engineering: How we built Slack AI to be secure and private",
+    "url": "https://slack.engineering/how-we-built-slack-ai-to-be-secure-and-private/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "One company's four principles, and what they did about stored answers.",
+    "date": "2024-04-18",
+    "lessons": [
+      "9-rag/access-control"
+    ]
   }
 ]

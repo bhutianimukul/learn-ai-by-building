@@ -7,6 +7,13 @@
     "lesson": "8-building/prompting-clear-instructions~remove-one-line-at-a-time"
   },
   {
+    "id": "access-control-list",
+    "term": "Access control list (ACL)",
+    "short": "The list, kept with a document, of who may read it.",
+    "example": "The list of the report on stolen keys holds engineering and managers. An empty list should mean nobody.",
+    "lesson": "9-rag/access-control~the-idea"
+  },
+  {
     "id": "access-token",
     "term": "Access token",
     "short": "A signed or secret text that a program sends with each request to show what it may do. Whoever holds it can use it.",
@@ -1857,6 +1864,13 @@
     "lesson": "8-building/prompting-long-documents~the-idea"
   },
   {
+    "id": "post-filter",
+    "term": "Post-filtering",
+    "short": "Taking the best few results first and removing the ones that do not qualify afterwards. It can leave too few results, or none.",
+    "example": "The best 3 for \"What is my salary?\" are letters to other people. After the check, 0 are left.",
+    "lesson": "9-rag/access-control~the-idea"
+  },
+  {
     "id": "postings-list",
     "term": "Postings list",
     "short": "The entry of one word in an inverted index: the documents that hold the word, usually with how many times.",
@@ -1869,6 +1883,13 @@
     "short": "The share of tries in which a test notices a difference that is really there. 80% is a common target.",
     "example": "With 100 examples for each version, a real step from 70% to 75% was noticed in 14% of simulated tries. With 1,247 it was 83%.",
     "lesson": "11-evals/sample-size-and-confidence~step-4-plan-the-size"
+  },
+  {
+    "id": "pre-filter",
+    "term": "Pre-filtering",
+    "short": "Removing rows that do not qualify before or during the search, so that they never compete for a place in the results.",
+    "example": "Documents that Omar may not read are skipped before they are scored, so Omar's own letter comes first.",
+    "lesson": "9-rag/access-control~the-idea"
   },
   {
     "id": "precision-at-k",
@@ -1890,6 +1911,13 @@
     "short": "A model's first and largest training: predict the next token over a huge amount of plain text. It produces a base model.",
     "example": "The SmolLM2-135M card says the model was trained on 2 trillion tokens.",
     "lesson": "0-start/kinds-of-models~how-the-three-kinds-are-made"
+  },
+  {
+    "id": "principal",
+    "term": "Principal",
+    "short": "A name that a permission can be given to: one person, a group, or a program.",
+    "example": "Omar has three principals here: user:omar, staff and engineering.",
+    "lesson": "9-rag/access-control~the-idea"
   },
   {
     "id": "probability-distribution",
@@ -2312,6 +2340,13 @@
     "short": "The size of an array along each of its axes, written as a tuple: rows first, then columns.",
     "example": "A table with 4 rows and 3 columns has shape (4, 3). A plain list of 3 numbers has shape (3,).",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "side-channel",
+    "term": "Side channel",
+    "short": "Information that leaves a system through something other than its content, such as a count, an error message, a score or the time taken.",
+    "example": "\"1 result hidden by permissions\" tells the reader that their guess was right.",
+    "lesson": "9-rag/access-control~break-it"
   },
   {
     "id": "side-effect",

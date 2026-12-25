@@ -2270,9 +2270,18 @@
         {
           "id": "10-agents/memory",
           "title": "Memory",
-          "build": "A file-based memory the agent reads and writes across sessions",
-          "status": "planned",
-          "moving": true
+          "build": "A memory made of files. The agent writes notes through a tool and a new session starts with a list of them. Your code decides where a note may go, what may not be saved, and what a stranger may not plant.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "stateless-api",
+            "agent-loop",
+            "tool-calling-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/skills",

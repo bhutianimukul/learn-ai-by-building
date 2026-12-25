@@ -1487,5 +1487,31 @@
       "type": "company blog (the page shows \"Updated December 18th, 2026\")"
     },
     "as_of": "September 2025"
+  },
+  {
+    "id": "slack-ai-requesting-user-acl",
+    "company": "Slack",
+    "industry": "Workplace messaging",
+    "country": "USA",
+    "topics": [
+      "access control",
+      "RAG",
+      "derived data"
+    ],
+    "lessons": [
+      "9-rag/access-control"
+    ],
+    "problem": "Slack wanted to summarise and search conversations with a language model. A workspace holds public channels, private channels and direct messages, and every person sees a different part of them.",
+    "built": "They use ready-made models “in a stateless way by employing Retrieval Augmented Generation (RAG)”: each request carries what the model needs, and the model keeps nothing. The text for a request is fetched “by using the requesting user's Access Control List (ACLs)”, with the same code that already serves channels and search. Only the person who asked sees the output.",
+    "happened": "Their stated rule: “Slack AI only operates on the data that the user can already see.” Search answers and conversation summaries are, in their words, “point-in-time responses that are not stored on disk.” The post describes a design. It gives no measurement of leaks, before or after.",
+    "surprise": "The hard part was what comes out, not what goes in. Some output does have to be stored, and it is tied to its sources: when a message is removed by a customer's data rules, “any summaries derived from that message are invalidated”. A summary is treated as a copy of the messages it was made from.",
+    "turn": "Your chat product holds private channels, and you want an assistant that searches them. Before you read on: with whose rights does the search run, who sees the answer, and what happens to a stored summary when one of its messages is deleted?",
+    "source": {
+      "title": "How We Built Slack AI To Be Secure and Private",
+      "url": "https://slack.engineering/how-we-built-slack-ai-to-be-secure-and-private/",
+      "date": "2024-04-18",
+      "type": "company engineering blog (the page shows an update on 17 July 2025)"
+    },
+    "as_of": "published in April 2024, updated in July 2025"
   }
 ]
