@@ -102,6 +102,14 @@
     "lesson": "0-start/run-a-tiny-model~the-contract-written-down"
   },
   {
+    "id": "axial-coding",
+    "term": "Axial coding",
+    "short": "Grouping free-text notes into named categories. It follows open coding, where the notes are written.",
+    "example": "“Gives a phone number that is not in the facts” and “Makes up a discount code” both go under “fills a gap”.",
+    "loose": "A term from social science. In a team you can simply say “naming the failures”.",
+    "lesson": "11-evals/error-analysis-name-and-count~the-idea"
+  },
+  {
     "id": "axis",
     "term": "Axis",
     "short": "One direction of an array. A table has two: axis 0 runs down the rows, axis 1 runs across the columns. An operation given axis=0 collapses that axis.",
@@ -161,6 +169,13 @@
     "example": "SWE-bench Verified has 500 coding problems, so 2 points are 10 problems.",
     "loose": "A score is quoted without the number of tasks, the setting, or who ran it. Ask for all three.",
     "lesson": "0-start/follow-an-ai-conversation~the-idea"
+  },
+  {
+    "id": "bi-encoder",
+    "term": "Bi-encoder",
+    "short": "A model used so that each text gets its own embedding, without seeing the other text. Documents can be embedded in advance, which makes search cheap.",
+    "example": "25 documents and 1,000 questions need 1,025 readings.",
+    "lesson": "9-rag/semantic-search~the-price-of-reading-the-document-first"
   },
   {
     "id": "bits-per-weight",
@@ -365,6 +380,13 @@
     "lesson": "0-start/embeddings-map"
   },
   {
+    "id": "coordinated-omission",
+    "term": "Coordinated omission",
+    "short": "A load test that waits for each reply before it sends the next stops asking while the server is stuck, so the bad moment is barely recorded.",
+    "example": "A server freezes for 10 s. The client that waits records 1 slow request. One that sends every 100 ms records 91.",
+    "lesson": "12-production/measuring-latency~the-polite-client-that-hides-an-outage"
+  },
+  {
     "id": "corpus",
     "term": "Corpus",
     "short": "The text a model is built from. Also called the training text.",
@@ -391,6 +413,21 @@
     "short": "The reader's idea of a good output changes while reading outputs.",
     "example": "Reply 5 passes. After reply 20 you decide that no promise may be made up, and now reply 5 is wrong too. Write the rule down and read the early ones again.",
     "lesson": "11-evals/error-analysis-read-the-outputs~when-your-standard-moves"
+  },
+  {
+    "id": "cross-encoder",
+    "term": "Cross-encoder",
+    "short": "A model that reads a question and a document together and gives one score for the pair. Nothing can be prepared in advance, so it is used on a few candidates only.",
+    "example": "25 documents and 1,000 questions would need 25,000 readings.",
+    "lesson": "9-rag/semantic-search~the-price-of-reading-the-document-first"
+  },
+  {
+    "id": "pagination-cursor",
+    "term": "Cursor (paging)",
+    "short": "A marker for where you stopped reading a list, such as the id of the last row. The next page starts after it, so new rows at the front do not move anything.",
+    "example": "“After order A-1051” instead of “from row 10”.",
+    "loose": "In SQL a cursor is something else: an open handle on a query's results inside the database.",
+    "lesson": "10-agents/tool-design-inputs-and-errors~exercise-pages-that-move"
   },
   {
     "id": "deadline",
@@ -638,6 +675,14 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "failure-taxonomy",
+    "term": "Failure taxonomy",
+    "short": "A short list of named ways a system fails, each with a written definition, made from notes on its real outputs.",
+    "example": "For one help desk: adds a detail, fills a gap, refuses, runs on, misreads the customer, leaks.",
+    "loose": "Some people start from a ready-made list. Such a list can suggest names, but it does not know your product.",
+    "lesson": "11-evals/error-analysis-name-and-count~the-idea"
+  },
+  {
     "id": "reasoning-faithfulness",
     "term": "Faithfulness (of written reasoning)",
     "short": "Whether the working a model writes is how it really got its answer. It may not be, so read working as a clue to check, not as a log.",
@@ -819,6 +864,13 @@
     "lesson": "8-building/prompt-optimisation~step-3-the-search"
   },
   {
+    "id": "histogram",
+    "term": "Histogram",
+    "short": "Fixed ranges and a count for each: how many values fell in 0 to 250 ms, how many in 250 to 500, and so on. Histograms with the same ranges can be added.",
+    "example": "Server A counts [7, 103] and server B counts [0, 13] in the same two ranges. Together: [7, 116].",
+    "lesson": "12-production/measuring-latency~buckets-you-can-add"
+  },
+  {
     "id": "conversation-history",
     "term": "History",
     "short": "The earlier messages of a conversation, which your program keeps and sends again with each new request.",
@@ -936,6 +988,13 @@
     "short": "A standard way to describe the shape of JSON data: which fields exist, their types, and which are required. Tool arguments are described with it.",
     "example": "{\"type\": \"object\", \"properties\": {\"order_id\": {\"type\": \"string\"}}, \"required\": [\"order_id\"]}",
     "lesson": "0-start/agent-loop-in-40-lines~step-2-describe-a-tool-and-watch-the-model-ask"
+  },
+  {
+    "id": "kappa",
+    "term": "Kappa",
+    "short": "A number for how well two readers agree, after taking away the agreement that chance alone would give. 1 is perfect, 0 is no better than chance.",
+    "example": "Two readers who both say “pass” nearly every time agree often by chance. Kappa stays low for them, although the plain agreement is high.",
+    "lesson": "11-evals/error-analysis-name-and-count~in-real-models"
   },
   {
     "id": "keyword-argument",
@@ -1057,6 +1116,14 @@
     "lesson": "0-start/sampling~scores-in-one-token-out"
   },
   {
+    "id": "loop-detection",
+    "term": "Loop detection",
+    "short": "A check that an agent keeps making the same request and getting the same result, so that the run can be stopped early.",
+    "example": "get_invoice(\"INV-2291\") times out three times in a row. The three rounds have the same fingerprint, and the loop stops after 3 turns, not 40.",
+    "loose": "OpenRouter calls it doom loop detection. It misses a model that rewords its request, so hard limits stay behind it.",
+    "lesson": "10-agents/stopping-safely~step-2-the-same-thing-again"
+  },
+  {
     "id": "loss",
     "term": "Loss",
     "short": "One number that says how wrong a model's predictions are. Training exists to push it down.",
@@ -1085,6 +1152,36 @@
     "example": "A (5, 8) array @ an (8, 2) array gives a (5, 2) array. The inner sizes, 8 and 8, must match.",
     "loose": "Often shortened to matmul. Not the same as *, which multiplies matching cells.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "mcp",
+    "term": "MCP (Model Context Protocol)",
+    "short": "An open agreement on how AI apps find and use tools and data that other people provide. Each tool is wrapped once, and each app learns the protocol once.",
+    "example": "Three tools and two apps: six adapters by hand, or three servers and two clients through MCP.",
+    "loose": "People say \"an MCP\" when they mean one MCP server.",
+    "lesson": "10-agents/mcp-1-why~the-idea"
+  },
+  {
+    "id": "mcp-client",
+    "term": "MCP client",
+    "short": "The part of a host that speaks the protocol to exactly one server.",
+    "example": "It turns a model's tool request into a tools/call message, and the answer back into the app's own shape.",
+    "loose": "The whole app is often called the client.",
+    "lesson": "10-agents/mcp-1-why~the-idea"
+  },
+  {
+    "id": "mcp-host",
+    "term": "MCP host",
+    "short": "The AI application in MCP. It talks to the model, creates one client for each server, and decides what is allowed.",
+    "example": "A code editor with an AI assistant that connects to three servers.",
+    "lesson": "10-agents/mcp-1-why~the-idea"
+  },
+  {
+    "id": "mcp-server",
+    "term": "MCP server",
+    "short": "A program that wraps one or more tools and answers in the protocol. It knows its tools, and nothing about the app that is asking.",
+    "example": "A server for a deploys program answers tools/list with one tool, last_deploy.",
+    "lesson": "10-agents/mcp-1-why~the-idea"
   },
   {
     "id": "mean-pooling",
@@ -1354,6 +1451,21 @@
     "short": "The plain difference between two percentages. From 74.9% to 80.9% is 6 points.",
     "example": "2 points on a pass-or-fail test of 500 tasks is 10 tasks.",
     "lesson": "0-start/follow-an-ai-conversation~step-2-a-gap-in-points-becomes-a-count-of-tasks"
+  },
+  {
+    "id": "percentile",
+    "term": "Percentile",
+    "short": "A position in a sorted list. p95 is the smallest measured value that at least 95 in 100 of the values do not exceed.",
+    "example": "Twenty timings of 1, 2, 3 … 20 seconds: p50 is 10 and p95 is 19.",
+    "loose": "Tools compute it in slightly different ways, so two of them can disagree a little on the same data.",
+    "lesson": "12-production/measuring-latency~step-2-a-percentile"
+  },
+  {
+    "id": "poka-yoke",
+    "term": "Poka-yoke",
+    "short": "Shaping something so that it is hard to use wrongly. A word from Japanese manufacturing. For a tool: arguments that leave few ways to make a mistake.",
+    "example": "A tool that accepts only absolute file paths cannot be given a relative one by mistake.",
+    "lesson": "10-agents/tool-design-inputs-and-errors~the-idea"
   },
   {
     "id": "position-bias",
@@ -1628,6 +1740,14 @@
     "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
   },
   {
+    "id": "saturation",
+    "term": "Saturation (of notes)",
+    "short": "The point where reading more outputs stops bringing new kinds of failure or changing the ones you have.",
+    "example": "Four batches of 12 replies brought 3, 0, 1 and 2 new names. The quiet second batch was not saturation.",
+    "loose": "It holds for the inputs you read. New questions can bring new failures the same day.",
+    "lesson": "11-evals/error-analysis-name-and-count~when-is-the-list-complete"
+  },
+  {
     "id": "term-saturation",
     "term": "Saturation (of repeats)",
     "short": "In BM25, each further mention of a word adds less than the one before, and the total approaches a ceiling.",
@@ -1840,6 +1960,13 @@
     "lesson": "0-start/messages~one-more-piece-the-system-prompt"
   },
   {
+    "id": "tail-latency",
+    "term": "Tail latency",
+    "short": "How long the slowest few requests take: the far end of the sorted list, usually described by p95 or p99.",
+    "example": "In a simulated service, p50 is 4.33 s and p99 is 21.62 s. The tail is the part near 21.62.",
+    "lesson": "12-production/measuring-latency~the-idea"
+  },
+  {
     "id": "temperature",
     "term": "Temperature",
     "short": "A setting of the code that picks the next token, not of the model. Every score is divided by it before softmax. Below 1 the probabilities get sharper, above 1 flatter, and 0 means always take the top token.",
@@ -1910,6 +2037,14 @@
     "example": "A bucket of 600 tokens per minute refills 10 a second. Two 250-token requests a second apart pass, a third a second later is refused, and 13 seconds after that it fits.",
     "loose": "The “token” in the name is older than language models. Here the bucket happens to count model tokens.",
     "lesson": "0-start/context-window-and-limits~step-3-a-rate-limit-in-tokens-per-minute"
+  },
+  {
+    "id": "token-budget",
+    "term": "Token budget",
+    "short": "The most tokens, in and out, that one run may use over all its calls. Checked before each call, with room kept for a final answer.",
+    "example": "Budget 4,000, spent 2,956: another round and a final answer could cost 1,692 more, so the run stops and answers now.",
+    "loose": "Some people use the term for the space in one request, or for how much a model may think. Here it is the total of a run.",
+    "lesson": "10-agents/stopping-safely~the-idea"
   },
   {
     "id": "token-id",
@@ -2039,6 +2174,14 @@
     "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {
+    "id": "turn-limit",
+    "term": "Turn limit",
+    "short": "The most calls to the model that one run of an agent may make. Your code counts them and stops the loop.",
+    "example": "With a limit of 10, a job that needs 13 turns ends after 10 calls, and one last call without tools reports what was found.",
+    "loose": "Also called max turns, max iterations or a step limit. It limits the number of calls, not their cost: later calls send a longer list.",
+    "lesson": "10-agents/stopping-safely~the-idea"
+  },
+  {
     "id": "type-hint",
     "term": "Type hint",
     "short": "A note next to a name saying what kind of value is expected. Tools read it. Python itself does not check it when the code runs.",
@@ -2134,6 +2277,13 @@
     "short": "The question and the document say the same thing in different words, so a search that matches words finds nothing. Also called the lexical gap.",
     "example": "\"My computer was taken\" shares no telling word with \"Lost or stolen laptop\".",
     "lesson": "9-rag/keyword-search-bm25~break-it"
+  },
+  {
+    "id": "warm-up",
+    "term": "Warm-up",
+    "short": "The slow first requests after a start, which pay for things that happen once: opening connections, loading a model, filling a cache.",
+    "example": "120 simulated requests, the first 20 slower by 4 s: p95 is 10.24 s with them and 8.12 s without.",
+    "lesson": "12-production/measuring-latency~step-3-a-report-you-can-trust"
   },
   {
     "id": "weights",

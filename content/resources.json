@@ -811,7 +811,8 @@
     "date": "2024-12-19",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "10-agents/the-loop"
+      "10-agents/the-loop",
+      "10-agents/stopping-safely"
     ]
   },
   {
@@ -839,7 +840,8 @@
       "0-start/agent-loop-in-40-lines",
       "0-start/project-tiny-assistant",
       "8-building/tool-calling",
-      "10-agents/the-loop"
+      "10-agents/the-loop",
+      "10-agents/tool-design-inputs-and-errors"
     ]
   },
   {
@@ -853,7 +855,8 @@
     "lessons": [
       "0-start/agent-loop-in-40-lines",
       "8-building/tool-calling",
-      "10-agents/tool-design-names-and-descriptions"
+      "10-agents/tool-design-names-and-descriptions",
+      "10-agents/stopping-safely"
     ]
   },
   {
@@ -907,7 +910,8 @@
     "adds": "The paper that made one-vector-per-sentence practical. Read the abstract and section 3 for why comparing 10,000 sentences fell from about 65 hours to about 5 seconds.",
     "date": "2019-08-27",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/semantic-search"
     ]
   },
   {
@@ -919,7 +923,8 @@
     "adds": "The model this lesson runs. Shows what a model card tells you: language, dimensions, the training recipe and the full list of the 1.17 billion training pairs.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/semantic-search"
     ]
   },
   {
@@ -931,7 +936,8 @@
     "adds": "The same search in a few lines of Python with the real library, and the difference between matching similar sentences and matching a short question to a long answer.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/semantic-search"
     ]
   },
   {
@@ -967,7 +973,8 @@
     "adds": "A free PDF for a general technical reader on how we get \"from a single word to a BERT representation\", and why, written by an engineer who found everything else either too academic or a vendor's sales page.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/semantic-search"
     ]
   },
   {
@@ -1298,7 +1305,8 @@
       "0-start/context-window-and-limits",
       "8-building/first-api-call",
       "8-building/structured-output",
-      "10-agents/the-loop"
+      "10-agents/the-loop",
+      "10-agents/stopping-safely"
     ]
   },
   {
@@ -1778,10 +1786,11 @@
     "kind": "docs",
     "cost": "free",
     "adds": "What latency and time to first token mean, and three ways to cut them: a smaller model, fewer tokens, streaming.",
-    "date": "opened 2026-12-25",
+    "date": "opened 2026-12-26",
     "lessons": [
       "8-building/choosing-a-model",
-      "8-building/streaming"
+      "8-building/streaming",
+      "12-production/measuring-latency"
     ]
   },
   {
@@ -2322,7 +2331,8 @@
     "adds": "Which JSON Schema keywords are enforced, which return an error and which are accepted and ignored. Read it before you trust a pattern or a length limit.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/structured-output"
+      "8-building/structured-output",
+      "10-agents/tool-design-inputs-and-errors"
     ]
   },
   {
@@ -2334,7 +2344,8 @@
     "adds": "The request field (text.format with strict: true), the refusal field, the difference from JSON mode, and the schema limits: every field required, null for optional.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/structured-output"
+      "8-building/structured-output",
+      "10-agents/tool-design-inputs-and-errors"
     ]
   },
   {
@@ -2395,7 +2406,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/tool-calling",
-      "10-agents/tool-design-names-and-descriptions"
+      "10-agents/tool-design-names-and-descriptions",
+      "10-agents/stopping-safely"
     ]
   },
   {
@@ -2443,7 +2455,8 @@
     "adds": "The source of the second company story, with before and after code for two tool sets, and practical rules on result size, error messages and one risk level per tool.",
     "date": "2025-06-16",
     "lessons": [
-      "8-building/tool-calling"
+      "8-building/tool-calling",
+      "10-agents/tool-design-inputs-and-errors"
     ]
   },
   {
@@ -3411,7 +3424,8 @@
     "adds": "Ten search systems on 18 datasets. Its results section shows where BM25 holds up against neural search and where it does not.",
     "date": "2021-04-17",
     "lessons": [
-      "9-rag/keyword-search-bm25"
+      "9-rag/keyword-search-bm25",
+      "9-rag/semantic-search"
     ]
   },
   {
@@ -3475,6 +3489,199 @@
     "date": "2025-03-17, revised 2025-10-26",
     "lessons": [
       "11-evals/error-analysis-name-and-count"
+    ]
+  },
+  {
+    "id": "google-sre-monitoring",
+    "title": "Google SRE Book, ch. 6: Monitoring Distributed Systems",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Why an average hides the tail, why failed requests need their own latency, and the four signals to watch first.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/measuring-latency"
+    ]
+  },
+  {
+    "id": "google-sre-slos",
+    "title": "Google SRE Book, ch. 4: Service Level Objectives",
+    "url": "https://sre.google/sre-book/service-level-objectives/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "How to turn a percentile into a target, with a chart where the average stays flat while the tail moves.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/measuring-latency"
+    ]
+  },
+  {
+    "id": "vllm-benchmark-latency-metrics",
+    "title": "vLLM: Benchmark CLI, Understanding the Latency Metrics",
+    "url": "https://docs.vllm.ai/en/latest/benchmarking/cli/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Exact formulas for TTFT, ITL and TPOT, with a worked example of why two of them disagree when one event holds several tokens.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/measuring-latency"
+    ]
+  },
+  {
+    "id": "vllm-metrics-design",
+    "title": "vLLM: Metrics",
+    "url": "https://docs.vllm.ai/en/latest/design/metrics/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a model server measures from the inside: time in the queue, reading the prompt, writing, and where each interval starts and ends.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/measuring-latency"
+    ]
+  },
+  {
+    "id": "prometheus-histograms",
+    "title": "Prometheus: Histograms and summaries",
+    "url": "https://prometheus.io/docs/practices/histograms/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Why percentiles cannot be averaged across servers, how histograms fix it, and how wrong a bucket can make the answer.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/measuring-latency"
+    ]
+  },
+  {
+    "id": "tail-at-scale",
+    "title": "Dean and Barroso: The Tail at Scale",
+    "url": "https://research.google/pubs/the-tail-at-scale/",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The classic paper on why rare slow moments dominate large services, and how to build around them. The link is to the abstract page.",
+    "date": "2013",
+    "lessons": [
+      "12-production/measuring-latency"
+    ]
+  },
+  {
+    "id": "mcp-spec-2026-07-28",
+    "title": "MCP specification, revision 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The authority for every message and rule in the MCP lessons. The base protocol page is the one to read in full.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-1-why",
+      "10-agents/mcp-2-messages-by-hand"
+    ]
+  },
+  {
+    "id": "mcp-architecture-2026-07-28",
+    "title": "MCP specification: architecture",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Host, client and server in one page, and the design principles behind the split.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-1-why"
+    ]
+  },
+  {
+    "id": "anthropic-introducing-mcp",
+    "title": "Anthropic: Introducing the Model Context Protocol",
+    "url": "https://www.anthropic.com/news/model-context-protocol",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The original announcement: the problem it was made for, in its authors' words.",
+    "date": "2024-11-25",
+    "lessons": [
+      "10-agents/mcp-1-why"
+    ]
+  },
+  {
+    "id": "lsp-overview",
+    "title": "Microsoft: Language Server Protocol, overview",
+    "url": "https://microsoft.github.io/language-server-protocol/overviews/lsp/overview/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The older protocol that MCP takes some inspiration from. The same problem, for editors and programming languages.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-1-why"
+    ]
+  },
+  {
+    "id": "mcp-changelog-2026-07-28",
+    "title": "MCP specification: key changes in 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What was removed, added and deprecated. Read it before you trust an older tutorial.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-2-messages-by-hand"
+    ]
+  },
+  {
+    "id": "mcp-tools-2026-07-28",
+    "title": "MCP specification: tools",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every field of tools/list and tools/call, the two kinds of error, and how to keep state without a session.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-2-messages-by-hand"
+    ]
+  },
+  {
+    "id": "mcp-stdio-2026-07-28",
+    "title": "MCP specification: stdio transport",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One message per line, what may go to stdout, and how a client finds out that a server is old.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-2-messages-by-hand"
+    ]
+  },
+  {
+    "id": "json-rpc-2-spec",
+    "title": "JSON-RPC 2.0 specification",
+    "url": "https://www.jsonrpc.org/specification",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The small format under MCP. A few pages, with the table of standard error codes.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-2-messages-by-hand"
+    ]
+  },
+  {
+    "id": "openrouter-agent-infinite-loop",
+    "title": "OpenRouter: How to stop an AI agent stuck in an infinite loop",
+    "url": "https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A measured example of looping: six models, a tool that always fails, and what each guard catches. Written by a company about its own feature, with the code to repeat it.",
+    "date": "2026-11-12",
+    "lessons": [
+      "10-agents/stopping-safely"
+    ]
+  },
+  {
+    "id": "openai-agents-sdk-running",
+    "title": "OpenAI Agents SDK: Running agents",
+    "url": "https://openai.github.io/openai-agents-python/running_agents/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a library does at the turn limit: the default of 10, the exception it raises, and a handler that returns a final output in its place.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/stopping-safely"
     ]
   }
 ]

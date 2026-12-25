@@ -1,0 +1,43 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of keyword search with BM25. An inverted index maps each word to the documents that hold it; a question reads only its own words' lists. Score: the sum over the question's words of idf times a share between 0 and 1. Rare words weigh more: e41 in 1 of 25 weighs 2.85, the in 23 of 25 weighs 0.10. Repeats level off: 1 mention earns 0.45, 20 earn 0.94. Long documents get a small handicap. On 30 questions the right document came first 18 times: 9 of 10 with the document's words, 4 of 12 in other words, 5 of 8 with two versions. A tokenizer that drops digits sent E17 to the E41 article. Other words score nothing.">
+  <text x="20" y="42" font-size="30">BM25: count words, wisely</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 382 54"/>
+
+  <text x="20" y="92" font-size="21">1 the inverted index</text>
+  <text x="38" y="122" font-size="18">word</text>
+  <path class="ink" d="M84 116 L112 116 M103 110 L114 116 L103 122"/>
+  <text x="124" y="122" font-size="18">documents that hold it, with counts</text>
+  <text x="38" y="146" font-size="16" class="soft">the E41 question read 7 entries, not 1,105 words</text>
+
+  <text x="20" y="194" font-size="21">2 the score</text>
+  <text x="38" y="226" font-size="21">sum of  idf × share (0 to 1)</text>
+  <path class="ink hl" d="M36 235 Q160 242 300 234"/>
+
+  <text x="38" y="270" font-size="18">rare word: more</text>
+  <text x="210" y="270" font-size="17" class="soft">e41 2.85   refund 2.34   the 0.10</text>
+  <text x="38" y="300" font-size="18">repeats: level off</text>
+  <text x="210" y="300" font-size="17" class="soft">1 → 0.45   3 → 0.71   20 → 0.94</text>
+  <text x="38" y="330" font-size="18">long text: a bit less</text>
+  <text x="210" y="330" font-size="17" class="soft">b = 0 off, b = 1 full</text>
+  <text x="38" y="358" font-size="16" class="soft">usual settings: k1 = 1.2, b = 0.75. no training.</text>
+
+  <text x="20" y="406" font-size="21">3 what it got right (first place)</text>
+  <text x="38" y="436" font-size="18">the document's own words</text>
+  <text x="330" y="436" font-size="18">9 of 10</text>
+  <text x="38" y="462" font-size="18">other words</text>
+  <text x="330" y="462" font-size="18">4 of 12</text>
+  <path class="ink hl" d="M328 470 Q356 475 394 469"/>
+  <text x="38" y="488" font-size="18">two versions or products</text>
+  <text x="330" y="488" font-size="18">5 of 8</text>
+  <text x="38" y="512" font-size="16" class="soft">our 30 questions on 25 invented documents. a small set.</text>
+
+  <text x="20" y="560" font-size="21">Where it breaks</text>
+  <text x="38" y="590" font-size="18">keep only letters</text>
+  <path class="ink no" d="M34 585 L182 579"/>
+  <text x="196" y="590" font-size="17">E17 and E41 both become "e"</text>
+  <text x="38" y="618" font-size="18">"computer taken" ≠ "laptop stolen"</text>
+  <text x="38" y="640" font-size="16" class="soft">no setting fixes that: synonyms, or search by meaning</text>
+  <text x="38" y="666" font-size="18">old and new policy: a tie, or worse</text>
+  <text x="38" y="688" font-size="16" class="soft">the score has never seen the date</text>
+
+  <text x="20" y="734" font-size="17" class="soft">a better total? list the questions that changed, first.</text>
+</svg>

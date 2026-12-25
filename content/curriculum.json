@@ -1602,9 +1602,15 @@
         {
           "id": "9-rag/keyword-search-bm25",
           "title": "Keyword search: build BM25",
-          "build": "An inverted index and BM25 scoring from scratch over a small document set",
-          "status": "planned",
-          "moving": false
+          "build": "An inverted index and BM25 scoring from scratch over a 25-document handbook, then a score on 30 labelled questions.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/semantic-search",

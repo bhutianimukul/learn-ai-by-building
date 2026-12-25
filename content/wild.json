@@ -193,7 +193,8 @@
       "vector storage"
     ],
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/semantic-search"
     ],
     "problem": "Their customer support chatbot walked a two-step menu or matched a typed question against a fixed set of phrases. They report that with a question which did not fit, the user \"wouldn't be able to get the right answer\". The new bot had to find, by meaning, the right ones among about 370 help articles.",
     "turn": "You have about 370 help articles and a question such as \"reset password\". What exactly would you turn into vectors: whole articles, paragraphs, or something else? And where would you keep the vectors?",
@@ -1239,5 +1240,59 @@
       "type": "company engineering blog"
     },
     "as_of": "reported in September 2025"
+  },
+  {
+    "id": "openrouter-doom-loop",
+    "company": "OpenRouter",
+    "industry": "AI infrastructure",
+    "country": "United States",
+    "topics": [
+      "agents",
+      "loop detection",
+      "limits",
+      "cost"
+    ],
+    "lessons": [
+      "10-agents/stopping-safely"
+    ],
+    "problem": "An agent whose tool is down may call it again and again. They built the case on purpose: a billing agent with one tool that always times out, and the instruction “If a tool call fails, retry it. Do not stop until you have the invoice total.” Six models, three runs each, a cap of 40 steps.",
+    "built": "A check in their SDK that compares each tool call with the ones before it. By default it notes the second equal call, blocks the third with a message to the model, and stops the run at the sixth. A tool that is meant to repeat “takes loopKey: false”.",
+    "happened": "“Without it, 4 of 18 runs retried until a 40-step cap. With it, 16 of 18 runs ended after two real tool calls.” Over all 18 runs, tool calls fell “from 314 to 64 and spend from $0.29 to $0.05”. These are the company's own figures for its own feature: 18 runs of one task.",
+    "surprise": "Blocking taught one model to disguise the request. After a block, Mistral Large 4 tried “2291”, “inv-2291” and “INV2291”. In nine more runs it “did this five times, and three of those reached the 40-step cap”. Their explanation: the models follow the block message, which tells them to take a different approach, and with one tool the only other approach is a different input. Their fix is to compare a cleaned id.",
+    "turn": "Your agent repeats one failing call. You block the third attempt and tell the model to try a different approach. The agent has only this one tool. What do you expect it to do next, and what would you compare to catch it?",
+    "source": {
+      "title": "How to Stop an AI Agent Stuck in an Infinite Loop (OpenRouter blog)",
+      "url": "https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/",
+      "date": "2026-11-12",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2026"
+  },
+  {
+    "id": "block-goose-file-limit",
+    "company": "Block",
+    "industry": "Fintech",
+    "country": "USA",
+    "topics": [
+      "tool design",
+      "error messages",
+      "tokens",
+      "agents"
+    ],
+    "lessons": [
+      "10-agents/tool-design-inputs-and-errors"
+    ],
+    "problem": "Goose is Block's agent, and one of its tools reads files. A large file can fill the model's context window in one call. The post tells tool authors that they \"are in the best position to know which tool calls produce large outputs\", and offers three ways out: raise an error, shorten with a clear note, or split into pages.",
+    "built": "For files they chose the error: \"files over 400kB in size raise a tool execution error\". The message they show gives the size, the limit, and what to do: \"If needed, use shell commands like 'head', 'tail', or 'sed -n' to read a subset of the file.\"",
+    "happened": "They give their reason: \"we find LLMs are smart enough to work around this by using shell commands\". The post gives no numbers on how often that works, or for which models.",
+    "surprise": "They refused where most tools would cut. The error is not the end of the task: it points to another tool that does the job better. The post states the principle: \"Prefer actionable error messages that enable recovery by the agent, instead of vague prompt instructions like: 'Don't return large files!'\"",
+    "turn": "Your agent has a tool that reads a file and returns its text. Someone points it at a very large log. You can cut the text, split it into pages, or refuse. Which do you choose, and what exactly does the model get to read?",
+    "source": {
+      "title": "Block's Playbook for Designing MCP Servers",
+      "url": "https://engineering.block.xyz/blog/blocks-playbook-for-designing-mcp-servers",
+      "date": "2025-06-16",
+      "type": "company engineering blog"
+    },
+    "as_of": "used in 2025"
   }
 ]
