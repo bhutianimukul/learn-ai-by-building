@@ -1,0 +1,37 @@
+name: Record model replies
+
+# Runs an open model on prompts written down in recordings/<job>.json, and keeps the replies as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Name of a file in recordings/, without .json
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      JOB: ${{ inputs.job }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # The same Transformers.js version the site loads (js/versions.js).
+      - name: Record
+        run: |
+          case "$JOB" in ''|*[!a-z0-9-]*) echo "bad job name"; exit 1 ;; esac
+          mkdir "$RUNNER_TEMP/rec" && cd "$RUNNER_TEMP/rec"
+          npm install --no-audit --no-fund @huggingface/transformers@4.3.2
+          cp "$GITHUB_WORKSPACE/tools/record.mjs" .
+          node record.mjs "$GITHUB_WORKSPACE/recordings/$JOB.json" "$RUNNER_TEMP/$JOB.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ inputs.job }}
+          path: ${{ runner.temp }}/${{ inputs.job }}.json
