@@ -1,0 +1,43 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Cost per successful task. One row per request, joined with verdicts. Cost per successful task is all the money divided by the tasks done right. In a simulation per 1,000: the small model costs 0.44 dollars per ticket, 0.73 per right answer and 196.44 all in; the large one 7.62, 8.56 and 62.62. The dear model pays when its extra cost per task divided by the cost of a failure is less than the gain in right answers. Keep tasks without a verdict: dropping them turned 53.4 percent into 60.3.">
+  <text x="20" y="42" font-size="30">Pay for tries, count the wins</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 408 54"/>
+
+  <text x="20" y="96" font-size="21">The ledger: one row per request</text>
+  <text x="38" y="124" font-size="17">task id · try · model · outcome</text>
+  <text x="38" y="148" font-size="17">new, cached, output tokens</text>
+  <text x="38" y="172" font-size="16" class="soft">counts, not dollars. prices change.</text>
+
+  <text x="38" y="220" font-size="20">all the money</text>
+  <path class="ink" d="M36 230 L186 229"/>
+  <text x="38" y="254" font-size="20">tasks done right</text>
+  <text x="206" y="236" font-size="18">= cost per right answer</text>
+  <text x="38" y="282" font-size="16" class="soft">an eval says what is right. the ledger can't.</text>
+
+  <text x="20" y="328" font-size="21">Then add what a failure costs</text>
+  <text x="38" y="354" font-size="16" class="soft">simulated, per 1,000. a failure = $0.50</text>
+  <text x="190" y="382" font-size="17">small</text>
+  <text x="320" y="382" font-size="17">large</text>
+  <text x="38" y="408" font-size="17">per ticket</text>
+  <text x="190" y="408" font-size="17">$0.44</text>
+  <text x="320" y="408" font-size="17">$7.62</text>
+  <text x="38" y="434" font-size="17">per right one</text>
+  <text x="190" y="434" font-size="17">$0.73</text>
+  <text x="320" y="434" font-size="17">$8.56</text>
+  <text x="38" y="460" font-size="17">all in</text>
+  <text x="190" y="460" font-size="17">$196.44</text>
+  <text x="320" y="460" font-size="17">$62.62</text>
+  <path class="ink hl" d="M318 468 Q350 473 384 467"/>
+
+  <text x="20" y="510" font-size="21">Is the dear model worth it?</text>
+  <text x="38" y="538" font-size="17">extra cost per task ÷ cost of a failure</text>
+  <text x="38" y="562" font-size="17">= the extra right answers it needs</text>
+  <text x="38" y="586" font-size="16" class="soft">at $0.50: 1.4 in 100. at $0.02: 36 in 100.</text>
+
+  <text x="20" y="630" font-size="21">Two ways to fool yourself</text>
+  <text x="38" y="658" font-size="18">drop tasks with no verdict</text>
+  <path class="ink no" d="M32 653 L262 647"/>
+  <text x="38" y="680" font-size="16" class="soft">53.4% right became 60.3%. start from the tasks.</text>
+  <text x="38" y="708" font-size="18">celebrate a cheaper request</text>
+  <path class="ink no" d="M32 703 L264 697"/>
+  <text x="38" y="730" font-size="16" class="soft">$7.08 → $5.36 a request, $62.62 → $103.77 all in.</text>
+</svg>

@@ -198,7 +198,7 @@ One project that grows: question answering over your own documents.
 - [ ] `migrating-to-a-new-model` **(m) Ship 3b: migrating to a new model** — build: a migration runbook: rerun evals, fix prompt regressions, canary, and what to do on a deprecation date · source: vendor deprecation and migration guides
 - [ ] `cicd-canary-and-rollback` **Ship 4: CI/CD, canary release and rollback** — build: a pipeline that runs evals, ships to 5% and rolls back on a bad metric · source: Google SRE Workbook, canarying releases
 - [x] `measuring-latency` **Measure 1: time to first token, tokens per second, percentiles** — build: instrument a client and compute p50, p95 and p99 · source: vLLM metrics docs
-- [ ] `cost-per-successful-task` **Measure 2: cost per request and per successful task** — build: a cost ledger joined with eval results · source: this module's own measurements
+- [x] `cost-per-successful-task` **Measure 2: cost per request and per successful task** — build: a cost ledger joined with eval results · source: this module's own measurements
 - [ ] `load-testing` **Measure 3: load testing** — build: ramp concurrency against a fake and a real endpoint and find the knee · source: Locust docs
 - [ ] `rate-limits-and-timeouts` **Survive 1: rate limits, timeouts and retries** — build: a token-bucket limiter, deadlines and retry budgets · source: Google SRE Book, Handling Overload
 - [ ] `fallbacks-and-outages` **Survive 2: provider outages and fallbacks** — build: a fallback chain with a circuit breaker; switch a provider off and watch the route change · source: provider status-page postmortems
