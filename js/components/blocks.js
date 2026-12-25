@@ -91,7 +91,7 @@ export function wildCard(card, { ask = false } = {}) {
     row('What they built.', card.built), row('What happened.', card.happened), row('The surprise.', card.surprise),
     !ask && row('Your turn.', card.turn),
     h('p', { class: 'src' }, 'Source: ', src.url ? h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.title || src.url) : src.title || 'missing',
-      [src.type, src.date].filter(Boolean).map((x) => `, ${x}`).join(''), card.as_of ? `. Checked ${card.as_of}.` : ''));
+      [src.type, src.date].filter(Boolean).map((x) => `, ${x}`).join(''), card.as_of ? `. ${card.as_of[0].toUpperCase()}${card.as_of.slice(1)}.` : ''));
   const el = h('article', { class: 'wild' },
     h('p', { class: 'label' }, 'In the wild'),
     h('h4', {}, card.company, h('span', { class: 'muted' }, [card.industry, card.country].filter(Boolean).map((x) => ` · ${x}`).join(''))),

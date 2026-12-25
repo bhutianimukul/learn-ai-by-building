@@ -439,7 +439,7 @@ assert isinstance(_live_answer, str) and "1475" in _live_answer.replace(",", "")
 
 That is an agent. Read its trace: three turns, each sending more than the last, and two tools run by your code in between.
 
-Why "not `tool_use`" and not "is `end`"? A reply can also stop because it was cut off (`max_tokens`) or refused. Why not test the text? Real models often send text and a tool request together. The check tried both on your loop.
+Why "not `tool_use`" and not "is `end`"? A reply can also stop because it was cut off (`max_tokens`) or refused. Why not test the text? Real models often send text and a tool request together. The check tried both on your loop. One thing is left out to keep the loop short: in those two cases the returned text is not a finished answer. A real loop returns the stop reason with the text, so that the caller can tell.
 
 ### Step 5: a limit, and a clean stop
 

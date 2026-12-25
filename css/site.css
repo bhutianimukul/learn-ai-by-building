@@ -245,6 +245,9 @@ catch-up { margin: 0 0 1.75rem; padding: 1rem 1.25rem; border-left: 1px solid va
 catch-up .body { padding-top: 1rem; }
 catch-up .body > :last-child, catch-up .here > :last-child { margin-bottom: 0; }
 catch-up .here { margin-bottom: var(--gap); }
+/* A box with a table gets the width other tables get; its text stays at reading width. */
+.part right-now:has(table) { max-width: var(--wide) !important; clear: right; }
+right-now:has(table) > :not(.table-wrap) { max-width: var(--col); }
 .right-now { margin: 0 0 1.75rem; padding: var(--box); border: 1px dashed var(--control); border-radius: 10px; }
 wild-card { margin: 0 0 1.75rem; }
 .wild { max-width: var(--col); padding: 1.5rem 0; border-block: 1px solid var(--line); }
