@@ -28,9 +28,17 @@ for c in $(grep -o '<catch-up id="[^"]*"' "lessons/$id.md" | cut -d'"' -f2) $(se
 for u in $(grep -o 'uses="[^"]*"' "lessons/$id.md" | cut -d'"' -f2 | tr ',' ' ' | sort -u); do git add "code/_lib/$u.py"; done
 # .private-words is a local, uncommitted list of strings that must never be published.
 [ -s .private-words ] || { echo "missing .private-words"; exit 1; }
-if git grep --cached -IlF -i -f .private-words; then echo "private details staged"; exit 1; fi
+grep -q '^[[:space:]]*$' .private-words && { echo ".private-words has a blank line"; exit 1; }
+# Only grep's status 1 means "nothing found". 0 is a hit, and anything else is a scan that did not run.
+clean() { case $1 in 1) ;; 0) echo "private details found: $2"; exit 1 ;; *) echo "private scan failed: $2"; exit 1 ;; esac; }
+rc=0; git grep --cached -lF -i -f .private-words || rc=$?; clean $rc "staged files"
 git commit -q -m "Publish $title
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+# Scan everything about to be public, including messages and earlier commits that were never pushed.
+git fetch -q origin main
+out=$(mktemp); trap 'rm -f "$out"' EXIT
+git log -p --text --format='%an %ae %B' origin/main..HEAD > "$out"
+rc=0; grep -qiF -f .private-words "$out" || rc=$?; clean $rc "unpushed commits"
 git push -q origin main
 git log --oneline | head -1
