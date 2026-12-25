@@ -748,7 +748,8 @@
     "adds": "The three ways to carry a conversation with the Responses API (resend it, previous_response_id, a Conversation object), with retention and the line on billing.",
     "date": "2026-12-25",
     "lessons": [
-      "0-start/messages"
+      "0-start/messages",
+      "10-agents/the-loop"
     ]
   },
   {
@@ -809,7 +810,8 @@
     "adds": "Where this lesson's definition comes from. It separates workflows, where your code picks each step, from agents, where the model does, and argues for the simplest design that works. A note at its top says the tools it names have changed since 2024.",
     "date": "2024-12-19",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "10-agents/the-loop"
     ]
   },
   {
@@ -821,7 +823,8 @@
     "adds": "The loop written as five steps, and which tools run in your code and which on Anthropic's servers. Short, and the clearest official statement that the model never runs anything.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/agent-loop-in-40-lines"
+      "0-start/agent-loop-in-40-lines",
+      "10-agents/the-loop"
     ]
   },
   {
@@ -835,7 +838,8 @@
     "lessons": [
       "0-start/agent-loop-in-40-lines",
       "0-start/project-tiny-assistant",
-      "8-building/tool-calling"
+      "8-building/tool-calling",
+      "10-agents/the-loop"
     ]
   },
   {
@@ -861,7 +865,8 @@
     "date": "2026-01-23",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "10-agents/the-loop"
     ]
   },
   {
@@ -1289,7 +1294,8 @@
     "lessons": [
       "0-start/context-window-and-limits",
       "8-building/first-api-call",
-      "8-building/structured-output"
+      "8-building/structured-output",
+      "10-agents/the-loop"
     ]
   },
   {
@@ -3310,6 +3316,91 @@
     "date": "2026-03-23",
     "lessons": [
       "8-building/images-and-files"
+    ]
+  },
+  {
+    "id": "anthropic-agent-sdk-loop",
+    "title": "Anthropic: Agent SDK, How the agent loop works",
+    "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same loop when a library runs it for you: what counts as a turn, which messages it hands you, and the ways a run can end.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-loop",
+      "10-agents/stopping-safely"
+    ]
+  },
+  {
+    "id": "robertson-zaragoza-bm25",
+    "title": "Robertson and Zaragoza: The Probabilistic Relevance Framework, BM25 and Beyond",
+    "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where every part of the formula comes from, by two of its authors. Read sections 3.4 and 3.5 (eight pages) after this lesson; you will recognise your own code.",
+    "date": "2009",
+    "lessons": [
+      "9-rag/keyword-search-bm25"
+    ]
+  },
+  {
+    "id": "lucene-bm25similarity",
+    "title": "Apache Lucene: BM25Similarity",
+    "url": "https://lucene.apache.org/core/10_3_0/core/org/apache/lucene/search/similarities/BM25Similarity.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The class behind Lucene's BM25, with its defaults and its word weight. Useful when your scores and an engine's scores differ.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/keyword-search-bm25"
+    ]
+  },
+  {
+    "id": "sqlite-fts5",
+    "title": "SQLite: FTS5 full-text search",
+    "url": "https://www.sqlite.org/fts5.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A complete keyword search engine in one file, with bm25(), column weights and tokenizers. The fastest way to put this lesson into a real program.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/keyword-search-bm25"
+    ]
+  },
+  {
+    "id": "postgres-text-search-ranking",
+    "title": "PostgreSQL: Controlling text search",
+    "url": "https://www.postgresql.org/docs/current/textsearch-controls.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What Postgres ranks by, and why it is not BM25. Read it before you promise relevance on top of an existing database.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/keyword-search-bm25"
+    ]
+  },
+  {
+    "id": "elastic-consistent-scoring",
+    "title": "Elastic: Getting consistent scoring",
+    "url": "https://www.elastic.co/docs/solutions/search/full-text/search-relevance/consistent-scoring",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Why the same text can score differently on two shards, and the search type that fixes it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/keyword-search-bm25"
+    ]
+  },
+  {
+    "id": "beir-paper-2021",
+    "title": "Thakur et al.: BEIR, a heterogeneous benchmark for information retrieval",
+    "url": "https://arxiv.org/abs/2104.08663",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Ten search systems on 18 datasets. Its results section shows where BM25 holds up against neural search and where it does not.",
+    "date": "2021-04-17",
+    "lessons": [
+      "9-rag/keyword-search-bm25"
     ]
   }
 ]

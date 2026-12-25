@@ -170,6 +170,14 @@
     "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
   {
+    "id": "bm25",
+    "term": "BM25",
+    "short": "The standard formula for ranking documents by the words they share with a question. Rare words count more, repeats count less and less, and long documents get a small handicap.",
+    "example": "For \"What does error E41 mean?\" the E41 article scores 3.69 and the next one 0.93. Most of the 3.69 comes from the word e41.",
+    "loose": "Often used to mean any keyword search. Some engines rank by other formulas: PostgreSQL's built-in ranking is not BM25.",
+    "lesson": "9-rag/keyword-search-bm25~the-idea"
+  },
+  {
     "id": "break-even-quality",
     "term": "Break-even quality",
     "short": "The share of right answers at which a feature earns exactly nothing. Above it the average request earns. Below it the average request loses.",
@@ -325,6 +333,13 @@
     "short": "When a model has seen a benchmark's questions or answers during training, so its score no longer measures ability.",
     "example": "OpenAI found that leading models could reproduce the reference fix for some SWE-bench Verified problems.",
     "lesson": "0-start/follow-an-ai-conversation~a-benchmark-that-broke-and-the-one-after-it"
+  },
+  {
+    "id": "content-block",
+    "term": "Content block",
+    "short": "One typed part of a message's content: a piece of text, a tool request, a tool result, an image and so on. One message can hold several.",
+    "example": "A reply can hold a text block and two tool_use blocks. The next message then holds two tool_result blocks.",
+    "lesson": "10-agents/the-loop~the-idea"
   },
   {
     "id": "context-rot",
@@ -871,6 +886,20 @@
     "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {
+    "id": "inverse-document-frequency",
+    "term": "Inverse document frequency (IDF)",
+    "short": "The weight of a word in keyword search. The fewer documents hold the word, the higher it is.",
+    "example": "In 25 documents, a word in one of them weighs 2.85 and a word in 23 of them weighs 0.10.",
+    "lesson": "9-rag/keyword-search-bm25~step-2-weigh-a-word-by-how-rare-it-is"
+  },
+  {
+    "id": "inverted-index",
+    "term": "Inverted index",
+    "short": "A map from each word to the documents that hold it, built once, so that a search opens only the lists of its own words.",
+    "example": "In a 25-document handbook, e41 points to 1 document and refund to 2. It is the index at the back of a book.",
+    "lesson": "9-rag/keyword-search-bm25~step-1-build-the-inverted-index"
+  },
+  {
     "id": "jailbreak",
     "term": "Jailbreak",
     "short": "An input written to make a model break the safety rules its maker trained into it.",
@@ -1319,6 +1348,13 @@
     "lesson": "8-building/prompting-long-documents~the-idea"
   },
   {
+    "id": "postings-list",
+    "term": "Postings list",
+    "short": "The entry of one word in an inverted index: the documents that hold the word, usually with how many times.",
+    "example": "refund: refund-policy ×4, refund-policy-2024 ×4.",
+    "lesson": "9-rag/keyword-search-bm25~the-idea"
+  },
+  {
     "id": "prefill",
     "term": "Prefill",
     "short": "Ending the list with a half-written assistant message, so that the model continues your words.",
@@ -1570,6 +1606,13 @@
     "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
   },
   {
+    "id": "term-saturation",
+    "term": "Saturation (of repeats)",
+    "short": "In BM25, each further mention of a word adds less than the one before, and the total approaches a ceiling.",
+    "example": "At average length, 1 mention earns 45% of a word's weight and 20 mentions earn 94%.",
+    "lesson": "9-rag/keyword-search-bm25~step-3-repeats-and-length"
+  },
+  {
     "id": "sdk",
     "term": "SDK",
     "short": "A vendor's own library for calling its API. It builds the HTTP request, adds the headers, and turns the JSON reply into objects.",
@@ -1728,6 +1771,13 @@
     "short": "The three-digit number at the start of every HTTP response. 200 means the request was processed. 4xx means the request was at fault, 5xx that the server was.",
     "example": "401 for a wrong key, 429 for a rate limit, 400 for a body the API cannot accept. A reply that was cut off or refused is still a 200.",
     "lesson": "8-building/first-api-call~two-channels"
+  },
+  {
+    "id": "stemming",
+    "term": "Stemming",
+    "short": "Cutting words to a common root before indexing, so that work, works and worked count as one word.",
+    "example": "Without it, \"How long does a pickup code work?\" does not match a document that says \"a code works for 72 hours\".",
+    "lesson": "9-rag/keyword-search-bm25~common-bugs"
   },
   {
     "id": "stop-reason",
@@ -2033,6 +2083,13 @@
     "short": "The full list of tokens a tokenizer knows, each with its id. Its length is the vocabulary size.",
     "example": "A byte-level BPE tokenizer with 3 merges has a vocabulary of 259: ids 0 to 255 for the bytes, then 256, 257 and 258.",
     "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "vocabulary-mismatch",
+    "term": "Vocabulary mismatch",
+    "short": "The question and the document say the same thing in different words, so a search that matches words finds nothing. Also called the lexical gap.",
+    "example": "\"My computer was taken\" shares no telling word with \"Lost or stolen laptop\".",
+    "lesson": "9-rag/keyword-search-bm25~break-it"
   },
   {
     "id": "weights",

@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Automatic prompt optimisation. An optimiser is a loop: propose, score on the dev set, keep the best. The metric is the specification: a loose metric chose a prompt that scored 0 of 18 when the whole reply had to be the word. The best of many scores is too high: winners on six dev alerts scored 54 percent there and 40 percent on held-out alerts. On 18 alerts a difference is real from 6 to 0 or 8 to 1. The recorded search went from 0 to 7 of 18 on held-out alerts, but one fixed word scores 6. Calls are prompts times alerts.">
+  <text x="20" y="42" font-size="28">Propose. Score. Keep the best.</text>
+  <path class="ink hl" d="M18 52 C120 58 270 48 408 54"/>
+
+  <text x="20" y="92" font-size="20">you supply three things</text>
+  <text x="38" y="122" font-size="17">candidates: the prompts it may try</text>
+  <text x="38" y="148" font-size="17">a metric: marks one reply right or wrong</text>
+  <text x="38" y="174" font-size="17">a dev set: labelled inputs to score on</text>
+  <path class="ink" d="M30 186 L450 186"/>
+
+  <text x="20" y="220" font-size="20">1. the metric is the specification</text>
+  <text x="38" y="250" font-size="17">“the word appears”: 8 of 18 on dev</text>
+  <path class="ink no" d="M32 246 L316 238"/>
+  <text x="38" y="276" font-size="17">the same prompt, whole reply = word: 0 of 18</text>
+  <text x="38" y="298" font-size="15" class="soft">mark a reply the way your code reads it</text>
+  <path class="ink" d="M30 310 L450 310"/>
+
+  <text x="20" y="344" font-size="20">2. the best of many scores is too high</text>
+  <text x="38" y="374" font-size="17">searched on 6 alerts: 54% there, 40% held-out</text>
+  <text x="38" y="400" font-size="17">held-out set: never searched, opened once</text>
+  <text x="38" y="422" font-size="15" class="soft">choose by it, and it has become a dev set</text>
+  <path class="ink" d="M30 434 L450 434"/>
+
+  <text x="20" y="468" font-size="20">3. small sets show large differences only</text>
+  <text x="38" y="498" font-size="17">count the alerts where two prompts disagree</text>
+  <text x="38" y="524" font-size="17">real: 6 to 0, 8 to 1.   noise: 5 to 0, 7 to 1</text>
+  <path class="ink hl" d="M36 532 Q100 538 184 531"/>
+  <path class="ink" d="M30 546 L450 546"/>
+
+  <text x="20" y="580" font-size="20">what our search found (best of 16)</text>
+  <text x="38" y="610" font-size="17">held-out: base 0, winner 7 of 18. 7 to 0, real</text>
+  <text x="38" y="636" font-size="17">always “ticket”: 6 of 18. 1 to 0, noise</text>
+  <text x="38" y="660" font-size="16">it learned to say one word, not to triage</text>
+  <path class="ink hl" d="M36 667 Q170 674 330 666"/>
+  <path class="ink" d="M30 680 L450 680"/>
+
+  <text x="20" y="714" font-size="19">calls = prompts × alerts: 16 × 18 = 288</text>
+  <text x="38" y="738" font-size="16">and again for every new model</text>
+  <text x="20" y="770" font-size="14" class="soft">one small open model on 36 alerts, a recording of 25 Dec 2026.</text>
+  <text x="20" y="790" font-size="14" class="soft">not Claude or GPT. DSPy was not run.</text>
+</svg>

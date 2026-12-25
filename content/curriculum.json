@@ -1402,9 +1402,16 @@
         {
           "id": "8-building/prompt-optimisation",
           "title": "Automatic prompt optimisation",
-          "build": "A small optimiser that proposes prompt edits, scores them on a dev set and keeps the best; then see what DSPy adds",
-          "status": "planned",
-          "moving": true
+          "build": "A small optimiser that proposes prompt edits, scores each on a dev set and keeps the best, checked on alerts it never saw; then what DSPy adds to that loop.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-25",
+          "review_after": "2027-01-24"
         },
         {
           "id": "8-building/structured-output",
