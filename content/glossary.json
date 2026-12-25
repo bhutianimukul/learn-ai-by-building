@@ -98,7 +98,7 @@
   {
     "id": "benchmark",
     "term": "Benchmark",
-    "short": "A fixed set of test tasks with a way to mark them. A score is the share marked correct.",
+    "short": "A fixed set of test tasks with a way to mark them. A score is often, but not always, the share of tasks passed: some give partial credit or a rating. Read how that benchmark marks.",
     "example": "SWE-bench Verified has 500 coding problems, so 2 points are 10 problems.",
     "loose": "A score is quoted without the number of tasks, the setting, or who ran it. Ask for all three.",
     "lesson": "0-start/follow-an-ai-conversation~the-idea"
@@ -393,7 +393,7 @@
   {
     "id": "gguf",
     "term": "GGUF",
-    "short": "A file format for model weights, used by llama.cpp. Its labels, such as Q4_K_M, say how many bits each weight is stored in.",
+    "short": "A file format for model weights, used by llama.cpp. Its labels, such as Q4_K_M, say roughly how many bits most of the weights use.",
     "example": "Hugging Face's docs list Q4_K at 4.5 bits per weight.",
     "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
@@ -876,7 +876,7 @@
     "id": "state-of-the-art",
     "term": "State of the art (SOTA)",
     "short": "The best published score on one named benchmark on one date.",
-    "example": "On SWE-bench Verified it moved from 74.9% to 80.9% in six months, which is 30 problems.",
+    "example": "On SWE-bench Verified it moved from 74.9% to 80.9% in the six months to February 2026, which is 30 problems.",
     "loose": "Used as “very good”. Ask: on which benchmark, which version, measured by whom, when?",
     "lesson": "0-start/follow-an-ai-conversation~the-same-questions-in-a-meeting"
   },
