@@ -613,7 +613,7 @@ Two teams met the same fact, that the tokenizer sets the bill, and went opposite
 1. Count with the vendor's own counter for the exact model id you will call. Treat any other number as a rough guess.
 2. Leave a margin when you budget a context window. Counts are estimates, and vendors add tokens of their own around your messages.
 3. Re-measure cost and context fit whenever you change model, even within one vendor.
-4. If your users write in Hindi, Tamil or any language other than English, measure tokens on their real text before you promise a price.
+4. If your users write in Hindi, Tamil or any language other than English, measure tokens on their real text before you promise a price. You cannot change a vendor's tokenizer, so your choices are to budget for the higher count, keep prompts short, or pick a model whose tokenizer was built for those languages, as in the Sarvam card above.
 
 ## Go deeper
 
@@ -654,6 +654,8 @@ Both ends of the range have been tried. Seeing why they lose explains every choi
 | Unknown input | impossible | constant (names, typos, new words) | impossible, if built on bytes |
 | Sequence length | long: about 4 to 5 times more steps for English | short | short for common text, long for rare text |
 | What the model must learn | spelling, then words, then meaning | meaning only | mostly meaning, some spelling |
+
+A word tokenizer that meets a word outside its list has only one move: replace it with a catch-all "unknown" token. The model then knows that something was there and nothing about what it was. A new name, a typo or next year's emoji all turn into the same blank.
 
 Length is the cost that decides it. A model does work for every token. One part of that work, called [[attention]], compares every token with every other one, so text that is 4 times longer costs more than 4 times as much. BPE spends its vocabulary where the data is: common strings become one token, and rare strings stay spelled out in pieces.
 
