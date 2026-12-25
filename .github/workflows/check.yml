@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/check_llm.py
+      - run: python code/0-start/project-tiny-assistant/test_assistant.py
       # The same NumPy that Pyodide loads in the browser (js/versions.js).
       - run: pip install numpy==2.4.6
       - run: python tools/check_lessons.py
