@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # Plain `node --check file.js` misses errors in modules. A module with a syntax error never loads in a browser.
+      - run: |
+          for f in widgets/*.js js/*.js js/components/*.js; do node --input-type=module --check < "$f" || { echo "broken: $f"; exit 1; }; done
       - run: python tools/check_llm.py
       - run: python code/0-start/project-tiny-assistant/test_assistant.py
       # The same NumPy that Pyodide loads in the browser (js/versions.js).

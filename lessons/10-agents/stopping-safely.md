@@ -127,7 +127,7 @@ Where in the loop do the guards go? At the top, before the call. At that moment 
   <path class="ink" d="M372 50 Q360 88 210 86 Q60 86 44 60 M37 70 L43 58 L54 66"/>
   <text x="12" y="124" font-size="17">stop here: nothing is waiting</text>
   <path class="ink no" d="M185 14 L185 56"/>
-  <text x="244" y="124" font-size="17" class="soft">stop there: a request with no result</text>
+  <text x="244" y="124" font-size="17" class="soft">stop there: one unanswered</text>
 </svg>
 </figure>
 
