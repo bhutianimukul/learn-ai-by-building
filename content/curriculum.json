@@ -2100,9 +2100,17 @@
         {
           "id": "10-agents/mcp-2-messages-by-hand",
           "title": "MCP 2: the messages by hand",
-          "build": "A tiny server and client in plain Python that exchange real JSON-RPC",
-          "status": "planned",
-          "moving": true
+          "build": "A tiny MCP server and client in plain Python that exchange real JSON-RPC, one message per line. The server checks every request on its own, answers three methods, and keeps a failed tool apart from a broken message.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics",
+            "json-schema",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-3-a-real-server",

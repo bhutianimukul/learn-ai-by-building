@@ -125,7 +125,7 @@ One project that grows: question answering over your own documents.
 - [ ] `human-approval` **Patterns 6: human approval** — build: pause before a risky tool call, show the exact action, resume or reject · source: Claude Code permissions docs
 - [ ] `workflow-or-agent` **When a plain workflow beats an agent** — build: the same task as fixed code and as an agent; compare success rate, cost and variance · source: Anthropic, Building effective agents (2024)
 - [x] `mcp-1-why` **(m) MCP 1: why it exists** — build: connect three tools to two apps by hand (six integrations), then through one protocol (five) · source: MCP specification 2026-07-28, architecture
-- [ ] `mcp-2-messages-by-hand` **(m) MCP 2: the messages by hand** — build: a tiny server and client in plain Python that exchange real JSON-RPC · source: MCP specification 2026-07-28
+- [x] `mcp-2-messages-by-hand` **(m) MCP 2: the messages by hand** — build: a tiny server and client in plain Python that exchange real JSON-RPC · source: MCP specification 2026-07-28
 - [ ] `mcp-3-a-real-server` **(m) MCP 3: a real server with the SDK** — build: tools, resources and prompts over stdio · source: MCP Python SDK docs
 - [ ] `mcp-4-inspect-and-connect` **(m) MCP 4: Inspector, Claude Code and Codex** — build: test the server with MCP Inspector, then connect it to both coding agents · source: MCP Inspector docs; Claude Code and Codex MCP docs
 - [ ] `mcp-5-remote` **(m) MCP 5: a remote server** — build: Streamable HTTP, authentication and deployment · source: MCP specification 2026-07-28, transports and authorization

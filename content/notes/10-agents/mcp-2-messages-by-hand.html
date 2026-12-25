@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 792" style="max-width:34rem" role="img" aria-label="Summary of MCP 2: every request stands alone. A request has jsonrpc 2.0, an id, a method and params, and inside params _meta with the protocol version and the client's capabilities. There is no initialize handshake since 2026-07-28. The server checks: JSON, a request, _meta complete, version known, can I serve it. An error is for the program; a result with isError true is for the model. Codes: -32602 for missing _meta or an unknown tool, -32022 for a version, -32601 for a method. One message is one line, and stdout is the wire, so logs go to stderr. A tool that must ask the user answers input_required, and the client repeats the call with a new id.">
+  <text x="20" y="42" font-size="30">Every request stands alone.</text>
+  <path class="ink hl" d="M18 52 C110 58 260 48 384 54"/>
+
+  <text x="20" y="96" font-size="19">jsonrpc "2.0" · id · method · params</text>
+  <text x="38" y="126" font-size="18">params._meta:  protocolVersion  "2026-07-28"</text>
+  <text x="38" y="152" font-size="18">                          clientCapabilities  {}</text>
+  <text x="38" y="178" font-size="16" class="soft">both required, every time. {} is allowed, missing is not.</text>
+
+  <text x="20" y="224" font-size="20">initialize, initialized, then a call</text>
+  <path class="ink no" d="M14 219 L326 211"/>
+  <text x="20" y="252" font-size="19">the first message may be the call itself</text>
+
+  <text x="20" y="302" font-size="20">The server asks, in order:</text>
+  <text x="38" y="330" font-size="17">JSON?</text>            <text x="290" y="330" font-size="17">no: -32700</text>
+  <text x="38" y="354" font-size="17">a request?</text>       <text x="290" y="354" font-size="17">no: -32600</text>
+  <text x="38" y="378" font-size="17">_meta complete?</text>  <text x="290" y="378" font-size="17">no: -32602</text>
+  <text x="38" y="402" font-size="17">version known?</text>   <text x="290" y="402" font-size="17">no: -32022 + my list</text>
+  <text x="38" y="426" font-size="17">can I serve it?</text>  <text x="290" y="426" font-size="17">no: -32601 / -32602</text>
+  <text x="38" y="450" font-size="16" class="soft">no id at all? a notification. say nothing.</text>
+
+  <text x="20" y="500" font-size="20">error</text>
+  <text x="170" y="500" font-size="18">the message was wrong. program reads it</text>
+  <text x="20" y="530" font-size="20">isError: true</text>
+  <text x="170" y="530" font-size="18">the tool failed. model reads it</text>
+  <path class="ink hl" d="M18 538 Q80 544 142 537"/>
+
+  <text x="20" y="582" font-size="20">stdio: one message = one line</text>
+  <text x="38" y="610" font-size="18">stdout is the wire. logs go to stderr.</text>
+  <text x="38" y="634" font-size="16" class="soft">one print(), and the client cannot parse the next line</text>
+
+  <text x="20" y="682" font-size="20">A tool has to ask the user?</text>
+  <text x="38" y="710" font-size="17">answer input_required + questions + requestState</text>
+  <text x="38" y="734" font-size="17">client: same call, NEW id, answers, same state</text>
+  <text x="20" y="772" font-size="16" class="soft">the price: 201 of the 326 bytes of our call are _meta.</text>
+</svg>
