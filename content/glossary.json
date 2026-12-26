@@ -4133,6 +4133,14 @@
     "lesson": "8-building/is-this-worth-building~the-scorecard"
   },
   {
+    "id": "payback-time",
+    "term": "Payback time",
+    "short": "How long a saving needs to earn back what you paid once: the one-off cost divided by what you save each month.",
+    "example": "$6,000 once, $1,140 saved a month: 5.3 months.",
+    "loose": "Often computed against a weak old system. Compare with the best cheap option, not with the first one.",
+    "lesson": "5-training/should-you-fine-tune~step-2-does-the-bill-pay-for-it"
+  },
+  {
     "id": "payload",
     "term": "Payload (vector database)",
     "short": "The free-form JSON stored with a vector: ids, names, dates, rights. Filters look at it, and nobody checks its field names.",

@@ -11523,5 +11523,53 @@
     "lessons": [
       "2-language-models/project-name-generator"
     ]
+  },
+  {
+    "id": "openai-optimizing-accuracy",
+    "title": "OpenAI: Optimizing LLM accuracy",
+    "url": "https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The split between missing context and unsteady behaviour, with a worked case where fine-tuning helped and retrieval on top of it hurt. The scores are from old models.",
+    "date": "2026-12-26",
+    "lessons": [
+      "5-training/should-you-fine-tune"
+    ]
+  },
+  {
+    "id": "huyen-ai-engineering-summaries",
+    "title": "Chip Huyen: AI Engineering, chapter summaries",
+    "url": "https://github.com/chiphuyen/aie-book/blob/main/chapter-summaries.md",
+    "kind": "book",
+    "cost": "free",
+    "adds": "A page or less for each chapter. Chapter 7 is about fine-tuning and starts with whether to do it at all. The book itself is paid.",
+    "date": "2025",
+    "lessons": [
+      "5-training/should-you-fine-tune"
+    ]
+  },
+  {
+    "id": "ovadia-finetune-or-retrieve",
+    "title": "Ovadia et al.: Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs",
+    "url": "https://arxiv.org/abs/2312.05934",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Compares the two ways to give a model knowledge. Retrieval won for known and for new facts. We read the abstract.",
+    "date": "2023-12-10",
+    "lessons": [
+      "5-training/should-you-fine-tune"
+    ]
+  },
+  {
+    "id": "gekhman-new-knowledge",
+    "title": "Gekhman et al.: Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?",
+    "url": "https://arxiv.org/abs/2405.05904",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "New facts are learned slowly in fine-tuning, and once learned they raise the number of made-up answers. We read the abstract.",
+    "date": "2024-05-09",
+    "lessons": [
+      "5-training/should-you-fine-tune"
+    ]
   }
 ]

@@ -921,9 +921,17 @@
         {
           "id": "3-transformer/residuals-and-layernorm",
           "title": "Residual connections and normalisation",
-          "build": "Stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm",
-          "status": "planned",
-          "moving": false
+          "build": "A stack of 12 layers that learns. First it does not. Then you add one plus sign and one small function, and compare the slopes at every layer.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "vectors",
+            "neuron",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/the-mlp-block",

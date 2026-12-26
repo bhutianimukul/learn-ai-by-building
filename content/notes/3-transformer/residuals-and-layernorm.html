@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of residual connections and normalisation. One step is x equals x plus part of norm of x. The plus keeps the word and gives the blame a road on which nothing shrinks it. Layer norm subtracts the mean and divides by the spread of one token's numbers. Twelve plain layers did not learn, 0.702 to 0.702. With both pieces 2.298 to 0.130. The plus alone exploded with larger weights. The norm alone learned worse, 0.465. Pre-norm needs one final norm. RMSNorm leaves out the mean.">
+  <text x="20" y="42" font-size="30">Add a change, keep the word</text>
+  <path class="ink hl" d="M18 52 C100 58 260 48 372 54"/>
+  <text x="20" y="96" font-size="23">x = x + part( norm(x) )</text>
+  <text x="20" y="122" font-size="17" class="soft">twice per block: attention, then feed-forward</text>
+
+  <text x="20" y="172" font-size="21">the plus</text>
+  <text x="38" y="200" font-size="18">up: cat [2, 1, 0] + [.04, .02, 1.93] = a tired cat</text>
+  <text x="38" y="226" font-size="18">down: blame + blame through the layer</text>
+  <text x="38" y="252" font-size="18">12 layers, blame at the first one:</text>
+  <text x="38" y="278" font-size="18">without 0.00024      with 0.85</text>
+  <path class="ink hl" d="M172 286 Q214 291 254 285"/>
+
+  <text x="20" y="328" font-size="21">layer norm: one token's numbers only</text>
+  <text x="38" y="356" font-size="18">(v − mean) ÷ spread, then gain and shift</text>
+  <text x="38" y="382" font-size="18">[2, 1, 0] and [20, 10, 0] → [1.22, 0, −1.22]</text>
+  <text x="38" y="408" font-size="18">RMSNorm: no mean, no shift. v ÷ typical size</text>
+
+  <text x="20" y="458" font-size="21">12 layers, 30 steps, training loss</text>
+  <text x="38" y="486" font-size="18">nothing           0.702 → 0.702</text>
+  <text x="38" y="512" font-size="18">norm only       0.743 → 0.465</text>
+  <text x="38" y="538" font-size="18">both                 2.298 → 0.130</text>
+  <text x="38" y="564" font-size="18">plus only, larger weights: explodes</text>
+
+  <text x="20" y="614" font-size="20">norm( x + part(x) )</text>
+  <path class="ink no" d="M14 609 L196 601"/>
+  <text x="214" y="614" font-size="17" class="soft">post-norm, 2017: on the road</text>
+  <text x="38" y="642" font-size="18">pre-norm: the road is only added to,</text>
+  <text x="38" y="666" font-size="18">so one last norm before the output layer</text>
+
+  <text x="20" y="714" font-size="18">trap: x = norm(x) on its own line = post-norm</text>
+  <text x="20" y="748" font-size="16" class="soft">tiny tanh layers, random starts. no language model.</text>
+</svg>

@@ -297,7 +297,7 @@ One project that grows: question answering over your own documents.
 - [x] `multi-head-attention` **Multiple heads** — build: split, attend, concatenate; inspect what different heads look at · source: Vaswani et al. (2017)
 - [x] `positional-encoding` **Position 1: why order is invisible, and sinusoidal and learned positions** — build: shuffle the input and see the same output; then fix it · source: Vaswani et al. (2017)
 - [x] `rope` **Position 2: RoPE** — build: rotate query and key pairs by position and verify the score depends only on distance · source: Su et al., RoFormer (2021)
-- [ ] `residuals-and-layernorm` **Residual connections and normalisation** — build: stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm · source: He et al. (2015); Ba et al. (2016)
+- [x] `residuals-and-layernorm` **Residual connections and normalisation** — build: stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm · source: He et al. (2015); Ba et al. (2016)
 - [x] `the-mlp-block` **The feed-forward block** — build: the per-token MLP, GELU and SwiGLU · source: Vaswani et al. (2017); Shazeer (2020)
 - [ ] `assembling-a-gpt` **Assembling a GPT** — build: embeddings, blocks and the output head as one forward pass, with a shape printed at every step · source: Radford et al., GPT-2 (2019); Karpathy, nanoGPT
 - [ ] `training-microgpt` **Training microgpt** — build: train your GPT on a small text in the browser and in Colab; read the loss curve · source: Karpathy, microgpt (2026)
