@@ -3779,9 +3779,18 @@
         {
           "id": "13-inside-claude-codex/caching-in-the-loop",
           "title": "Caching inside the loop",
-          "build": "Measure cached against uncached tokens across ten turns and see what breaks the cache",
-          "status": "planned",
-          "moving": true
+          "build": "A cache meter for a ten-turn coding session. It says how many tokens each turn reads, writes and costs, shows what each change in the middle does to the bill, and tells a mode change to the model without breaking the cache.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "stateless-api",
+            "token-pricing",
+            "token"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/tools-of-a-coding-agent",

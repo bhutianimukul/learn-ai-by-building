@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 752" style="max-width:34rem" role="img" aria-label="Summary of caching inside the loop. A request is tools, system prompt, project rules, then turns. A change reaches everything after it. A read token costs 0.20 dollars per million on Claude Opus 5.6, a written one 5 dollars, 25 times as much. Our invented session of ten turns costs 0.283 dollars, 0.442 when one tool changes at turn 6 or after a ten minute break, 1.659 with a clock in the system prompt, and 1.327 without a cache. Tell changes in a new message that stays in its place. Each model has its own cache. A request looks back 20 positions from each mark. Compaction of a short conversation does not save money while the cache is warm.">
+  <text x="20" y="42" font-size="29">Only an exact start is cheap</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 388 54"/>
+
+  <path class="ink" d="M20 76 L88 76 L88 114 L20 114 Z M88 76 L168 76 L168 114 L88 114 M168 76 L250 76 L250 114 L168 114 M250 76 L440 76 L440 114 L250 114"/>
+  <text x="32" y="101" font-size="18">tools</text>
+  <text x="98" y="101" font-size="18">system</text>
+  <text x="178" y="101" font-size="18">project</text>
+  <text x="262" y="101" font-size="18">turn 1, 2, 3 …</text>
+  <path class="ink hl" d="M168 68 L168 122 M440 68 L440 122"/>
+  <text x="130" y="142" font-size="16" class="soft">mark</text>
+  <text x="404" y="142" font-size="16" class="soft">mark</text>
+  <path class="ink no" d="M22 158 L430 158 M418 150 L432 158 L418 166"/>
+  <text x="20" y="184" font-size="17">a change here reaches everything to its right</text>
+
+  <text x="20" y="226" font-size="21">read $0.20     written $5     25 to 1</text>
+  <text x="38" y="250" font-size="16" class="soft">per million, Claude Opus 5.6, 26 Dec 2026</text>
+
+  <text x="20" y="292" font-size="21">Ten turns, 18,600 to 45,200 tokens</text>
+  <text x="38" y="320" font-size="18">all calm</text>             <text x="300" y="320" font-size="18">$0.283</text>
+  <text x="38" y="344" font-size="18">a mode told in a message</text>  <text x="300" y="344" font-size="18">$0.284</text>
+  <text x="38" y="368" font-size="18">one tool changes at turn 6</text> <text x="300" y="368" font-size="18">$0.442</text>
+  <text x="38" y="392" font-size="18">ten minutes away</text>      <text x="300" y="392" font-size="18">$0.442</text>
+  <text x="38" y="416" font-size="18">no cache</text>              <text x="300" y="416" font-size="18">$1.327</text>
+  <text x="38" y="440" font-size="18">a clock in the system prompt</text> <text x="300" y="440" font-size="18">$1.659</text>
+  <path class="ink no" d="M36 448 Q200 454 356 447"/>
+
+  <text x="20" y="490" font-size="21">Tell it at the end, and leave it there</text>
+  <text x="38" y="516" font-size="17">a note that moves each turn is a break too</text>
+
+  <text x="20" y="556" font-size="21">Do the sum before you switch</text>
+  <text x="38" y="582" font-size="17">turn 6: Opus $0.022, Sonnet $0.090, Haiku $0.005</text>
+  <text x="38" y="604" font-size="16" class="soft">each model has its own cache, so it writes all of it</text>
+
+  <text x="20" y="644" font-size="20">Looks back 20. Counts the mark itself.</text>
+  <text x="20" y="678" font-size="20">Compaction pays after 20 turns at 15,000</text>
+  <text x="38" y="700" font-size="17">after 2.5 turns at 300,000. tokens, warm cache</text>
+  <text x="20" y="738" font-size="16" class="soft">an invented session and a model of the rules. no request was sent.</text>
+</svg>
