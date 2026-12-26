@@ -704,7 +704,8 @@
       "postmortem"
     ],
     "lessons": [
-      "8-building/prompt-versioning"
+      "8-building/prompt-versioning",
+      "12-production/incident-drill"
     ],
     "problem": "For about a month in 2026, users of Claude Code, Anthropic's coding tool, reported worse answers. The team writes that the reports \"were challenging to distinguish from normal variation in user feedback at first, and neither our internal usage nor evals initially reproduced the issues identified.\"",
     "built": "They traced the reports to three separate changes in the tool, and none to the model: a default setting (reasoning effort, changed on 4 March and reverted on 7 April), a bug in code that cleared old reasoning from idle sessions (shipped on 26 March, fixed on 10 April), and one instruction added to the system prompt (16 April, reverted on 20 April). They write: \"The API was not impacted.\"",
@@ -1794,5 +1795,32 @@
       "type": "README of the company's own project"
     },
     "as_of": "README on 2026-12-26"
+  },
+  {
+    "id": "feedly-gpu-cold-start",
+    "company": "Feedly",
+    "industry": "News and threat intelligence",
+    "country": "United States",
+    "topics": [
+      "gpu",
+      "autoscaling",
+      "cold start",
+      "vllm"
+    ],
+    "lessons": [
+      "12-production/gpu-serving-and-autoscaling"
+    ],
+    "problem": "A translation service runs a language model with vLLM on its own GPUs. When traffic rises, the autoscaler adds a copy. But a new one needed more than 15 minutes before it could answer a single request.",
+    "built": "First, timestamps around every stage of the start. The image download alone was 10 of the 15 minutes. So the container now starts before its whole image has arrived, the weights come from a storage bucket next to the cluster, and the compiled form of the model is built once and shared by all copies.",
+    "happened": "“Cold start went from 15m 21s to 5m 50s, and the autoscaler now delivers capacity during a surge rather than after it.” The numbers are the company's own.",
+    "surprise": "Putting the weights into the image made that one read faster and the whole start slower: it saved 28 seconds on the weights and cost 52 on the imports, because the image grew. They took it back and kept the bucket.",
+    "turn": "Your new pods need 12 minutes. Which timestamps do you add first, and which number would make you keep warm machines instead of making the start faster?",
+    "source": {
+      "title": "Fast autoscaling on GPUs",
+      "url": "https://feedly.com/engineering/posts/fast-autoscaling-on-gpus",
+      "date": "2026-09-02",
+      "type": "engineering blog of the company"
+    },
+    "as_of": "September 2026"
   }
 ]

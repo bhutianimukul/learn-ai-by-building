@@ -1510,7 +1510,8 @@
     "adds": "The primary source for Break it 2: the audit of 138 problems, the two kinds of broken test, and the evidence that models had seen the answers.",
     "date": "2026-02-23",
     "lessons": [
-      "0-start/follow-an-ai-conversation"
+      "0-start/follow-an-ai-conversation",
+      "11-evals/why-benchmarks-break"
     ]
   },
   {
@@ -1522,7 +1523,8 @@
     "adds": "Five months later, the same audit on the replacement benchmark, and the retraction. Shows that the problem was not one bad benchmark.",
     "date": "2026-07-08",
     "lessons": [
-      "0-start/follow-an-ai-conversation"
+      "0-start/follow-an-ai-conversation",
+      "11-evals/why-benchmarks-break"
     ]
   },
   {
@@ -2132,7 +2134,8 @@
     "lessons": [
       "8-building/prompting-clear-instructions",
       "8-building/prompting-reasoning",
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "12-production/incident-drill"
     ]
   },
   {
@@ -3709,7 +3712,8 @@
     "lessons": [
       "10-agents/mcp-1-why",
       "10-agents/mcp-2-messages-by-hand",
-      "10-agents/mcp-3-a-real-server"
+      "10-agents/mcp-3-a-real-server",
+      "10-agents/mcp-8-old-against-new"
     ]
   },
   {
@@ -3757,7 +3761,8 @@
     "adds": "What was removed, added and deprecated. Read it before you trust an older tutorial.",
     "date": "2026-07-28",
     "lessons": [
-      "10-agents/mcp-2-messages-by-hand"
+      "10-agents/mcp-2-messages-by-hand",
+      "10-agents/mcp-8-old-against-new"
     ]
   },
   {
@@ -6622,7 +6627,8 @@
     "adds": "What happens when the GPU's memory is full, and which settings trade total speed against the speed of one user.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/build-or-buy"
+      "12-production/build-or-buy",
+      "12-production/gpu-serving-and-autoscaling"
     ]
   },
   {
@@ -7249,6 +7255,378 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "11-evals/public-benchmarks"
+    ]
+  },
+  {
+    "id": "chatbot-arena-paper",
+    "title": "Chiang et al.: Chatbot Arena, an open platform for evaluating LLMs by human preference",
+    "url": "https://arxiv.org/abs/2403.04132",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How the votes are collected and checked. Read the table that compares the crowd with experts, and the limitations in section 8.",
+    "date": "2024-03-07",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "arena-ranking-method",
+    "title": "Arena: Ranking Method",
+    "url": "https://arena.ai/blog/ranking-method",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The rule for the rank spread that you build in step 4, with a worked picture. Four minutes.",
+    "date": "2025-11-14",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "arena-leaderboard-policy",
+    "title": "Arena: Leaderboard Policy",
+    "url": "https://arena.ai/blog/policy",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which models are listed, how unreleased ones are tested, and what a preliminary score is. Read it before you quote a first-day rank.",
+    "date": "2026-09-01",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "arena-style-control",
+    "title": "Arena: Does Style Matter?",
+    "url": "https://arena.ai/blog/style-control",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The real version of the length exercise: which style factors were measured and how the ranking moved.",
+    "date": "2024-08-29",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "lmsys-elo-to-bradley-terry",
+    "title": "LMSYS: Chatbot Arena, new models and Elo system update",
+    "url": "https://www.lmsys.org/blog/2023-12-07-leaderboard",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The arena's own reasons for leaving Elo, with the code of both methods.",
+    "date": "2023-12-07",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "leaderboard-illusion",
+    "title": "Singh et al.: The Leaderboard Illusion",
+    "url": "https://arxiv.org/abs/2504.20879",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The critique: private variants, the best score published, unequal data. The authors also submit models to the arena, and say so.",
+    "date": "2025-04-29",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "dropping-preferences-rankings",
+    "title": "Huang et al.: Dropping Just a Handful of Preferences Can Change Top LLM Rankings",
+    "url": "https://arxiv.org/abs/2508.11847",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How few votes separate first from second. Read the table of datasets and how many votes had to go in each.",
+    "date": "2025-08-16",
+    "lessons": [
+      "11-evals/arenas-and-elo"
+    ]
+  },
+  {
+    "id": "gsm1k-paper",
+    "title": "Zhang et al.: A Careful Examination of LLM Performance on Grade School Arithmetic",
+    "url": "https://arxiv.org/abs/2405.00332",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The twin test done properly: 1,205 new problems matched to GSM8K. Read section 3 on how the difficulty was matched.",
+    "date": "2024-05-01",
+    "lessons": [
+      "11-evals/why-benchmarks-break"
+    ]
+  },
+  {
+    "id": "oren-test-set-contamination",
+    "title": "Oren et al.: Proving Test Set Contamination in Black Box Language Models",
+    "url": "https://arxiv.org/abs/2310.17623",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The order test from Go deeper, with a version that needs fewer shuffles. Read the limitations as well.",
+    "date": "2023-10-26",
+    "lessons": [
+      "11-evals/why-benchmarks-break"
+    ]
+  },
+  {
+    "id": "golchin-time-travel-llms",
+    "title": "Golchin and Surdeanu: Time Travel in LLMs",
+    "url": "https://arxiv.org/abs/2308.08493",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The reciting test for real models: the prompt names the dataset and gives the start of an item. The appendix shows exact and near-exact matches.",
+    "date": "2023-08-16",
+    "lessons": [
+      "11-evals/why-benchmarks-break"
+    ]
+  },
+  {
+    "id": "yang-rephrased-samples",
+    "title": "Yang et al.: Rethinking Benchmark and Contamination with Rephrased Samples",
+    "url": "https://arxiv.org/abs/2311.04850",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Break it 1 on a real model: a 13B model trained on reworded test questions, and why matching words does not find them.",
+    "date": "2023-11-08",
+    "lessons": [
+      "11-evals/why-benchmarks-break"
+    ]
+  },
+  {
+    "id": "big-bench-canary",
+    "title": "BIG-bench: how to contribute a task",
+    "url": "https://github.com/google/BIG-bench/blob/main/docs/doc.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The canary string in use, and rule 6: a task must not be solvable by memorising the internet.",
+    "date": "",
+    "lessons": [
+      "11-evals/why-benchmarks-break"
+    ]
+  },
+  {
+    "id": "anthropic-computer-use",
+    "title": "Anthropic: Computer use tool",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The full contract: every action, batches and the text for skipped ones, sizes of pictures, and a table for clicks that miss.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/computer-use"
+    ]
+  },
+  {
+    "id": "anthropic-browser-use",
+    "title": "Anthropic: Browser use tool",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The step between an API and pixels: the page as text, with references that name what a click will hit.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/computer-use"
+    ]
+  },
+  {
+    "id": "openai-computer-use",
+    "title": "OpenAI: Computer use",
+    "url": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The other vendor: one call with a list of actions, code execution as the alternative, and a short list of rules for running it safely.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/computer-use"
+    ]
+  },
+  {
+    "id": "mcp-versioning-2026-07-28",
+    "title": "MCP specification: versioning and compatibility",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The table of every pair of old, new and dual-era client and server, and what happens in each.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-8-old-against-new"
+    ]
+  },
+  {
+    "id": "mcp-python-sdk-migration",
+    "title": "MCP Python SDK: migration guide to version 2",
+    "url": "https://py.sdk.modelcontextprotocol.io/migration/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every renamed import and changed behaviour, with code before and after. Search it for your error message.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-8-old-against-new"
+    ]
+  },
+  {
+    "id": "vllm-stack-keda",
+    "title": "vLLM production stack: Autoscaling with KEDA",
+    "url": "https://docs.vllm.ai/projects/production-stack/en/latest/use_cases/autoscaling-keda.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The settings of a working autoscaler for vLLM, from the metric to the test. Its first example uses the queue alone: read it next to experiment 1.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/gpu-serving-and-autoscaling"
+    ]
+  },
+  {
+    "id": "gke-llm-autoscaling",
+    "title": "Google Cloud: Best practices for autoscaling LLM inference workloads with GPUs",
+    "url": "https://cloud.google.com/kubernetes-engine/docs/best-practices/machine-learning/inference/autoscaling",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which metric for which goal, with the limits of each, and why GPU utilisation is a poor choice.",
+    "date": "2026-12-16",
+    "lessons": [
+      "12-production/gpu-serving-and-autoscaling"
+    ]
+  },
+  {
+    "id": "kubernetes-hpa",
+    "title": "Kubernetes: Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The exact algorithm: the formula, the tolerance, several metrics, and the window for going down.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/gpu-serving-and-autoscaling"
+    ]
+  },
+  {
+    "id": "keda-scaledobject-spec",
+    "title": "KEDA: ScaledObject specification",
+    "url": "https://keda.sh/docs/latest/reference/scaledobject-spec/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What each setting really does, including the cooldown period that only counts on the way to zero.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/gpu-serving-and-autoscaling"
+    ]
+  },
+  {
+    "id": "feedly-gpu-autoscaling",
+    "title": "Feedly: Fast autoscaling on GPUs",
+    "url": "https://feedly.com/engineering/posts/fast-autoscaling-on-gpus",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A cold start taken apart, phase by phase, with one idea that made it worse.",
+    "date": "2026-09-02",
+    "lessons": [
+      "12-production/gpu-serving-and-autoscaling"
+    ]
+  },
+  {
+    "id": "google-sre-postmortem-culture",
+    "title": "Google SRE Book, chapter 15: Postmortem Culture",
+    "url": "https://sre.google/sre-book/postmortem-culture/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "When to write a postmortem, how to keep blame out of it, and the Wheel of Misfortune.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/incident-drill"
+    ]
+  },
+  {
+    "id": "google-sre-troubleshooting",
+    "title": "Google SRE Book, chapter 12: Effective Troubleshooting",
+    "url": "https://sre.google/sre-book/effective-troubleshooting/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The full method behind this drill, with the common traps and a real case that took weeks.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/incident-drill"
+    ]
+  },
+  {
+    "id": "google-sre-example-postmortem",
+    "title": "Google SRE Book, appendix D: Example Postmortem",
+    "url": "https://sre.google/sre-book/example-postmortem/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "One complete postmortem to copy the form from: impact, trigger, detection, actions with owners.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/incident-drill"
+    ]
+  },
+  {
+    "id": "google-sre-workbook-postmortems",
+    "title": "Google SRE Workbook, chapter 10: Postmortem Culture",
+    "url": "https://sre.google/workbook/postmortem-culture/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "A bad postmortem and a good one of the same incident, side by side.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/incident-drill"
+    ]
+  },
+  {
+    "id": "fairmlbook-classification",
+    "title": "Barocas, Hardt, Narayanan: Fairness and Machine Learning, chapter 3",
+    "url": "https://fairmlbook.org/classification.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The three definitions with proofs, a credit scoring case, and what such numbers can never show.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/bias-and-fairness"
+    ]
+  },
+  {
+    "id": "propublica-compas-analysis",
+    "title": "ProPublica: How We Analyzed the COMPAS Recidivism Algorithm",
+    "url": "https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The full method and all the tables behind the counts in this lesson.",
+    "date": "2016-05-23",
+    "lessons": [
+      "12-production/bias-and-fairness"
+    ]
+  },
+  {
+    "id": "kleinberg-fairness-tradeoffs",
+    "title": "Kleinberg et al.: Inherent Trade-Offs in the Fair Determination of Risk Scores",
+    "url": "https://arxiv.org/abs/1609.05807",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The proof for scores instead of yes or no answers, and when the exceptions apply.",
+    "date": "2016-09-19",
+    "lessons": [
+      "12-production/bias-and-fairness"
+    ]
+  },
+  {
+    "id": "liang-gpt-detectors-bias",
+    "title": "Liang et al.: GPT detectors are biased against non-native English writers",
+    "url": "https://arxiv.org/abs/2304.02819",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A short, readable measurement of one error rate, split by first language.",
+    "date": "2023-04-06",
+    "lessons": [
+      "12-production/bias-and-fairness"
+    ]
+  },
+  {
+    "id": "anthropic-discrimination-decisions",
+    "title": "Tamkin et al.: Evaluating and Mitigating Discrimination in Language Model Decisions",
+    "url": "https://arxiv.org/abs/2312.03689",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to build pair tests for a language model at scale, with a public data set.",
+    "date": "2023-12-06",
+    "lessons": [
+      "12-production/bias-and-fairness"
     ]
   }
 ]

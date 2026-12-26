@@ -2247,9 +2247,17 @@
         {
           "id": "10-agents/multi-agent-handoffs",
           "title": "Patterns 5b: handoffs between agents",
-          "build": "A triage agent that hands a conversation to a specialist with the right context, and the ways that fails",
-          "status": "planned",
-          "moving": true
+          "build": "A front desk that hands a customer to the right specialist. You write the transfer tool, the switch and the note that goes along, compare three ways to pass the history, and then watch two desks send a customer in circles.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/code-as-action",
