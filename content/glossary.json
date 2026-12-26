@@ -1896,6 +1896,13 @@
     "lesson": "11-evals/code-checks-first~the-same-check-as-a-guard"
   },
   {
+    "id": "gutter",
+    "term": "Gutter",
+    "short": "The empty strip between two columns of text.",
+    "example": "On page 2 of the lesson's guide no line crosses the strip between 267 and 324 points, so a parser can split the page there.",
+    "lesson": "9-rag/parsing-pdfs~step-2-put-the-lines-in-reading-order"
+  },
+  {
     "id": "half-life",
     "term": "Half-life",
     "short": "The time after which something counts half as much. After two half-lives a quarter is left.",
@@ -2267,6 +2274,13 @@
     "lesson": "10-agents/sandboxing~what-stands-between-the-box-and-the-machine"
   },
   {
+    "id": "kerning",
+    "term": "Kerning",
+    "short": "Moving two letters a little closer together or further apart so that they look right. In a PDF it is a small number between pieces of a word.",
+    "example": "In [(T)74(he)-278(depot)] the 74 is kerning and the -278 is a space between words.",
+    "lesson": "9-rag/parsing-pdfs~step-1-from-pen-moves-to-words"
+  },
+  {
     "id": "key",
     "term": "Key (attention)",
     "short": "The vector that says what a token offers. Queries of other tokens are scored against it.",
@@ -2378,6 +2392,13 @@
     "example": "A key copied in step 2 and deleted in step 3 is still in layer 2.",
     "loose": "Nothing to do with the layers of a neural network.",
     "lesson": "12-production/a-containerised-api~the-idea"
+  },
+  {
+    "id": "layout-analysis",
+    "term": "Layout analysis",
+    "short": "Deciding what each part of a page is: text, column, title, table, header or picture. Only then can the parts be put in order.",
+    "example": "A rule for two columns cut a fee table in half. The page had to be recognised as a table first.",
+    "lesson": "9-rag/parsing-pdfs~break-it"
   },
   {
     "id": "leaderboard",
@@ -4666,6 +4687,13 @@
     "lesson": "0-start/messages~one-more-piece-the-system-prompt"
   },
   {
+    "id": "tagged-pdf",
+    "term": "Tagged PDF",
+    "short": "A PDF that also describes its structure: headings, tables and the order to read them in. Many PDFs are not tagged.",
+    "example": "In a tagged file a program can ask which piece is a heading, where it otherwise has to guess from positions.",
+    "lesson": "9-rag/parsing-pdfs~what-the-standard-promises"
+  },
+  {
     "id": "tail-latency",
     "term": "Tail latency",
     "short": "How long the slowest few requests take: the far end of the sorted list, usually described by p95 or p99.",
@@ -4912,6 +4940,13 @@
     "short": "A list in which everything comes after the things it depends on.",
     "example": "A build system compiles a library before the program that uses it. Backpropagation reads such a list from the end.",
     "lesson": "1-neural-networks/backprop-build-micrograd-2~the-idea"
+  },
+  {
+    "id": "tounicode",
+    "term": "ToUnicode",
+    "short": "A table inside a PDF that says which character each number of a font stands for. Without it the page can be shown but its text may not be readable by a program.",
+    "example": "<21> <0054> says that number 0x21 of this font is the letter T.",
+    "lesson": "9-rag/parsing-pdfs~exercise-read-the-fonts-private-numbers"
   },
   {
     "id": "trace",

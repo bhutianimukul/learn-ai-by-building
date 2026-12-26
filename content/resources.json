@@ -9565,5 +9565,55 @@
     "lessons": [
       "1-neural-networks/derivatives-by-nudging"
     ]
+  },
+  {
+    "id": "pypdf-extract-text",
+    "title": "pypdf: Extract text from a PDF",
+    "url": "https://pypdf.readthedocs.io/en/stable/user/extract-text.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The clearest short account of why text extraction is hard, and of when to use OCR instead. Also shows the layout mode.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/parsing-pdfs",
+      "9-rag/tables-scans-and-ocr"
+    ]
+  },
+  {
+    "id": "pymupdf-text-recipes",
+    "title": "PyMuPDF: Recipes for text",
+    "url": "https://pymupdf.readthedocs.io/en/latest/recipes-text.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Runnable recipes: text with positions, reading order, finding tables, and text from one part of a page.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/parsing-pdfs"
+    ]
+  },
+  {
+    "id": "pdf-32000-standard",
+    "title": "Adobe: PDF 32000-1:2008, the PDF 1.7 standard",
+    "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The source for how text is drawn (section 9.4), how letters map to characters (9.10) and tagged PDF (14.8). A reference, not a read.",
+    "date": "2008",
+    "lessons": [
+      "9-rag/parsing-pdfs"
+    ]
+  },
+  {
+    "id": "docling-technical-report",
+    "title": "Docling Technical Report",
+    "url": "https://arxiv.org/abs/2408.09869",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How an open-source converter combines a layout model, a table model and optional OCR, with its running times.",
+    "date": "2024",
+    "lessons": [
+      "9-rag/parsing-pdfs",
+      "9-rag/tables-scans-and-ocr"
+    ]
   }
 ]

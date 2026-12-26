@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of Derivatives by nudging. Slope is how far the output moved divided by how far the input moved. Measure it both ways: f of x plus h minus f of x minus h, divided by 2h, with h about 0.00001. Move each weight against its slope. In the example the slopes are minus 12 and minus 6, and one step takes the loss from 9 to 7.29. Chain rule: 2 times minus 6 is minus 12, with the second slope measured at the output of the first step. Too small a nudge rounds to 0, and accuracy has slope 0 because it is a staircase. For the scores of a language model the slope is the probability minus 1 for the right token, and the probability for the rest. Nudging takes two runs for each weight, so it is used as a test for backpropagation.">
+  <text x="20" y="42" font-size="30">Nudge it and look</text>
+  <path class="ink hl" d="M18 52 C100 58 190 48 268 54"/>
+
+  <text x="20" y="98" font-size="21">slope = output moved / input moved</text>
+  <text x="38" y="130" font-size="19">(f(x + h) − f(x − h)) / (2 * h)</text>
+  <text x="38" y="154" font-size="16" class="soft">both ways, h = 1e-5, 64-bit numbers</text>
+
+  <text x="20" y="200" font-size="21">move AGAINST the slope</text>
+  <text x="38" y="230" font-size="18">slope −  : raise the weight</text>
+  <text x="38" y="256" font-size="18">slope +  : lower it</text>
+  <text x="38" y="282" font-size="16" class="soft">slopes −12 and −6, one small step: loss 9 to 7.29</text>
+
+  <text x="20" y="330" font-size="21">chain rule: multiply</text>
+  <text x="38" y="364" font-size="21">w</text>
+  <path class="ink" d="M58 357 L138 357 M128 350 L140 357 L128 364"/>
+  <text x="80" y="348" font-size="17">× 2</text>
+  <text x="150" y="364" font-size="19">prediction</text>
+  <path class="ink" d="M244 357 L324 357 M314 350 L326 357 L314 364"/>
+  <text x="262" y="348" font-size="17">× −6</text>
+  <text x="336" y="364" font-size="19">loss:  −12</text>
+  <path class="ink hl" d="M386 373 Q408 377 430 372"/>
+  <text x="38" y="394" font-size="16" class="soft">second slope at the PREDICTION (7), not at w (3)</text>
+
+  <text x="20" y="442" font-size="21">a slope of 0 can lie</text>
+  <text x="38" y="470" font-size="17">nudge too small: 2.0 + 1e-16 is 2.0</text>
+  <text x="38" y="496" font-size="17">accuracy is a staircase. train on the loss.</text>
+
+  <text x="20" y="544" font-size="21">slope of the loss for each token's score</text>
+  <text x="38" y="574" font-size="19">probability − 1  for the token that came</text>
+  <text x="38" y="600" font-size="19">probability        for all the others</text>
+
+  <text x="20" y="648" font-size="20">train a network by nudging</text>
+  <path class="ink no" d="M14 643 L268 635"/>
+  <text x="38" y="676" font-size="17">2 runs per weight: 269,030,016 for a small model</text>
+  <text x="38" y="702" font-size="16" class="soft">nudging is the test. backpropagation does the work.</text>
+</svg>

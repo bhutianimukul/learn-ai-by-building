@@ -283,9 +283,15 @@
         {
           "id": "1-neural-networks/derivatives-by-nudging",
           "title": "Derivatives by nudging numbers",
-          "build": "Slope by finite difference; the chain rule on a two-step function",
-          "status": "planned",
-          "moving": false
+          "build": "A function that measures any slope by nudging, one slope for each knob of a small model, one step of training with them, and the chain rule on a two-step function.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "weights"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/backprop-build-micrograd-1",
