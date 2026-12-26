@@ -129,6 +129,13 @@
     "lesson": "8-building/prompt-attacks~limits-in-code-in-full"
   },
   {
+    "id": "anchor-set",
+    "term": "Anchor set",
+    "short": "A small set of labelled answers that never changes and that the judge reads again and again. If its result moves, the judge changed and not the product.",
+    "example": "100 wrong and 100 right answers. The judge failed 90 of the wrong ones yesterday and 75 today: its version changed at night.",
+    "lesson": "11-evals/system-design-evals~break-it"
+  },
+  {
     "id": "answer-extraction",
     "term": "Answer extraction",
     "short": "The code that finds the final answer in a reply that also contains working. It is part of the test: a right answer the code cannot find is scored as wrong.",
@@ -583,6 +590,13 @@
     "example": "A file with six messages, the last one a request for a refund. A new process loads it and sees that this request still waits for a result.",
     "loose": "In model training a checkpoint is a saved copy of the model's weights. The word is the same, the thing is not.",
     "lesson": "10-agents/checkpoints-and-resuming~the-idea"
+  },
+  {
+    "id": "checkpointer",
+    "term": "Checkpointer",
+    "short": "The part of a graph library that saves the state after every super-step and finds it again, in memory, in a file or in a database.",
+    "example": "A graph compiled with a SQLite checkpointer leaves seven rows for a run of five super-steps. A new process opens the same file and goes on.",
+    "lesson": "10-agents/langgraph-checkpoints~the-idea"
   },
   {
     "id": "chunk",
@@ -1136,6 +1150,13 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "graph-edge",
+    "term": "Edge (of an agent graph)",
+    "short": "What runs after a node: always the same node, or a function that looks at the state and picks one.",
+    "example": "After tools always comes model. After model a function picks tools when there is a request, and the end when there is none.",
+    "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
+  },
+  {
     "id": "reasoning-effort",
     "term": "Effort (reasoning effort)",
     "short": "A setting that tells a reasoning model how much to think before it answers. More effort means more thinking tokens, more cost and a longer wait.",
@@ -1463,6 +1484,13 @@
     "example": "50,000 rows of 768 float32 numbers take 153.6 MB; as float64 they take 307.2 MB.",
     "loose": "Also called single precision. PyTorch's default; NumPy's default is float64.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "run-fork",
+    "term": "Fork (of a run)",
+    "short": "A second ending for a saved run: a copy of an earlier checkpoint with a changed value, from which the graph runs on. The old line stays.",
+    "example": "The rule is changed from full to half before the amount was decided. The branch pays 30 euros where the first run paid 60.",
+    "lesson": "10-agents/langgraph-checkpoints~the-idea"
   },
   {
     "id": "front-matter",
@@ -2425,6 +2453,13 @@
     "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
   },
   {
+    "id": "graph-node",
+    "term": "Node (of an agent graph)",
+    "short": "One step of a program that is written as a graph: a function that reads the shared state and returns only what is new.",
+    "example": "The node tools reads the last message, runs the tool it asks for, and returns one message with the result.",
+    "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
+  },
+  {
     "id": "null-hypothesis",
     "term": "Null hypothesis",
     "short": "The assumption that a test starts from: nothing is going on, and what you see is luck.",
@@ -2662,6 +2697,13 @@
     "example": "With a 95% range and one look an hour, 17 of 100 simulated releases that changed nothing were rolled back.",
     "loose": "Statistics books call the honest version sequential testing or interim analysis.",
     "lesson": "12-production/cicd-canary-and-rollback~the-price-of-looking-every-hour"
+  },
+  {
+    "id": "pending-writes",
+    "term": "Pending writes",
+    "short": "The stored results of nodes that finished in a super-step in which another node failed. On resume the finished nodes are not run again.",
+    "example": "Two look-ups run side by side and one fails. After the restart only the failed one runs again.",
+    "lesson": "10-agents/langgraph-checkpoints~when-half-a-super-step-fails"
   },
   {
     "id": "percentage-point",
@@ -3182,6 +3224,13 @@
     "example": "Logged in as one customer, ask the assistant for another customer's order, and look at whether the address comes back.",
     "loose": "Also used for running a fixed list of attack prompts against a model. That gives a rate on a list. Looking for new ways in is the other half.",
     "lesson": "12-production/red-teaming-your-app~the-idea"
+  },
+  {
+    "id": "graph-reducer",
+    "term": "Reducer",
+    "short": "A function of two values, the old one and an update, that returns the new one. It says how one key of the state is merged.",
+    "example": "With + as the reducer, a list of 3 messages and an update of 1 give 4. Without a reducer the update replaces the list, and 1 is left.",
+    "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
   },
   {
     "id": "reference-answer",
@@ -3893,6 +3942,13 @@
     "lesson": "10-agents/subagents~the-idea"
   },
   {
+    "id": "super-step",
+    "term": "Super-step",
+    "short": "One round of a graph: the nodes whose turn it is run on the same state, their updates are merged, then the edges are followed.",
+    "example": "An agent that asks for two tools, one per reply, takes five: model, tools, model, tools, model.",
+    "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
+  },
+  {
     "id": "symlink",
     "term": "Symbolic link",
     "short": "A name in a folder that leads to another file or folder, possibly somewhere else. Programs that open the name get the target.",
@@ -3970,6 +4026,14 @@
     "lesson": "8-building/images-and-files~a-pdf-is-two-inputs"
   },
   {
+    "id": "graph-thread",
+    "term": "Thread (of checkpoints)",
+    "short": "The name under which the checkpoints of one conversation or run are stored together. The same name means the same memory.",
+    "example": "Each support ticket gets its own thread, such as ticket-881. Two customers on one thread would see each other's messages.",
+    "loose": "It has nothing to do with the threads of an operating system.",
+    "lesson": "10-agents/langgraph-checkpoints~the-idea"
+  },
+  {
     "id": "confidence-threshold",
     "term": "Threshold",
     "short": "A cut-off on a classifier's score. Answers that score at least the threshold are kept, and the rest are passed to something else.",
@@ -3992,6 +4056,13 @@
     "example": "First text at 800 ms and the end at 1,400 ms: the time to first token is 800 ms, and a person can start reading then.",
     "loose": "Teams measure it at different points: the first byte, the first event of any kind, or the first text a person can read. Say which one you mean.",
     "lesson": "8-building/streaming~the-idea"
+  },
+  {
+    "id": "time-travel",
+    "term": "Time travel (in a graph)",
+    "short": "Going back to an earlier checkpoint and running on from there, with the state as it was or with a changed value.",
+    "example": "You go back to the checkpoint before a refund and run on. The state is the old one, but the shop pays a second time.",
+    "lesson": "10-agents/langgraph-checkpoints~the-idea"
   },
   {
     "id": "timeout",

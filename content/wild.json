@@ -1822,5 +1822,32 @@
       "type": "engineering blog of the company"
     },
     "as_of": "September 2026"
+  },
+  {
+    "id": "dropbox-dash-eval-gates",
+    "company": "Dropbox",
+    "industry": "File storage and workplace search",
+    "country": "USA",
+    "topics": [
+      "eval pipeline",
+      "regression gate",
+      "LLM as judge",
+      "live traffic"
+    ],
+    "lessons": [
+      "11-evals/system-design-evals"
+    ],
+    "problem": "Dash answers questions from a company's own documents. One answer passes through search, ranking, a prompt and a model, and a small change in any of them can spoil it. Regressions had \"slipped into staging\".",
+    "turn": "You may run an automatic eval on every pull request, and it must stay short. How many questions do you put in it, and which kinds? What do you leave for later?",
+    "built": "Every pull request starts about 150 fixed queries, judged automatically, with results in under 10 minutes. They cover several document sources, questions without an answer, and questions that are not in English. After a merge the full suite runs again, with checks of latency and cost. Live traffic is sampled all the time and scored with the same metrics. Each test records the retriever version, the prompt hash and the model.",
+    "happened": "They write that regressions \"that once slipped into staging were caught at the pull-request level\". The post gives no count of how many.",
+    "surprise": "\"One of the biggest surprises was how many regressions came not from swapping models but from editing prompts.\" And the judge needed the same care as the product: its prompts \"need versioning, testing, and recalibration\".",
+    "source": {
+      "title": "A practical blueprint for evaluating conversational AI at scale",
+      "url": "https://dropbox.tech/machine-learning/practical-blueprint-evaluating-conversational-ai-at-scale-dash",
+      "date": "2025-10-02",
+      "type": "engineering blog"
+    },
+    "as_of": "described in October 2025"
   }
 ]

@@ -2823,9 +2823,16 @@
         {
           "id": "11-evals/reference-metrics",
           "title": "Reference metrics: exact match, BLEU, ROUGE, embedding similarity",
-          "build": "Each from scratch, and three answers where each one misleads",
-          "status": "planned",
-          "moving": false
+          "build": "Four ways to score a reply against a written answer, each in a few lines: exact match, BLEU, ROUGE-L and the cosine of two embeddings. Then a pass mark that looks excellent on 48 recorded replies and lets four wrong ones through on the next 32.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "cosine-similarity"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/llm-as-judge",

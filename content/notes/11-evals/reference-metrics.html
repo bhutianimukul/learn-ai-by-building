@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Reference metrics. Close is not right. Exact match asks: the same text? Use it for labels, ids and numbers. BLEU is the shared phrases of 1 to 4 words divided by the reply, clipped, times a penalty for short replies. ROUGE is the shared words divided by the reference; ROUGE-L uses the longest common subsequence and balances both sides. Embedding similarity asks whether two texts are about the same thing. The wrong reply 'open on Saturday' got ROUGE-L 0.79 and BLEU 0.57; the right reply 'sorry, we are closed at the weekend' got 0.09 and 0. 'I hate this movie' was closer to 'I love this movie' than 'This film is wonderful'. A pass mark agreed with people on 46 of 48 replies and then let 4 of 13 bad ones through on new questions. Use these metrics as a smoke alarm over a set, with fixed settings, never to pass one reply.">
+  <text x="20" y="42" font-size="30">Close is not right</text>
+  <path class="ink hl" d="M18 52 C100 58 180 48 256 54"/>
+
+  <text x="20" y="96" font-size="21">Exact match: the same text?</text>
+  <text x="38" y="122" font-size="17">clean both sides first. labels, ids, numbers</text>
+
+  <text x="20" y="166" font-size="21">BLEU: shared phrases / reply</text>
+  <text x="38" y="192" font-size="17">runs of 1, 2, 3, 4 words, multiplied</text>
+  <text x="38" y="216" font-size="17">clip: “the” x 7 counts 2 of 7</text>
+  <text x="38" y="240" font-size="17">short reply: times e^(1 - r/c)</text>
+
+  <text x="20" y="284" font-size="21">ROUGE: shared words / reference</text>
+  <text x="38" y="310" font-size="17">ROUGE-L: longest common order, both sides</text>
+
+  <text x="20" y="354" font-size="21">Embeddings: about the same thing?</text>
+  <text x="38" y="380" font-size="17">love / hate this movie: 0.73</text>
+  <text x="38" y="404" font-size="17">love / “this film is wonderful”: 0.72</text>
+
+  <text x="20" y="450" font-size="21">“Is the line open on Saturday?”</text>
+  <text x="38" y="478" font-size="17">“open on Saturday from 9:00 …”</text>
+  <text x="318" y="478" font-size="18">0.79 wrong</text>
+  <path class="ink no" d="M36 474 L292 468"/>
+  <text x="38" y="504" font-size="17">“closed at the weekend”</text>
+  <text x="318" y="504" font-size="18">0.09 right</text>
+  <path class="ink hl" d="M316 512 Q360 518 406 511"/>
+
+  <text x="20" y="552" font-size="21">A pass mark, ROUGE-L 0.45</text>
+  <text x="38" y="580" font-size="17">48 replies: agrees with us on 46</text>
+  <text x="38" y="604" font-size="17">32 new ones: 4 of 13 bad ones pass</text>
+  <text x="38" y="628" font-size="15" class="soft">loud faults are far away. quiet ones are one word away</text>
+
+  <text x="20" y="672" font-size="21">Good for</text>
+  <text x="38" y="698" font-size="17">averages over a set, same settings, week to week</text>
+  <text x="38" y="722" font-size="17">old output against new: which ten do I read?</text>
+  <path class="ink hl" d="M36 730 Q180 737 364 729"/>
+
+  <text x="20" y="766" font-size="16" class="soft">one small model. verdicts and references are ours.</text>
+</svg>

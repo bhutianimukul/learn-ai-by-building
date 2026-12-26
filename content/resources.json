@@ -3249,7 +3249,9 @@
       "12-production/quality-monitoring-and-drift",
       "12-production/the-feedback-loop",
       "11-evals/a-review-interface",
-      "11-evals/online-evals-and-ab-tests"
+      "11-evals/online-evals-and-ab-tests",
+      "11-evals/system-design-evals",
+      "11-evals/project-assistant-eval-suite"
     ]
   },
   {
@@ -3279,7 +3281,8 @@
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/error-analysis-name-and-count",
       "8-building/project-document-extraction",
-      "11-evals/a-review-interface"
+      "11-evals/a-review-interface",
+      "11-evals/project-assistant-eval-suite"
     ]
   },
   {
@@ -3324,7 +3327,9 @@
       "11-evals/multi-turn-evals",
       "12-production/quality-monitoring-and-drift",
       "12-production/the-feedback-loop",
-      "11-evals/online-evals-and-ab-tests"
+      "11-evals/online-evals-and-ab-tests",
+      "11-evals/system-design-evals",
+      "11-evals/project-assistant-eval-suite"
     ]
   },
   {
@@ -3618,7 +3623,8 @@
     "lessons": [
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/error-analysis-name-and-count",
-      "11-evals/does-the-judge-agree"
+      "11-evals/does-the-judge-agree",
+      "11-evals/system-design-evals"
     ]
   },
   {
@@ -4559,7 +4565,8 @@
       "11-evals/golden-datasets",
       "11-evals/llm-as-judge",
       "11-evals/does-the-judge-agree",
-      "11-evals/synthetic-eval-data"
+      "11-evals/synthetic-eval-data",
+      "11-evals/project-assistant-eval-suite"
     ]
   },
   {
@@ -5030,7 +5037,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/pattern-chaining-and-routing",
-      "10-agents/pattern-orchestrator"
+      "10-agents/pattern-orchestrator",
+      "10-agents/langgraph-state-nodes-edges"
     ]
   },
   {
@@ -5733,7 +5741,8 @@
     "adds": "The three durability settings, and which crash each one survives. Read it after building your own checkpoint: the trade-offs are the same.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/checkpoints-and-resuming"
+      "10-agents/checkpoints-and-resuming",
+      "10-agents/langgraph-checkpoints"
     ]
   },
   {
@@ -8050,6 +8059,79 @@
     "date": "2021-05-20",
     "lessons": [
       "9-rag/updates-and-deletes"
+    ]
+  },
+  {
+    "id": "langgraph-graph-api",
+    "title": "LangGraph docs: Graph API overview",
+    "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "State, reducers, nodes and edges in full, with what compile checks and what may change under a saved run. Start with the part on reducers.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-state-nodes-edges",
+      "10-agents/langgraph-checkpoints"
+    ]
+  },
+  {
+    "id": "langgraph-quickstart",
+    "title": "LangGraph docs: Quickstart",
+    "url": "https://docs.langchain.com/oss/python/langgraph/quickstart",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A small agent as a graph with a real model. Compare its two nodes and its route with the ones you wrote.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-state-nodes-edges"
+    ]
+  },
+  {
+    "id": "langgraph-control-flow",
+    "title": "LangGraph docs: Build sequences, branches, and loops",
+    "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Branches that run side by side and meet again, the list form of an edge, deferred nodes and loops with a limit.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-state-nodes-edges"
+    ]
+  },
+  {
+    "id": "langgraph-time-travel",
+    "title": "LangGraph docs: Use time-travel",
+    "url": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Replay and fork with short examples, and the cases this lesson leaves out: graphs inside graphs, and pauses.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-checkpoints"
+    ]
+  },
+  {
+    "id": "langgraph-fault-tolerance",
+    "title": "LangGraph docs: Fault tolerance",
+    "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What runs again after a failure, and how to build a key for a payment from saved state. The next step after this lesson's key exercise.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-checkpoints"
+    ]
+  },
+  {
+    "id": "dropbox-dash-evals-blueprint",
+    "title": "Dropbox: A practical blueprint for evaluating conversational AI at scale",
+    "url": "https://dropbox.tech/machine-learning/practical-blueprint-evaluating-conversational-ai-at-scale-dash",
+    "kind": "post",
+    "cost": "free",
+    "adds": "A whole eval pipeline of one product, described by its team: the data sets, the judge, what runs on a pull request and after a merge, and how live traffic is scored. Read the table of triggers in step 4.",
+    "date": "2025-10-02",
+    "lessons": [
+      "11-evals/system-design-evals"
     ]
   }
 ]
