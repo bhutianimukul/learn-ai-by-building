@@ -19,7 +19,7 @@ This is the portfolio service, version 2. Version 1 is a document assistant: it 
 
 ### What runs on this page
 
-- **Version 1 has no lesson page yet.** You need nothing from it. A small version is supplied, put together from lessons that are live: [keyword search](#/l/9-rag/keyword-search-bm25), [citations](#/l/9-rag/citations) and [saying "I don't know"](#/l/9-rag/saying-i-dont-know). It has no hybrid search.
+- **Version 1 is [the document assistant](#/l/9-rag/project-document-assistant).** You need nothing from it. A smaller version is supplied here, put together from these lessons: [keyword search](#/l/9-rag/keyword-search-bm25), [citations](#/l/9-rag/citations) and [saying "I don't know"](#/l/9-rag/saying-i-dont-know). It has no hybrid search.
 - **The answers of version 1 are recordings** of a real, small model: SmolLM2 with 1.7 billion parameters, 36 questions, 25 December 2026.
 - **The model that chooses the tools is a stand-in**: rules written by us. It has one bad habit on purpose. It trusts an amount in a note more than the price of the parcel.
 - **The parcels and all times are invented.** The service's logic runs here. Its web server, in the full script, is about 30 lines that we have not started.
