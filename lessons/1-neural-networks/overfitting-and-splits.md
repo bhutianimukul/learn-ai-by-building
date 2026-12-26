@@ -502,7 +502,7 @@ Shuffling rows gives 85%, shuffling builds gives 61%. The 85% should have made y
 <svg viewBox="0 0 440 130" role="img" aria-label="Three copies of build 7 spread over training and validation is a mistake. All three copies in one pile is right.">
   <text x="12" y="34" font-size="19">train: 7 7    validation: 7</text>
   <path class="ink no" d="M8 29 L250 24"/>
-  <text x="270" y="34" font-size="16" class="soft">remembering looks like skill</text>
+  <text x="266" y="34" font-size="14.5" class="soft">remembering looks like skill</text>
   <text x="12" y="88" font-size="19">train: 7 7 7    validation: 9 9 9</text>
   <path class="ink hl" d="M10 97 Q130 104 276 96"/>
   <text x="12" y="120" font-size="16" class="soft">split the builds, then collect their rows</text>

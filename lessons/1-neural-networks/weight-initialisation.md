@@ -109,7 +109,7 @@ The same multiplying happens on the way back. [Backpropagation](#/l/1-neural-net
   <text x="12" y="72" font-size="20">ReLU:  √(2 / n)</text>
   <text x="200" y="72" font-size="18">Kaiming</text>
   <path class="ink hl" d="M10 81 Q80 87 158 80"/>
-  <text x="12" y="106" font-size="16" class="soft">the 2 pays for the half that ReLU sets to 0. n = inputs per neuron</text>
+  <text x="12" y="106" font-size="14.5" class="soft">the 2 pays for the half that ReLU sets to 0. n = inputs per neuron</text>
 </svg>
 </figure>
 
