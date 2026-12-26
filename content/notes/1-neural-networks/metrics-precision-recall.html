@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of precision and recall: four boxes TP, FN, FP, TN. Recall divides by all frauds, precision by all flags, false positive rate by all honest payments. At a threshold of 0.5: 15 of 20, 15 of 34, 19 of 380. With ten times more honest payments recall and AUC stay and precision falls from 44 to 7 percent. Accuracy of never flagging: 95 percent.">
+  <text x="20" y="42" font-size="28">Four counts, then divide</text>
+  <path class="ink hl" d="M18 52 C110 58 230 48 338 54"/>
+
+  <text x="140" y="92" font-size="16" class="soft">flagged</text><text x="280" y="92" font-size="16" class="soft">let through</text>
+  <text x="38" y="128" font-size="18">fraud</text><text x="38" y="180" font-size="18">honest</text>
+  <path class="ink" d="M126 102 L410 102 L410 202 L126 202 Z M268 102 L268 202 M126 152 L410 152"/>
+  <text x="146" y="134" font-size="19">TP 15</text><text x="288" y="134" font-size="19">FN 5</text>
+  <text x="146" y="184" font-size="19">FP 19</text><text x="288" y="184" font-size="19">TN 361</text>
+
+  <text x="20" y="248" font-size="21">which group do you divide by?</text>
+  <text x="38" y="278" font-size="17">recall: all frauds</text><text x="270" y="278" font-size="17">15 / 20 = 75%</text>
+  <text x="38" y="306" font-size="17">precision: all flags</text><text x="270" y="306" font-size="17">15 / 34 = 44%</text>
+  <path class="ink hl" d="M36 314 Q110 320 176 313"/>
+  <text x="38" y="334" font-size="17">false positive rate: all honest</text><text x="270" y="334" font-size="17">19 / 380 = 5%</text>
+  <text x="38" y="364" font-size="17">accuracy 94%</text>
+  <path class="ink no" d="M32 359 L142 352"/>
+  <text x="160" y="364" font-size="17">"never fraud" has 95%</text>
+
+  <text x="20" y="412" font-size="21">move the threshold</text>
+  <text x="38" y="440" font-size="17">lower: catch more, bother more</text>
+  <text x="38" y="466" font-size="17">recall 85% to 90%: 45 flags to 135</text>
+  <text x="38" y="490" font-size="16" class="soft">pick it from the cost of a miss, not from habit</text>
+
+  <text x="20" y="538" font-size="21">ten times more honest payments</text>
+  <text x="38" y="566" font-size="17">recall 75%, AUC 0.943: stay</text>
+  <text x="38" y="592" font-size="17">precision 44%</text>
+  <path class="ink" d="M148 586 L178 586 M170 580 L180 586 L170 592"/>
+  <text x="190" y="592" font-size="17">7%</text>
+  <path class="ink hl" d="M186 600 Q200 605 216 599"/>
+
+  <text x="20" y="640" font-size="21">curves, all thresholds at once</text>
+  <text x="38" y="668" font-size="17">AUC: does a fraud score above an honest one?</text>
+  <text x="38" y="694" font-size="17">rare positives: look at precision-recall</text>
+  <text x="20" y="738" font-size="16" class="soft">400 made-up payments, 20 frauds. 20 is few: 55 to 90%.</text>
+</svg>

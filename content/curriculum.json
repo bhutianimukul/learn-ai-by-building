@@ -523,9 +523,17 @@
         {
           "id": "1-neural-networks/metrics-precision-recall",
           "title": "Classical ML 3: precision, recall and the confusion matrix",
-          "build": "Every metric from four counts; move the threshold; ROC and PR curves",
-          "status": "planned",
-          "moving": false
+          "build": "Every common measure of a yes/no classifier from four counts, a threshold chosen from the recall you need, and the ROC and precision-recall curves drawn from your own points.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "python-zip-enumerate",
+            "python-comprehensions",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/decision-trees",
