@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of A multi-layer perceptron. A layer is a list of neurons that read the same inputs; the next layer reads their answers. For XOR the hidden layer puts both yes cases on the same point. Blame flows back through the connecting weight, and only if the neuron was on. Without an activation 16 neurons equal one line, 88 of 100. Equal starts stay equal. Two hidden neurons can do XOR but only 6 of 40 starts find it; 16 find it 40 of 40. In a transformer this is the feed-forward block, on each token alone, 59 percent of SmolLM2-135M.">
+  <text x="20" y="42" font-size="30">Neurons reading neurons</text>
+  <path class="ink hl" d="M18 52 C100 58 230 48 324 54"/>
+
+  <text x="20" y="96" font-size="21">inputs</text>
+  <path class="ink" d="M82 90 L112 90 M103 83 L114 90 L103 97"/>
+  <text x="124" y="96" font-size="21">hidden layer + bend</text>
+  <path class="ink" d="M300 90 L330 90 M321 83 L332 90 L321 97"/>
+  <text x="342" y="96" font-size="21">output</text>
+  <text x="38" y="128" font-size="17" class="soft">a layer: same inputs, own weights, a list comes out</text>
+
+  <text x="20" y="176" font-size="21">XOR: the hidden layer moves the points</text>
+  <text x="38" y="206" font-size="18">0,1 and 1,0 both land on (1, 0)</text>
+  <text x="38" y="230" font-size="17" class="soft">now one straight line is enough</text>
+
+  <text x="20" y="280" font-size="21">Backwards, in one pass</text>
+  <text x="38" y="310" font-size="18">my blame = blame at the output</text>
+  <text x="112" y="334" font-size="18">× the weight between us</text>
+  <text x="112" y="358" font-size="18">× (was I on? 1 : 0)</text>
+  <text x="38" y="384" font-size="17" class="soft">check it: nudge every number, compare</text>
+
+  <text x="20" y="434" font-size="21">Two ways to waste 16 neurons</text>
+  <text x="38" y="464" font-size="18">no bend</text>
+  <text x="170" y="464" font-size="18">= one straight line, 88 of 100</text>
+  <text x="38" y="490" font-size="18">equal start</text>
+  <text x="170" y="490" font-size="18">= copies for ever</text>
+
+  <text x="20" y="540" font-size="21">Can do it ≠ will find it</text>
+  <path class="ink hl" d="M18 549 Q120 556 226 548"/>
+  <text x="38" y="574" font-size="18">XOR solved, of 40 random starts:</text>
+  <text x="38" y="600" font-size="18">2 neurons: 6     4: 21     8: 37     16: 40</text>
+
+  <text x="20" y="650" font-size="21">In every transformer layer</text>
+  <text x="38" y="680" font-size="18">max(0, x·W₁ + b₁)·W₂ + b₂</text>
+  <text x="38" y="706" font-size="17">512 → 2,048 → 512 in 2017</text>
+  <text x="38" y="730" font-size="17">each token alone. mixing is attention's job</text>
+  <text x="38" y="754" font-size="17">59% of SmolLM2-135M's numbers sit here</text>
+  <text x="38" y="782" font-size="16" class="soft">this version is the 2017 one. newer blocks add a gate</text>
+</svg>

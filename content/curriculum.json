@@ -333,9 +333,17 @@
         {
           "id": "1-neural-networks/an-mlp",
           "title": "A multi-layer perceptron",
-          "build": "Layers of neurons that learn XOR and a two-moons dataset",
-          "status": "planned",
-          "moving": false
+          "build": "A small network in plain Python, one layer of neurons feeding another. You train it on XOR, which one neuron cannot do, and on two interlocking half circles. Then you write the feed-forward block of a transformer with the same function.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "neuron",
+            "weights",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/loss-functions",
