@@ -46,7 +46,8 @@
     "adds": "Section 2.2 describes byte-level BPE and the rule against merging across character categories, in half a page.",
     "date": "2019",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "3-transformer/assembling-a-gpt"
     ]
   },
   {
@@ -220,7 +221,9 @@
     "adds": "A complete language model in about 200 lines of plain Python with no libraries. After this lesson you can read nearly every line of its syntax, even before you know what the model does.",
     "date": "2026-02-11",
     "lessons": [
-      "0-start/just-enough-python"
+      "0-start/just-enough-python",
+      "3-transformer/assembling-a-gpt",
+      "3-transformer/training-microgpt"
     ]
   },
   {
@@ -10989,7 +10992,8 @@
       "3-transformer/self-attention",
       "3-transformer/positional-encoding",
       "3-transformer/scaling-and-the-causal-mask",
-      "3-transformer/multi-head-attention"
+      "3-transformer/multi-head-attention",
+      "3-transformer/assembling-a-gpt"
     ]
   },
   {
@@ -11280,7 +11284,8 @@
     "adds": "Pictures of real heads, and a test of what each one finds. Some follow grammar, others mostly look at a separator.",
     "date": "2019-06",
     "lessons": [
-      "3-transformer/multi-head-attention"
+      "3-transformer/multi-head-attention",
+      "3-transformer/encoders-and-bert"
     ]
   },
   {
@@ -11378,7 +11383,8 @@
     "date": "2018",
     "lessons": [
       "6-post-training/rl-rewards-and-policies",
-      "6-post-training/rl-a-small-game"
+      "6-post-training/rl-a-small-game",
+      "6-post-training/policy-gradients"
     ]
   },
   {
@@ -11656,6 +11662,175 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "5-training/dedupe-clean-filter"
+    ]
+  },
+  {
+    "id": "karpathy-nanogpt-model",
+    "title": "Karpathy: nanoGPT, model.py (the class GPT)",
+    "url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The same forward pass in PyTorch, with shapes in the comments. After this lesson you can name every table it creates, and it can load GPT-2's trained weights.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "3-transformer/assembling-a-gpt"
+    ]
+  },
+  {
+    "id": "raschka-kv-cache",
+    "title": "Raschka: Understanding and Coding the KV Cache in LLMs from Scratch",
+    "url": "https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The same build in PyTorch, inside a full GPT, with timings and a version that reserves its memory first.",
+    "date": "2025-06-17",
+    "lessons": [
+      "7-inference/kv-cache"
+    ]
+  },
+  {
+    "id": "hf-cache-explanation",
+    "title": "Hugging Face Transformers: Caching",
+    "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How the cache looks inside a real library, with the shapes and a generation loop written by hand.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/kv-cache"
+    ]
+  },
+  {
+    "id": "hf-cache-strategies",
+    "title": "Hugging Face Transformers: Cache strategies",
+    "url": "https://huggingface.co/docs/transformers/main/en/kv_cache",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Growing, reserved, offloaded and quantized caches in one table, and when to choose which.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/kv-cache"
+    ]
+  },
+  {
+    "id": "pagedattention-paper",
+    "title": "Kwon et al.: Efficient Memory Management for LLM Serving with PagedAttention",
+    "url": "https://arxiv.org/abs/2309.06180",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind vLLM. Its background section explains both phases and why the cache's memory is hard to manage.",
+    "date": "2023",
+    "lessons": [
+      "7-inference/kv-cache",
+      "7-inference/prefill-and-decode"
+    ]
+  },
+  {
+    "id": "devlin-bert-2018",
+    "title": "Devlin et al.: BERT",
+    "url": "https://arxiv.org/abs/1810.04805",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind this lesson. Read section 3 for the hidden tokens, and table 8 for what happens with other ways of hiding.",
+    "date": "2018-10-11",
+    "lessons": [
+      "3-transformer/encoders-and-bert"
+    ]
+  },
+  {
+    "id": "modernbert-blog-2024",
+    "title": "Finally, a Replacement for BERT",
+    "url": "https://huggingface.co/blog/modernbert",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The makers of ModernBERT on where encoders are used today and what they cost next to large models. Written by people who want you to use one.",
+    "date": "2024-12-19",
+    "lessons": [
+      "3-transformer/encoders-and-bert"
+    ]
+  },
+  {
+    "id": "bert-base-uncased-card",
+    "title": "Model card: bert-base-uncased",
+    "url": "https://huggingface.co/google-bert/bert-base-uncased",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Fill-in-the-blank examples from the real model, how it was trained, and examples of the biases it picked up.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "3-transformer/encoders-and-bert"
+    ]
+  },
+  {
+    "id": "hinton-distillation",
+    "title": "Hinton, Vinyals and Dean: Distilling the Knowledge in a Neural Network",
+    "url": "https://arxiv.org/abs/1503.02531",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The source of the temperature, the T² and the digit that the student never saw. Short and readable. Sections 1 to 3 are enough.",
+    "date": "2015-03-09",
+    "lessons": [
+      "5-training/distillation"
+    ]
+  },
+  {
+    "id": "distilbert-paper",
+    "title": "Sanh et al.: DistilBERT, a distilled version of BERT",
+    "url": "https://arxiv.org/abs/1910.01108",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Distillation used while pretraining a language model: 40% smaller, 60% faster, 97% of the test scores kept.",
+    "date": "2019-10-02",
+    "lessons": [
+      "5-training/distillation"
+    ]
+  },
+  {
+    "id": "kim-rush-sequence-distillation",
+    "title": "Kim and Rush: Sequence-Level Knowledge Distillation",
+    "url": "https://arxiv.org/abs/1606.07947",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The step from copying probabilities word by word to training on whole texts that the teacher wrote. We read the abstract.",
+    "date": "2016-06-25",
+    "lessons": [
+      "5-training/distillation"
+    ]
+  },
+  {
+    "id": "stanton-distillation",
+    "title": "Stanton et al.: Does Knowledge Distillation Really Work?",
+    "url": "https://arxiv.org/abs/2106.05945",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Students often stay far from their teachers, even when they are big enough to match. We read the abstract.",
+    "date": "2021-06-10",
+    "lessons": [
+      "5-training/distillation"
+    ]
+  },
+  {
+    "id": "williams-reinforce-1992",
+    "title": "Williams: Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+    "url": "https://mlanthology.org/mlj/1992/williams1992mlj-simple",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that named REINFORCE. The link is the abstract page. For the derivation, chapter 13 of Sutton and Barto is easier to read.",
+    "date": "1992",
+    "lessons": [
+      "6-post-training/policy-gradients"
+    ]
+  },
+  {
+    "id": "ahmadian-back-to-basics",
+    "title": "Ahmadian et al.: Back to Basics, Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs",
+    "url": "https://arxiv.org/abs/2402.14740",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case that the rule of this lesson is enough for language models. One paper, so read it as an argument. We read the abstract.",
+    "date": "2024-02-26",
+    "lessons": [
+      "6-post-training/policy-gradients"
     ]
   }
 ]

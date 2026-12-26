@@ -1123,9 +1123,16 @@
         {
           "id": "5-training/dedupe-clean-filter",
           "title": "Dataset engineering 2: remove duplicates, clean, filter",
-          "build": "Exact and near-duplicate detection with MinHash, and quality filters",
-          "status": "planned",
-          "moving": false
+          "build": "A pipeline that takes 400 rows down to the ones worth training on. Exact copies by key, near copies by MinHash and buckets, and filters tested against rows you have read.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "python-comprehensions",
+            "python-slicing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/format-and-coverage",

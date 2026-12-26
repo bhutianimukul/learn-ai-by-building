@@ -495,7 +495,8 @@
       "small models"
     ],
     "lessons": [
-      "8-building/when-not-to-use-an-llm"
+      "8-building/when-not-to-use-an-llm",
+      "5-training/should-you-fine-tune"
     ],
     "problem": "Thumbtack reviews the messages that customers and professionals send each other, to stop the ones that break its rules. They report that “cases involving offensive language can be caught with simple keyword-based rules”, but that other kinds, such as someone looking for a job or a business partner instead of a service, “are much harder to detect”. Their older machine-learning model, a kind of neural network called a CNN, “struggled with nuanced language, sarcasm, and implied threats”. A language model could read the subtle ones. But most messages are fine, and “the sheer volume of messages handled by Thumbtack can lead to significant costs over time”.",
     "built": "They kept the rule-based engine for the obvious cases. For the subtle ones they fine-tuned a language model, after prompting alone gave poor results on their test set. Then they dealt with the bill: “Since most of the messages on our platform are legitimate, it would be inefficient and costly to let the LLM review every single message.” Their old model went in front as a filter: “By adjusting its threshold, we repurposed it as a pre-filter to identify and pass through most of the good messages without needing further review.”",
@@ -545,7 +546,8 @@
       "rules against models"
     ],
     "lessons": [
-      "8-building/when-not-to-use-an-llm"
+      "8-building/when-not-to-use-an-llm",
+      "5-training/distillation"
     ],
     "problem": "Fin, Intercom's support agent, must answer in the customer's language, and only in the languages each business has switched on. One way to find the language is a separate call to a language model before the real one. They write: “extra LLM calls slows things down, and we want Fin to be fast.” Their existing small detector, fastText, was wrong on short, casual messages: it called “im need help” German with 92% confidence.",
     "built": "Their answer was “lighter models, trained for just one job: detecting language”. They trained two small classifiers on top of existing models, DistilBERT Multilingual (135 million parameters) and XLM-RoBERTa (280 million), for 45 languages. They trained on public web text and on “about 100K” of their own conversations, which a language model labelled offline.",

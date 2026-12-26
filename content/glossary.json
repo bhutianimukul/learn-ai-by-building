@@ -492,6 +492,14 @@
     "lesson": "8-building/choosing-a-model~step-1-score-one-candidate"
   },
   {
+    "id": "rl-baseline",
+    "term": "Baseline (in reinforcement learning)",
+    "short": "The reward you usually get. It is subtracted from each reward, so that a result below the usual counts as bad. It changes the noise of the learning, not its average direction.",
+    "example": "The average reward so far is 0.5. A thumbs up counts as +0.5, no thumb as -0.5.",
+    "loose": "Elsewhere a baseline is the simple solution you measure first.",
+    "lesson": "6-post-training/policy-gradients~the-idea"
+  },
+  {
     "id": "batch",
     "term": "Batch",
     "short": "A group of training examples handled together in one step. Their adjustments are averaged and applied once.",
@@ -1749,6 +1757,14 @@
     "example": "With table E of shape (4, 3), E[[3, 0, 3]] is the rows for ids 3, 0 and 3: shape (3, 3).",
     "loose": "In model code it is often named wte.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "encoder",
+    "term": "Encoder",
+    "short": "A transformer in which every token may look at every other, before and after. It reads a complete text and gives one list of numbers for each token.",
+    "example": "BERT is an encoder. It can label a mail as spam in one pass, but it cannot write a reply.",
+    "loose": "People also say encoder for any part that turns an input into vectors, for example an image encoder.",
+    "lesson": "3-transformer/encoders-and-bert~the-idea"
   },
   {
     "id": "end-token",
@@ -3349,6 +3365,21 @@
     "lesson": "3-transformer/attention-the-idea~step-3-with-scores-and-softmax"
   },
   {
+    "id": "mask-token",
+    "term": "Mask token",
+    "short": "A special token that stands where a real one was taken out. The model has to say what was there.",
+    "example": "In `n_len` the _ is the mask token. BERT writes it as [MASK].",
+    "loose": "Not the same as an attention mask, which decides who may look at whom.",
+    "lesson": "3-transformer/encoders-and-bert~it-needs-another-task"
+  },
+  {
+    "id": "masked-language-model",
+    "term": "Masked language model",
+    "short": "A model trained to restore hidden tokens from the text on both sides, and not to guess the next one.",
+    "example": "With both sides in view, our small model gives e or i 100% for the blank in `n_len`.",
+    "lesson": "3-transformer/encoders-and-bert~it-needs-another-task"
+  },
+  {
     "id": "masking-effect",
     "term": "Masking effect",
     "short": "One large fault, or many together, change the yardstick so much that faults look normal.",
@@ -3984,6 +4015,14 @@
     "lesson": "1-neural-networks/loss-functions~a-loss-is-a-price-list"
   },
   {
+    "id": "output-head",
+    "term": "Output head",
+    "short": "The last table of a language model. It turns the row of a token into one score for every token of the vocabulary.",
+    "example": "3 letters with 12 numbers each go in. With 20 symbols, 3 × 20 scores come out.",
+    "loose": "Has nothing to do with an attention head. In code it is often called lm_head.",
+    "lesson": "3-transformer/assembling-a-gpt~three-parts"
+  },
+  {
     "id": "max-output-tokens",
     "term": "Output limit (max tokens)",
     "short": "A cap on how many tokens a model may write in one reply, thinking included. You set it per request, and each model has a ceiling of its own. When it is reached the reply is cut off and the stop reason says so.",
@@ -4058,6 +4097,13 @@
     "example": "If 95 of 100 requests finish within 2 seconds, p95 is 2 seconds, whatever the other five took.",
     "loose": "With only 20 timings you cannot measure p95. Report the slowest of the twenty and call it that.",
     "lesson": "8-building/choosing-a-model~the-slowest-of-twenty-is-not-p95"
+  },
+  {
+    "id": "padding",
+    "term": "Padding",
+    "short": "Filler tokens that make all texts of a batch equally long. They mean nothing and must be hidden from attention.",
+    "example": "`nil` and `nilen` in one batch: `nil` gets two padding tokens.",
+    "lesson": "3-transformer/encoders-and-bert~one-line-less"
   },
   {
     "id": "page-alert",
@@ -4319,6 +4365,14 @@
     "example": "\"Take the highest average, but explore 1 time in 10.\"",
     "loose": "",
     "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
+  },
+  {
+    "id": "policy-gradient",
+    "term": "Policy gradient",
+    "short": "A way to learn that changes the policy's probabilities directly, along the slope of the average reward. No table of what each action is worth is needed.",
+    "example": "Three scores, softmax, and a push after every reward.",
+    "loose": "",
+    "lesson": "6-post-training/policy-gradients~the-idea"
   },
   {
     "id": "polling",
@@ -5008,6 +5062,14 @@
     "lesson": "1-neural-networks/regularisation-and-dropout~the-idea"
   },
   {
+    "id": "reinforce-algorithm",
+    "term": "REINFORCE",
+    "short": "The simplest policy gradient method: play, then make every action taken more likely in proportion to the reward that followed it, minus a baseline.",
+    "example": "Reward 1, baseline 0, step 0.3, chance 1/3: the score of the action rises by 0.2.",
+    "loose": "",
+    "lesson": "6-post-training/policy-gradients~the-idea"
+  },
+  {
     "id": "reinforcement-learning",
     "term": "Reinforcement learning (RL)",
     "short": "Learning from rewards: try something, get a number back, and do more of what brought good numbers. Nobody says what the right action was.",
@@ -5177,6 +5239,14 @@
     "short": "A response header in which the server says how many seconds to wait before trying again.",
     "example": "A 429 with `retry-after: 3`: wait at least 3 seconds. A 429 for a spend cap carries no such header.",
     "lesson": "8-building/errors-and-retries~the-idea"
+  },
+  {
+    "id": "rl-return",
+    "term": "Return (in reinforcement learning)",
+    "short": "What an action is judged by in a longer game: its own reward plus all rewards that came after, discounted.",
+    "example": "Six moves to a goal worth 1, with gamma 0.9: the first move has the return 0.59, the last one 1.",
+    "loose": "Often used as if it meant the reward of one step.",
+    "lesson": "6-post-training/policy-gradients~step-3-returns"
   },
   {
     "id": "reverse-proxy",
@@ -5753,6 +5823,14 @@
     "short": "Marking a record as deleted instead of removing it at once, so that other systems can notice and follow.",
     "example": "The page gets deleted = true. The indexer sees an ordinary edit, removes the rows, and the page itself goes a month later.",
     "lesson": "9-rag/keeping-an-index-in-sync~how-do-you-hear-about-a-change"
+  },
+  {
+    "id": "soft-target",
+    "term": "Soft target",
+    "short": "A teacher model's probabilities for all answers, used as the goal in training in place of one right label.",
+    "example": "Label: 0, 0, 1. Soft target: 0.00, 0.39, 0.61. The second also says that the case is near a border.",
+    "loose": "Also called soft labels. Some people say \"dark knowledge\" for what the small probabilities carry.",
+    "lesson": "5-training/distillation~the-idea"
   },
   {
     "id": "softmax",
@@ -6409,6 +6487,13 @@
     "lesson": "10-agents/checkpoints-and-resuming~step-4-a-key-that-survives-the-restart"
   },
   {
+    "id": "transformer-block",
+    "term": "Transformer block",
+    "short": "One layer of a transformer: attention, then a feed-forward block, each reading a normalised copy and adding its result to the row. The same shape comes out as went in.",
+    "example": "Our small GPT has 2 blocks, GPT-2 small has 12. A row of 12 numbers per letter goes into each of ours, and 12 numbers come out.",
+    "lesson": "3-transformer/assembling-a-gpt~three-parts"
+  },
+  {
     "id": "transpose",
     "term": "Transpose",
     "short": "The same grid with rows and columns swapped. Written with a raised T, and .T in NumPy.",
@@ -6734,6 +6819,13 @@
     "example": "w = w - rate * (slope + decay * w). With rate 0.2 and decay 0.03, a weight with slope 0 loses 0.6% per step.",
     "loose": "Often used for L2 regularisation as well. With plain gradient descent the two are the same, with Adam they are not.",
     "lesson": "1-neural-networks/regularisation-and-dropout~the-idea"
+  },
+  {
+    "id": "weight-tying",
+    "term": "Weight tying",
+    "short": "Using one table for two jobs: the embedding at the entrance is also the output head at the exit.",
+    "example": "GPT-2 small saves 50,257 × 768, about 38.6 million numbers, this way.",
+    "lesson": "3-transformer/assembling-a-gpt~one-table-used-twice"
   },
   {
     "id": "weights",
