@@ -1,0 +1,282 @@
+{
+ "about": "Lesson 8-building/project-summarising. Reports, prompts and scoring of code/_lib/long_reports.py, fixed before any run. stuff: one request. map1..6 and reduce. refine1..6. {{reply:ID}} is replaced by the earlier reply ID of the same job, unchanged. This job: held-out report move. Run once.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 300,
+ "items": [
+  {
+   "id": "move/plain/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text.\n\nReport:\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 1:\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 2:\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 3:\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 4:\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 5:\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 6:\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text.\n\nPart 1: {{reply:move/plain/map1}}\n\nPart 2: {{reply:move/plain/map2}}\n\nPart 3: {{reply:move/plain/map3}}\n\nPart 4: {{reply:move/plain/map4}}\n\nPart 5: {{reply:move/plain/map5}}\n\nPart 6: {{reply:move/plain/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text.\n\nFirst part:\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:move/plain/refine1}}\n\nNext part:\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:move/plain/refine2}}\n\nNext part:\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:move/plain/refine3}}\n\nNext part:\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:move/plain/refine4}}\n\nNext part:\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/plain/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:move/plain/refine5}}\n\nNext part:\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1:\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 2:\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 3:\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 4:\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 5:\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 6:\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1: {{reply:move/keep/map1}}\n\nPart 2: {{reply:move/keep/map2}}\n\nPart 3: {{reply:move/keep/map3}}\n\nPart 4: {{reply:move/keep/map4}}\n\nPart 5: {{reply:move/keep/map5}}\n\nPart 6: {{reply:move/keep/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nFirst part:\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:move/keep/refine1}}\n\nNext part:\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:move/keep/refine2}}\n\nNext part:\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:move/keep/refine3}}\n\nNext part:\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:move/keep/refine4}}\n\nNext part:\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:move/keep/refine5}}\n\nNext part:\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "move/keep/stuff-reversed",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n6. What the board must decide\nThe board is asked for two decisions at its meeting on 2 July. The first is about the price of a delay. If the emergency exit is not finished by 14 August, we cannot get the permit in time. The project team proposes to rent the hall on Mill Lane week by week in that case, at 9,000 euros a week, and asks for permission to sign this now. The owner is willing but wants an answer by 10 July. The second is about the two extra halls. Their contracts can be ended with a notice of one month. The team proposes to keep one of them until the end of the year, as a reserve, and to end the other in August. The team has no opinion about the name of the new building, although many suggestions were received, some of them serious. After the meeting, Oskar will send the final plan to all staff. He leads the project and is the person to call with questions. The next report follows in September, after the move.\n\n5. News since the plan was written\nThree things have changed. First, the ground under the loading ramp turned out to be too soft, and the ramp needs a deeper foundation. The budget in part 2 is therefore no longer right. The board approved a new total of 236,000 euros on 18 June, and this is the number that counts from now on. Second, the computer system for the stock will not be moved at the same time as the pallets. Hanna, who leads the IT team, advised against changing two things in one weekend, and the board followed the advice. The old system will be used in Northgate until November. Third, our largest customer, a chain of supermarkets, has asked for a delivery on the Monday of the moving weekend. We will send that order early, on the Wednesday before, and the customer has agreed. The weather, the roads and the health of the crew remain the usual risks of a move and are not discussed further here. A list of smaller changes is kept by the project office and can be read by anyone.\n\n4. People\nThirty-four people work in the warehouse and all of them keep their job. Everybody was asked in a personal conversation whether they want to move with us. Two people will retire in the summer and will not be replaced. The working hours change: the early shift will start at 6:30 and not at 6:00, because the first bus reaches Northgate at 6:15. The works council agreed to this on 3 June. People who help on the weekend of the move receive double pay and a free day later in the year. We need twenty volunteers and have fourteen so far. There will be a visit to the new hall for all staff and their families in July, with lunch. Many people asked about parking for bicycles, and there will be a roof over it. One person asked if the old bell can come with us. It can. Training on the new packing line takes one day for each person and is given by the manufacturer in small groups during the last two weeks of August.\n\n3. Stock and safety\nWe hold about 900 pallets. A third of these have not moved for a year, and it makes no sense to pay for transport of tea that nobody buys. The sales team will offer the old stock at half price in July. What is left after that goes to the food bank, as long as the date on it allows. Tea with a strong smell, such as the smoked kinds and mint, needs its own closed room, or everything else will taste of it. We learned this in 2015 and do not wish to learn it again. The closed room in Northgate must be ready before the first pallet arrives. The fire department visited the hall in April and asked for one change: a second emergency exit on the east side. Without that exit we do not get a permit. The builder has confirmed that the work takes two weeks. The insurance company was present at the same visit and had no further wishes, which surprised everybody who has dealt with it before.\n\n2. The plan and the budget\nThe move is planned for the weekend of 29 August, when orders are at their lowest. We will stop packing on Thursday evening and expect to pack the first orders in Northgate on Tuesday morning. That leaves four days without shipping. Customers will be told three weeks before. When this plan was written, the budget for the whole move was 180,000 euros, including shelves, transport and a new loading ramp. The moving company was chosen from three offers. It was not the cheapest, but it was the only one that had moved food before and that would work on a Sunday. The packing machines are moved by their manufacturer, because the guarantee ends if anybody else takes them apart. Office furniture stays behind, since most of it is older than the company. The plants in the canteen will go to staff who want them. Every pallet gets a label with a colour for its place in the new hall, so that nobody has to decide anything on the day itself.\n\n1. Why we move\nCopperleaf Tea has stored and packed its tea in the building on Mill Lane since 2009. The building is now too small. In the autumn we rented two extra halls, and staff drove pallets between three addresses every day. The owner of Mill Lane has also told us that the lease ends on 30 September and will not be extended, because the site will become apartments. We looked at eleven other buildings over the winter. Many were cheaper than the one we chose, but most had no heating, and tea does not keep well in a damp hall. One building had a wonderful view of the river and a leaking roof. The board chose the hall in Northgate at its meeting in February. It has 4,200 square metres on one floor, a dry climate and a bus stop at the door. The sprinklers are new. The neighbours are a printer and a company that repairs lifts, and we have met both. Nobody on the staff will have to travel more than half an hour longer than today, according to a survey that the works council carried out.\n\nSummary:"
+    }
+   ]
+  }
+ ]
+}

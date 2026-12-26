@@ -1,0 +1,9 @@
+{
+ "about": "Lesson 9-rag/query-rewriting, PRACTICE questions: three rewriting prompts (code/_lib/rewrites.py) on 32 questions, and one embedding for each reply and each line of it. The scoring rules are fixed in research/lessons/9-rag--query-rewriting.md.",
+ "build": ["code/_lib/library_jobs.py", "rewrites", "practice"],
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 110,
+ "embedder": { "model": "Xenova/all-MiniLM-L6-v2", "revision": "751bff37182d3f1213fa05d7196b954e230abad9", "dtype": "q8" }
+}

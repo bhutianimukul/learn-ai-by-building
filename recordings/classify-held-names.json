@@ -1,0 +1,2079 @@
+{
+ "about": "Lesson 8-building/project-classification-at-scale. Messages and prompts of code/_lib/tickets.py. names: the six category names. guide: names, meanings and a rule for ties. pack: the guide with ten messages in one request. Split, prompts and scoring were fixed before any run. This job: the 90 HELD messages. Run once.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 6,
+ "items": [
+  {
+   "id": "names/bil12",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My bank says the payment to you was refused, although there is enough money in there.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil14",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Is the price going up in January? I read something about it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil13",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I need all invoices of last year for my tax return.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil20",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: What is the 4.99 on my statement?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil09",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The discount code from the newsletter was not applied to my first payment.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil06",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Why is there a 15 euro fee called \"late return\" on my bill?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil37",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My PayPal is not accepted at checkout, only cards. Will that change?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil16",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The repair was your fault, so I don't think I should pay for it. Please take the 38 euros off.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil24",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I'd like to pay for the whole year at once, is it cheaper?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil44",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Please stop taking money from my old card, use the new one.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil01",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I was charged twice for October. Can you check?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil36",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I would like a receipt for the lock I bought from you.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil41",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The tax rate on your invoice looks wrong for a company in Belgium.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil15",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: You charged me for a battery I never lost.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/bil11",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I pay by bank transfer and not by card?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del21",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can someone fetch the old bike when you drop off the new one?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del41",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I live just outside the city, does a van come here?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del17",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Will you bring it up the stairs? I live on the fourth floor and there is no lift.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del26",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The courier called while I was in a meeting and drove away. What now?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del42",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Has the new saddle been shipped yet?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del35",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Your driver was supposed to ring the bell. He didn't.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del14",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Please change the delivery from Friday to Monday.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del11",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I pick up the bike at your shop myself and skip the delivery?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del18",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: When will the replacement battery be sent out?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del37",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The charger wasn't in the box.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del06",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Nobody came to collect the bike yesterday, and I stayed home all day.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del45",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can you tell the driver the gate code is 4471?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del09",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: How early in the day do you start delivering? I need it before 8.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del10",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I only got one of the two bikes we ordered.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/del25",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My order says \"waiting for stock\". Until when?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep18",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The left pedal is worn smooth.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep19",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I bring the bike in on Saturday to have the tyres changed?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep38",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The light stays on when I turn the bike off, and the battery is empty in the morning.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep06",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The battery only lasts 15 km now, it used to last 60.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep39",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The rubber on the pedals has come off.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep12",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The motor cuts out in the rain and comes back when it is dry.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep31",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The front wheel has a small wobble.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep10",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The bell is broken.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep27",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The walking mode does nothing when I press the button.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep30",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The brake squeals a bit when it's wet, it does stop fine. Can you look at it at the next service?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep07",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The lock is stuck and I can't get the key out.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep01",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The rear light stopped working.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep17",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The screen shows error 21. What does that mean?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep23",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My basket has a crack in it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/rep29",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The power button only works if I press it ten times.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc32",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The app logs me out every time I close it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc26",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I have two bikes on one subscription?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc42",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: What information do you store about where I ride?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc04",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I pause my plan while I'm abroad for two months?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc30",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I log in with Google?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc27",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Turn off the text messages please, the emails are enough.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc31",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My daughter turned 18, can she take over the plan from me?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc15",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Please take me off the newsletter.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc29",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Which phone number do you have for me?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc23",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I don't want the bike any more. What do I have to do?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc39",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: How do I turn on two-step login?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc24",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: How long am I tied to this contract?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc18",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Somebody else seems to be logged in as me. I got a mail about a sign-in from Madrid.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc36",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Your website doesn't accept my date of birth when I try to register.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/acc19",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I transfer my plan to my brother?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf20",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The battery hisses when it is charging in the hallway.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf29",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The front brake cable is hanging by a thread.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf24",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I can't stop properly in the rain any more, I almost ran over a dog.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf39",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The stand folded and the cargo bike fell on my toddler. Nothing broken, luckily.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf25",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The wheel nut was missing when you delivered it. The wheel fell off after 200 metres.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf36",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The plug gets too hot to touch.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf41",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The chain guard came off and pulled my trouser leg in, I was lucky not to fall.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf27",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My battery got so hot that I put it out on the balcony. What should I do?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf45",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I don't dare to ride it any more, it wobbles so badly at speed that I nearly lost control.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf37",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My mother flew over the handlebar because the front wheel blocked.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf31",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: A colleague slipped off the pedal and hit her head. The grip on it is gone.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf11",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Sparks came out when I plugged it in.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf09",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The motor pushed me forward at a red light, I wasn't even pedalling.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf33",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I hear cracking from the handlebar when I lean on it, and it moves.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/saf42",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: The luggage rack broke with my kid on it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth38",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Which model did the man in your video ride?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth37",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Good morning, is there anybody there?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth13",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Which bike is better for hills, the City or the Tour?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth04",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I take the bike on the train?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth21",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can the bike stay outside in winter?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth35",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: My dog loves the basket, here is a photo.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth32",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Never mind, wrong company.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth12",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I offer SEO services and can get your site to the top of Google.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth19",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Someone parks one of your bikes in front of my garage every day.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth34",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Do you plan to open in Lyon?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth06",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: We would like to interview you for our school newspaper.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth02",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Does the City bike fit someone who is 1.55 m?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth33",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Can I tow a trailer with the cargo bike?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth45",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: I left my gloves in your shop yesterday, brown leather.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "names/oth41",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Sort this support message into one category: billing, delivery, repair, account, safety or other.\nReply with the category only.\n\nMessage: Your waiting music is horrible, by the way.\nCategory:"
+    }
+   ]
+  }
+ ]
+}

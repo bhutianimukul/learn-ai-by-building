@@ -1,0 +1,9 @@
+{
+ "about": "Lesson 9-rag/query-rewriting, HELD-OUT questions: as rewrites-practice. Run once, only after the prompts are final.",
+ "build": ["code/_lib/library_jobs.py", "rewrites", "held"],
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 110,
+ "embedder": { "model": "Xenova/all-MiniLM-L6-v2", "revision": "751bff37182d3f1213fa05d7196b954e230abad9", "dtype": "q8" }
+}

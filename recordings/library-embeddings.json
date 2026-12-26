@@ -1,0 +1,7 @@
+{
+ "about": "Lessons 9-rag/reranking and 9-rag/query-rewriting: the 82 pieces and all 82 questions of code/_lib/pieces.py, one embedding each.",
+ "build": ["code/_lib/library_jobs.py", "embeddings"],
+ "model": "Xenova/all-MiniLM-L6-v2",
+ "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+ "dtype": "q8"
+}

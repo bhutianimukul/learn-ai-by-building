@@ -1,0 +1,282 @@
+{
+ "about": "Lesson 8-building/project-summarising. Reports, prompts and scoring of code/_lib/long_reports.py, fixed before any run. stuff: one request. map1..6 and reduce. refine1..6. {{reply:ID}} is replaced by the earlier reply ID of the same job, unchanged. This job: held-out report library. Run once.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 300,
+ "items": [
+  {
+   "id": "library/plain/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text.\n\nReport:\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 1:\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 2:\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 3:\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 4:\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 5:\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 6:\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text.\n\nPart 1: {{reply:library/plain/map1}}\n\nPart 2: {{reply:library/plain/map2}}\n\nPart 3: {{reply:library/plain/map3}}\n\nPart 4: {{reply:library/plain/map4}}\n\nPart 5: {{reply:library/plain/map5}}\n\nPart 6: {{reply:library/plain/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text.\n\nFirst part:\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:library/plain/refine1}}\n\nNext part:\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:library/plain/refine2}}\n\nNext part:\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:library/plain/refine3}}\n\nNext part:\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:library/plain/refine4}}\n\nNext part:\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/plain/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:library/plain/refine5}}\n\nNext part:\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1:\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 2:\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 3:\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 4:\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 5:\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 6:\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1: {{reply:library/keep/map1}}\n\nPart 2: {{reply:library/keep/map2}}\n\nPart 3: {{reply:library/keep/map3}}\n\nPart 4: {{reply:library/keep/map4}}\n\nPart 5: {{reply:library/keep/map5}}\n\nPart 6: {{reply:library/keep/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nFirst part:\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:library/keep/refine1}}\n\nNext part:\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:library/keep/refine2}}\n\nNext part:\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:library/keep/refine3}}\n\nNext part:\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:library/keep/refine4}}\n\nNext part:\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:library/keep/refine5}}\n\nNext part:\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "library/keep/stuff-reversed",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n6. Requests to the council\nWe ask the council for three things at its meeting on 14 July. The first is the money for the two students, so that all books can be found again when school begins. The second is a decision about the fines for children, as the committee advises. The third is support in the talks with the supplier. The contract can be ended without cost until 31 October. If version 4 has not arrived by then, or if its search is no better, we would like to use that right, and we ask the council to say now that it agrees. Tomas, the head of the library, will be at the meeting to answer questions. He will also bring one of the machines, so that council members can borrow a book on the spot. The next report comes in January, one year after the start. We thank the volunteers, who have scanned more than sixty thousand books, for the most part in silence, and who have asked for nothing but better biscuits.\n\n5. New numbers\nThe volunteers finished the second floor last week, and we can now replace the number from April. The number of books missing from the list is 4,100, and not 2,300 as we wrote before, because the second floor had never been counted properly. At the present speed the work will be done in December. With two paid students for ten weeks it would be done before the schools start again, and that costs 6,200 euros. The total cost of the project is so far within the budget. There is also good news. The town of Marle wants to use the same system and to share the costs of support with us from next year. The number of visitors has gone up a little, but the new cafe across the square opened in the same month, so we do not claim that the machines are the reason. The heating in the main building failed for a week in February and the numbers for that week are missing. A graph of all weeks is attached for those who like graphs.\n\n4. Fines and rules\nThe new system calculates fines on its own, which has led to more fines and to more discussions at the desk. In the first three months the income from fines doubled. That was never the goal. The library wants its books back and does not want to earn money from people who forget. Many libraries in the region have stopped with fines altogether and say that books come back just as well. The library committee discussed this in May. It advises the council to end all fines for children under 16 from 1 September, and to keep the fines for adults for now. This would cost about 3,400 euros a year. Books that are lost must still be paid for. The committee also looked at the loan period, which stays at three weeks. A proposal to allow snacks in the reading room was discussed for longer than all other points together and was not decided. There is a new rule for the use of telephones, and it is the same as the old one, but printed larger.\n\n3. The website\nMembers can search, reserve and renew on the website. Renewing works. Searching is the most common complaint: whoever makes a typing mistake finds nothing at all, and the results are not sorted in a way that anybody understands. The supplier says that a better search is part of version 4, which is expected in October. We have asked for a date in writing and have not received one. Until then, the staff keep a list of the fifty most common wrong spellings and enter them by hand. The website was down twice, once for six hours. The contract says that it may be down for at most four hours in a year. The library has therefore kept back 8,000 euros of the last payment, and the supplier has accepted that. The colours of the site were chosen by a group of members and are widely liked. The site can be used with a screen reader. This was tested by two blind members, who found eleven problems, and all of these have been solved.\n\n2. Moving the data\nThe hardest part was moving the list of books and members from the old system. When we wrote the last report, in April, we believed that 2,300 books were missing from the new list. These are books that stand on the shelf but that the system does not know, so nobody can borrow them or find them on the website. The reason is that the old system allowed two books to share one number, and the new one does not. Volunteers scan the shelves, one room after another, and add what is missing. They have finished the ground floor and the children's room. The data of members came over without loss. However, 1,150 members had no email address in the old system. They get no reminder and have paid fines that they could have avoided. The council of members has complained about this, and rightly so. Old loans from before 2010 were not moved at all, on the advice of the lawyer, because we have no reason to keep them.\n\n1. Where we are\nThe town library of Wexcombe replaced its lending system on 6 January. The old one dated from 1998, and its maker no longer existed. Since then, members have borrowed and returned books at machines, and the desk is there for questions. This report describes the first six months, for the town council. In short: lending works, the search on the website does not work well enough, and the project is late. There are nine machines in the main building and one in each of the three branches. In June, 82 percent of all loans went through a machine. We had hoped for 70. The staff at the desk now have time for other work, and the reading hour for children has grown from once a week to three times. The machines speak five languages. The voice of the machine was found unfriendly by some members, and it has been made a little slower. One machine near the entrance is often used by children who only want to hear it speak.\n\nSummary:"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "about": "Lesson 8-building/project-summarising. Reports, prompts and scoring of code/_lib/long_reports.py, fixed before any run. stuff: one request. map1..6 and reduce. refine1..6. {{reply:ID}} is replaced by the earlier reply ID of the same job, unchanged. This job: held-out report bakery. Run once.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 300,
+ "items": [
+  {
+   "id": "bakery/plain/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text.\n\nReport:\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 1:\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 2:\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 3:\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 4:\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 5:\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 6:\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text.\n\nPart 1: {{reply:bakery/plain/map1}}\n\nPart 2: {{reply:bakery/plain/map2}}\n\nPart 3: {{reply:bakery/plain/map3}}\n\nPart 4: {{reply:bakery/plain/map4}}\n\nPart 5: {{reply:bakery/plain/map5}}\n\nPart 6: {{reply:bakery/plain/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text.\n\nFirst part:\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:bakery/plain/refine1}}\n\nNext part:\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:bakery/plain/refine2}}\n\nNext part:\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:bakery/plain/refine3}}\n\nNext part:\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:bakery/plain/refine4}}\n\nNext part:\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/plain/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:bakery/plain/refine5}}\n\nNext part:\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1:\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 2:\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 3:\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 4:\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 5:\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 6:\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1: {{reply:bakery/keep/map1}}\n\nPart 2: {{reply:bakery/keep/map2}}\n\nPart 3: {{reply:bakery/keep/map3}}\n\nPart 4: {{reply:bakery/keep/map4}}\n\nPart 5: {{reply:bakery/keep/map5}}\n\nPart 6: {{reply:bakery/keep/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nFirst part:\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:bakery/keep/refine1}}\n\nNext part:\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:bakery/keep/refine2}}\n\nNext part:\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:bakery/keep/refine3}}\n\nNext part:\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:bakery/keep/refine4}}\n\nNext part:\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:bakery/keep/refine5}}\n\nNext part:\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "bakery/keep/stuff-reversed",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n6. Advice and next steps\nWe advise the following. The three shops that earn money in the evening, at the station, in Overby and on Queen Street, stay open until 20:00 from 1 June. Aldham and the cinema shop go back to closing at 18:00. The second round of baking moves from 16:30 to 17:00, so that the sourdough lasts longer. Cake is not baked in the evening. We do not open more evening shops this year. In September we choose two new places for a second trial, and this time we choose them by the number of people who walk past after 18:00, and not by who volunteers. Mirela will count passers-by with the help of students in the first two weeks of September. She needs 2,000 euros for that. The management team decides about this advice on 12 May. Until then the evening shops keep closing at 18:00, as they have since the end of the trial. Questions from customers can be answered with the sentence that we are thinking about it, because we are.\n\n5. A correction\nAfter the first version of this report went out, a manager noticed that the gift cards of one shop had been counted twice. We checked all shops again. Sales in the five shops rose by 12 percent, not by the 19 percent given in part 2. The other numbers in this report do not change, because they are based on customers and not on sales. We are sorry for the mistake, and from now on a second person checks the figures before a report is sent. The lower number does not change the picture for the three good shops, which still earn money in the evening. It does change the picture for the plan to open all 26 shops until 20:00. That plan would lose about 5,500 euros a month according to the new calculation, and we no longer recommend it. The spreadsheet with all data is on the shared drive. Anyone who wants to check it is welcome to do so, and there is a prize of one cake for the first person who finds another mistake.\n\n4. Staff\nThe trial depended on people who were willing to work late. Every evening shift was voluntary and was paid 20 percent more. At first there were more volunteers than places. By the sixth week that had changed, and two managers worked evening shifts themselves to fill the gaps. In conversations afterwards, most bakers said they liked the calm of the afternoon round. Shop staff were less happy. Their main worry was safety: closing alone at 20:00 with cash in the till. After a theft in Aldham on 9 April, we decided that nobody closes a shop alone any more, and this rule now holds for all shops at any hour. Nobody was hurt. Some staff with small children would like to work only evenings, because their partner is at home then. That was a surprise and it may help us to find people. The union was informed before the trial and again after it. It has no objection to evening shifts as long as they stay voluntary.\n\n3. Costs\nA second round of baking needs a baker for four more hours and one more person in the shop. Wages were the largest part of the extra cost, at 71 percent. Energy was lower than we feared, since the ovens were still warm. On average, one evening cost 310 euros in each shop. An evening pays for itself when it brings in about 95 customers. Three of the five shops passed that number in most weeks. The other two, in Aldham and at the cinema, did not reach it in any week except the first. Waste went down, which we had not expected. Bread that is baked at 16:30 is sold the same day, and the shops baked less in the morning to make room for it. The amount of bread thrown away fell by a quarter. The accountant points out that the ovens will need their service earlier if they are used twice a day, and that this is not in the numbers. Nobody knows yet how much earlier. The supplier has promised to look at the ovens in the station shop in the autumn.\n\n2. Sales\nThe five shops together sold more than before. In the first version of this report we wrote that their sales rose by 19 percent compared with the same weeks last year. Shops that did not take part sold 3 percent more in the same period, so some of the growth would have come without the trial. Most evening customers bought one loaf and nothing else. The most popular product was the small sourdough, which was sold out before 19:00 on two days out of three. Cake hardly sold at all after 18:00. About 40 percent of the evening customers said that they had never been in the shop before, in a short survey at the till. The survey was done by the staff themselves on quiet evenings, so please treat it with some care. The station shop did best of all. The shop near the car park at the cinema did well only on Fridays. Coffee was not sold in the evening, because the machine has to be cleaned at 17:00 and the cleaning takes an hour.\n\n1. The question\nFennel and Rye has 26 bakeries in four towns. All of them close at 18:00, and all of them hear the same complaint: people who work in an office cannot buy fresh bread. From 2 March to 24 April we tried something new. Five shops stayed open until 20:00 on weekdays and baked a second time, at 16:30. The other shops did not change, so that we could compare. The five were chosen because they are close to a station or a large car park, and because their managers wanted to take part. This matters when you read the results: they are probably better places for an evening shop than the average one. The recipe was the same as in the morning. We did not advertise, apart from a sign in the window and a line on the paper bags. A competitor opened a shop near one of the five in the third week, which nobody could have planned. Easter fell inside the trial, and the days around it are left out of all numbers.\n\nSummary:"
+    }
+   ]
+  }
+ ]
+}

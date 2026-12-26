@@ -1,0 +1,14 @@
+{
+ "about": "Lesson 9-rag/reranking, HELD-OUT questions: as rerank-practice. Read only after the depth and the cutoff are chosen on the practice questions and written down.",
+ "build": ["code/_lib/library_jobs.py", "pairs", "held"],
+ "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+ "revision": "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+ "dtype": "q8",
+ "embedder": { "model": "Xenova/all-MiniLM-L6-v2", "revision": "751bff37182d3f1213fa05d7196b954e230abad9", "dtype": "q8" },
+ "check": {
+  "from": "The example on the model's page, 8-bit weights",
+  "query": "How many people live in Berlin?",
+  "passages": ["Berlin has a population of 3,520,031 registered inhabitants in an area of 891.82 square kilometers.", "New York City is famous for the Metropolitan Museum of Art."],
+  "expect": [8.663132667541504, -11.245542526245117]
+ }
+}

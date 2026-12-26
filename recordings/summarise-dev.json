@@ -1,0 +1,282 @@
+{
+ "about": "Lesson 8-building/project-summarising. Reports, prompts and scoring of code/_lib/long_reports.py, fixed before any run. stuff: one request. map1..6 and reduce. refine1..6. {{reply:ID}} is replaced by the earlier reply ID of the same job, unchanged. This job: the practice report.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 300,
+ "items": [
+  {
+   "id": "outage/plain/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text.\n\nReport:\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 1:\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 2:\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 3:\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 4:\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 5:\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text.\n\nPart 6:\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text.\n\nPart 1: {{reply:outage/plain/map1}}\n\nPart 2: {{reply:outage/plain/map2}}\n\nPart 3: {{reply:outage/plain/map3}}\n\nPart 4: {{reply:outage/plain/map4}}\n\nPart 5: {{reply:outage/plain/map5}}\n\nPart 6: {{reply:outage/plain/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text.\n\nFirst part:\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:outage/plain/refine1}}\n\nNext part:\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:outage/plain/refine2}}\n\nNext part:\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:outage/plain/refine3}}\n\nNext part:\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:outage/plain/refine4}}\n\nNext part:\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/plain/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text.\n\nSummary so far:\n\n{{reply:outage/plain/refine5}}\n\nNext part:\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/stuff",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/map1",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 1 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1:\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/map2",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 2 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 2:\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/map3",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 3 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 3:\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/map4",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 4 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 4:\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/map5",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 5 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 5:\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/map6",
+   "max_new_tokens": 120,
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is part 6 of 6 of a report. Summarise this part for a colleague who has not read it. Write at most 50 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 6:\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/reduce",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are short summaries of the 6 parts of one report, in order. Join them into one summary for a colleague who has not read the report. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nPart 1: {{reply:outage/keep/map1}}\n\nPart 2: {{reply:outage/keep/map2}}\n\nPart 3: {{reply:outage/keep/map3}}\n\nPart 4: {{reply:outage/keep/map4}}\n\nPart 5: {{reply:outage/keep/map5}}\n\nPart 6: {{reply:outage/keep/map6}}\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/refine1",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below is the first part of a report. Summarise it for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nFirst part:\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\nSummary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/refine2",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:outage/keep/refine1}}\n\nNext part:\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/refine3",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:outage/keep/refine2}}\n\nNext part:\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/refine4",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:outage/keep/refine3}}\n\nNext part:\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/refine5",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:outage/keep/refine4}}\n\nNext part:\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/refine6",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Below are a summary of a report so far, and the next part of the report. Rewrite the summary so that it covers the next part as well and keeps what was already there. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nSummary so far:\n\n{{reply:outage/keep/refine5}}\n\nNext part:\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\nNew summary:"
+    }
+   ]
+  },
+  {
+   "id": "outage/keep/stuff-reversed",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarise the report below for a colleague who has not read it. Write at most 150 words of plain text. Keep the decisions, the dates, the amounts, and who must do what. If a later part corrects a number, give only the corrected number.\n\nReport:\n\n6. Decisions\nThe group agreed on the following. The load test is switched on again and must pass before every release of the payment service. Ravi owns this and will finish it by 5 June. The payment service will give its connection back while it waits for the bank, and a limit on waiting time will be added, so that a slow bank cannot fill all connections. More people will be able to approve a rollback: the list grows from two to six, and one of them is always on call. No releases of the payment service will be made in the 48 hours before a large sale. The support desk will join the incident channel from the first minute. An idea to move to another database was discussed and rejected for now, because it would not have prevented this outage. A suggestion to show a waiting room when a sale opens was liked by many, and the product team will look at it after the summer. The next review of these points is planned for the first week of July.\n\n5. Money and corrections\nThe finance team compared every payment of the day with the orders in our system. This replaces the first count in part 2. The final number of customers who were charged without receiving a ticket is 318, not 210, because the first count left out payments made in the mobile app. All of them will get their money back by 22 May, without having to ask. Customers who were charged twice are included in this group. The total amount is 27,400 euros. In addition, the company will pay the organiser of the festival a compensation, and the amount is still being discussed. The bank does not charge us for the refunds. Finance asks that customers are not told to contact their bank themselves, because a refund and a claim at the bank for the same payment can cross each other and take weeks to sort out. The help page has been changed to say so. The figures in this part have been checked by two people and will be used in the report to the board.\n\n4. What we did on the day\nThe first idea was that the bank was down, because the errors mentioned a timeout. The bank confirmed at 10:40 that its systems were healthy. The team then restarted the payment service twice, which helped for about a minute each time. At 11:20 an engineer noticed the connection count and compared the last releases. The fix was to roll back the release of 12 May, which was finished at 11:47. The rollback itself took only six minutes, but finding someone with the right to approve it took nineteen, because both people on the list were travelling. During the incident three different chat channels were in use, and the support desk was in none of them. They learned that payments worked again from a customer. The team stayed on the call until 13:00 to watch the numbers. A pizza order arrived at 12:30, which several participants mentioned as the best moment of the day. Notes from the call were kept in a shared document, and this review is based on it.\n\n3. Cause\nThe payment service keeps a fixed number of open connections to its database. That number was 40. On 12 May a change was released that made each payment hold its connection while it waited for the bank to answer, where it had previously given the connection back. In normal traffic this made no visible difference. When the sale opened, all 40 connections were taken within two minutes, and every new payment had to wait until it was cancelled. The change had passed review and all tests. The tests use a fake bank that answers at once, so none of them could show the problem. The load test, which would have shown it, had been switched off in March because it was slow and nobody had switched it on again. The dashboard did show the number of open connections, on the third tab, where nobody looked for the first half hour. We do not think that any one person made an error that others would not have made. The same change would have been harmless on a quiet day.\n\n2. Effect on customers\nThe support desk received 640 messages during the day, about eight times the normal number for a Thursday. Most customers asked whether they had been charged. In the first count, made on the evening of 14 May, we estimated that 210 customers had been charged without receiving a ticket. Those customers saw a payment on their bank statement and had no order in their account. Some of them tried again and were charged a second time. The organiser of the Harbour Festival agreed to reopen the sale and to keep 1,500 tickets aside for people whose payment had failed. That offer was sent by email at 16:00 the same day. Most replies to that email were friendly, and a few asked for a phone number, which we do not have. Two local newspapers wrote about the problem on their websites. The communication team answered both with the same short statement. No personal data was lost or shown to other people at any moment, and the data protection officer has confirmed this in writing.\n\n1. What happened\nLantern Tickets sells tickets for concerts and small festivals. On Thursday 14 May the shop stopped taking payments at 10:02, two minutes after the sale for the Harbour Festival opened. Visitors could still browse events and put tickets in a basket, but every attempt to pay ended with the message \"please try again later\". The team on call saw the first alert at 10:06 and opened an incident at 10:09. The shop took payments again at 11:47, so customers could not pay for 105 minutes. The status page was updated for the first time at 10:31, which is later than our own target of ten minutes. Several people on the call remarked that the sale had been announced for weeks and that the weather was good, and that both had brought more visitors than usual. Nobody had been asked to watch the opening of the sale. The mobile app and the web shop use the same payment service, so both were affected in the same way. The box office at the harbour has its own terminals and kept working all morning.\n\nSummary:"
+    }
+   ]
+  }
+ ]
+}

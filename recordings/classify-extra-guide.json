@@ -1,0 +1,2079 @@
+{
+ "about": "Lesson 8-building/project-classification-at-scale. Messages and prompts of code/_lib/tickets.py. names: the six category names. guide: names, meanings and a rule for ties. pack: the guide with ten messages in one request. Split, prompts and scoring were fixed before any run. This job: the 90 EXTRA messages, whose replies are used as training labels for the small classifier.",
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 6,
+ "items": [
+  {
+   "id": "guide/bil10",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: You refunded 20 euros but I paid 45.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil04",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Please send the invoice with our company name and VAT number on it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil35",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Two payments on the same day, 59.00 and 59.00.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil03",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: When do I get my deposit back? I returned the bike two weeks ago.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil32",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I paid the theft fee and then the bike was found. Can I have the fee back?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil38",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: You raised my plan to 69 without telling me.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil30",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Is insurance included in the monthly price or is it on top?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil21",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: My employer pays half. How do I set that up on the invoice?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil02",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: My invoice says 79 euros but the plan I chose is 59.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil17",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Is there a cheaper rate for students?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil42",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I'm disputing the damage charge of 120 euros. That scratch was there when I got it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil28",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Please change my payment date to the 1st, my salary comes on the 28th.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil18",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I got an email that says payment overdue, but the money left my account on the 3rd.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil29",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The invoice PDF has the wrong address, my accountant won't accept it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/bil22",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The bike came five days late, I expect money back for those days.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del05",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The box with the new lock never arrived.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del22",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Is it possible to have it brought to my office and not to my home?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del23",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The helmet was missing from the package.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del12",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: You sent the wrong size. I asked for M and this is an XL.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del01",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Where is my bike? It should have been here on Tuesday.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del08",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The driver left it at my neighbour's and the neighbour is on holiday.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del04",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The tracking page has said \"on its way\" for four days.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del19",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The delivery window was 9 to 12. It is 3 now.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del29",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: There's a bike in my hallway that I didn't order. Please come and get it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del03",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I moved to another street. Please send the bike to the new place, not the old one.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del20",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Wrong colour, I ordered the green one and got a black one.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del24",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Do I have to be at home when the bike comes?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del33",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Do you also ship to the islands?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del28",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I need to return the bike before I fly on the 20th. Can you collect it on the 19th?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/del27",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Can you deliver on a Saturday?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep44",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The bike has no power at all since last night.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep05",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: There is a clicking noise from the pedals, it started last week.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep14",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Water got into the front lamp and now it flickers.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep13",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The saddle keeps sliding down.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep28",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Handlebar grips are coming off in my hands, the glue is gone.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep15",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I think the bike needs a service, everything squeaks.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep42",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The motor doesn't help above 10 km/h any more.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep11",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The gears skip when I go uphill.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep33",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Your mechanic changed the tube and it is flat again after one day.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep09",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: My bike does not charge any more. The little lamp on the charger stays off.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep16",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The kickstand is loose and the bike falls over in the shed.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep40",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: My key broke off inside the lock.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep43",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: There's rust on the chain. Is that something you fix or do I?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep03",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The display is blank, but the motor still helps.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/rep36",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The battery won't click into the frame.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc41",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I never asked for a subscription, I only wanted to try it for a day. Close it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc07",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I want to switch from the City plan to the Cargo plan.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc06",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Please delete all my data.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc09",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Can my wife use the bike under my name or does she need her own profile?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc35",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Do I lose my plan if I don't ride for three months?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc28",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I clicked cancel by mistake! Please keep my plan going.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc43",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Can I come back later with the same profile if I stop now?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc45",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: My username is still my old work address and I don't work there any more.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc33",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: We're a company. How do we add a new colleague to our plan?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc13",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I can't sign in.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc12",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: What is the notice period?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc20",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I created two profiles by accident, please remove the one with the old mail address.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc10",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I got a new phone and the login code still goes to the old number.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc34",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I moved house, please change my address in your system.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/acc37",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Please confirm that my cancellation went through.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf30",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The lights went out on a dark country road and a truck just missed me.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf28",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The steering locks when I turn left, I ended up in the bushes.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf08",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The pedal snapped off at a crossing and I landed on the road.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf32",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Is it dangerous that the battery is making a popping noise?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf38",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Something burned inside the display, there are black marks and it stinks.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf06",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The battery looks swollen, like a pillow. Is that normal?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf12",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The child seat came off its rail with my daughter in it. She is fine but I'm shaking.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf14",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I got an electric shock from the charger.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf34",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The battery caught fire last night. The fire brigade was here.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf05",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The handlebar turned in my hands while I was riding down a hill.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf17",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The front fork bent when I went over a kerb and I went over the bars.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf15",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The frame has a crack near the pedals. Can I still ride it?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf16",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: There is liquid leaking from the battery and my skin itches where I touched it.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf22",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: The charger has melted a hole in my carpet.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/saf40",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Both brakes failed at once.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth10",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Hello?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth36",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: What kind of oil do you recommend for the chain?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth39",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: How do I use the walking mode?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth25",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: How do I set the clock on the display?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth24",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Thank you, all solved.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth31",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Is there a women's model?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth28",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Your ad on the radio is far too loud.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth16",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I found one of your bikes in the canal near the station.\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth44",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Can I listen to music through the display?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth01",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Just wanted to say that the mechanic was really friendly. Thanks!\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth40",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Do you have a bike for children of nine?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth42",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Is the bike waterproof enough for a normal shower of rain?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth17",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: Will there be a summer party for customers again?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth30",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: I'm writing my thesis on shared transport. Can you share some numbers?\nCategory:"
+    }
+   ]
+  },
+  {
+   "id": "guide/oth27",
+   "scores": [
+    "billing",
+    "delivery",
+    "repair",
+    "account",
+    "safety",
+    "other",
+    "Billing",
+    "Delivery",
+    "Repair",
+    "Account",
+    "Safety",
+    "Other"
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "You sort the support messages of a company that rents out electric bikes. Choose one category.\n\nbilling: charges, invoices, refunds, deposits, prices and payment cards.\ndelivery: when or where a bike or a part arrives, or is picked up from the customer.\nrepair: something is broken, worn or not working, and nobody is in danger.\naccount: login, password, personal details, starting, pausing or cancelling the plan.\nsafety: someone was hurt or could be. Brakes that fail, a hot, smoking or swollen battery, a part that breaks while riding.\nother: anything else, such as questions about features, praise, or messages that are not about our service.\n\nIf someone was hurt or could be, choose safety, whatever else the message says. If the customer asks about money, choose billing.\nReply with the category only.\n\nMessage: May I ride it in Germany?\nCategory:"
+    }
+   ]
+  }
+ ]
+}
