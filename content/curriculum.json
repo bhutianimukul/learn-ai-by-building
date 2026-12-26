@@ -1494,9 +1494,16 @@
         {
           "id": "7-inference/prefill-and-decode",
           "title": "Prefill and decode",
-          "build": "Time both phases of your GPT and see why they scale differently",
-          "status": "planned",
-          "moving": false
+          "build": "A small GPT that reads a prompt in one pass and then writes token by token. You time both phases, count their work, and find out why a GPU is fast at the first and slow at the second.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "generate-loop",
+            "model-size-and-memory"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "7-inference/kv-cache",

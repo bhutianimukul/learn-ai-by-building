@@ -1,0 +1,28 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of prefill and decode. Prefill reads the whole prompt in one pass and gives the first token. Decode makes every further token in its own pass. Each pass brings all weights from memory once: 14.5 gigabytes, 4.3 milliseconds at best, for 1 token or for 100. From about 295 tokens on, the arithmetic is slower. 1,000 tokens in and 200 out take 14.6 plus 860.4 milliseconds. Slow first token: shorter prompts. Slow pace: fewer bytes or faster memory. Long prompts are cut into chunks so that others do not wait.">
+  <text x="20" y="42" font-size="30">Prefill and decode</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 262 54"/>
+  <text x="20" y="84" font-size="18" class="soft">read in one go, write one by one</text>
+
+  <text x="20" y="130" font-size="20">prefill: the whole prompt, 1 pass</text>
+  <text x="38" y="158" font-size="18">gives the first token</text>
+  <text x="20" y="194" font-size="20">decode: 1 token per pass</text>
+  <text x="38" y="222" font-size="18">each one waits for the one before</text>
+  <text x="38" y="250" font-size="18">19 in, 12 out: [19, 1, 1, 1, ...]</text>
+
+  <text x="20" y="302" font-size="21">every pass brings ALL weights</text>
+  <path class="ink hl" d="M18 311 Q150 318 292 309"/>
+  <text x="38" y="344" font-size="18">14.5 GB at 3,350 GB/s = 4.3 ms</text>
+  <text x="38" y="372" font-size="18">for 1 token, or for 100</text>
+  <text x="38" y="400" font-size="18">from about 295 tokens: arithmetic is slower</text>
+
+  <text x="20" y="452" font-size="20">1,000 in, 200 out (best case)</text>
+  <text x="38" y="480" font-size="18">14.6 ms + 860.4 ms: decode is 98%</text>
+  <text x="38" y="508" font-size="18">twice the arithmetic: 875.0 → 867.7</text>
+  <text x="38" y="536" font-size="18">twice the memory speed: 444.8</text>
+
+  <text x="20" y="588" font-size="20">first token slow?  prompt, queue</text>
+  <text x="20" y="618" font-size="20">pace slow?  bytes, memory, load</text>
+
+  <text x="20" y="666" font-size="18">long prompt → chunks, so others can go on</text>
+  <text x="20" y="700" font-size="17" class="soft">a floor, not a promise. measure both numbers.</text>
+</svg>

@@ -3328,6 +3328,14 @@
     "lesson": "0-start/training-vs-inference~loss-and-where-error-x-comes-from"
   },
   {
+    "id": "loss-curve",
+    "term": "Loss curve",
+    "short": "The loss drawn against the training steps. With two lines, one for the data the model learns from and one for data it never sees, it shows whether to go on, to stop, or to look for a bug.",
+    "example": "With only 40 names our small GPT's loss on them fell to about 0.6, while the loss on unseen names climbed from 3.0 to 4.8: learned by heart.",
+    "loose": "Not the same as a learning curve, which is drawn against the amount of training data. Many people use the two words for the same picture.",
+    "lesson": "3-transformer/training-microgpt~reading-our-curve"
+  },
+  {
     "id": "loss-mask",
     "term": "Loss mask",
     "short": "A marking of the tokens that are left out of the loss, so that training does not teach them. In chat fine-tuning it usually hides everything the assistant did not write.",

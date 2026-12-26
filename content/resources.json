@@ -9261,7 +9261,8 @@
     "lessons": [
       "1-neural-networks/logarithms-and-exponents",
       "1-neural-networks/project-digit-classifier",
-      "5-training/look-at-the-data"
+      "5-training/look-at-the-data",
+      "3-transformer/training-microgpt"
     ]
   },
   {
@@ -9473,7 +9474,8 @@
     "adds": "The same kind of engine, with the slopes stored as numbers, training a small GPT. Read its section on autograd after lesson 2.",
     "date": "2026-02-12",
     "lessons": [
-      "1-neural-networks/backprop-build-micrograd-2"
+      "1-neural-networks/backprop-build-micrograd-2",
+      "3-transformer/training-microgpt"
     ]
   },
   {
@@ -9746,7 +9748,8 @@
       "1-neural-networks/regularisation-and-dropout",
       "1-neural-networks/learning-rate-schedules",
       "1-neural-networks/gradient-clipping",
-      "5-training/adamw"
+      "5-training/adamw",
+      "3-transformer/training-microgpt"
     ]
   },
   {
