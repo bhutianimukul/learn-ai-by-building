@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 716" style="max-width:34rem" role="img" aria-label="Summary of GraphRAG. A fact is subject, relation, object and source note. Before any question a model reads every chunk and writes facts; at question time you collect facts around a name. A chain question: Mill Lane, L-9 latch, Corvin Metals, 1 year, from three notes. A question about everything has no start: count, or summarise communities; it needed 10 of 12 notes. Two spellings of one company gave 3 years instead of 1. Three steps collected 7 of 12 notes, four steps 10; chosen relations 3. Extraction was about 19 dollars against 2 cents for embedding, under our assumptions. With 9 of 10 facts found, a chain of three survives 73 times in 100.">
+  <text x="20" y="42" font-size="28">Answers between the chunks</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 336 54"/>
+
+  <text x="20" y="92" font-size="21">A fact is a row with four columns</text>
+  <text x="38" y="120" font-size="17">subject, relation, object, source note</text>
+  <text x="38" y="144" font-size="16" class="soft">no source: no citation and no deletion</text>
+
+  <text x="20" y="190" font-size="21">Two kinds of question</text>
+  <text x="38" y="218" font-size="17">a chain: start at the name and walk</text>
+  <text x="38" y="242" font-size="16" class="soft">Mill Lane, L-9 latch, Corvin Metals, 1 year</text>
+  <text x="38" y="268" font-size="17">everything: no start. count, or summarise groups</text>
+  <text x="38" y="292" font-size="16" class="soft">needed 10 of 12 notes: top 3 cannot hold them</text>
+
+  <text x="20" y="338" font-size="21">Two ways it breaks</text>
+  <text x="38" y="366" font-size="17">"Corvin Metals" and "Corvin Metals Ltd":</text>
+  <text x="38" y="390" font-size="17">true facts, wrong path, 3 years instead of 1</text>
+  <path class="ink hl" d="M36 399 Q170 406 346 398"/>
+  <text x="38" y="426" font-size="17">3 steps: 7 of 12 notes. 4 steps: 10 of 12</text>
+  <text x="38" y="450" font-size="16" class="soft">follow chosen relations instead: 3 notes</text>
+
+  <text x="20" y="496" font-size="21">The price comes before the first question</text>
+  <text x="38" y="524" font-size="17">extract $19, embed $0.02 (1,669 chunks)</text>
+  <text x="38" y="548" font-size="16" class="soft">our token counts are assumptions. measure yours</text>
+  <text x="38" y="574" font-size="17">9 of 10 facts found: a chain of 3 holds 73%</text>
+
+  <text x="20" y="620" font-size="20">a graph instead of search</text>
+  <path class="ink no" d="M14 615 L250 608"/>
+  <text x="38" y="648" font-size="17">keep the chunks and the search beside it</text>
+  <text x="38" y="676" font-size="17">data already in columns? use SQL</text>
+  <text x="38" y="700" font-size="16" class="soft">first count: how many failures are chains?</text>
+</svg>

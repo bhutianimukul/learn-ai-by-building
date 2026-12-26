@@ -2165,9 +2165,15 @@
         {
           "id": "9-rag/graphrag",
           "title": "Better RAG 6: GraphRAG",
-          "build": "Extract entities and relations into a small graph and answer a question no single chunk can",
-          "status": "planned",
-          "moving": true
+          "build": "A small graph of facts from 12 notes, a walk that collects the facts around a name, and a count that answers a question no single chunk can.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/tree-retrieval",

@@ -14,6 +14,17 @@
     }
   },
   {
+    "date": "2026-12-26",
+    "title": "Microsoft's GraphRAG is largely in maintenance mode",
+    "what": "The README says it won't accept new PRs or implement new features. Latest release: v3.3.0, 8 October 2026.",
+    "why": "Check this before building on it.",
+    "solidity": "Shipped",
+    "lessons": [
+      "9-rag/graphrag"
+    ],
+    "source": "https://github.com/microsoft/graphrag"
+  },
+  {
     "date": "2026-12-25",
     "title": "Current Claude family: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5",
     "what": "All four list a 1M-token context and 128K maximum output; Haiku 5.5 is priced higher for prompts above 100K tokens. The docs page is undated, so this date is when it was read.",
