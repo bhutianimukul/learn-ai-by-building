@@ -1991,9 +1991,16 @@
         {
           "id": "9-rag/cleaning-and-metadata",
           "title": "Getting data in 4: cleaning and metadata",
-          "build": "Dedupe, normalise and attach source, date and section to every chunk",
-          "status": "planned",
-          "moving": false
+          "build": "The last step before the index. Make equal texts equal, drop copies without dropping the newest version, and give every chunk its source, section, date and audience.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "python-comprehensions",
+            "bytes-and-unicode"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/keeping-an-index-in-sync",
