@@ -150,7 +150,7 @@ One project that grows: question answering over your own documents.
 - [x] `agent-to-agent-protocols` **(m) Agent-to-agent protocols** — build: two agents exchanging a task over A2A; what it adds beside MCP · source: A2A specification
 - [x] `coding-agents-specs-and-tests` **(m) Coding agents at work 1: specs and tests as guard rails** — build: write a spec and a failing test first, then let an agent implement · source: Claude Code best practices
 - [x] `coding-agents-reviewing` **(m) Coding agents at work 2: reviewing their code** — build: review five agent diffs with planted bugs · source: Claude Code docs
-- [ ] `coding-agents-in-parallel` **(m) Coding agents at work 3: several at once, and where they fail** — build: worktrees, task splitting and a list of failure patterns to watch for · source: Claude Code docs; METR studies
+- [x] `coding-agents-in-parallel` **(m) Coding agents at work 3: several at once, and where they fail** — build: worktrees, task splitting and a list of failure patterns to watch for · source: Claude Code docs; METR studies
 - [x] `langgraph-state-nodes-edges` **(m) LangGraph 1: state, nodes, edges** — build: the from-scratch agent as a graph · source: LangGraph docs
 - [x] `langgraph-checkpoints` **(m) LangGraph 2: checkpoints and time travel** — build: persist, resume and replay · source: LangGraph docs
 - [x] `langgraph-human-approval` **(m) LangGraph 3: human approval** — build: interrupt before a tool and resume · source: LangGraph docs

@@ -2820,9 +2820,15 @@
         {
           "id": "10-agents/coding-agents-in-parallel",
           "title": "Coding agents at work 3: several at once, and where they fail",
-          "build": "Worktrees, task splitting and a list of failure patterns to watch for",
-          "status": "planned",
-          "moving": true
+          "build": "A plan that says which tasks may run together, a merge with a test gate that takes one branch at a time, and a small program that reads an agent's log for warning signs.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/langgraph-state-nodes-edges",
