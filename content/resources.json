@@ -9708,7 +9708,9 @@
     "adds": "A real training loop you can now read: the rate schedule, the loop over small batches, and the single step after them.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "1-neural-networks/gradient-descent"
+      "1-neural-networks/gradient-descent",
+      "1-neural-networks/regularisation-and-dropout",
+      "1-neural-networks/learning-rate-schedules"
     ]
   },
   {
@@ -10229,6 +10231,186 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/graphrag"
+    ]
+  },
+  {
+    "id": "srivastava-dropout",
+    "title": "Srivastava et al.: Dropout, A Simple Way to Prevent Neural Networks from Overfitting",
+    "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The original, very readable. Section 7 looks inside the network, and appendix A is a practical guide. Its p is the chance of being kept.",
+    "date": "2014",
+    "lessons": [
+      "1-neural-networks/regularisation-and-dropout"
+    ]
+  },
+  {
+    "id": "loshchilov-adamw",
+    "title": "Loshchilov and Hutter: Decoupled Weight Decay Regularization",
+    "url": "https://arxiv.org/abs/1711.05101",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Why weight decay and an L2 term are not the same with Adam. Read the first three pages and Algorithm 2.",
+    "date": "2017",
+    "lessons": [
+      "1-neural-networks/regularisation-and-dropout"
+    ]
+  },
+  {
+    "id": "goodfellow-dl-regularization",
+    "title": "Goodfellow, Bengio and Courville: Deep Learning, chapter 7, Regularization",
+    "url": "https://www.deeplearningbook.org/contents/regularization.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The textbook list of every brake: penalties, more data, early stopping, dropout and others, with the maths.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/regularisation-and-dropout"
+    ]
+  },
+  {
+    "id": "pytorch-dropout",
+    "title": "PyTorch 2.16 documentation: Dropout",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One screen. It says what p means here and that evaluation mode does nothing to the values.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/regularisation-and-dropout"
+    ]
+  },
+  {
+    "id": "loshchilov-sgdr",
+    "title": "Loshchilov and Hutter: SGDR, Stochastic Gradient Descent with Warm Restarts",
+    "url": "https://arxiv.org/abs/1608.03983",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where the cosine comes from. Figure 1 shows the schedules side by side, and equation 5 is your function.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/learning-rate-schedules"
+    ]
+  },
+  {
+    "id": "smith-cyclical-lr",
+    "title": "Smith: Cyclical Learning Rates for Training Neural Networks",
+    "url": "https://arxiv.org/abs/1506.01186",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 3.3 is the original learning-rate finder, in half a page and one figure.",
+    "date": "2015",
+    "lessons": [
+      "1-neural-networks/learning-rate-schedules"
+    ]
+  },
+  {
+    "id": "goyal-large-minibatch",
+    "title": "Goyal et al.: Accurate, Large Minibatch SGD",
+    "url": "https://arxiv.org/abs/1706.02677",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How the rate, the batch size and the warmup belong together, by a team that trained with 8,192 images per step.",
+    "date": "2017",
+    "lessons": [
+      "1-neural-networks/learning-rate-schedules"
+    ]
+  },
+  {
+    "id": "pytorch-optim-schedulers",
+    "title": "PyTorch 2.16 documentation: torch.optim",
+    "url": "https://docs.pytorch.org/docs/2.16/optim.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The section \"How to adjust learning rate\" lists the ready-made schedulers and the order of the two step() calls.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/learning-rate-schedules"
+    ]
+  },
+  {
+    "id": "sklearn-model-evaluation",
+    "title": "scikit-learn 1.10 user guide: Metrics and scoring",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every measure of the lesson as a tested function, with formulas, averages over several classes, and what happens at 0 divided by 0.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/metrics-precision-recall"
+    ]
+  },
+  {
+    "id": "sklearn-decision-threshold",
+    "title": "scikit-learn 1.10 user guide: Tuning the decision threshold for class prediction",
+    "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Why the cut at 0.5 is only a default, and a class that chooses the threshold with cross-validation.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/metrics-precision-recall"
+    ]
+  },
+  {
+    "id": "saito-pr-vs-roc-2015",
+    "title": "Saito and Rehmsmeier: The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Experiment 1 as a paper: the same classifiers on balanced and imbalanced data, drawn both ways.",
+    "date": "2015-03-04",
+    "lessons": [
+      "1-neural-networks/metrics-precision-recall"
+    ]
+  },
+  {
+    "id": "google-mlcc-accuracy-precision-recall",
+    "title": "Google: Machine Learning Crash Course, accuracy, recall, precision and related metrics",
+    "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+    "kind": "course",
+    "cost": "free",
+    "adds": "The same measures on a spam filter, with a short table on which one to choose when.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/metrics-precision-recall"
+    ]
+  },
+  {
+    "id": "raptor-paper",
+    "title": "Sarthi et al.: RAPTOR, Recursive Abstractive Processing for Tree-Organized Retrieval",
+    "url": "https://arxiv.org/abs/2401.18059",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to grow a tree from text without headings, and the comparison of walking down with searching all levels at once.",
+    "date": "2024-01-31",
+    "lessons": [
+      "9-rag/tree-retrieval"
+    ]
+  },
+  {
+    "id": "pageindex-repo",
+    "title": "VectifyAI: PageIndex repository",
+    "url": "https://github.com/VectifyAI/PageIndex",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The best-known tree index without vectors, with real trees to look at under examples/results. The accuracy figures are the vendor's own.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/tree-retrieval"
+    ]
+  },
+  {
+    "id": "pageindex-financial-qa",
+    "title": "VectifyAI: PageIndex Financial QA Benchmark",
+    "url": "https://github.com/VectifyAI/pageindex-benchmarks/tree/main/financial-qa",
+    "kind": "code",
+    "cost": "free",
+    "adds": "One tree index and many models: how much accuracy and cost depend on the model that searches. All answers and grades are in the folder.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/tree-retrieval"
     ]
   }
 ]

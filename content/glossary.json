@@ -54,6 +54,14 @@
     "lesson": "10-agents/mcp-7-security~the-idea"
   },
   {
+    "id": "accuracy",
+    "term": "Accuracy",
+    "short": "The share of all answers that are right. When one kind is rare, a rule that always gives the common answer scores high.",
+    "example": "400 payments with 20 frauds: calling every payment honest is 95% accurate and catches nothing.",
+    "loose": "Often used for \"how good is it\" in general. Ask which measure is meant.",
+    "lesson": "1-neural-networks/metrics-precision-recall~the-idea"
+  },
+  {
     "id": "activation-function",
     "term": "Activation function",
     "short": "A function that bends, placed between two matrices. Without one, all the matrices of a network melt into a single matrix.",
@@ -351,6 +359,13 @@
     "short": "Changing the number of running copies of a service by rule, from a signal such as the length of the queue.",
     "example": "At 9:00 the requests of a service rise from 0.6 to 3 a second, and the autoscaler orders four more GPUs.",
     "lesson": "12-production/gpu-serving-and-autoscaling~the-idea"
+  },
+  {
+    "id": "average-precision",
+    "term": "Average precision",
+    "short": "A summary of the precision-recall curve: each time recall rises, add the rise times the precision at that point. Random scores land near the share of positives.",
+    "example": "0.749 with 20 frauds among 400 payments, and 0.568 for the same score among 3,820.",
+    "lesson": "1-neural-networks/metrics-precision-recall~exercise-one-number-for-the-other-curve"
   },
   {
     "id": "axial-coding",
@@ -890,6 +905,13 @@
     "lesson": "12-production/gpu-serving-and-autoscaling~the-idea"
   },
   {
+    "id": "collapsed-tree",
+    "term": "Collapsed tree",
+    "short": "A search over all nodes of a tree at once, sections and summaries together, instead of going down level by level.",
+    "example": "Rank all 15 sections, then take them in order until 300 tokens are used.",
+    "lesson": "9-rag/tree-retrieval~do-you-need-to-walk-at-all"
+  },
+  {
     "id": "collinearity",
     "term": "Collinearity",
     "short": "Input columns that can be predicted from each other. The data then fixes only their joint effect, and noise decides how it is split into weights.",
@@ -1364,6 +1386,13 @@
     "lesson": "10-agents/mcp-5-remote~why-a-web-page-is-a-danger-to-a-server-on-your-laptop"
   },
   {
+    "id": "document-tree",
+    "term": "Document tree",
+    "short": "A document kept as a table of contents for a program: each node has an id, a title, a short summary and its children, and each leaf is a whole section.",
+    "example": "Handbook, then Incident runbook, then Payments fail.",
+    "lesson": "9-rag/tree-retrieval~the-idea"
+  },
+  {
     "id": "domain-expert",
     "term": "Domain expert",
     "short": "The person who knows the subject well enough to say whether an output is right: a nurse, a lawyer, a mechanic. On an AI team they decide what \"good\" means.",
@@ -1376,6 +1405,13 @@
     "short": "Take two lists of the same length, multiply the numbers in matching positions, and add the results. One number comes out.",
     "example": "[1, 2, 3] and [4, 5, 6] give 1*4 + 2*5 + 3*6 = 32. In NumPy: a @ b.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "dropout",
+    "term": "Dropout",
+    "short": "During training, setting randomly chosen values inside the network to 0 and scaling up the rest. It is off when the network is used.",
+    "example": "With p = 0.5, the values 1, 3, 2, 2 may become 0, 0, 4, 4 in one pass and 2, 0, 0, 4 in the next.",
+    "lesson": "1-neural-networks/regularisation-and-dropout~the-idea"
   },
   {
     "id": "dry-run",
@@ -1655,6 +1691,13 @@
     "short": "A string with an f in front. Anything inside curly brackets is worked out and put into the text, with an optional format after a colon.",
     "example": "With p = 0.6667, f'{p:.2f}' is '0.67'.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "f1-score",
+    "term": "F1",
+    "short": "One number from precision and recall: 2·TP / (2·TP + FP + FN). It is high only when both are high, and it treats a miss and a false alarm as equally bad.",
+    "example": "15 frauds caught, 19 false alarms, 5 missed: 30 / 54 = 0.56.",
+    "lesson": "1-neural-networks/metrics-precision-recall~step-2-the-measures"
   },
   {
     "id": "fail-closed",
@@ -2621,6 +2664,21 @@
     "example": "With w = 0, an error of −6, x = 2 and a learning rate of 0.1, the step moves w by 0.1 × 6 × 2 = 1.2.",
     "loose": "“The loss exploded” usually means the learning rate was too high.",
     "lesson": "0-start/training-vs-inference~why-a-step-can-be-too-big"
+  },
+  {
+    "id": "lr-finder",
+    "term": "Learning-rate finder",
+    "short": "A short training run in which the rate grows at every step until the loss blows up. It shows the highest rate that still works.",
+    "example": "From 0.001 to 1 in 200 steps: the loss blew up at 0.091, so we trained with a peak of 0.06.",
+    "loose": "Also called the LR range test. People speak of the rate it finds as the best one, but it only finds a ceiling.",
+    "lesson": "1-neural-networks/learning-rate-schedules~code-along"
+  },
+  {
+    "id": "learning-rate-schedule",
+    "term": "Learning-rate schedule",
+    "short": "A plan that gives the learning rate for every step of a training run.",
+    "example": "Up to 0.06 in 200 steps, then along a cosine down to 0.0006 at step 2,000. One small network ended twice as close to the truth as with the best constant rate.",
+    "lesson": "1-neural-networks/learning-rate-schedules~the-idea"
   },
   {
     "id": "lease",
@@ -3730,6 +3788,13 @@
     "lesson": "11-evals/does-the-judge-agree~when-failures-are-rare"
   },
   {
+    "id": "precision-recall-curve",
+    "term": "Precision-recall curve",
+    "short": "One point for every threshold of a score: recall to the right, precision upwards. It sinks when the positives become rarer.",
+    "example": "At recall 75% the precision is 75%. At recall 90% it is 13%.",
+    "lesson": "1-neural-networks/metrics-precision-recall~step-4-all-thresholds-at-once"
+  },
+  {
     "id": "precision-at-k",
     "term": "Precision@k",
     "short": "The share of the first k results that is relevant. The divisor is k, not the number of relevant documents.",
@@ -4220,6 +4285,13 @@
     "lesson": "8-building/when-not-to-use-an-llm~step-1-the-rule-and-its-tests"
   },
   {
+    "id": "regularisation",
+    "term": "Regularisation",
+    "short": "Any change to training that is meant to lower the error on new data, and not the error on the training data.",
+    "example": "Weight decay, dropout and early stopping. With weight decay, one small network went from a loss of 1.09 on new rows to 0.63, while its training loss rose from 0.10 to 0.42.",
+    "lesson": "1-neural-networks/regularisation-and-dropout~the-idea"
+  },
+  {
     "id": "release-log",
     "term": "Release log",
     "short": "A list with one row for each change of the running configuration: when, who, why, and what changed from what to what. Rows are added and never edited.",
@@ -4388,6 +4460,14 @@
     "short": "A text file on a site that tells crawlers which paths to leave alone. A request, not a lock.",
     "example": "Allow: /help/ and Disallow: /help/drafts/. The longer rule decides, so the drafts are off limits.",
     "lesson": "9-rag/web-pages~step-4-may-i-fetch-this"
+  },
+  {
+    "id": "roc-curve",
+    "term": "ROC curve",
+    "short": "One point for every threshold of a score: the false positive rate to the right, recall upwards. It does not change when one group becomes rarer.",
+    "example": "At a threshold of 0.5 the point is (0.05, 0.75): 5% of honest payments flagged, 75% of frauds caught.",
+    "loose": "ROC stands for receiver operating characteristic. The area under the curve is the AUC.",
+    "lesson": "1-neural-networks/metrics-precision-recall~step-4-all-thresholds-at-once"
   },
   {
     "id": "role",
@@ -5642,12 +5722,28 @@
     "lesson": "12-production/measuring-latency~step-3-a-report-you-can-trust"
   },
   {
+    "id": "lr-warmup",
+    "term": "Warmup (learning rate)",
+    "short": "The first steps of a training run, in which the learning rate climbs from almost zero to its peak.",
+    "example": "Llama 3 405B: 8,000 steps of warmup in a plan of 1,200,000 steps.",
+    "loose": "In serving, warm-up means something else: the slow first requests after a start.",
+    "lesson": "1-neural-networks/learning-rate-schedules~the-idea"
+  },
+  {
     "id": "webhook",
     "term": "Webhook",
     "short": "An address of yours that another system calls when something happens. You do not have to ask, but you have to run a server and check who is calling.",
     "example": "The courier's agent sends a POST to your address when the task is completed. It may send the same event twice.",
     "loose": "",
     "lesson": "10-agents/agent-to-agent-protocols~three-ways-to-hear-back"
+  },
+  {
+    "id": "weight-decay",
+    "term": "Weight decay",
+    "short": "Pulling every weight a little towards 0 at every training step. Weights that the data does not need fade away.",
+    "example": "w = w - rate * (slope + decay * w). With rate 0.2 and decay 0.03, a weight with slope 0 loses 0.6% per step.",
+    "loose": "Often used for L2 regularisation as well. With plain gradient descent the two are the same, with Adam they are not.",
+    "lesson": "1-neural-networks/regularisation-and-dropout~the-idea"
   },
   {
     "id": "weights",

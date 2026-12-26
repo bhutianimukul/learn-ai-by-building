@@ -502,9 +502,16 @@
         {
           "id": "1-neural-networks/logistic-regression",
           "title": "Classical ML 2: logistic regression",
-          "build": "A classifier from scratch; the decision boundary",
-          "status": "planned",
-          "moving": false
+          "build": "A yes/no classifier from scratch that says when a cheap model's answer will be rejected. You train it, draw its decision boundary, and pick the threshold from what each mistake costs.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "probability-distribution-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "1-neural-networks/metrics-precision-recall",

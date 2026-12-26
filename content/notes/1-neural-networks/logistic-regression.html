@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of logistic regression. Score, probability, decision: inputs times weights, then the sigmoid, then a threshold that is yours. Training moves each weight by the average of probability minus label, times input. The boundary is a straight line, and another threshold gives a parallel one. The threshold is a price: with 10 for a miss and 1 for a needless call it is 0.091, and the cost falls from 481 to 169. Keeping one in ten no rows makes a true rate of 4.9 percent look like 24.5; adding the log of 0.1 to the constant repairs it. On perfectly separated data the weights never stop growing, and a penalty stops them.">
+  <text x="20" y="42" font-size="30">A probability, then your decision</text>
+  <path class="ink hl" d="M196 52 C270 58 360 48 446 54"/>
+
+  <text x="20" y="96" font-size="19">score</text>
+  <path class="ink" d="M76 90 L112 90 M102 83 L114 90 L102 97"/>
+  <text x="122" y="96" font-size="19">sigmoid</text>
+  <path class="ink" d="M196 90 L232 90 M222 83 L234 90 L222 97"/>
+  <text x="242" y="96" font-size="19">p ≥ threshold?</text>
+  <text x="38" y="122" font-size="16" class="soft">trained: only the weights of the score. yours: the threshold</text>
+
+  <text x="20" y="168" font-size="21">Slope = (p − label) × input</text>
+  <text x="38" y="194" font-size="16" class="soft">averaged over the rows. no formula: walk downhill</text>
+  <text x="38" y="216" font-size="16" class="soft">at the end the average guess is the real rate</text>
+
+  <text x="20" y="262" font-size="21">One weight multiplies the odds</text>
+  <text x="38" y="290" font-size="17">+0.8 score: 50% becomes 69%, 2% becomes 4%</text>
+
+  <text x="20" y="338" font-size="21">The threshold is a price</text>
+  <text x="38" y="368" font-size="17">false alarm ÷ (miss + false alarm)</text>
+  <text x="38" y="394" font-size="17">1 ÷ (10 + 1) = 0.091</text>
+  <text x="38" y="418" font-size="16" class="soft">cost 481 at 0.5, cost 169 at 0.091. same weights</text>
+
+  <text x="20" y="466" font-size="21">Dropped 9 of 10 “no” rows?</text>
+  <text x="38" y="496" font-size="18">true 4.9%, predicted 24.5%</text>
+  <path class="ink no" d="M150 491 L262 486"/>
+  <text x="38" y="524" font-size="17">constant + log(0.1), and it is 4.9% again</text>
+  <text x="38" y="546" font-size="16" class="soft">the order of the calls was right all along</text>
+
+  <text x="20" y="594" font-size="21">Too perfect data</text>
+  <text x="38" y="622" font-size="17">weights 2.1, 4.9, 9.0 … and no end</text>
+  <text x="38" y="646" font-size="16" class="soft">a price on large weights: it settles at 1.48</text>
+
+  <text x="20" y="694" font-size="21">Is 30% really 30%?</text>
+  <text x="38" y="720" font-size="17">buckets: said 0.31, happened 0.29</text>
+  <text x="38" y="742" font-size="16" class="soft">accuracy cannot show this. the loss and the buckets can</text>
+  <text x="20" y="770" font-size="16" class="soft">all calls are made up. no language model was run.</text>
+</svg>
