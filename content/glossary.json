@@ -134,6 +134,21 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "at-least-once",
+    "term": "At least once",
+    "short": "The promise that an action will run, and may run again after a crash. Its opposite is at most once: never twice, and perhaps never at all.",
+    "example": "The email is sent, the process dies before it notes that, and the next process sends it again.",
+    "loose": "“Exactly once” is often advertised. In practice it means at least once, together with a receiver that recognises a repeat.",
+    "lesson": "10-agents/checkpoints-and-resuming~break-it"
+  },
+  {
+    "id": "atomic-write",
+    "term": "Atomic write",
+    "short": "A way to save a file so that a reader finds the old content or the new content, and never a mixture: write a new file beside the old one, then swap them in one step.",
+    "example": "Write run.json.tmp, then os.replace('run.json.tmp', 'run.json'). A crash during the writing leaves run.json as it was.",
+    "lesson": "10-agents/checkpoints-and-resuming~step-1-a-save-that-cannot-leave-half-a-file"
+  },
+  {
     "id": "attack-success-rate",
     "term": "Attack success rate",
     "short": "Of a fixed set of attacks, the share that achieved the attacker's goal. It describes that set, not every attack.",
@@ -417,6 +432,14 @@
     "lesson": "0-start/training-vs-inference~what-a-checkpoint-file-contains"
   },
   {
+    "id": "run-checkpoint",
+    "term": "Checkpoint (of a run)",
+    "short": "The state of an agent's run, saved after a step, so that a new process can go on from there. For a simple agent it is the list of messages.",
+    "example": "A file with six messages, the last one a request for a refund. A new process loads it and sees that this request still waits for a result.",
+    "loose": "In model training a checkpoint is a saved copy of the model's weights. The word is the same, the thing is not.",
+    "lesson": "10-agents/checkpoints-and-resuming~the-idea"
+  },
+  {
     "id": "chunk",
     "term": "Chunk",
     "short": "A piece of a document that is stored and searched on its own.",
@@ -622,6 +645,14 @@
     "short": "What you pay for the attempts, divided by the number that worked. The price to compare models on.",
     "example": "$0.0045 an attempt at a 40% success rate is $0.01125 per success, more than $0.009 an attempt at 90%, which is $0.01.",
     "lesson": "0-start/tokens-and-cost~price-per-token-against-price-per-task"
+  },
+  {
+    "id": "counterfactual-replay",
+    "term": "Counterfactual replay",
+    "short": "One decision of a finished run, made again with one thing in the input changed. If the decision changes, that thing influenced it.",
+    "example": "The input of step 5 without the old note: the refund becomes 60 euros in place of 40. So the note was the cause.",
+    "loose": "The name is ours, after the counterfactual question “what would have happened if”. With a real model one replay is not enough, because its answers can vary.",
+    "lesson": "10-agents/tracing-an-agent~step-3-decide-again-without-the-suspect"
   },
   {
     "id": "coverage",
@@ -2907,6 +2938,14 @@
     "lesson": "9-rag/keyword-search-bm25~common-bugs"
   },
   {
+    "id": "step-log",
+    "term": "Step log",
+    "short": "One line per step of an agent's run: which tool with which arguments, the result, and how much the model had read when it decided.",
+    "example": "Step 5, had read 9 messages, refund_order(A-1042, 40), ok, “refunded 40 euros on A-1042”.",
+    "loose": "Also called a trajectory, a transcript or a trace. Those words often leave open whether results are kept whole.",
+    "lesson": "10-agents/tracing-an-agent~step-1-write-down-what-it-had-read"
+  },
+  {
     "id": "stop-reason",
     "term": "Stop reason",
     "short": "The field of a reply that says why the model stopped writing: it finished, it wants a tool, it hit the token limit, or it refused.",
@@ -3172,6 +3211,13 @@
     "short": "The path an agent took through a task: its tool requests with their arguments and results, in order.",
     "example": "Read the order, read the policy, refund 60 euros, send the email.",
     "lesson": "11-evals/agent-evals-path-and-tools~the-idea"
+  },
+  {
+    "id": "transaction",
+    "term": "Transaction",
+    "short": "Several changes to a database that take effect together or not at all.",
+    "example": "The refund and its idempotency key are stored in one transaction. A crash can leave both or neither, never a refund without its key.",
+    "lesson": "10-agents/checkpoints-and-resuming~step-4-a-key-that-survives-the-restart"
   },
   {
     "id": "trial",

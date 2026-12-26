@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of ReAct: the model writes a thought and an action, your code writes the observation, and the loop repeats. In 2022 this was one string with a parser and a stop string. Without the stop string the model wrote its own observation, and zero tools ran. One wish in eight spellings: two worked, five were not parsed, one parsed wrongly. Native tool calls replace the parser, the stop string and Finish. They do not repair a wrong tool, a wrong value, loops, or instructions hidden in a result.">
+  <text x="20" y="42" font-size="30">Reason. Act. Observe.</text>
+  <path class="ink hl" d="M18 52 C110 58 220 48 330 54"/>
+
+  <text x="20" y="96" font-size="21">Thought</text>
+  <path class="ink" d="M98 90 L128 90 M118 83 L130 90 L118 97"/>
+  <text x="140" y="96" font-size="21">Action</text>
+  <path class="ink" d="M206 90 L236 90 M226 83 L238 90 L226 97"/>
+  <text x="248" y="96" font-size="21">Observation</text>
+  <path class="ink" d="M300 106 Q296 134 170 134 Q62 134 56 108 M50 118 L56 106 L64 117"/>
+  <text x="20" y="164" font-size="17" class="soft">the model writes the first two</text>
+  <text x="248" y="164" font-size="17">your code writes this</text>
+
+  <text x="20" y="212" font-size="21">2022: everything in one string</text>
+  <text x="38" y="242" font-size="17">examples teach the format</text>
+  <text x="38" y="268" font-size="17">a pattern finds   Action 1: Search[…]</text>
+  <text x="38" y="294" font-size="17">a stop string cuts at   Observation 1:</text>
+
+  <text x="20" y="342" font-size="21">No stop string?</text>
+  <text x="38" y="372" font-size="18">the model writes the result itself</text>
+  <text x="38" y="400" font-size="18">tools that ran: 0. an answer anyway</text>
+  <path class="ink hl" d="M36 408 Q180 415 326 407"/>
+
+  <text x="20" y="456" font-size="21">One wish, eight spellings</text>
+  <text x="38" y="486" font-size="18">2 right   5 not parsed   1 parsed WRONG</text>
+  <text x="38" y="510" font-size="16" class="soft">Search["High Plains"] kept its quotes</text>
+
+  <text x="20" y="558" font-size="21">Now: typed blocks</text>
+  <text x="38" y="588" font-size="17">tool_use, tool_result, one shared id</text>
+  <text x="38" y="614" font-size="17">done = a reply that asks for no tool</text>
+
+  <text x="20" y="662" font-size="21">Still your problem</text>
+  <text x="38" y="692" font-size="17">wrong tool. wrong value. going in circles.</text>
+  <text x="38" y="718" font-size="17">orders hidden in a result</text>
+  <text x="20" y="748" font-size="15" class="soft">the model here was a script. numbers are from our cells.</text>
+</svg>

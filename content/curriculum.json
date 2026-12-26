@@ -2093,9 +2093,17 @@
         {
           "id": "10-agents/react",
           "title": "ReAct: reason, act, observe",
-          "build": "The ReAct trace format by hand, and why native tool calling replaced the text format",
-          "status": "planned",
-          "moving": false
+          "build": "The ReAct loop as it was in 2022. A prompt that asks for Thought, Action and Observation lines, a parser that reads them, and a stop rule. Then the same agent with native tool calls, and a list of what no longer breaks.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "next-token-prediction",
+            "tool-calling-basics",
+            "stop-reason"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/pattern-chaining-and-routing",

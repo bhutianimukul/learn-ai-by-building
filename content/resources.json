@@ -908,7 +908,8 @@
       "0-start/agent-loop-in-40-lines",
       "8-building/tool-calling",
       "10-agents/tool-design-names-and-descriptions",
-      "10-agents/tool-design-inputs-and-errors"
+      "10-agents/tool-design-inputs-and-errors",
+      "10-agents/tracing-an-agent"
     ]
   },
   {
@@ -2490,7 +2491,9 @@
       "10-agents/subagents",
       "10-agents/workflow-or-agent",
       "10-agents/pattern-orchestrator",
-      "9-rag/agentic-search"
+      "9-rag/agentic-search",
+      "10-agents/checkpoints-and-resuming",
+      "10-agents/tracing-an-agent"
     ]
   },
   {
@@ -2843,7 +2846,8 @@
     "adds": "The clearest description of an idempotency key from the server's side, with backoff and jitter for the client. From 2017 and about payments, not AI. It shows the server-side fix that we found documented for neither model vendor's message endpoint.",
     "date": "2017-02-22",
     "lessons": [
-      "8-building/errors-and-retries"
+      "8-building/errors-and-retries",
+      "10-agents/checkpoints-and-resuming"
     ]
   },
   {
@@ -4543,7 +4547,8 @@
     "adds": "The agreed names for model calls, tools and searches, what is off by default because it is sensitive, and how agent spans count tokens twice. Status: Development.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/traces"
+      "12-production/traces",
+      "10-agents/tracing-an-agent"
     ]
   },
   {
@@ -5607,6 +5612,78 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/red-teaming-your-app"
+    ]
+  },
+  {
+    "id": "stripe-idempotent-requests",
+    "title": "Stripe API reference: Idempotent requests",
+    "url": "https://docs.stripe.com/api/idempotent_requests",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a real payment service promises for a repeated key: the same response as the first time, and for how long it remembers. One short page.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/checkpoints-and-resuming"
+    ]
+  },
+  {
+    "id": "temporal-activity-definition",
+    "title": "Temporal docs: Activity definition",
+    "url": "https://docs.temporal.io/activity-definition",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a system built for long runs handles a step that may have run: it runs it again and asks you to make it idempotent. Not about AI, which makes the rule easier to see.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/checkpoints-and-resuming"
+    ]
+  },
+  {
+    "id": "langgraph-checkpointers",
+    "title": "LangGraph docs: Checkpointers",
+    "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The three durability settings, and which crash each one survives. Read it after building your own checkpoint: the trade-offs are the same.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/checkpoints-and-resuming"
+    ]
+  },
+  {
+    "id": "claude-agent-sdk-sessions",
+    "title": "Claude Agent SDK docs: Sessions",
+    "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a finished product resumes, continues or forks a conversation, and what a session does not save: the files that the agent changed.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/checkpoints-and-resuming"
+    ]
+  },
+  {
+    "id": "openai-agents-sdk-tracing",
+    "title": "OpenAI Agents SDK docs: Tracing",
+    "url": "https://openai.github.io/openai-agents-python/tracing/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What an agent library records without being asked, how to switch off the sensitive part, and how to send the record somewhere else.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/tracing-an-agent"
+    ]
+  },
+  {
+    "id": "anthropic-reasoning-dont-say",
+    "title": "Anthropic: Reasoning models don't always say what they think",
+    "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A test of whether a model's written reasoning names what really moved it. The reason to check an explanation against the log. The models are from 2025.",
+    "date": "2025-04-03",
+    "lessons": [
+      "10-agents/tracing-an-agent"
     ]
   }
 ]

@@ -1239,7 +1239,8 @@
       "evals"
     ],
     "lessons": [
-      "10-agents/tool-design-names-and-descriptions"
+      "10-agents/tool-design-names-and-descriptions",
+      "10-agents/tracing-an-agent"
     ],
     "problem": "When Anthropic launched Claude's web search tool, the team found that Claude was calling the right tool with a slightly wrong argument. They write that it \"was needlessly appending 2025 to the tool's query parameter, biasing search results and degrading performance\".",
     "built": "They changed the words of the tool, not the search code: \"we steered Claude in the right direction by improving the tool description\". The post tells the story in its section on analysing results, next to advice to read the raw transcripts of tool calls and responses.",
