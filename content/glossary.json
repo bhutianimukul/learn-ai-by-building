@@ -326,6 +326,14 @@
     "lesson": "8-building/when-not-to-use-an-llm~a-share-is-not-a-promise"
   },
   {
+    "id": "canary-release",
+    "term": "Canary",
+    "short": "A new version that a small share of users gets first, for a limited time, while it is compared with the old one.",
+    "example": "5 users in 100 get the new prompt. After 4 hours it is right on 87 of 118 judged answers, the old one on 81.9%. The change is taken back.",
+    "loose": "The word is used for the version, for the users who have it, and for the whole release.",
+    "lesson": "12-production/cicd-canary-and-rollback~the-idea"
+  },
+  {
     "id": "candidate",
     "term": "Candidate",
     "short": "Anything you could put behind a feature that takes your input and returns your output: a rule, a small classifier, or a call to a large model.",
@@ -564,6 +572,13 @@
     "short": "Training on pairs that belong together: the model is nudged so that each text scores higher with its true partner than with the other texts in the batch.",
     "example": "all-MiniLM-L6-v2 was fine-tuned this way on about 1.17 billion pairs, such as a question and its answer.",
     "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "control-group",
+    "term": "Control",
+    "short": "The users who keep the old version during a comparison. What happens to both sides at once is not caused by the change.",
+    "example": "Questions get harder at 09:00. The control drops from 90 to 82 right in 100 as well, so the new version is not to blame.",
+    "lesson": "12-production/cicd-canary-and-rollback~the-idea"
   },
   {
     "id": "coordinated-omission",
@@ -1939,6 +1954,14 @@
     "lesson": "8-building/is-this-worth-building~the-scorecard"
   },
   {
+    "id": "peeking",
+    "term": "Peeking",
+    "short": "Looking at a comparison again and again and stopping at the first clear result. Each look is one more chance to be fooled by luck.",
+    "example": "With a 95% range and one look an hour, 17 of 100 simulated releases that changed nothing were rolled back.",
+    "loose": "Statistics books call the honest version sequential testing or interim analysis.",
+    "lesson": "12-production/cicd-canary-and-rollback~the-price-of-looking-every-hour"
+  },
+  {
     "id": "percentage-point",
     "term": "Percentage point",
     "short": "The plain difference between two percentages. From 74.9% to 80.9% is 6 points.",
@@ -2556,6 +2579,14 @@
     "short": "A web standard for sending a series of small text messages over one HTTP response. Each message is a few lines, and a blank line ends it.",
     "example": "event: ping, then data: {\"type\": \"ping\"}, then an empty line, is one event.",
     "lesson": "8-building/streaming~the-idea"
+  },
+  {
+    "id": "shadow-traffic",
+    "term": "Shadow traffic",
+    "short": "A copy of real requests that is sent to a new version, whose answers no user sees.",
+    "example": "Every tenth question also goes to the new prompt. Both answers are stored and compared, and the user gets the old one's.",
+    "loose": "Google's workbook calls it teeing. Others say mirroring or dark launch.",
+    "lesson": "12-production/cicd-canary-and-rollback~shadow-traffic-a-stage-with-no-users"
   },
   {
     "id": "shallow-copy",

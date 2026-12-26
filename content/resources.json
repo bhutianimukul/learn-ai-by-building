@@ -4166,7 +4166,8 @@
     "date": "2025-09-17",
     "lessons": [
       "12-production/fallbacks-and-outages",
-      "12-production/alerts-worth-waking-for"
+      "12-production/alerts-worth-waking-for",
+      "12-production/cicd-canary-and-rollback"
     ]
   },
   {
@@ -5138,6 +5139,42 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "11-evals/does-the-judge-agree"
+    ]
+  },
+  {
+    "id": "google-sre-canarying",
+    "title": "Google SRE Workbook, ch. 16: Canarying Releases",
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The whole process with a worked example: size, duration, which metrics, and why before and after is a poor comparison. Written about ordinary services, with errors as the signal.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/cicd-canary-and-rollback"
+    ]
+  },
+  {
+    "id": "argo-rollouts-analysis",
+    "title": "Argo Rollouts: Analysis and Progressive Delivery",
+    "url": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a rollout tool runs the loop of this lesson: weights, metrics with conditions, and a third result, inconclusive, that pauses for a person.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/cicd-canary-and-rollback"
+    ]
+  },
+  {
+    "id": "openai-expanding-on-sycophancy",
+    "title": "OpenAI: Expanding on what we missed with sycophancy",
+    "url": "https://openai.com/index/expanding-on-sycophancy/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A release that passed offline evals and an A/B test and was rolled back within days, with the list of what the company changed.",
+    "date": "2025-05-02",
+    "lessons": [
+      "12-production/cicd-canary-and-rollback"
     ]
   }
 ]

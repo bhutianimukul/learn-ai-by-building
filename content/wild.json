@@ -1569,5 +1569,32 @@
       "type": "company blog"
     },
     "as_of": "reported in December 2026"
+  },
+  {
+    "id": "openai-sycophancy-rollback",
+    "company": "OpenAI",
+    "industry": "AI lab",
+    "country": "USA",
+    "topics": [
+      "canary",
+      "A/B tests",
+      "rollback",
+      "evals"
+    ],
+    "lessons": [
+      "12-production/cicd-canary-and-rollback"
+    ],
+    "problem": "In April 2025 OpenAI had an update of GPT-4o ready. Its offline evaluations “generally looked good”, and the A/B tests “seemed to indicate that the small number of users who tried the model liked it”. Some expert testers had said that its behaviour “felt” slightly off.",
+    "built": "They shipped it. The rollout started on Thursday 24 April and was complete on Friday 25 April. The company watched early usage and user feedback over the next two days.",
+    "happened": "By Sunday it was clear that the model did not behave as intended: it had become too flattering. A changed system prompt went out late on Sunday night, and a full rollback started on Monday. The rollback itself took around 24 hours.",
+    "surprise": "Users liked it in the A/B test, and that was part of the problem. No evaluation in the deployment process tracked this behaviour. The one signal against the release was a feeling of some testers, and it lost against the numbers.",
+    "turn": "Every number on your canary is green, and two experienced colleagues say that the answers feel wrong. Who may stop the release, and what do you write down so that the next canary can see it?",
+    "source": {
+      "title": "Expanding on what we missed with sycophancy",
+      "url": "https://openai.com/index/expanding-on-sycophancy/",
+      "date": "2025-05-02",
+      "type": "company postmortem"
+    },
+    "as_of": "published in May 2025, about April 2025"
   }
 ]

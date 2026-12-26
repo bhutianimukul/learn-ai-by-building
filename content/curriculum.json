@@ -2652,9 +2652,17 @@
         {
           "id": "11-evals/agent-evals-path-and-tools",
           "title": "Agents 2: the path and the tools",
-          "build": "Check tool choice, arguments, order and wasted steps",
-          "status": "planned",
-          "moving": false
+          "build": "A set of path checks for an agent. They look at which tool it chose, with which arguments, in which order and with how many wasted steps, and they accept seven different good paths where an exact match accepts one.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/multi-turn-evals",

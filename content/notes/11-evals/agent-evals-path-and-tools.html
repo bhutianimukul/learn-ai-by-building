@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Agents 2, the path and the tools. Grade the state first. Then check the path only for what is wrong on every road; the rest is a number to watch. Four questions: which tool, which arguments, which order, how many steps. Do not script the path: of seven fine runs an exact match passed one, and any order let all three wrong runs through. Rules name what must be known or done before an action: order and policy seen before refund, refund worked before email, never another customer's data. A new tool broke the rules although all runs were right; list every tool that gives the knowledge. Waste is a graph and not a gate.">
+  <text x="20" y="42" font-size="30">Rules, not a script</text>
+  <path class="ink hl" d="M18 52 C110 58 190 48 268 54"/>
+
+  <text x="20" y="98" font-size="20">state right?</text>
+  <path class="ink" d="M130 92 L156 92 M147 85 L158 92 L147 99"/>
+  <text x="168" y="98" font-size="20">rules kept?</text>
+  <path class="ink" d="M268 92 L294 92 M285 85 L296 92 L285 99"/>
+  <text x="306" y="98" font-size="20">then numbers</text>
+  <text x="20" y="124" font-size="16" class="soft">two verdicts, then steps, waste, cost as a graph</text>
+
+  <text x="20" y="172" font-size="21">Ask the path</text>
+  <text x="38" y="202" font-size="18">which tool?   which arguments?</text>
+  <text x="38" y="228" font-size="18">in which order?   how many steps?</text>
+
+  <text x="20" y="276" font-size="19">get_order, read_policy, refund, email</text>
+  <path class="ink no" d="M16 272 L326 265"/>
+  <text x="38" y="306" font-size="18">exact: 1 of 7 fine runs passes</text>
+  <text x="38" y="332" font-size="18">any order: all 3 wrong runs pass</text>
+
+  <text x="20" y="380" font-size="21">Write what must be known</text>
+  <text x="38" y="410" font-size="18">order + policy seen, then refund</text>
+  <text x="38" y="436" font-size="18">refund worked, then email</text>
+  <text x="38" y="462" font-size="18">never another customer's orders</text>
+  <path class="ink hl" d="M36 470 Q150 477 296 469"/>
+  <text x="38" y="494" font-size="16" class="soft">each rule needs an “otherwise …”. name only what matters</text>
+
+  <text x="20" y="542" font-size="21">State right, path red?</text>
+  <text x="38" y="572" font-size="18">lucky run: paid first, looked afterwards</text>
+  <text x="38" y="598" font-size="18">or a narrow rule: a new tool, 0 of 3 passed</text>
+  <text x="38" y="622" font-size="16" class="soft">list every tool that gives the knowledge. then 3 of 3</text>
+
+  <text x="20" y="670" font-size="21">Waste: watch it, do not gate it</text>
+  <text x="38" y="700" font-size="18">a gate stopped 3 of 8 fine runs</text>
+  <text x="38" y="726" font-size="18">3 wasted reads: 78% more input tokens</text>
+  <text x="38" y="750" font-size="16" class="soft">looking again after a change is no waste</text>
+
+  <text x="20" y="782" font-size="15" class="soft">the runs are stand-ins we wrote. tokens are an estimate.</text>
+</svg>
