@@ -482,6 +482,13 @@
     "lesson": "10-agents/subagents~the-idea"
   },
   {
+    "id": "brier-score",
+    "term": "Brier score",
+    "short": "The average squared distance between a promised probability and what happened, with 1 for right and 0 for wrong. Lower is better.",
+    "example": "A promise of 0.9 costs 0.01 when the answer is right and 0.81 when it is wrong. On 18 handbook answers, a raw search score used as a percentage gets 0.209 and a counted track record 0.148.",
+    "lesson": "8-building/ux-showing-uncertainty~exercise-score-a-number-with-a-number"
+  },
+  {
     "id": "broadcasting",
     "term": "Broadcasting",
     "short": "How NumPy does arithmetic on arrays of different shapes: line the shapes up on the right; sizes must be equal or 1; a size of 1 is stretched to fit.",
@@ -741,6 +748,14 @@
     "example": "Nine old messages become one message that begins “Summary of the conversation so far”. The newest messages stay word for word.",
     "loose": "Also called summarisation. Dropping old messages without a summary is trimming, or truncation.",
     "lesson": "0-start/context-window-and-limits~when-it-is-full-something-must-go"
+  },
+  {
+    "id": "compensating-action",
+    "term": "Compensating action",
+    "short": "A second action that reverses the result of a first one which cannot be undone. It can fail, and others may have seen the first.",
+    "example": "A cancelled room is booked again, if it is still free.",
+    "loose": "Often shown as \"Undo\" on a button. Unlike a real undo, both actions happened.",
+    "lesson": "8-building/ux-correction-and-undo~where-undo-comes-from"
   },
   {
     "id": "comprehension",
@@ -2617,6 +2632,14 @@
     "short": "The vendor's service has more traffic than it can serve right now. It is not about your own limits.",
     "example": "Anthropic answers 529 `overloaded_error`. OpenAI answers 503 with the code `server_is_overloaded`.",
     "lesson": "8-building/errors-and-retries~the-error-map-two-vendors"
+  },
+  {
+    "id": "overreliance",
+    "term": "Overreliance",
+    "short": "Accepting a system's wrong answers, because its output looks good or was good before.",
+    "example": "A reader uses \"28 days of sick leave\" because a source stands under it. The source speaks of annual leave.",
+    "loose": "Also used for using AI too much in general. Here it means only: a wrong answer was accepted.",
+    "lesson": "8-building/ux-showing-uncertainty~a-test-with-people-when-you-are-ready"
   },
   {
     "id": "overthinking",

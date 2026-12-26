@@ -3445,9 +3445,15 @@
         {
           "id": "12-production/queues-serverless-and-always-on",
           "title": "Scale 2: queues, serverless against always-on",
-          "build": "A cost and cold-start model for both",
-          "status": "planned",
-          "moving": false
+          "build": "A cost and cold-start model for one GPU, run three ways: always on, serverless, and behind a queue. It finds the cheapest way that keeps a promise about waiting, and shows two mistakes that make \"pay for what you use\" the dearest of the three.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "latency-percentile"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/kubernetes-for-model-servers",

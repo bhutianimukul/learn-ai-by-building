@@ -8406,5 +8406,90 @@
     "lessons": [
       "10-agents/agent-to-agent-protocols"
     ]
+  },
+  {
+    "id": "google-pair-explainability-trust",
+    "title": "Google: People + AI Guidebook, Explainability + Trust",
+    "url": "https://pair.withgoogle.com/chapter/explainability-trust/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "When to show confidence and in which form: categories, alternatives, numbers or a picture, with the risk of each. Read it before you design the sign.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/ux-showing-uncertainty"
+    ]
+  },
+  {
+    "id": "google-pair-feedback-control",
+    "title": "Google: People + AI Guidebook, Feedback + Control",
+    "url": "https://pair.withgoogle.com/chapter/feedback-controls/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Which feedback to ask for, what you may read from behaviour, and when people want to keep control instead of handing over a task.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/ux-correction-and-undo"
+    ]
+  },
+  {
+    "id": "microsoft-hai-guidelines",
+    "title": "Microsoft Research: Guidelines for human-AI interaction design",
+    "url": "https://www.microsoft.com/en-us/research/blog/guidelines-for-human-ai-interaction-design/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "All 18 guidelines on one page, sorted by moment: at the start, during use, when the system is wrong, and over time. A good list to hold against your own product.",
+    "date": "2019-02-01",
+    "lessons": [
+      "8-building/ux-showing-uncertainty",
+      "8-building/ux-correction-and-undo"
+    ]
+  },
+  {
+    "id": "kim-not-sure-but",
+    "title": "Kim et al.: \"I'm Not Sure, But...\": Examining the Impact of LLMs' Uncertainty Expression on User Reliance and Trust",
+    "url": "https://arxiv.org/abs/2405.00623",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "An experiment with 404 people on how the wording of doubt changes what they do. A model for a user test that records actions.",
+    "date": "2024-05-15",
+    "lessons": [
+      "8-building/ux-showing-uncertainty"
+    ]
+  },
+  {
+    "id": "ding-citations-and-trust",
+    "title": "Ding et al.: Citations and Trust in LLM Generated Responses",
+    "url": "https://arxiv.org/abs/2501.01303",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "An experiment in which citations raised trust even when they were random, and checking them lowered it.",
+    "date": "2025-01-02",
+    "lessons": [
+      "8-building/ux-showing-uncertainty"
+    ]
+  },
+  {
+    "id": "nielsen-response-times",
+    "title": "Nielsen: Response Times, The 3 Important Limits",
+    "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The classic limits of 0.1, 1 and 10 seconds, and what to show when you do not know how long the work will take.",
+    "date": "1993-01-01",
+    "lessons": [
+      "8-building/ux-correction-and-undo"
+    ]
+  },
+  {
+    "id": "mdn-abortcontroller-abort",
+    "title": "MDN: AbortController, abort() method",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The browser call behind a stop button: what it can abort, and the error your code gets.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/ux-correction-and-undo"
+    ]
   }
 ]
