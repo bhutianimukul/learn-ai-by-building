@@ -1,0 +1,7 @@
+{
+ "about": "Lesson 9-rag/contextual-retrieval, run last: the 60 questions, and the 96 pieces alone, with their title and heading, and with each of the two generated lines in front. One embedding each. Reads the .out.json files of context-lines-1, context-lines-2 and context-lines-outline.",
+ "build": ["code/_lib/context_jobs.py", "embeddings"],
+ "model": "Xenova/all-MiniLM-L6-v2",
+ "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+ "dtype": "q8"
+}

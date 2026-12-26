@@ -1,0 +1,9 @@
+{
+ "about": "Lesson 9-rag/contextual-retrieval: a context line for all 96 pieces from a short prompt, with only the title, the opening sentence and the headings of the report.",
+ "build": ["code/_lib/context_jobs.py", "outline"],
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 100,
+ "embedder": { "model": "Xenova/all-MiniLM-L6-v2", "revision": "751bff37182d3f1213fa05d7196b954e230abad9", "dtype": "q8" }
+}
