@@ -1,0 +1,45 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Regression gates in CI. The exit code is the contract. Three questions in order: is every grade there, if not exit 2; did a must-pass example fail, exit 1; is the whole range of the change below zero, exit 1; otherwise exit 0, and lower is reported as unclear. In a simulation with 100 examples the any-drop gate is red on 44.6 percent of changes that do nothing, the range on none, the flips on 1.6 percent. A real 10-point drop is stopped 30 percent of the time by the range and 65 percent by the flips. With 400 examples the range stops 99 percent. Three traps: a pipe without pipefail, a path filter on a required check, and small steps down compared only with the last merge.">
+  <text x="20" y="42" font-size="30">Red must mean something</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 354 54"/>
+
+  <text x="20" y="94" font-size="20">two runs, same examples, same day</text>
+  <text x="38" y="128" font-size="18">1 is every grade there?</text>
+  <text x="310" y="128" font-size="18">no: exit 2</text>
+  <text x="38" y="158" font-size="18">2 did a must-pass one fail?</text>
+  <text x="310" y="158" font-size="18">yes: exit 1</text>
+  <text x="38" y="188" font-size="18">3 is the whole range a drop?</text>
+  <text x="310" y="188" font-size="18">yes: exit 1</text>
+  <text x="38" y="218" font-size="18">otherwise exit 0</text>
+  <text x="38" y="240" font-size="16" class="soft">lower but not surely: "unclear", for a person</text>
+
+  <text x="20" y="288" font-size="21">Test the gate too</text>
+  <text x="38" y="312" font-size="16" class="soft">simulated, 100 examples. how often it is red:</text>
+  <text x="238" y="340" font-size="16">nothing broke</text>
+  <text x="360" y="340" font-size="16">10 broke</text>
+  <text x="38" y="366" font-size="17">any drop</text>
+  <text x="250" y="366" font-size="17">44.6%</text>
+  <text x="366" y="366" font-size="17">99.6%</text>
+  <text x="38" y="392" font-size="17">the range</text>
+  <text x="250" y="392" font-size="17">0%</text>
+  <text x="366" y="392" font-size="17">30.2%</text>
+  <text x="38" y="418" font-size="17">the flips</text>
+  <text x="250" y="418" font-size="17">1.6%</text>
+  <text x="366" y="418" font-size="17">64.6%</text>
+  <path class="ink hl" d="M34 426 Q230 433 414 425"/>
+  <text x="38" y="450" font-size="16" class="soft">flips: broke − fixed &gt; 1.96 × √(broke + fixed)</text>
+  <text x="38" y="474" font-size="17">400 examples: the range stops 99.2%</text>
+
+  <text x="20" y="522" font-size="21">Ten steps of −2 points</text>
+  <text x="38" y="550" font-size="18">compare with the last merge only</text>
+  <path class="ink no" d="M32 545 L306 538"/>
+  <text x="38" y="574" font-size="16" class="soft">green ten times, 84% became 64%</text>
+  <text x="38" y="600" font-size="18">and with the last release: red at the 3rd</text>
+
+  <text x="20" y="646" font-size="21">Three traps in the workflow</text>
+  <text x="38" y="674" font-size="17">gate | tee: needs shell: bash (pipefail)</text>
+  <text x="38" y="698" font-size="17">required check + path filter: waits forever</text>
+  <text x="38" y="722" font-size="17">a fork gets no secrets: red, and that is right</text>
+
+  <text x="20" y="764" font-size="16" class="soft">re-run until green: a 10-point drop gets in 35%,</text>
+  <text x="20" y="786" font-size="16" class="soft">with three tries 71%. the workflow was not run.</text>
+</svg>

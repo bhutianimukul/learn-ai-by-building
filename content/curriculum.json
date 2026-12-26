@@ -2666,9 +2666,15 @@
         {
           "id": "11-evals/regression-gates-in-ci",
           "title": "Evals in the workflow 1: regression gates in CI",
-          "build": "A GitHub Actions job that fails a pull request when the pass rate drops",
-          "status": "planned",
-          "moving": false
+          "build": "A gate that compares two eval runs and answers with an exit code. It refuses missing evidence, protects a short list of must-pass examples, does not go red on noise, and comes with its own false-alarm rate and a GitHub Actions workflow to run it.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "11-evals/online-evals-and-ab-tests",
