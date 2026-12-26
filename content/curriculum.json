@@ -2780,10 +2780,17 @@
         },
         {
           "id": "12-production/versioning-prompts-and-models",
-          "title": "Ship 3: prompt and model versioning",
-          "build": "Pin model ids, version prompts, and log both on every request",
-          "status": "planned",
-          "moving": false
+          "title": "Versioning prompts and models in production",
+          "build": "A release log for prompts, models and settings, a receipt stored with every answer, a function that goes from one answer back to the change behind it, and a calendar that says when each model may stop.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "api-request",
+            "max-output-tokens"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/migrating-to-a-new-model",

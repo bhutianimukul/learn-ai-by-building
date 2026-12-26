@@ -194,7 +194,7 @@ One project that grows: question answering over your own documents.
 - [ ] `build-or-buy` **(m) Design 3: build or buy, API or self-hosted** — build: a break-even calculator between an API and a rented GPU · source: vLLM docs; cloud GPU pricing
 - [ ] `a-containerised-api` **Ship 1: a containerised API** — build: a FastAPI service with a Dockerfile, built and run in GitHub Actions · source: FastAPI docs; Docker docs
 - [ ] `streaming-and-background-jobs` **Ship 2: streaming and background jobs** — build: a streaming endpoint and a queue with a worker for long tasks · source: FastAPI docs
-- [ ] `versioning-prompts-and-models` **Ship 3: prompt and model versioning** — build: pin model ids, version prompts, and log both on every request · source: vendor model deprecation pages
+- [x] `versioning-prompts-and-models` **Ship 3: prompt and model versioning** — build: pin model ids, version prompts, and log both on every request · source: vendor model deprecation pages
 - [ ] `migrating-to-a-new-model` **(m) Ship 3b: migrating to a new model** — build: a migration runbook: rerun evals, fix prompt regressions, canary, and what to do on a deprecation date · source: vendor deprecation and migration guides
 - [ ] `cicd-canary-and-rollback` **Ship 4: CI/CD, canary release and rollback** — build: a pipeline that runs evals, ships to 5% and rolls back on a bad metric · source: Google SRE Workbook, canarying releases
 - [x] `measuring-latency` **Measure 1: time to first token, tokens per second, percentiles** — build: instrument a client and compute p50, p95 and p99 · source: vLLM metrics docs

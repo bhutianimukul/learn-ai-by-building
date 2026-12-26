@@ -1596,5 +1596,54 @@
       "type": "company postmortem"
     },
     "as_of": "published in May 2025, about April 2025"
+  },
+  {
+    "id": "dialpad-redaction-false-all-clear",
+    "company": "Dialpad",
+    "industry": "Business phone and contact centre software",
+    "country": "United States",
+    "topics": [
+      "guardrails",
+      "personal data",
+      "reliability"
+    ],
+    "lessons": [
+      "12-production/guardrails-and-personal-data"
+    ],
+    "problem": "Dialpad removes personal data such as card numbers from call recordings and transcripts. A redaction service that did not do its job can still answer \"nothing sensitive here\", and \"from the outside that looks exactly like success\". A failed request gets retried. A wrong \"nothing found\" does not.",
+    "built": "One small model, trained in-house, finds and masks 25 categories of data. Around it they built the rule \"when in doubt, fail closed\": a server runs a real audio test on its own hardware before it takes a call, and takes itself out of service at a hardware fault. New versions get a small share of traffic first and are compared with the running one.",
+    "happened": "They broke the hardware on purpose, dozens of times, in a controlled test: \"The service caught every fault: 40 out of 40.\" In tests with scripted calls and fake numbers, the system with a new speech model found 94% of sensitive items, up from 86%, \"with no false detections\". These are the company's own tests, not live calls.",
+    "surprise": "\"For a privacy feature, an error isn't the dangerous answer. A confident 'all clear' that's wrong is.\" Also: \"One two three four\" is part of a card number or of an order number, depending on what the agent asked just before.",
+    "source": {
+      "title": "Why a False All Clear Is the Real Risk in PII Redaction",
+      "url": "https://www.dialpad.com/blog/how-dialpad-engineers-pii-redaction-to-fail-safe/",
+      "date": "2026-12-12",
+      "type": "engineering blog"
+    },
+    "as_of": "December 2026"
+  },
+  {
+    "id": "microsoft-red-team-old-bug",
+    "company": "Microsoft",
+    "industry": "Software and cloud",
+    "country": "United States",
+    "topics": [
+      "red teaming",
+      "security"
+    ],
+    "lessons": [
+      "12-production/red-teaming-your-app"
+    ],
+    "problem": "Microsoft's AI red team tests the company's generative AI products before others do. One case was an app that processes video with a model.",
+    "built": "They did not only write prompts. They looked at the whole system \"for traditional security vulnerabilities, focusing on risks associated with outdated components\".",
+    "happened": "The app used \"an outdated FFmpeg version\", a common video tool. A crafted video file could make the service send requests to internal addresses, a long-known kind of hole called server-side request forgery. The product team updated the component and moved it into an isolated environment without network access.",
+    "surprise": "The finding had nothing to do with the model. After more than 100 products they write that attacks on end-to-end systems, \"rather than just underlying models, often work best in practice\".",
+    "source": {
+      "title": "Lessons From Red Teaming 100 Generative AI Products",
+      "url": "https://arxiv.org/abs/2501.07238",
+      "date": "2025-01-13",
+      "type": "paper by the company's team"
+    },
+    "as_of": "January 2025"
   }
 ]

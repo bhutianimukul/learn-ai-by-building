@@ -4569,7 +4569,8 @@
     "adds": "What counts as sensitive, and why the library cannot decide it for you.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/traces"
+      "12-production/traces",
+      "12-production/guardrails-and-personal-data"
     ]
   },
   {
@@ -5175,6 +5176,66 @@
     "date": "2025-05-02",
     "lessons": [
       "12-production/cicd-canary-and-rollback"
+    ]
+  },
+  {
+    "id": "owasp-llm02-2026-sensitive-information",
+    "title": "OWASP Top 10 for LLM Applications: LLM02 Sensitive Information Disclosure (2026 edition)",
+    "url": "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "Every way that data can leave an LLM system, logs and tool arguments included, and a list of controls in three levels. Dense: read the first level as a checklist.",
+    "date": "2026",
+    "lessons": [
+      "12-production/guardrails-and-personal-data"
+    ]
+  },
+  {
+    "id": "aws-bedrock-sensitive-filters",
+    "title": "AWS: Bedrock Guardrails, sensitive information filters",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A hosted filter in detail: more than 30 kinds of data, block or mask per side, and an honest list of what it does not look at.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/guardrails-and-personal-data"
+    ]
+  },
+  {
+    "id": "openai-privacy-filter",
+    "title": "OpenAI: Introducing OpenAI Privacy Filter",
+    "url": "https://openai.com/index/introducing-openai-privacy-filter/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "An open-weight model that marks personal data on your own machine, with its measured scores and a plain section on its limits.",
+    "date": "2026-04-22",
+    "lessons": [
+      "12-production/guardrails-and-personal-data"
+    ]
+  },
+  {
+    "id": "presidio-docs",
+    "title": "Presidio: documentation",
+    "url": "https://data-privacy-stack.github.io/presidio/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "An open-source toolkit that joins patterns, check digits, context words and name models. Good for seeing how a grown-up version of this lesson's find() is put together.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/guardrails-and-personal-data"
+    ]
+  },
+  {
+    "id": "dialpad-redaction-fail-safe",
+    "title": "Dialpad: Why a false all clear is the real risk in PII redaction",
+    "url": "https://www.dialpad.com/blog/how-dialpad-engineers-pii-redaction-to-fail-safe/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "How one team tests, ships and watches a filter that must never say \"nothing found\" when it did not look.",
+    "date": "2026-12-12",
+    "lessons": [
+      "12-production/guardrails-and-personal-data"
     ]
   }
 ]

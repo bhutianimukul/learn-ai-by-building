@@ -1531,6 +1531,13 @@
     "lesson": "8-building/prompting-long-documents~the-idea"
   },
   {
+    "id": "luhn-check",
+    "term": "Luhn check",
+    "short": "A sum over the digits of a number that must end in 0. The last digit is chosen so that it does, which catches typing errors and tells card numbers from most other long numbers.",
+    "example": "4242 4242 4242 4242 passes. Change the last digit to 3 and it fails. About one 16-digit number in ten passes by luck.",
+    "lesson": "12-production/guardrails-and-personal-data~step-1-a-card-or-just-16-digits"
+  },
+  {
     "id": "markov-assumption",
     "term": "Markov assumption",
     "short": "The decision to predict the next word from only the last few words, and to ignore everything before them.",
@@ -2000,6 +2007,14 @@
     "lesson": "11-evals/golden-datasets~the-idea"
   },
   {
+    "id": "personal-data",
+    "term": "Personal data",
+    "short": "Any information about a person who can be identified, directly or through something else.",
+    "example": "A name, a phone number, and also an order number that leads to a name.",
+    "loose": "In American texts and tools it is called PII, personally identifiable information, usually with a narrower list of kinds.",
+    "lesson": "12-production/guardrails-and-personal-data~the-idea"
+  },
+  {
     "id": "poka-yoke",
     "term": "Poka-yoke",
     "short": "Shaping something so that it is hard to use wrongly. A word from Japanese manufacturing. For a tool: arguments that leave few ways to make a mistake.",
@@ -2188,6 +2203,14 @@
     "short": "A server between you and the model collects the response before passing it on, so a stream arrives as one late block.",
     "example": "nginx buffers proxied responses by default. With it on, time to first token equals the total time.",
     "lesson": "8-building/streaming~proxies-that-buffer"
+  },
+  {
+    "id": "pseudonymisation",
+    "term": "Pseudonymisation",
+    "short": "Replacing what identifies a person with a tag, while somebody keeps the table that leads back.",
+    "example": "[EMAIL_1] in the log, and the real address in a table with its own protection.",
+    "loose": "Often called anonymisation. It is not: as long as the way back exists, the text is still about a person who can be found.",
+    "lesson": "12-production/guardrails-and-personal-data~masked-is-not-anonymous"
   },
   {
     "id": "quality-bar",

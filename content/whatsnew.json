@@ -238,6 +238,20 @@
     }
   },
   {
+    "date": "2026-12-15",
+    "title": "Google sends gemini-4-argon requests to gemini-4-carbon",
+    "what": "Since 15 December, requests of existing projects that name gemini-4-argon are answered by gemini-4-carbon, at Carbon's prices. New projects cannot call Argon.",
+    "why": "The model behind a name you pinned can change without an error. Log which model answered, and rerun your evals.",
+    "solidity": "Shipped",
+    "lessons": [
+      "12-production/versioning-prompts-and-models"
+    ],
+    "source": {
+      "title": "Gemini API deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "pgvector reaches 1.0",
     "what": "The first 1.0 release enables iterative index scans by default for HNSW and changes the default IVFFlat probe count.",
