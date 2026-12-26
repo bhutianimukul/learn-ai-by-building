@@ -222,7 +222,9 @@ def web(app, answer=handle):
             status, body = 200, {}
         elif (method, path) == ("POST", "/v1/answer"):
             try:
-                size = min(int(environ.get("CONTENT_LENGTH") or 0), 10_000)
+                size = int(environ.get("CONTENT_LENGTH") or 0)
+                if not 0 <= size <= 10_000:   # a negative size would read without a limit
+                    raise ValueError("body size")
                 sent = json.loads(environ["wsgi.input"].read(size))
                 question = sent["question"] if isinstance(sent, dict) else None
             except (ValueError, KeyError):
