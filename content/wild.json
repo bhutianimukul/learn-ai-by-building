@@ -1783,7 +1783,7 @@
     "problem": "Agents should control a web browser: open pages, click, read what is there. A page described for a model is long, and so are the definitions of many browser tools.",
     "built": "Two doors to the same browser automation. An MCP server, and a command, playwright-cli, that also installs skills for coding agents.",
     "happened": "The README of the MCP server sends coding agents to the other door: they “might benefit from using the CLI+SKILLS instead”. The reason given is that commands “avoid loading large tool schemas and verbose accessibility trees into the model context”. Neither README gives a measurement.",
-    "surprise": "They did not drop the server. It “remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure”, such as exploratory testing or long autonomous runs. The choice depends on the work, not on which door is newer.",
+    "surprise": "They did not drop the server. It “remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure”, such as exploratory automation or long autonomous runs. The choice depends on the work, not on which door is newer.",
     "turn": "Your team has an MCP server for its test system. Most calls come from coding agents with a shell, and a few from a chat app without one. Which doors do you keep, and what do the agents get?",
     "source": {
       "title": "Playwright MCP, README: Playwright MCP vs Playwright CLI",

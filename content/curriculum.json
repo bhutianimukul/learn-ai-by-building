@@ -2536,9 +2536,15 @@
         {
           "id": "10-agents/sandboxing",
           "title": "Long-running 3: sandboxing",
-          "build": "Run agent-written code with no network and a read-only filesystem, in GitHub Actions",
-          "status": "planned",
-          "moving": true
+          "build": "A toy operating system that says yes or no to every step of a program, four walls around seven programs, and the same walls as a docker command for a GitHub Actions job.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/tracing-an-agent",

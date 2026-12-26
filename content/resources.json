@@ -4728,7 +4728,8 @@
     "adds": "How a client gets a token for one server, what the server checks, and how it asks for a missing scope.",
     "date": "2026-07-28",
     "lessons": [
-      "10-agents/mcp-7-security"
+      "10-agents/mcp-7-security",
+      "10-agents/mcp-5-remote"
     ]
   },
   {
@@ -6932,6 +6933,176 @@
     "date": "2025-09-29",
     "lessons": [
       "10-agents/compaction-alternatives"
+    ]
+  },
+  {
+    "id": "gao-hyde-2022",
+    "title": "Gao et al.: Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)",
+    "url": "https://arxiv.org/abs/2212.10496",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The source of HyDE. Section 3 is short and has the averaging formula. Table 4 shows how much depends on the size of the model that writes the passage.",
+    "date": "2022-12-20",
+    "lessons": [
+      "9-rag/query-rewriting"
+    ]
+  },
+  {
+    "id": "weller-expansions-fail",
+    "title": "Weller et al.: When do Generative Query and Document Expansions Fail?",
+    "url": "https://arxiv.org/abs/2309.08541",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The wide test of this lesson's question: eleven techniques on twenty-four retrieval models. Rewriting helps weak ones and generally harms strong ones.",
+    "date": "2024-02-26",
+    "lessons": [
+      "9-rag/query-rewriting"
+    ]
+  },
+  {
+    "id": "rackauckas-rag-fusion",
+    "title": "Rackauckas: RAG-Fusion",
+    "url": "https://arxiv.org/abs/2402.03367",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Multi-query in a company's product chatbot, with its cost in seconds and examples of answers that strayed. One person judged the answers.",
+    "date": "2024-02-21",
+    "lessons": [
+      "9-rag/query-rewriting"
+    ]
+  },
+  {
+    "id": "microsoft-query-rewriting",
+    "title": "Microsoft Learn: Rewrite queries with semantic ranker",
+    "url": "https://learn.microsoft.com/en-us/azure/search/semantic-how-to-query-rewrite",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Query rewriting as a search service offers it: a count, a debug switch that shows the rewrites, and a fallback to the original query.",
+    "date": "2026-11-17",
+    "lessons": [
+      "9-rag/query-rewriting"
+    ]
+  },
+  {
+    "id": "press-self-ask",
+    "title": "Press et al.: Measuring and Narrowing the Compositionality Gap (self-ask)",
+    "url": "https://arxiv.org/abs/2210.03350",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What comes after splitting: follow-up questions asked and answered one after the other, for parts that depend on each other.",
+    "date": "2023-10-17",
+    "lessons": [
+      "9-rag/query-rewriting"
+    ]
+  },
+  {
+    "id": "mcp-inspector-docs",
+    "title": "MCP Inspector: documentation",
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The start commands for the browser page, the terminal screen and the command line, with pictures of the messages view.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-4-inspect-and-connect"
+    ]
+  },
+  {
+    "id": "mcp-inspector-cli",
+    "title": "MCP Inspector: CLI client",
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/cli",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every exit code, and ready recipes for a build server. Read it when you put your server under test.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-4-inspect-and-connect"
+    ]
+  },
+  {
+    "id": "claude-code-mcp",
+    "title": "Claude Code docs: Connect to tools via MCP",
+    "url": "https://code.claude.com/docs/en/mcp",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Scopes, approval of shared files, time limits, login for remote servers, and what each status line means. Long, so search in it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-4-inspect-and-connect",
+      "10-agents/mcp-5-remote"
+    ]
+  },
+  {
+    "id": "codex-mcp",
+    "title": "Codex docs: Model Context Protocol",
+    "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every setting of the config.toml table, with tool lists, approval per tool and the two time limits.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-4-inspect-and-connect",
+      "10-agents/mcp-5-remote"
+    ]
+  },
+  {
+    "id": "mcp-python-sdk-real-host",
+    "title": "MCP Python SDK: Connect to a real host",
+    "url": "https://py.sdk.modelcontextprotocol.io/get-started/real-host/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One start command and where each app wants it, and a short list of what goes wrong. Also how to publish a server so that it needs no path.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-4-inspect-and-connect"
+    ]
+  },
+  {
+    "id": "mcp-streamable-http-2026-07-28",
+    "title": "MCP specification: Streamable HTTP",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every header, status code and rule of the remote transport, with message diagrams and what changed from older revisions.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-5-remote"
+    ]
+  },
+  {
+    "id": "mcp-python-sdk-deploy",
+    "title": "MCP Python SDK: Deploy and scale",
+    "url": "https://py.sdk.modelcontextprotocol.io/run/deploy/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The short list of what is special about running an MCP server: the allowed hosts, several workers, shared keys. With the exact error texts.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-5-remote"
+    ]
+  },
+  {
+    "id": "mcp-python-sdk-authorization",
+    "title": "MCP Python SDK: Authorization",
+    "url": "https://py.sdk.modelcontextprotocol.io/run/authorization/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The token check in code, the page that the SDK publishes for you, and how a tool learns who is calling.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-5-remote"
+    ]
+  },
+  {
+    "id": "rfc-9728",
+    "title": "RFC 9728: OAuth 2.0 Protected Resource Metadata",
+    "url": "https://www.rfc-editor.org/rfc/rfc9728",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The standard behind the page that a 401 points to. Section 3.3 has the comparison of step 3, and section 7.3 the attack it stops.",
+    "date": "2025-04",
+    "lessons": [
+      "10-agents/mcp-5-remote"
     ]
   }
 ]

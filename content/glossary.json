@@ -208,6 +208,13 @@
     "lesson": "10-agents/mcp-7-security~the-idea"
   },
   {
+    "id": "authorization-server",
+    "term": "Authorization server",
+    "short": "The service that shows the login page and issues access tokens. The servers that accept those tokens never see the password.",
+    "example": "login.example issues a token, and desk.example checks it.",
+    "lesson": "10-agents/mcp-5-remote~the-idea"
+  },
+  {
     "id": "autoregressive",
     "term": "Autoregressive",
     "short": "Generating one token at a time, each from all the tokens before it, including the ones just generated.",
@@ -282,6 +289,13 @@
     "example": "With 2 beams, the two best partial texts are extended at every step, and the weaker ones are dropped.",
     "loose": "It sounds like it should give the best text. For open-ended writing it gives bland, repetitive text, so chat models sample instead.",
     "lesson": "0-start/sampling~beam-search-and-why-chat-models-do-not-use-it"
+  },
+  {
+    "id": "bearer-token",
+    "term": "Bearer token",
+    "short": "A piece of text that gives access to whoever holds it, like a cinema ticket. It is sent in the Authorization header.",
+    "example": "Authorization: Bearer followed by the token. In a log file it would be a key for every reader.",
+    "lesson": "10-agents/mcp-5-remote~the-idea"
   },
   {
     "id": "benchmark",
@@ -839,6 +853,14 @@
     "lesson": "9-rag/retrieval-or-generation~the-four-gates-and-what-they-leave-out"
   },
   {
+    "id": "query-decomposition",
+    "term": "Decomposition (of a query)",
+    "short": "Splitting a question into parts and searching each part by itself. Every part must make sense alone.",
+    "example": "\"How big is the largest compartment, and how long may the courier take to answer?\" becomes two searches.",
+    "loose": "When one part needs the answer of another, splitting is not enough: that is a multi-hop question.",
+    "lesson": "9-rag/query-rewriting~the-idea"
+  },
+  {
     "id": "decorator",
     "term": "Decorator",
     "short": "In Python, a line that starts with @ above a function. It hands the function to other code, which can remember it or change it.",
@@ -941,6 +963,13 @@
     "short": "A passage in the prompt that looks relevant to the question and does not hold the answer.",
     "example": "A note about when password reset links expire, in a prompt that asks when admin sessions expire.",
     "lesson": "8-building/prompting-long-documents~what-has-been-measured-since-2023"
+  },
+  {
+    "id": "dns-rebinding",
+    "term": "DNS rebinding",
+    "short": "An attack in which a web page changes the address behind its own name to your computer, so that your browser lets its script talk to a local server.",
+    "example": "evil.example first points to the attacker and then to 127.0.0.1. The Origin header still says evil.example.",
+    "lesson": "10-agents/mcp-5-remote~why-a-web-page-is-a-danger-to-a-server-on-your-laptop"
   },
   {
     "id": "dot-product",
@@ -1111,6 +1140,13 @@
     "short": "The simplest check: an answer passes only if it equals the wanted answer.",
     "example": "The label is delivery. The candidate answers billing. That is a failure, however reasonable it looks.",
     "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "exit-code",
+    "term": "Exit code",
+    "short": "A number that a program leaves behind when it ends. 0 means that it worked. Scripts and build servers decide by it.",
+    "example": "A build stops when the test program ends with 1.",
+    "lesson": "10-agents/mcp-4-inspect-and-connect~step-1-a-test-that-a-script-can-read"
   },
   {
     "id": "expected-value",
@@ -1539,6 +1575,13 @@
     "lesson": "9-rag/hybrid-search~the-idea"
   },
   {
+    "id": "hyde",
+    "term": "HyDE (hypothetical document embeddings)",
+    "short": "A model makes up a passage that would answer the question, and the search looks for real passages close to it. The made-up text is only a search key and is thrown away.",
+    "example": "A made-up passage about a \"University Depot\" with a false address moved the right piece from place 7 to place 1.",
+    "lesson": "9-rag/query-rewriting~the-idea"
+  },
+  {
     "id": "hyperparameter",
     "term": "Hyperparameter",
     "short": "A setting you choose before training starts. Training does not learn it.",
@@ -1962,6 +2005,13 @@
     "lesson": "10-agents/mcp-1-why~the-idea"
   },
   {
+    "id": "mcp-inspector",
+    "term": "MCP Inspector",
+    "short": "The official tool for testing an MCP server without a model. You play the client: list the tools, call one, read the raw messages.",
+    "example": "Its command line ends with code 5 when a tool answers with isError true.",
+    "lesson": "10-agents/mcp-4-inspect-and-connect~the-idea"
+  },
+  {
     "id": "mcp-server",
     "term": "MCP server",
     "short": "A program that wraps one or more tools and answers in the protocol. It knows its tools, and nothing about the app that is asking.",
@@ -2092,6 +2142,14 @@
     "short": "A question whose answer needs one fact to find the next.",
     "example": "Until when is the depot open that serves Harbour Street? First find the depot, then its hours.",
     "lesson": "9-rag/agentic-search~the-idea"
+  },
+  {
+    "id": "multi-query",
+    "term": "Multi-query",
+    "short": "A model writes several other wordings of a question. Each is searched, and the lists are joined, usually together with the list for the original question.",
+    "example": "A question and 3 rewordings make 4 searches and one joined list.",
+    "loose": "With reciprocal rank fusion as the join it is also called RAG-Fusion.",
+    "lesson": "9-rag/query-rewriting~the-idea"
   },
   {
     "id": "multimodal-model",
@@ -2731,6 +2789,13 @@
     "example": "57 billion weights are 114 GB at 16 bits and about 32 GB at 4.5 bits.",
     "loose": "“It runs in 4-bit” says nothing about how much quality was lost. Ask for a measurement.",
     "lesson": "0-start/follow-an-ai-conversation~the-idea"
+  },
+  {
+    "id": "query-rewriting",
+    "term": "Query rewriting",
+    "short": "Letting a model change the user's question before the search. What is searched is then the model's text, with the words it added and without the ones it lost.",
+    "example": "\"30 lockers are offline, whom do I call?\" became \"Who do I call for help with locker issues?\" The 30, which decides the answer, is gone.",
+    "lesson": "9-rag/query-rewriting~the-idea"
   },
   {
     "id": "quote-first",
@@ -3463,6 +3528,13 @@
     "lesson": "10-agents/tracing-an-agent~step-1-write-down-what-it-had-read"
   },
   {
+    "id": "sticky-session",
+    "term": "Sticky session",
+    "short": "A setting of a load balancer that sends the same client to the same copy of a server each time. It is needed when one copy keeps something in its own memory.",
+    "example": "Without it, an old MCP client reaches another copy and gets 404 Session not found.",
+    "lesson": "10-agents/mcp-5-remote~what-a-load-balancer-has-to-know"
+  },
+  {
     "id": "stop-reason",
     "term": "Stop reason",
     "short": "The field of a reply that says why the model stopped writing: it finished, it wants a tool, it hit the token limit, or it refused.",
@@ -3475,6 +3547,13 @@
     "short": "A sample that takes a set number at random from each group, so that no group is left out by chance.",
     "example": "48 traces from four prompt versions: 6 at random from each version, 24 in all.",
     "lesson": "11-evals/error-analysis-read-the-outputs~step-2-choose-which-traces-to-read"
+  },
+  {
+    "id": "streamable-http",
+    "term": "Streamable HTTP",
+    "short": "The way MCP messages travel to a server on another machine. Each message is one POST to one address, and the answer is JSON or a stream of events.",
+    "example": "POST https://desk.example/mcp with the header Mcp-Method: tools/list.",
+    "lesson": "10-agents/mcp-5-remote~the-idea"
   },
   {
     "id": "streaming",
@@ -3652,6 +3731,13 @@
     "short": "How fast a model writes once it has started: output tokens divided by the time spent writing them.",
     "example": "12 output tokens between 800 ms and 1,400 ms is 12 / 0.6 = 20 tokens per second.",
     "lesson": "8-building/streaming~two-clocks-and-what-hides-in-the-first-one"
+  },
+  {
+    "id": "toml",
+    "term": "TOML",
+    "short": "A text format for settings, with names in square brackets and lines such as key = value.",
+    "example": "[mcp_servers.desk] on one line, and command = \"python3\" on the next.",
+    "lesson": "10-agents/mcp-4-inspect-and-connect~step-2-one-start-command-two-agents"
   },
   {
     "id": "tool",
