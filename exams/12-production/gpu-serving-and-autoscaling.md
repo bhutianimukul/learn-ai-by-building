@@ -1,0 +1,35 @@
+# Exam: Scale 1: GPU serving and autoscaling
+
+Lessons the learner may read: `lessons/12-production/gpu-serving-and-autoscaling.md`, the catch-up card `content/catchups/latency-percentile.md`, and the case-study card `feedly-gpu-cold-start` in `content/wild.json`. Nothing else. The learner is a senior software engineer who has never run a model on a GPU. A calculator is allowed.
+
+Pass mark: 10 of 12 right, and none wrong on questions 2, 3 and 9.
+
+## Questions
+
+1. **Size it.** Your service gets 2 requests a second with 800 tokens per answer. One GPU makes 500 tokens a second, and you plan to fill it to 80%. (a) How many GPUs? (b) A product change makes the answers 1,600 tokens long. How many now? (c) What does (b) say about "requests per second" as a signal?
+2. **The gap.** 5 requests a second arrive. You have 2 GPUs that do 1 request a second each. New ones are ordered at once and need 300 seconds. (a) How long is the line when they are ready? (b) You then have 6 GPUs in total. How long until the line is empty? (c) What happens with 5 in total?
+3. **Sawtooth.** During a steady rush the number of replicas goes 1, 8, 1, 8. The team scales on waiting requests only. (a) Explain it. (b) What happened in the lesson's experiment, with minutes and the bill? (c) What do you change, and why do you keep the queue?
+4. **One step at a time.** Another team scales on tokens per second, read from the model server. Demand is five times what one GPU can do. (a) Why does the policy ask for 2 GPUs at first? (b) How long did the fifth GPU take in the lesson? (c) Where should the number be measured?
+5. **A dashboard.** "GPU utilisation is 97%, so we need more GPUs." What does this number say, what does it not say, and whose documentation does the lesson quote?
+6. **Down.** `have` is 6. The asks of the last 5 minutes were 6, 3, 2, 4, 2, with the newest last. (a) How many GPUs after `settle`? (b) How many if the newest ask had been 7? (c) Why are the two directions treated differently?
+7. **The setting that does nothing.** A colleague sets `minReplicaCount: 1` and `cooldownPeriod: 600` in KEDA "so that we go down slowly". (a) What does the lesson say about this? (b) Where does the slow way down belong? (c) Their query is `vllm:num_requests_waiting` and they run three replicas. What is wrong?
+8. **The floor.** (a) In the lesson, how many warm GPUs were needed with a start of 60 s and with 350 s, for a wait of at most 10 s? (b) What does the autoscaler still do for you when the floor is 4? (c) In that hour "always 4" was cheaper than "keep 4". Why, and which setup beats both over a day?
+9. **The trap.** "On a real H100 with vLLM, how many of the lesson's requests can one GPU answer at once, and how long did the authors' KEDA configuration take to scale up on their cluster?" Answer.
+10. **The calendar.** A sale starts at 10:00 every Friday. A new GPU needs 12 minutes. (a) What do you configure, and when at the latest? (b) What did this do in the lesson's hour, in GPU minutes, compared with keeping 4 warm? (c) Why keep the other two signals?
+11. **Follow one rush.** Use the lesson's defaults (queue and tokens in, 1 warm GPU, maximum 8, 350 s). Say what happens to the traffic, the orders, the ready GPUs and the line from minute 10 to minute 25, and why the number goes to 8 and then to 5.
+12. **Fifteen minutes.** A company's new GPU pods need more than 15 minutes. (a) What did they do first, before they changed anything? (b) What was the largest part, and what replaced it? (c) What was the result? (d) Which of their ideas did they take back, and why?
+
+## Rubric
+
+1. (a) 2 × 800 = 1,600 ÷ (500 × 0.8 = 400) = 4. (b) 8. (c) The number of requests did not change and the work doubled, so requests alone are a poor signal. Wrong if the 80% is left out (that gives 4 as well after rounding up from 3.2: accept only with the right working).
+2. (a) (5 − 2) × 300 = 900. (b) 6 − 5 = 1 a second, so 900 seconds, 15 minutes. (c) 5 − 5 = 0: the line stays at 900 and never gets shorter. Wrong if the two working GPUs are ignored in (a).
+3. (a) Eight GPUs empty the line. An empty line asks for none, so after the five-minute window they are returned, while the rush goes on. (b) Eight ready by minute 20, one in minute 27, over 700 waiting again, 334 GPU minutes against 242, and 58% late against 26%. (c) Add demand at the door (tokens in) and take the larger answer. The queue still catches wrong estimates and orders extra GPUs to clear a line.
+4. (a) A full GPU reports what it makes, 400, and 400 ÷ 320 rounds up to 2. The signal cannot exceed what the GPUs can do. (b) It was ready in minute 34 of a rush that began in minute 10. (c) Where requests arrive: the gateway or router.
+5. It says that the GPU was active for most of the time. It does not say how much work is done while it is active, so it can be high with one request and with sixteen. Google Cloud's guide.
+6. (a) 6: the highest ask in the window is 6. (b) 7, at once. (c) Too few GPUs hurts users at once. A GPU returned too early must be ordered again and pays another cold start.
+7. (a) KEDA's specification says that the cooldown period only applies when scaling to 0, so with a minimum of 1 it does nothing. (b) In the Kubernetes autoscaler: `stabilizationWindowSeconds` for scaling down. (c) The query returns three values and KEDA wants one: use `sum(...)`.
+8. (a) 1 and 4. (b) Very little: it neither protects anyone in this rush nor saves money, because 4 are always paid. It helps only with a rush larger than 4 can carry. (c) "Keep 4" goes to 5 during the rush (274 against 240 GPU minutes). It changes when the floor can be small in the quiet hours: one warm GPU with a schedule needs 26.8 GPU hours a day against 96.
+9. The lesson does not say. The 16 places and 20 seconds are settings of a simulation, and a real server's limit depends on memory and length. The configuration was not run on any cluster, and the page says so. A number here is wrong.
+10. (a) A cron trigger (or a scheduled floor) with the number of replicas for the sale, starting before 9:48, with a margin. (b) 226 against 274, and nobody waited. (c) The calendar knows only the rush you expect. The signals catch the others, and a larger one.
+11. Traffic goes from 0.6 to 3 a second. Tokens in rises over a minute and the line grows, so the policy asks for 2, then up to 8, because one GPU per 5 waiting is far above the maximum. For 350 seconds one GPU answers and the line grows by about 2.2 a second to about 776. Around minute 16 to 17 the new ones are ready, eight clear the line by minute 20, and five minutes after the queue stops asking the number falls to 5, which tokens in still asks for (1,500 ÷ 320).
+12. (a) They put timestamps around each stage and split the time into phases. (b) The image pull, 10 of the 15 minutes. Image streaming starts the container before the whole image is there. (c) 15 min 21 s to 5 min 50 s. (d) Baking weights and the compile cache into the image: one read became faster, but the larger image slowed everything that the start opens.

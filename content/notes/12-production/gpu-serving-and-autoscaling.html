@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of GPU serving and autoscaling. The start time decides. GPUs needed are requests a second times tokens, divided by what one GPU should carry: 3 times 500 divided by 320 is 5. Ask two signals, tokens in and the queue, and take the larger. The queue alone gave GPUs back in the middle of the rush. Tokens out cannot exceed what you have. Go up at once and down after five minutes. While a GPU starts, the line grows: 3 minus 0.8, times 350 seconds, is 770. Three ways out: keep some warm, order ahead, start faster. Simulated numbers.">
+  <text x="20" y="42" font-size="29">The start time decides.</text>
+  <path class="ink hl" d="M18 52 C110 58 220 48 322 54"/>
+
+  <text x="20" y="96" font-size="21">How many GPUs?</text>
+  <text x="38" y="128" font-size="19">requests/s × tokens ÷ (one GPU × 80%)</text>
+  <text x="38" y="156" font-size="18">3 × 500 ÷ 320 = 4.7, so 5</text>
+  <text x="38" y="180" font-size="16" class="soft">answers twice as long: twice the GPUs</text>
+
+  <text x="20" y="228" font-size="21">What to look at: the larger of two</text>
+  <text x="38" y="258" font-size="18">tokens in</text>
+  <text x="170" y="258" font-size="16" class="soft">the size of the job, counted at the door</text>
+  <text x="38" y="286" font-size="18">the queue</text>
+  <text x="170" y="286" font-size="16" class="soft">trouble. one GPU per 5 waiting</text>
+
+  <text x="38" y="326" font-size="18">only the queue</text>
+  <path class="ink no" d="M32 321 L166 314"/>
+  <text x="190" y="326" font-size="16" class="soft">8 GPUs, line empty, back to 1</text>
+  <text x="38" y="354" font-size="18">only tokens out</text>
+  <path class="ink no" d="M32 349 L172 342"/>
+  <text x="190" y="354" font-size="16" class="soft">capped by the GPUs you have</text>
+
+  <text x="20" y="402" font-size="21">Up at once. Down after 5 minutes.</text>
+  <text x="38" y="430" font-size="16" class="soft">down only to the highest number asked for in that time</text>
+  <text x="38" y="454" font-size="16" class="soft">and a maximum: that is your budget</text>
+
+  <text x="20" y="502" font-size="21">While the new GPU starts</text>
+  <text x="38" y="532" font-size="19">(3 − 0.8) a second × 350 s = 770 in line</text>
+  <path class="ink hl" d="M36 540 Q180 547 372 539"/>
+  <text x="38" y="566" font-size="16" class="soft">5 GPUs then need 770 s to clear it. 8 need 226 s</text>
+
+  <text x="20" y="614" font-size="21">Three ways out</text>
+  <text x="38" y="644" font-size="18">keep some warm</text>
+  <text x="196" y="644" font-size="16" class="soft">here 4 of them: 274 GPU minutes</text>
+  <text x="38" y="672" font-size="18">order ahead</text>
+  <text x="196" y="672" font-size="16" class="soft">minute 4 for minute 10: 226</text>
+  <text x="38" y="700" font-size="18">start faster</text>
+  <text x="196" y="700" font-size="16" class="soft">one company: 15 min 21 s to 5 min 50 s</text>
+
+  <text x="20" y="752" font-size="16" class="soft">a simulated hour: 0.6 requests a second, 3 in the rush.</text>
+  <text x="20" y="776" font-size="16" class="soft">your GPU has other numbers. load test it.</text>
+</svg>

@@ -3424,9 +3424,15 @@
         {
           "id": "12-production/gpu-serving-and-autoscaling",
           "title": "Scale 1: GPU serving and autoscaling",
-          "build": "An autoscaling policy on queue depth and tokens per second, simulated",
-          "status": "planned",
-          "moving": true
+          "build": "An autoscaling policy that reads the queue and the tokens that come in, gives GPUs back slowly, and keeps enough machines warm for the minutes in which a new one is still starting. It runs in a simulated hour.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "latency-percentile"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/queues-serverless-and-always-on",
