@@ -278,7 +278,7 @@ One project that grows: question answering over your own documents.
 
 ## 2 · Language models — `2-language-models`
 
-- [ ] `bigram-model` **A bigram model** — build: count which character follows which, sample names, compute the loss · source: Karpathy, makemore part 1 (2022)
+- [x] `bigram-model` **A bigram model** — build: count which character follows which, sample names, compute the loss · source: Karpathy, makemore part 1 (2022)
 - [x] `tokenization-bpe` **Tokenization: build BPE** — build: a byte-pair-encoding tokenizer trained on your own text; compare English, Hindi, code and emoji · source: Sennrich et al. (2016); Karpathy, minbpe (2024)
 - [ ] `tokenizers-in-practice` **(m) Tokenizers in practice** — build: special tokens, regex pre-splitting, decoding errors; compare real tokenizers on the same text · source: tiktoken; Hugging Face tokenizers docs
 - [ ] `wordpiece-unigram-and-normalisation` **WordPiece, Unigram, normalisation and pre-tokenization** — build: the three subword algorithms on the same text, and what normalisation silently changes · source: Hugging Face LLM Course ch. 6; Kudo, Subword Regularization (2018)

@@ -657,9 +657,16 @@
         {
           "id": "2-language-models/bigram-model",
           "title": "A bigram model",
-          "build": "Count which character follows which, sample names, compute the loss",
-          "status": "planned",
-          "moving": false
+          "build": "A language model that is one table: count which letter follows which, write new names from it, and measure its loss.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "count-table-language-model",
+            "probability-distribution-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/tokenization-bpe",

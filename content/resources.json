@@ -8397,7 +8397,9 @@
     "lessons": [
       "12-production/the-ai-engineer-interview",
       "1-neural-networks/vectors-and-dot-products",
-      "1-neural-networks/an-mlp"
+      "1-neural-networks/an-mlp",
+      "3-transformer/attention-the-idea",
+      "3-transformer/self-attention"
     ]
   },
   {
@@ -10943,6 +10945,32 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "1-neural-networks/anomaly-detection"
+    ]
+  },
+  {
+    "id": "karpathy-lets-build-gpt",
+    "title": "Karpathy: Let's build GPT, from scratch, in code, spelled out",
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The same three versions in PyTorch, on Shakespeare. They start at 42:13. Self-attention follows at 1:02:00.",
+    "date": "2023-01-17",
+    "lessons": [
+      "3-transformer/attention-the-idea",
+      "3-transformer/self-attention"
+    ]
+  },
+  {
+    "id": "karpathy-gpt-dev-notebook",
+    "title": "Karpathy: gpt-dev.ipynb, the notebook of Let's build GPT",
+    "url": "https://colab.research.google.com/drive/1JMLa53HDuA-i7ZBmqV7ZnA3c_fvtXnx-",
+    "kind": "notebook",
+    "cost": "free",
+    "adds": "Versions 1 to 4 as short cells you can run, and six notes on what attention is and is not.",
+    "date": "2023-01-17",
+    "lessons": [
+      "3-transformer/attention-the-idea",
+      "3-transformer/self-attention"
     ]
   }
 ]

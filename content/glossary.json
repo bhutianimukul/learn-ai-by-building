@@ -3109,6 +3109,13 @@
     "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
   },
   {
+    "id": "attention-mask",
+    "term": "Mask (attention)",
+    "short": "The rule about which tokens a token may look at. A hidden token gets the score minus infinity, so softmax gives it the share 0.",
+    "example": "In a GPT every token after the current one is hidden: the causal mask.",
+    "lesson": "3-transformer/attention-the-idea~step-3-with-scores-and-softmax"
+  },
+  {
     "id": "masking-effect",
     "term": "Masking effect",
     "short": "One large fault, or many together, change the yardstick so much that faults look normal.",
