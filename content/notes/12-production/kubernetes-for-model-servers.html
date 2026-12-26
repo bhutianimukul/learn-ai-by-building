@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Kubernetes for model servers. Describe the end, not the steps. A pod gets a node when the labels match, the taint is tolerated and a whole GPU is free. A Service sends to pods with the right label that are ready. The startup probe gives time to load: 60 plus 3 times 10 is 90 seconds, 60 times 10 is 600. Two copies on two GPUs with the default rollout get stuck. Three locks: refuse an empty key, a private Service, a network policy. On 24 gigabytes 7 full conversations fit beside 14.5 gigabytes of weights.">
+  <text x="20" y="42" font-size="29">Say what you want, not how</text>
+  <path class="ink hl" d="M18 52 C130 58 280 48 372 54"/>
+  <text x="20" y="80" font-size="16" class="soft">the cluster compares wanted with actual, and works on it</text>
+
+  <text x="20" y="126" font-size="21">Pending? three things must fit</text>
+  <text x="38" y="156" font-size="18">labels match  ·  taint tolerated  ·  GPU free</text>
+  <text x="38" y="180" font-size="16" class="soft">one pod takes a whole GPU</text>
+
+  <text x="20" y="226" font-size="21">Service = right label AND ready</text>
+  <text x="38" y="256" font-size="18">a typing mistake is an empty list, not an error</text>
+
+  <text x="20" y="302" font-size="21">Give the model time to load</text>
+  <text x="38" y="332" font-size="18">delay + tries × period</text>
+  <text x="38" y="360" font-size="18">60 + 3 × 10 = 90 s</text>
+  <text x="250" y="360" font-size="16" class="soft">4 min to load: a loop</text>
+  <text x="38" y="388" font-size="18">startupProbe: 60 × 10 = 600 s</text>
+  <path class="ink hl" d="M36 396 Q160 402 300 395"/>
+  <text x="38" y="418" font-size="16" class="soft">twice the time you measured on a fresh machine</text>
+
+  <text x="20" y="464" font-size="21">A release needs a place to go</text>
+  <text x="38" y="494" font-size="18">2 copies, 2 GPUs, default: stuck</text>
+  <text x="38" y="522" font-size="18">a third GPU, or one old pod goes first</text>
+
+  <text x="20" y="568" font-size="20">"we set an API key, so it is safe"</text>
+  <path class="ink no" d="M14 563 L318 556"/>
+  <text x="38" y="596" font-size="16" class="soft">vLLM 0.36.0: an empty key means no check at all</text>
+  <text x="38" y="624" font-size="18">1  no key, no start</text>
+  <text x="38" y="652" font-size="18">2  Service: ClusterIP only</text>
+  <text x="38" y="680" font-size="18">3  NetworkPolicy: only the gateway</text>
+
+  <text x="20" y="724" font-size="18">24 GB × 0.92 − 14.5 GB = 7 full conversations</text>
+  <text x="20" y="750" font-size="16" class="soft">8,192 tokens each. Kubernetes does not do this sum</text>
+  <text x="20" y="776" font-size="16" class="soft">our files were never applied to a cluster</text>
+</svg>

@@ -213,7 +213,7 @@ One project that grows: question answering over your own documents.
 - [x] `the-feedback-loop` **Learn: edits, ratings and silent failures become evals and training data** — build: a pipeline from production logs to new eval cases · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [x] `gpu-serving-and-autoscaling` **(m) Scale 1: GPU serving and autoscaling** — build: an autoscaling policy on queue depth and tokens per second, simulated · source: vLLM production docs
 - [x] `queues-serverless-and-always-on` **Scale 2: queues, serverless against always-on** — build: a cost and cold-start model for both · source: cloud provider docs
-- [ ] `kubernetes-for-model-servers` **(m) Scale 3: Kubernetes basics for model servers** — build: a deployment, a service and a GPU node pool manifest, explained line by line · source: Kubernetes docs; vLLM production stack
+- [x] `kubernetes-for-model-servers` **(m) Scale 3: Kubernetes basics for model servers** — build: a deployment, a service and a GPU node pool manifest, explained line by line · source: Kubernetes docs; vLLM production stack
 - [x] `red-teaming-your-app` **Protect 1: red team your own app** — build: an attack list, a runner and a score · source: OWASP Top 10 for LLM Applications
 - [x] `prompt-injection-and-tool-poisoning` **(m) Protect 2: prompt injection, tool poisoning and the agentic top 10** — build: three working attacks on your agent and the defence for each · source: OWASP Top 10 for Agentic Applications
 - [x] `guardrails-and-personal-data` **Protect 3: guardrails and personal data** — build: input and output filters, PII redaction, and their false-positive cost · source: Chip Huyen, AI Engineering ch. 10 (2025)

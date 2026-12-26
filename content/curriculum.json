@@ -3471,9 +3471,16 @@
         {
           "id": "12-production/kubernetes-for-model-servers",
           "title": "Scale 3: Kubernetes basics for model servers",
-          "build": "A deployment, a service and a GPU node pool manifest, explained line by line",
-          "status": "planned",
-          "moving": true
+          "build": "The files that put a model server on a cluster: a Deployment, a Service, a network rule and a GPU node pool. You write the four rules that decide whether they work, and a review that stops an open server before anybody applies it.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "api-key-safety",
+            "model-size-and-memory"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/red-teaming-your-app",
