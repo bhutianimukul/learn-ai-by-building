@@ -2838,9 +2838,18 @@
         {
           "id": "10-agents/project-assistant-gets-an-agent",
           "title": "Project: the assistant becomes an agent",
-          "build": "The portfolio service, version 2: tools, approval and a trace",
-          "status": "planned",
-          "moving": false
+          "build": "Version 2 of the portfolio service. The document assistant becomes one tool of an agent that can also change records. Each change waits for the right person, every step is kept in a trace that survives the wait, and the service only talks to callers with a key.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "messages-list",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         }
       ]
     },
