@@ -1912,7 +1912,8 @@
     "adds": "The source of a real command-line agent, under the Apache-2.0 licence. Large. Look in it for the loop, compaction and approvals.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "9-rag/file-search-with-grep"
     ]
   },
   {
@@ -2485,7 +2486,8 @@
       "8-building/tool-calling",
       "10-agents/subagents",
       "10-agents/workflow-or-agent",
-      "10-agents/pattern-orchestrator"
+      "10-agents/pattern-orchestrator",
+      "9-rag/agentic-search"
     ]
   },
   {
@@ -3776,7 +3778,9 @@
       "10-agents/context-engineering-what-fills-the-window",
       "10-agents/compaction-build-it",
       "10-agents/subagents",
-      "10-agents/memory"
+      "10-agents/memory",
+      "9-rag/file-search-with-grep",
+      "9-rag/agentic-search"
     ]
   },
   {
@@ -5236,6 +5240,103 @@
     "date": "2026-12-12",
     "lessons": [
       "12-production/guardrails-and-personal-data"
+    ]
+  },
+  {
+    "id": "claude-code-tools-reference",
+    "title": "Claude Code: tools reference",
+    "url": "https://code.claude.com/docs/en/tools-reference",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What each search and read tool of a real coding agent accepts, returns and cuts. Compare it with the three you built.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/file-search-with-grep"
+    ]
+  },
+  {
+    "id": "anthropic-agent-sdk-post",
+    "title": "Anthropic: Building agents with the Claude Agent SDK",
+    "url": "https://claude.com/blog/building-agents-with-the-claude-agent-sdk",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Why Anthropic suggests starting with file search before adding semantic search, inside a longer guide to building agents.",
+    "date": "2025-09-29",
+    "lessons": [
+      "9-rag/file-search-with-grep",
+      "9-rag/agentic-search"
+    ]
+  },
+  {
+    "id": "cursor-semantic-search-post",
+    "title": "Cursor: Improving agent with semantic search",
+    "url": "https://cursor.com/blog/semsearch",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The other side of the argument, with a comparison on live users: what a coding agent gains when it has semantic search as well as grep.",
+    "date": "2025-11-06",
+    "lessons": [
+      "9-rag/file-search-with-grep"
+    ]
+  },
+  {
+    "id": "cursor-fast-regex-search",
+    "title": "Cursor: Fast regex search",
+    "url": "https://cursor.com/blog/fast-regex-search",
+    "kind": "article",
+    "cost": "free",
+    "adds": "How the trigram index of this lesson grows into one that works for large repositories, and how it is kept fresh.",
+    "date": "2026-03-23",
+    "lessons": [
+      "9-rag/file-search-with-grep"
+    ]
+  },
+  {
+    "id": "sen-is-grep-all-you-need",
+    "title": "Sen et al.: Is Grep All You Need? How Agent Harnesses Reshape Agentic Search",
+    "url": "https://arxiv.org/abs/2605.15184",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "grep against vector search on 116 questions about long conversations, in four agent programs. Read it for how much the program around the model matters.",
+    "date": "2026-05-14",
+    "lessons": [
+      "9-rag/file-search-with-grep"
+    ]
+  },
+  {
+    "id": "ripgrep-guide",
+    "title": "ripgrep: User guide",
+    "url": "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The search program behind several coding agents. The part on automatic filtering explains why a search may skip a file you can see.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/file-search-with-grep"
+    ]
+  },
+  {
+    "id": "anthropic-web-search-tool",
+    "title": "Claude: Web search tool",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A search loop run by the provider: how to limit it, what an error looks like and what each search costs.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/agentic-search"
+    ]
+  },
+  {
+    "id": "openai-deep-research-guide",
+    "title": "OpenAI: Deep research guide",
+    "url": "https://developers.openai.com/api/docs/guides/deep-research",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same idea with many more searches, over the web and your own files, and with one limit shared by all tools.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/agentic-search"
     ]
   }
 ]

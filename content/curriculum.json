@@ -1893,9 +1893,15 @@
         {
           "id": "9-rag/faithfulness",
           "title": "Measuring 2: faithfulness",
-          "build": "Split an answer into claims and check each against the retrieved text",
-          "status": "planned",
-          "moving": false
+          "build": "A checker that splits a reply into claims, looks for each claim in the retrieved passages, and reports the share that they support. Then you measure how often the checker itself is wrong.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/retrieval-or-generation",

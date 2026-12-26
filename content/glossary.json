@@ -67,6 +67,14 @@
     "lesson": "10-agents/memory~the-idea"
   },
   {
+    "id": "agentic-search",
+    "term": "Agentic search",
+    "short": "Search in a loop: the model writes a query, reads the result, and decides whether to search again.",
+    "example": "The first search finds that Harbour Street is served from West. The second searches for the West depot.",
+    "loose": "Some people use it only for grep over files, others for any search tool a model can call.",
+    "lesson": "9-rag/agentic-search~the-idea"
+  },
+  {
     "id": "alias",
     "term": "Alias",
     "short": "A second name for the same object. A change made through one name shows up through the other.",
@@ -1129,6 +1137,13 @@
     "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
   {
+    "id": "glob",
+    "term": "Glob",
+    "short": "A pattern for file names, in which * stands for any characters inside one folder and ** for any number of folders.",
+    "example": "**/*.md fits every Markdown file. *.md fits only those in the top folder.",
+    "lesson": "9-rag/file-search-with-grep~what-a-glob-means"
+  },
+  {
     "id": "golden-dataset",
     "term": "Golden dataset",
     "short": "An eval set that is chosen on purpose, so that every kind of situation you care about is in it, with a written label for each input that says what a good reply does.",
@@ -1165,6 +1180,14 @@
     "example": "From girl 0.6, boy 0.3, dog 0.1, greedy picking takes \"girl\", every time.",
     "loose": "Greedy text is not the most likely text overall: the best first token can lead to a worse rest.",
     "lesson": "0-start/run-a-tiny-model~step-2-pick-the-top-token"
+  },
+  {
+    "id": "grep",
+    "term": "grep",
+    "short": "A program that prints every line of a set of files that fits a pattern.",
+    "example": "Searching for refund prints src/payments/refunds.py:7:def refund(...) and every other line that holds the word.",
+    "loose": "People also say \"to grep\" for any exact text search, whichever program does it. ripgrep (rg) is a fast grep that skips ignored files.",
+    "lesson": "9-rag/file-search-with-grep~the-idea"
   },
   {
     "id": "grounding",
@@ -1684,6 +1707,13 @@
     "short": "One million tokens. Model prices are quoted in US dollars per million tokens, written per MTok or per 1M tokens.",
     "example": "$2 per MTok means 1,000 tokens cost $0.002.",
     "lesson": "0-start/tokens-and-cost~the-idea"
+  },
+  {
+    "id": "multi-hop-question",
+    "term": "Multi-hop question",
+    "short": "A question whose answer needs one fact to find the next.",
+    "example": "Until when is the depot open that serves Harbour Street? First find the depot, then its hours.",
+    "lesson": "9-rag/agentic-search~the-idea"
   },
   {
     "id": "multimodal-model",
@@ -2539,6 +2569,13 @@
     "lesson": "8-building/first-api-call~the-same-call-four-ways"
   },
   {
+    "id": "search-budget",
+    "term": "Search budget",
+    "short": "The number of searches after which your code makes the model answer from what it has.",
+    "example": "With a budget of 6, a search for a wifi password that is in no document ends after 6 tries.",
+    "lesson": "9-rag/agentic-search~step-3-the-budget"
+  },
+  {
     "id": "seed",
     "term": "Seed",
     "short": "A number that starts a random number generator. The same seed gives the same random numbers in the same order, so a sampled text can be repeated.",
@@ -3044,6 +3081,14 @@
     "short": "One attempt at one task in an eval. Several trials per task show how much the result varies.",
     "example": "Ten trials of \"refund two items\" from a clean start: 6 passed.",
     "lesson": "11-evals/repeated-runs~the-idea"
+  },
+  {
+    "id": "trigram",
+    "term": "Trigram",
+    "short": "Three characters in a row, used as a key in an index for exact text search.",
+    "example": "refund gives ref, efu, fun and und. Only files that hold all four can hold refund.",
+    "loose": "In language models a trigram often means three words or tokens in a row.",
+    "lesson": "9-rag/file-search-with-grep~an-index-for-grep-itself"
   },
   {
     "id": "truthiness",

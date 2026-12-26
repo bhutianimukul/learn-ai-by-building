@@ -1426,7 +1426,8 @@
       "agents"
     ],
     "lessons": [
-      "10-agents/subagents"
+      "10-agents/subagents",
+      "9-rag/agentic-search"
     ],
     "problem": "Questions that need wide research, for example a list of all board members of the companies in one stock index. A single agent worked through them with slow searches, one after the other, and failed to find the answer to that one.",
     "built": "A lead agent that plans and starts helpers. Each helper searches with a context window of its own and returns its findings, and the lead agent puts them together. In their words, each helper needs “an objective, an output format, guidance on the tools and sources to use, and clear task boundaries”.",
@@ -1645,5 +1646,32 @@
       "type": "paper by the company's team"
     },
     "as_of": "January 2025"
+  },
+  {
+    "id": "cursor-semantic-search-ab",
+    "company": "Cursor",
+    "industry": "Developer tools",
+    "country": "United States",
+    "topics": [
+      "search",
+      "agents",
+      "evals",
+      "A/B test"
+    ],
+    "lessons": [
+      "9-rag/file-search-with-grep"
+    ],
+    "problem": "Cursor's coding agent can search a repository with grep. The team also offers semantic search, which means an index of every codebase, an embedding model and the work to keep both up to date. They wanted to know whether the agent gets better with it.",
+    "turn": "Your agent already has grep. A colleague wants to add an embedding index. What would you compare, on which questions, and what would you measure on live users that you cannot measure on a test set?",
+    "built": "They trained an embedding model of their own on the sessions of their agent: a language model looked back at a finished session and ranked which content would have helped at each step. Then they compared two ways. Offline, a test set of questions about codebases with known answers. Live, an A/B test in which both groups used the same model and one group's agent had only traditional search tools such as grep.",
+    "happened": "Offline, answers were 12.5% more accurate on average with semantic search, between 6.5% and 23.5% depending on the model. Live, 0.3% more of the agent's code was kept in the codebase, and 2.6% more in projects of 1,000 files or more. Without semantic search, users sent 2.2% more follow-up requests that showed they were not satisfied.",
+    "surprise": "The live effect is far smaller than the offline one. The post gives the reason: the live test covers all agent requests, and not all of them need a search. They did not replace grep: \"the combination of these two leads to the best outcomes\".",
+    "source": {
+      "title": "Improving agent with semantic search",
+      "url": "https://cursor.com/blog/semsearch",
+      "date": "2025-11-06",
+      "type": "company blog"
+    },
+    "as_of": "reported in November 2025, by the company about its own product, which has since been renamed Grok Build"
   }
 ]

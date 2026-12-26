@@ -93,7 +93,7 @@ One project that grows: question answering over your own documents.
 - [ ] `tree-retrieval` **(m) Better RAG 7: tree and page-index retrieval** — build: a table-of-contents tree the model navigates instead of a vector index · source: RAPTOR (2024); PageIndex repository
 - [ ] `multimodal-documents` **(m) Better RAG 8: multimodal documents** — build: retrieve page images directly and compare with OCR-then-text · source: ColPali (2024)
 - [x] `retrieval-metrics` **Measuring 1: recall@k, MRR, nDCG** — build: each metric from scratch on a labelled set · source: Manning et al., Introduction to Information Retrieval ch. 8 (2008)
-- [ ] `faithfulness` **Measuring 2: faithfulness** — build: split an answer into claims and check each against the retrieved text · source: Es et al., RAGAS (2023)
+- [x] `faithfulness` **Measuring 2: faithfulness** — build: split an answer into claims and check each against the retrieved text · source: Es et al., RAGAS (2023)
 - [x] `retrieval-or-generation` **Measuring 3: did retrieval or generation fail?** — build: a triage script that labels every wrong answer as retrieval miss, ranking miss or generation error · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `langchain` **(m) The same project in LangChain** — build: rebuild the assistant with the current API and line it up against your version · source: LangChain docs
 - [ ] `llamaindex` **(m) The same project in LlamaIndex** — build: rebuild it again; what each framework hides, saves and costs · source: LlamaIndex docs

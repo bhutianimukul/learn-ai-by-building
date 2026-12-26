@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of faithfulness: supported claims divided by all claims. Split the reply into claims, check each against the passages, divide. A refusal has no claims and no score. Faithful is not right: of 19 wrong replies 4 scored 1.0. Check one passage at a time, because joined passages support false combinations. Our word checker caught 12 of 13 unsupported claims on the claims used to choose its threshold and 10 of 13 on others. It misses claims whose words are all there with the wrong relation.">
+  <text x="20" y="42" font-size="29">Do the sources say that?</text>
+  <path class="ink hl" d="M18 52 C100 58 230 48 330 54"/>
+
+  <text x="20" y="96" font-size="21">faithfulness =</text>
+  <text x="172" y="84" font-size="19">claims the passages support</text>
+  <path class="ink" d="M168 92 L412 92"/>
+  <text x="172" y="114" font-size="19">all claims of the reply</text>
+  <text x="38" y="146" font-size="16" class="soft">needs the log only. no right answer needed.</text>
+
+  <text x="20" y="194" font-size="20">split</text>
+  <path class="ink" d="M64 188 L90 188 M81 181 L92 188 L81 195"/>
+  <text x="102" y="194" font-size="20">verify each</text>
+  <path class="ink" d="M202 188 L228 188 M219 181 L230 188 L219 195"/>
+  <text x="240" y="194" font-size="20">divide</text>
+  <text x="38" y="224" font-size="17">E41 reply: ✓ ✗ ✓ = 2 ÷ 3 = 0.67</text>
+  <text x="38" y="250" font-size="16" class="soft">a wrong number is never "nearly right": score 0</text>
+
+  <text x="20" y="298" font-size="20">"Not in the documents": no claims, no score</text>
+  <text x="38" y="326" font-size="17">count them apart. 34 replies, 14 without claims.</text>
+  <text x="38" y="350" font-size="17">mean 0.73, or 0.84, or 0.43: your formula decides</text>
+
+  <text x="20" y="398" font-size="20">faithful, so it is right</text>
+  <path class="ink no" d="M16 393 L222 386"/>
+  <text x="38" y="428" font-size="18">19 wrong replies: 4 scored 1.0</text>
+  <path class="ink hl" d="M36 436 Q150 443 282 435"/>
+  <text x="38" y="456" font-size="16" class="soft">old policy, beside the point, or the checker was fooled</text>
+
+  <text x="20" y="504" font-size="20">one passage at a time</text>
+  <text x="38" y="532" font-size="17">"BX-210" from one + "2 minutes" from another</text>
+  <text x="38" y="556" font-size="17">joined: 0.83, supported. and false.</text>
+
+  <text x="20" y="604" font-size="20">the checker is a classifier: test it</text>
+  <text x="38" y="632" font-size="17">false claims caught: 12 of 13 (used to tune)</text>
+  <text x="38" y="656" font-size="17">and 10 of 13 (not used)</text>
+  <text x="38" y="682" font-size="16" class="soft">missed: "SEV2 ... 10 minutes". right words, wrong row.</text>
+
+  <text x="20" y="730" font-size="20">report three numbers</text>
+  <text x="38" y="758" font-size="18">right,  faithful,  refused</text>
+</svg>
