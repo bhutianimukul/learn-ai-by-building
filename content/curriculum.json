@@ -248,9 +248,16 @@
         {
           "id": "1-neural-networks/probability",
           "title": "Probability",
-          "build": "A distribution as a list that sums to 1; sampling; expected value; conditional probability by counting",
-          "status": "planned",
-          "moving": false
+          "build": "Next-word probabilities from twenty phrases, in four small functions. One turns counts into a distribution, one draws from it, one answers \"given this word, what comes next\", and one takes the average that a random process settles on.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "next-token-prediction",
+            "count-table-language-model"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/logarithms-and-exponents",
