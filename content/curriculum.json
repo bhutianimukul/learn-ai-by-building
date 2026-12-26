@@ -2016,9 +2016,16 @@
         {
           "id": "9-rag/stale-documents",
           "title": "Production 2: stale documents",
-          "build": "Freshness metadata, time-aware ranking and an expiry job",
-          "status": "planned",
-          "moving": false
+          "build": "Dates and a status for every page, a ranking that takes age into account, and a nightly job that takes dead pages out of the search and refuses to take out too many.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/injection-through-documents",

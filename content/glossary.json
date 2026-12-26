@@ -3355,6 +3355,14 @@
     "lesson": "0-start/agent-loop-in-40-lines~step-3-run-the-tool-yourself-and-send-the-result-back"
   },
   {
+    "id": "tool-result-clearing",
+    "term": "Tool result clearing",
+    "short": "Replacing the text of old tool results in an agent's conversation with a short note, while the requests that asked for them stay.",
+    "example": "A log of 1,428 tokens becomes a note of 17: old result removed, call the tool again if you need it.",
+    "loose": "Papers also call it observation masking. It is one kind of context editing.",
+    "lesson": "10-agents/context-engineering-trimming~the-idea"
+  },
+  {
     "id": "tool-search",
     "term": "Tool search",
     "short": "A way to offer many tools without sending every definition. The model first sees a search tool, asks for what it needs, and only the matching definitions are loaded.",

@@ -1250,7 +1250,8 @@
     "lessons": [
       "0-start/tokens-and-cost",
       "12-production/cost-per-successful-task",
-      "12-production/prompt-and-semantic-caching"
+      "12-production/prompt-and-semantic-caching",
+      "10-agents/context-engineering-trimming"
     ]
   },
   {
@@ -3542,7 +3543,8 @@
     "date": "2025-11-24",
     "lessons": [
       "10-agents/tool-design-names-and-descriptions",
-      "10-agents/tool-design-inputs-and-errors"
+      "10-agents/tool-design-inputs-and-errors",
+      "10-agents/context-engineering-trimming"
     ]
   },
   {
@@ -3554,7 +3556,8 @@
     "adds": "How to offer hundreds of tools and load only a few: what is searched, the two search methods, and when the vendor says it is worth it.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/tool-design-names-and-descriptions"
+      "10-agents/tool-design-names-and-descriptions",
+      "10-agents/context-engineering-trimming"
     ]
   },
   {
@@ -3808,7 +3811,8 @@
       "10-agents/subagents",
       "10-agents/memory",
       "9-rag/file-search-with-grep",
-      "9-rag/agentic-search"
+      "9-rag/agentic-search",
+      "10-agents/context-engineering-trimming"
     ]
   },
   {
@@ -6190,6 +6194,30 @@
     "date": "2024-04-23, revised 2024-11-23",
     "lessons": [
       "12-production/the-feedback-loop"
+    ]
+  },
+  {
+    "id": "anthropic-context-editing",
+    "title": "Anthropic: Context editing",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Clearing old tool results on the server: when it starts, how many it keeps, and the setting that makes a clearing large enough to be worth a broken cache.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/context-engineering-trimming"
+    ]
+  },
+  {
+    "id": "lindenbauer-complexity-trap",
+    "title": "Lindenbauer and others: The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management",
+    "url": "https://arxiv.org/abs/2508.21433",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Keep everything, clear old results, or summarise: solved tasks and dollars for each, on 500 software tasks and five model settings. The table is the part to read.",
+    "date": "2025-08-29",
+    "lessons": [
+      "10-agents/context-engineering-trimming"
     ]
   }
 ]
