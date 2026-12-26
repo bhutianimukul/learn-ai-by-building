@@ -2637,9 +2637,17 @@
         {
           "id": "11-evals/agent-evals-final-result",
           "title": "Agents 1: the final result",
-          "build": "Grade end state with a checker, not the transcript",
-          "status": "planned",
-          "moving": false
+          "build": "A checker for an agent that acts. It runs each attempt in a fresh copy of a small shop, lists every change in the database, compares the list with a goal, and catches six runs that report success over a wrong state.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/agent-evals-path-and-tools",
