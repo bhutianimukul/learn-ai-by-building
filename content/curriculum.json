@@ -769,9 +769,16 @@
         {
           "id": "2-language-models/perplexity",
           "title": "Perplexity",
-          "build": "The model's average surprise, computed by hand for a tiny example and then for your models",
-          "status": "planned",
-          "moving": false
+          "build": "One number for how unsure a language model is, worked out by hand for three colours, then for every model you have built in this module.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "probability-distribution-basics",
+            "count-table-language-model"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/batchnorm-and-activations",
