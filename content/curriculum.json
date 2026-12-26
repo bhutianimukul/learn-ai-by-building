@@ -634,9 +634,15 @@
         {
           "id": "1-neural-networks/anomaly-detection",
           "title": "Classical ML 10: anomaly detection",
-          "build": "Z-scores and an isolation forest on a metrics stream",
-          "status": "planned",
-          "moving": false
+          "build": "Two detectors on a stream of metrics, a z-score and an isolation forest, and the one change of input that lets both find all three faults.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "probability-distribution-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/baseline-first",

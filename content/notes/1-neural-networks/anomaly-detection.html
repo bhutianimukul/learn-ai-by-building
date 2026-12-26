@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 778" style="max-width:34rem" role="img" aria-label="Summary of anomaly detection. Ask: odd compared with what? At 3 am 215 ms has a z-score of 1.0 against all hours and a robust z of 11.0 against the same hour. The z-score divides the distance from the mean by the standard deviation. The robust version uses the median and the MAD. With nine readings no z can exceed 2.67. An isolation forest counts random cuts until a point is alone: 3.6 for the spike, 12.8 for an ordinary hour. On raw numbers it put fault C at place 317, against the same hour at place 1. A forest always ranks, even a clean stream. A limit of 3 on 200 metrics is 778 false alarms a day.">
+  <text x="20" y="42" font-size="30">Odd compared with what?</text>
+  <path class="ink hl" d="M18 52 C110 58 240 48 366 54"/>
+
+  <text x="20" y="94" font-size="19">215 ms at 3 am</text>
+  <text x="38" y="122" font-size="18">against all hours</text>
+  <text x="260" y="122" font-size="18">z = 1.0</text>
+  <text x="38" y="148" font-size="18">against 3 am</text>
+  <text x="260" y="148" font-size="18">robust z = 11.0</text>
+  <path class="ink hl" d="M258 156 Q320 161 380 155"/>
+  <text x="38" y="172" font-size="16" class="soft">subtract what everybody expects, then score</text>
+
+  <text x="20" y="218" font-size="21">1  z-score</text>
+  <text x="38" y="246" font-size="17">(value − mean) ÷ standard deviation</text>
+  <text x="38" y="274" font-size="17">robust: median, and MAD for the spread</text>
+  <text x="38" y="304" font-size="17">nine readings, one is a million: z = 2.67</text>
+  <text x="38" y="326" font-size="16" class="soft">it stretches the ruler that measures it</text>
+
+  <text x="20" y="372" font-size="21">2  isolation forest</text>
+  <text x="38" y="400" font-size="17">random cuts until the point is alone</text>
+  <text x="38" y="428" font-size="17">the spike: 3.6 cuts. ordinary: 12.8</text>
+  <text x="38" y="456" font-size="17">score = 2^(− cuts ÷ ordinary cuts)</text>
+  <text x="38" y="478" font-size="16" class="soft">100 trees, 256 rows each. no labels, no scaling</text>
+
+  <text x="20" y="524" font-size="21">Same forest, better input</text>
+  <text x="38" y="552" font-size="17">quiet afternoon, raw numbers: place 317</text>
+  <text x="38" y="578" font-size="17">against the same hour: place 1</text>
+
+  <text x="20" y="624" font-size="20">flagged, so something is wrong</text>
+  <path class="ink no" d="M14 619 L302 612"/>
+  <text x="38" y="652" font-size="17">"the oddest 1%" exists in a clean stream too</text>
+  <text x="38" y="680" font-size="17">limit 3, 200 metrics, every minute:</text>
+  <text x="38" y="704" font-size="17">778 false alarms a day</text>
+  <text x="38" y="726" font-size="16" class="soft">replay your own past before you page anybody</text>
+  <text x="20" y="762" font-size="16" class="soft">made-up data, two weeks, three planted faults.</text>
+</svg>
