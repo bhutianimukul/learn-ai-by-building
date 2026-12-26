@@ -2024,9 +2024,17 @@
         {
           "id": "9-rag/long-context-and-caching",
           "title": "RAG today 3: long context and prompt caching",
-          "build": "Put the whole corpus in the prompt with caching and compute cost per question",
-          "status": "planned",
-          "moving": true
+          "build": "Put the whole handbook in the prompt, mark it for the cache, and compute what one question costs next to a search. Then find the size and the traffic at which the answer turns around.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "token-pricing",
+            "context-window",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/rag-or-not",

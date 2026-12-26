@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 742" style="max-width:34rem" role="img" aria-label="Summary of long context and prompt caching. The whole library goes in the prompt, first and in a fixed order, then a breakpoint, then the question. A library token costs 2.50 dollars per million when written and 0.10 when read. With steady traffic the library may be 20 times as large as the search results. At 30 questions an hour a 5-minute cache is a draw for the handbook, with a 1-hour cache at 3. Best page first means nothing is ever read. Pages that change often go last with their own breakpoint. Watch the size, the price edge, permissions and accuracy.">
+  <text x="20" y="42" font-size="29">No search. Send everything.</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 366 54"/>
+
+  <path class="ink" d="M20 76 L280 76 L280 116 L20 116 Z"/>
+  <text x="34" y="102" font-size="19">rules + all pages, fixed order</text>
+  <path class="ink hl" d="M290 68 L290 124"/>
+  <text x="304" y="102" font-size="19">question</text>
+  <text x="222" y="142" font-size="16" class="soft">breakpoint: cached up to here</text>
+
+  <text x="20" y="186" font-size="21">One library token, three prices</text>
+  <text x="38" y="214" font-size="18">fresh $2     written $2.50     read $0.10</text>
+  <text x="38" y="238" font-size="16" class="soft">per million, Claude Sonnet 5.6, 26 Dec 2026</text>
+
+  <text x="20" y="284" font-size="21">Size: up to 20 × the search results</text>
+  <text x="38" y="312" font-size="18">20 = fresh ÷ read. here 258 × 20 = 5,163 tokens</text>
+  <text x="38" y="336" font-size="16" class="soft">only when nearly every question is warm</text>
+
+  <text x="20" y="382" font-size="21">Traffic: cold ones make the bill</text>
+  <text x="38" y="410" font-size="18">handbook against search, a draw at</text>
+  <text x="38" y="436" font-size="18">30 an hour (5 minutes),  3 an hour (1 hour)</text>
+  <path class="ink hl" d="M36 445 Q200 452 390 444"/>
+  <text x="38" y="468" font-size="16" class="soft">share that is cold: e to the minus (rate × lifetime)</text>
+
+  <text x="20" y="514" font-size="20">best page first for each question</text>
+  <path class="ink no" d="M14 509 L322 502"/>
+  <text x="38" y="540" font-size="18">0 of 30 read. dearer than no cache at all</text>
+
+  <text x="20" y="584" font-size="21">Edits: calm pages | busy pages | question</text>
+  <text x="38" y="610" font-size="17">a breakpoint at each bar. order alone does nothing</text>
+
+  <text x="20" y="656" font-size="20">Watch: size, price edge, rights, accuracy</text>
+  <text x="38" y="682" font-size="17">Haiku 5.5: 2% more text over 100,000 = 5 × the price</text>
+  <text x="38" y="706" font-size="17">other rights = another library = a colder cache</text>
+  <text x="20" y="732" font-size="16" class="soft">no model was run here. this is about cost, not answers.</text>
+</svg>
