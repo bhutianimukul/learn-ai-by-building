@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of training microgpt. The model reads dot v i m e and should say v i m e dot. One step: forward, loss, backward, Adam. The first loss should be near log 20, 2.996. On held-out names: table 1.972, MLP 1.778, our GPT 1.642, best possible 1.580. Two lines on the curve. Four names learned by heart: 0.505 on them, 3.669 on others. No shift gives a wonderful loss and a useless model.">
+  <text x="20" y="42" font-size="30">The text is its own teacher</text>
+  <path class="ink hl" d="M18 52 C100 58 240 48 362 54"/>
+
+  <text x="20" y="96" font-size="21">reads</text><text x="150" y="96" font-size="21">.   v   i   m   e</text>
+  <text x="20" y="126" font-size="21">should say</text><text x="150" y="126" font-size="21">v   i   m   e   .</text>
+  <text x="38" y="152" font-size="17" class="soft">one name, one pass, five exercises</text>
+
+  <text x="20" y="198" font-size="21">one step</text>
+  <text x="38" y="226" font-size="18">forward → loss → backward → Adam</text>
+  <text x="38" y="252" font-size="18">loss = mean of −log( share of the right letter )</text>
+  <text x="38" y="278" font-size="18">4 names per step, 2,000 steps, 10 epochs</text>
+
+  <text x="20" y="324" font-size="21">held-out names: lower is better</text>
+  <text x="38" y="352" font-size="18">knows nothing</text><text x="270" y="352" font-size="18">2.996 = log(20)</text>
+  <text x="38" y="378" font-size="18">table, one letter back</text><text x="270" y="378" font-size="18">1.972</text>
+  <text x="38" y="404" font-size="18">MLP, three letters back</text><text x="270" y="404" font-size="18">1.778</text>
+  <text x="38" y="430" font-size="18">our GPT</text><text x="270" y="430" font-size="18">1.642</text>
+  <path class="ink hl" d="M266 438 Q290 443 316 436"/>
+  <text x="38" y="456" font-size="18">best possible</text><text x="270" y="456" font-size="18">1.580</text>
+
+  <text x="20" y="502" font-size="21">read two lines, never one</text>
+  <text x="38" y="530" font-size="18">both fall: go on</text>
+  <text x="38" y="556" font-size="18">held-out line rises: learned by heart</text>
+  <text x="38" y="582" font-size="18">too good at once: no shift, or no mask</text>
+
+  <text x="20" y="628" font-size="21">before a long run</text>
+  <text x="38" y="656" font-size="18">1. first loss near log(symbols)</text>
+  <text x="38" y="682" font-size="18">2. gradient check for your own code</text>
+  <text x="38" y="708" font-size="18">3. can it learn four names by heart?</text>
+  <text x="20" y="744" font-size="16" class="soft">made-up names. 1.642 is the stored model of the long run.</text>
+</svg>

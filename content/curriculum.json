@@ -974,9 +974,16 @@
         {
           "id": "3-transformer/training-microgpt",
           "title": "Training microgpt",
-          "build": "Train your GPT on a small text in the browser and in Colab; read the loss curve",
-          "status": "planned",
-          "moving": false
+          "build": "Your GPT learns to write names. The exercises, the training step, the loop, and a loss curve that you can read.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "softmax",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/generating-text",

@@ -300,7 +300,7 @@ One project that grows: question answering over your own documents.
 - [x] `residuals-and-layernorm` **Residual connections and normalisation** — build: stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm · source: He et al. (2015); Ba et al. (2016)
 - [x] `the-mlp-block` **The feed-forward block** — build: the per-token MLP, GELU and SwiGLU · source: Vaswani et al. (2017); Shazeer (2020)
 - [x] `assembling-a-gpt` **Assembling a GPT** — build: embeddings, blocks and the output head as one forward pass, with a shape printed at every step · source: Radford et al., GPT-2 (2019); Karpathy, nanoGPT
-- [ ] `training-microgpt` **Training microgpt** — build: train your GPT on a small text in the browser and in Colab; read the loss curve · source: Karpathy, microgpt (2026)
+- [x] `training-microgpt` **Training microgpt** — build: train your GPT on a small text in the browser and in Colab; read the loss curve · source: Karpathy, microgpt (2026)
 - [ ] `generating-text` **Generating text from your GPT** — build: the sampling loop with your tokenizer, temperature and top-p · source: Karpathy, Let's build GPT (2023)
 - [x] `encoders-and-bert` **Encoders: BERT and masked language models** — build: flip the mask to see both directions; fill in a blank; when an encoder still beats a GPT · source: Devlin et al., BERT (2018)
 - [ ] `encoder-decoder-and-beam-search` **Encoder-decoder, cross-attention and beam search** — build: add cross-attention to translate toy sequences; greedy against beam search · source: Vaswani et al. (2017); Sutskever et al. (2014)
