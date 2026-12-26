@@ -1,0 +1,35 @@
+# Exam: LangGraph 1: state, nodes, edges
+
+Lessons the learner may read: `lessons/10-agents/langgraph-state-nodes-edges.md` and the catch-up cards `content/catchups/agent-loop.md` and `content/catchups/tool-calling-basics.md`. Nothing else.
+
+Pass mark: 10 of 12 right, and none wrong on questions 1, 4 and 9.
+
+## Questions
+
+1. **The short memory.** An agent built with LangGraph answers the first message well. After its first tool call the API rejects the request: a tool result has no matching request. The state is declared as `messages: list`. What is in the list at that moment, why, and what is the smallest fix?
+2. **Everything twice.** Another team's list grows 1, 3, 7, 15. The key has the reducer `operator.add`, and the node ends with `return {"messages": state["messages"] + [reply]}`. Explain the numbers and correct the line.
+3. **Count.** An agent asks for three tools, one per reply, then answers. (a) How many super-steps? (b) How many model calls? (c) How many of each if code writes the ending straight after the third tool? (d) Do START and END count?
+4. **Two writers.** Nodes `stock` and `price` both start from START and both return `{"notes": [...]}`. (a) What happens when `notes` has no reducer? (b) What happens with `operator.add`? (c) A colleague writes a test that expects the stock note first. What do you say?
+5. **The half answer.** A support graph fetches the order in one node and the policy in two nodes, one after the other. Both branches have their own edge into `answer`, which calls a model. The bill shows two answers per question. Explain, give the line that fixes it, and name the trap of the fix.
+6. **The failed refund.** After `tools` a route sends every `refund_order` result to a node that writes "Done: …" without a model. What can go wrong, which condition is missing, and how do you test it without a model?
+7. **The quiet node.** A node `check_fraud` was added last week. `compile()` passes, all tests are green, and no fraud check has ever run. Give the likely cause, say what `compile()` does check, and describe a test that finds it.
+8. **Overnight.** An agent of two nodes, model and tools, got stuck. By morning it had made thousands of model calls, and then it ended with `GraphRecursionError`. Where does the number come from, roughly how many calls is it, and which two limits do you set?
+9. **The trap.** Your manager asks: "How much faster and cheaper do agents get when we move from our loop to LangGraph?" Answer from the lesson, or say exactly what it lets you claim.
+10. **Do we need it?** Three systems: (a) one agent with four tools in a 40-line loop, (b) a claim process with fixed checks, two parallel look-ups and a wait for a person's approval, (c) one prompt that summarises an email. For which would you choose a graph, and why?
+11. **The list that will not clear.** The key `errors` has the reducer `operator.add`. After a retry that worked, a node returns `{"errors": []}`, and the old errors are still there. Why, and what does LangGraph offer? What must two nodes not do with it?
+12. **Trace.** Trace the lesson's refund request through the graph of Step 3: for each super-step name the node, its update, and why the next node is chosen. End with the number of messages, model calls and refunds. Then say what changes with the `receipt` node.
+
+## Rubric
+
+1. The list holds one message, the tool's result. Without a reducer each update replaces the old value, so the customer's message and the request are gone. Fix: `messages: Annotated[list, operator.add]` (or `add_messages` / `MessagesState`). Right needs the overwriting and the reducer.
+2. The node returns the whole list plus the reply, and the reducer appends that to the old list: old + old + 1, so 1, 3, 7, 15. Correct: `return {"messages": [reply]}`.
+3. (a) 7: four times model, three times tools. (b) 4. (c) Still 7 super-steps (the last one is the code node) and 3 model calls. (d) No, no code of yours runs there. Right needs 7, 4 and 3.
+4. (a) The run stops with an error, "Can receive only one value per step". It is not "the last one wins". (b) Both notes are kept. (c) The order of updates from one parallel super-step is not promised. Test the set, or sort by something stored in each entry.
+5. The order branch arrives one super-step earlier, so `answer` runs with half the facts and again when the policy branch arrives. Fix: one edge from a list, `g.add_edge(["order", "<last policy node>"], "answer")`. Trap: if one of the listed nodes is skipped by a route, the waiting node never runs and there is no error. An answer may add `defer=True`.
+6. A refund that failed comes back as a tool result too, with an error text. The customer would read "Done: Error …". The condition must also test that it worked, for example that the content begins with `refunded`. The route is a function of the state: call it with hand-written states, one for success, one for a failed refund, one for another tool.
+7. No edge or route leads to the node. `compile()` checks that something leaves START and that every edge starts and ends at an existing node. It does not flag a node that no edge reaches. Test: walk all edges from START and compare the names reached with all nodes. Counting incoming arrows is not enough, because two unreachable nodes can point at each other.
+8. The default recursion limit is 10,007 super-steps. A lap is two super-steps, so about 5,000 model calls. Set a low `recursion_limit` on each run, and a limit on money (or time, or repeated requests).
+9. The lesson gives no such number and none can be given from it. For the simplest agent the graph does the same work: the same 3 model calls and 5 steps. One call was saved in Step 4 because code wrote the ending, and the lesson says an `if` in a loop would do the same. What a graph gives is named steps, routes that can be tested, merging, and with that checkpoints, pauses and parallel steps. Nothing was timed, and LangGraph was not run. Wrong if any figure for speed or cost of LangGraph is given.
+10. (a) No: the loop is small and a library adds a layer. (b) Yes: fixed and model steps mixed, parallel branches that merge, and a pause that needs saved state. (c) No: there is no loop and no route. Right needs (b) with at least two reasons.
+11. The reducer adds: old list plus empty list is the old list. LangGraph has `Overwrite([])`, which goes past the reducer. Two nodes may not both use it on one key in the same super-step.
+12. Right, in order: START merges the customer's message. (1) model returns the request for `get_order` and 1 for `model_calls`; there is a request, so tools. (2) tools returns the order; the fixed edge leads to model. (3) model returns the request for a refund of 60; tools. (4) tools pays and returns the result; model. (5) model returns plain text; no request, so END. 6 messages, 3 model calls, 5 super-steps, one refund of 60 euros. With `receipt`: after the successful refund the route picks `receipt`, which writes the ending: still 5 super-steps, 2 model calls.

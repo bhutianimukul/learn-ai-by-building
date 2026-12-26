@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 784" style="max-width:34rem" role="img" aria-label="Summary of LangGraph 1. State, nodes, edges. A node returns only what is new. A reducer merges it: with plus the list grows, without one the update replaces it. The agent is a graph: START to model, model to tools when there is a request, tools always back to model, model to END when there is plain text. A super-step is one round: run, merge, follow the edges. The refund agent takes 5 super-steps and 3 model calls; with a receipt node 2 model calls. Two writers of one key without a reducer give an error. One edge from a list waits for all; two edges run the node twice. Set the recursion limit yourself: the default is 10,007.">
+  <text x="20" y="42" font-size="30">State, nodes, edges</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 284 54"/>
+
+  <text x="20" y="96" font-size="19">START</text>
+  <path class="ink" d="M80 90 L112 90 M103 83 L114 90 L103 97"/>
+  <text x="124" y="96" font-size="21">model</text>
+  <path class="ink" d="M184 84 L268 84 M259 77 L270 84 L259 91"/>
+  <text x="190" y="74" font-size="15" class="soft">a request</text>
+  <text x="282" y="96" font-size="21">tools</text>
+  <path class="ink hl" d="M300 106 C284 134 176 134 154 108 M150 119 L153 106 L165 112"/>
+  <text x="196" y="148" font-size="15" class="soft">always back</text>
+  <path class="ink" d="M136 106 L136 144 M129 135 L136 146 L143 135"/>
+  <text x="118" y="170" font-size="19">END</text>
+  <text x="38" y="132" font-size="15" class="soft">plain text</text>
+
+  <text x="20" y="216" font-size="21">A node returns only what is NEW</text>
+  <text x="38" y="246" font-size="17">return {"messages": [reply]}</text>
+  <text x="38" y="274" font-size="17">with a reducer (+): the list grows</text>
+  <text x="38" y="300" font-size="17">without: the list IS now [reply]. no error</text>
+  <path class="ink hl" d="M36 308 Q190 315 344 307"/>
+
+  <text x="20" y="352" font-size="21">Super-step = one round</text>
+  <text x="38" y="380" font-size="17">run the nodes, merge, follow the edges</text>
+  <text x="38" y="406" font-size="17">refund agent: 5 super-steps, 3 model calls</text>
+  <text x="38" y="432" font-size="17">code writes the ending: 5 and 2</text>
+
+  <text x="20" y="480" font-size="21">Two nodes, one round, one key</text>
+  <text x="38" y="508" font-size="17">no reducer: error.  reducer: both are kept,</text>
+  <text x="38" y="532" font-size="17">in no promised order</text>
+
+  <text x="20" y="580" font-size="21">Wait for both branches</text>
+  <text x="38" y="608" font-size="17">two edges: the node runs twice</text>
+  <path class="ink no" d="M36 604 L262 599"/>
+  <text x="38" y="634" font-size="17">add_edge(["order", "shorten"], "answer")</text>
+
+  <text x="20" y="682" font-size="21">Silent mistakes</text>
+  <text x="38" y="710" font-size="17">a node no arrow reaches.  a misspelt key.</text>
+  <text x="38" y="736" font-size="17">a limit of 10,007: set your own</text>
+  <text x="20" y="770" font-size="16" class="soft">our stand-in ran here. LangGraph's code: read, not run.</text>
+</svg>

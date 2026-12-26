@@ -2688,9 +2688,16 @@
         {
           "id": "10-agents/langgraph-state-nodes-edges",
           "title": "LangGraph 1: state, nodes, edges",
-          "build": "The from-scratch agent as a graph",
-          "status": "planned",
-          "moving": true
+          "build": "The refund agent as a graph. First the merge and the runner in a few lines of your own, then the agent with LangGraph's names, then a path that ends the run without a model call.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/langgraph-checkpoints",
