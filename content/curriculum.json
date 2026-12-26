@@ -3240,9 +3240,16 @@
         {
           "id": "12-production/prompt-injection-and-tool-poisoning",
           "title": "Protect 2: prompt injection, tool poisoning and the agentic top 10",
-          "build": "Three working attacks on your agent and the defence for each",
-          "status": "planned",
-          "moving": true
+          "build": "Three attacks on a toy mail agent, each planted in three places, and one defence in code for each. A gate on addresses, an adapter around somebody else's tool, and a screen that loads only your links. Then the OWASP list for agents, to see what is still open.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/guardrails-and-personal-data",

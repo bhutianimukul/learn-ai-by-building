@@ -306,6 +306,14 @@
     "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
   {
+    "id": "blast-radius",
+    "term": "Blast radius",
+    "short": "The most damage that one failure can do. For an agent's tool: what one fooled request, or a whole day of them, can cost.",
+    "example": "2,000 refunds of $120 are $240,000. With a limit of $3,000 a day in code, the blast radius is $3,000.",
+    "loose": "",
+    "lesson": "10-agents/system-design-agents~play"
+  },
+  {
     "id": "bm25",
     "term": "BM25",
     "short": "The standard formula for ranking documents by the words they share with a question. Rare words count more, repeats count less and less, and long documents get a small handicap.",
@@ -319,6 +327,14 @@
     "short": "A way to see how far chance can move a result: draw again and again from your own sample, with repeats allowed, and compute the result each time.",
     "example": "Cost per 1,000 right answers from 50 simulated tickets: 95 in 100 redraws fall between $0.56 and $0.98.",
     "lesson": "12-production/cost-per-successful-task~when-only-some-answers-are-judged"
+  },
+  {
+    "id": "break-even-load",
+    "term": "Break-even load",
+    "short": "The share of a rented machine's capacity you must use before it costs less per request than an API. Above 100% means that it never does.",
+    "example": "A GPU at $105.36 a day against an API at $0.0018 a request: break-even at 58,533 requests a day, 68% of what the GPU can do.",
+    "loose": "",
+    "lesson": "12-production/build-or-buy~the-idea"
   },
   {
     "id": "break-even-quality",
@@ -596,6 +612,14 @@
     "example": "After {\"urgent\": a toy model gives \" yes\" 0.5, \" true\" 0.3 and \" false\" 0.2. The schema allows only true and false, so \" yes\" is removed and the other two become 0.6 and 0.4.",
     "loose": "Also called constrained sampling, guided generation or grammar-based sampling. It guarantees the shape of a reply that reaches its end, never that the values are right.",
     "lesson": "8-building/structured-output~the-idea"
+  },
+  {
+    "id": "containment-rate",
+    "term": "Containment rate",
+    "short": "The share of support chats that never reach a person. It counts solved problems and customers who gave up alike.",
+    "example": "In invented counts, hiding the button for a person raised it from 62% to 85%, while solved problems rose from 60% to 61%.",
+    "loose": "Often reported as if it meant \"solved\".",
+    "lesson": "10-agents/system-design-agents~break-it"
   },
   {
     "id": "contamination",
@@ -2276,6 +2300,14 @@
     "short": "How long a project takes to earn back what it cost to build: the build cost divided by what it earns in a month.",
     "example": "A feature costs $30,000 to build and earns $4,320 a month. It pays back in 6.9 months.",
     "lesson": "8-building/is-this-worth-building~the-scorecard"
+  },
+  {
+    "id": "peak-factor",
+    "term": "Peak factor",
+    "short": "The traffic of the busiest hour divided by the average. Machines are rented for the peak and paid for all day.",
+    "example": "With a peak factor of 3, a machine that is full in the busiest hour is a third full on average.",
+    "loose": "",
+    "lesson": "12-production/build-or-buy~step-3-machines-for-the-busiest-hour"
   },
   {
     "id": "peeking",

@@ -356,7 +356,8 @@
       "agents"
     ],
     "lessons": [
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "12-production/build-or-buy"
     ],
     "problem": "PhonePe built an internal platform on which staff run AI agents for work such as fraud investigation and auditing loan documents. A regulated payments company has rules about where data is hosted, and they wanted to avoid being tied to one model vendor. Some of the work is routine reading of documents, and some needs hard reasoning.",
     "built": "A mixed stack. They write: “we process routine document tasks cost-effectively via open-source models hosted on our own infrastructure, while reserving paid frontier models for tasks demanding complex reasoning.”",

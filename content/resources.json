@@ -1187,7 +1187,8 @@
       "12-production/estimating-cost-and-latency",
       "12-production/routing-cheap-and-strong",
       "12-production/batching-for-cost",
-      "8-building/project-classification-at-scale"
+      "8-building/project-classification-at-scale",
+      "12-production/build-or-buy"
     ]
   },
   {
@@ -1202,7 +1203,8 @@
       "0-start/tokens-and-cost",
       "12-production/cost-per-successful-task",
       "12-production/estimating-cost-and-latency",
-      "12-production/routing-cheap-and-strong"
+      "12-production/routing-cheap-and-strong",
+      "12-production/build-or-buy"
     ]
   },
   {
@@ -6581,6 +6583,42 @@
     "date": "2026-07-28",
     "lessons": [
       "10-agents/mcp-6-a-useful-one"
+    ]
+  },
+  {
+    "id": "inferencex-gpt-oss-h100",
+    "title": "InferenceX (SemiAnalysis): Running gpt-oss-120b on H100",
+    "url": "https://inferencex.semianalysis.com/run/gptoss-120b-on-h100",
+    "kind": "benchmark",
+    "cost": "free",
+    "adds": "The measured speed behind this lesson, at five speeds per user, with the request length and the dates. Follow its links for other models and GPUs.",
+    "date": "runs to 2026-05-17",
+    "lessons": [
+      "12-production/build-or-buy"
+    ]
+  },
+  {
+    "id": "vllm-optimization",
+    "title": "vLLM: Optimization and tuning",
+    "url": "https://docs.vllm.ai/en/latest/configuration/optimization/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What happens when the GPU's memory is full, and which settings trade total speed against the speed of one user.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/build-or-buy"
+    ]
+  },
+  {
+    "id": "gpt-oss-120b-card",
+    "title": "OpenAI: gpt-oss-120b model card",
+    "url": "https://huggingface.co/openai/gpt-oss-120b",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The open model used in the calculation: its licence, its size, and the commands to serve it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/build-or-buy"
     ]
   }
 ]
