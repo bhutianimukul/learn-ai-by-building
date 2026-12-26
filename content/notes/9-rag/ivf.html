@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of IVF: cut once, open few. K-means places centres, every note goes into the list of its nearest centre, and a question opens the nprobe nearest lists. On 1,000 notes with 32 cells: one open cell gives recall 0.778 for 67 distances, two 0.944 for 101, three 0.992 for 135, all of them 1.000 for 1,032. 128 cells with one open: 0.546 for 136. Trained too early: 273 distances where it was 67, with recall still fine. The best number of cells is near the square root of probes times notes.">
+  <text x="20" y="42" font-size="30">Cut once, open few</text>
+  <path class="ink hl" d="M18 52 C90 58 180 48 268 54"/>
+
+  <text x="20" y="94" font-size="19">1 k-means: note to nearest centre, centre to</text>
+  <text x="38" y="118" font-size="19">the average of its notes, repeat</text>
+  <text x="20" y="146" font-size="19">2 one list of notes per centre</text>
+  <text x="20" y="174" font-size="19">3 a question: nearest nprobe centres, scan their lists</text>
+
+  <text x="20" y="222" font-size="21">What each cell buys</text>
+  <text x="250" y="222" font-size="16" class="soft">1,000 notes, 32 cells</text>
+  <text x="38" y="252" font-size="18">1 open     recall 0.778      67 distances</text>
+  <text x="38" y="278" font-size="18">2 open     recall 0.944     101</text>
+  <text x="38" y="304" font-size="18">3 open     recall 0.992     135</text>
+  <path class="ink hl" d="M36 312 Q180 319 330 311"/>
+  <text x="38" y="334" font-size="18">all 32       recall 1.000     1,032  (a scan: 1,000)</text>
+
+  <text x="20" y="382" font-size="20">more cells = faster</text>
+  <path class="ink no" d="M14 377 L196 368"/>
+  <text x="38" y="410" font-size="18">128 cells, 1 open: 0.546 for 136. Worse twice.</text>
+  <text x="38" y="434" font-size="16" class="soft">change the probes together with the cells</text>
+
+  <text x="20" y="482" font-size="21">How many cells?</text>
+  <text x="38" y="512" font-size="19">cost = L + P × N ÷ L,  lowest at L = √(P × N)</text>
+  <text x="38" y="536" font-size="16" class="soft">a start. then the cheapest pair that reaches your recall</text>
+
+  <text x="20" y="584" font-size="21">The centres are a snapshot</text>
+  <text x="38" y="614" font-size="18">trained in the first month: 273 distances, not 67</text>
+  <text x="38" y="640" font-size="18">recall stayed fine. The longest list did not: 390</text>
+  <text x="38" y="664" font-size="16" class="soft">imbalance = L × (sum of n²) ÷ N².  1.11 good, 6.79 train again</text>
+
+  <text x="20" y="712" font-size="20">a wall is not a gap</text>
+  <text x="38" y="738" font-size="16" class="soft">the nearest note can stand just behind it. No error tells you.</text>
+  <text x="38" y="760" font-size="16" class="soft">only a comparison with an exact search does</text>
+</svg>

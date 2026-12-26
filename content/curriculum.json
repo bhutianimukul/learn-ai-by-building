@@ -1735,9 +1735,16 @@
         {
           "id": "9-rag/ivf",
           "title": "IVF: search only the nearby clusters",
-          "build": "K-means cells and nprobe",
-          "status": "planned",
-          "moving": false
+          "build": "An IVF index from nothing. Cut the collection into cells with k-means, keep one list of notes per cell, open only the nearest cells for a question, and measure what the unopened ones cost you.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "vectors",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/product-quantization",

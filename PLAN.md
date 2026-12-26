@@ -67,7 +67,7 @@ One project that grows: question answering over your own documents.
 - [x] `brute-force-search` **Vector search by brute force** — build: exact k-nearest-neighbour in NumPy, timed at 1k and 100k vectors, and worked out for 1M · source: FAISS wiki
 - [ ] `hnsw-1-the-graph` **HNSW 1: a graph you can walk** — build: a single-layer navigable graph with greedy search · source: Malkov and Yashunin, HNSW (2016)
 - [ ] `hnsw-2-layers-and-recall` **HNSW 2: layers, and speed against recall** — build: the full layered index; turn `M` and `ef` and plot recall against query time · source: Malkov and Yashunin, HNSW (2016)
-- [ ] `ivf` **IVF: search only the nearby clusters** — build: k-means cells and `nprobe` · source: FAISS documentation
+- [x] `ivf` **IVF: search only the nearby clusters** — build: k-means cells and `nprobe` · source: FAISS documentation
 - [ ] `product-quantization` **Product quantization: shrink the vectors** — build: PQ codes and asymmetric distance; measure memory saved and recall lost · source: Jégou et al., Product Quantization (2011)
 - [x] `metadata-filtering` **Metadata filtering** — build: pre-filter, post-filter and filtered graph search, and the query where each breaks · source: Qdrant filtering docs
 - [x] `updates-and-deletes` **Updates and deletes** — build: tombstones and rebuilds in your HNSW; measure recall drift after churn · source: pgvector README; Qdrant docs
