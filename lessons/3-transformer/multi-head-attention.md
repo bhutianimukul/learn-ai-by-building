@@ -27,7 +27,7 @@ The way out is simple: run several heads side by side. That is [[multi-head atte
 
 - **The same four words and matrices as before, and a second head that we also chose by hand.** Every head divides by √d, as in the last lesson. No language model runs.
 - **One exercise in Go deeper trains small heads** from random numbers.
-- **The code is plain Python, and every result in the text was printed by it** in a terminal. One cell uses NumPy. The author's machine has no NumPy, so that cell was not run before publishing.
+- **The code is plain Python, and every result in the text was printed by it** in a terminal. One cell uses NumPy. The author's machine has no NumPy, so that cell was first run on this page, on 26 December 2026. It gave the same numbers as the plain Python.
 
 ## Predict
 
