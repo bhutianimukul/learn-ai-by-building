@@ -84,7 +84,7 @@ One project that grows: question answering over your own documents.
 - [x] `citations` **Citations** — build: answers that quote their chunk ids, and a checker that every citation exists and supports the sentence · source: Anthropic citations docs
 - [x] `saying-i-dont-know` **Saying "I don't know"** — build: a relevance threshold and an abstain instruction; measure answered-wrong against refused-right · source: Chip Huyen, AI Engineering (2025)
 - [x] `hybrid-search` **Better RAG 1: hybrid search** — build: fuse BM25 and vector results with reciprocal rank fusion · source: Cormack et al., Reciprocal Rank Fusion (2009)
-- [ ] `reranking` **Better RAG 2: reranking** — build: retrieve 50, rerank to 5 with a cross-encoder, measure the gain and the latency · source: Nogueira and Cho, Passage Re-ranking with BERT (2019)
+- [x] `reranking` **Better RAG 2: reranking** — build: retrieve 50, rerank to 5 with a cross-encoder, measure the gain and the latency · source: Nogueira and Cho, Passage Re-ranking with BERT (2019)
 - [ ] `query-rewriting` **Better RAG 3: query rewriting** — build: multi-query, HyDE and decomposition; find when each hurts · source: Gao et al., HyDE (2022)
 - [ ] `contextual-retrieval` **Better RAG 4: contextual retrieval** — build: prepend a generated context line to each chunk before indexing and measure failed retrievals · source: Anthropic, Introducing Contextual Retrieval (2024)
 - [ ] `parent-child-chunks` **Better RAG 5: parent and child chunks** — build: search small, return large · source: LlamaIndex auto-merging retriever docs

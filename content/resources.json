@@ -3216,7 +3216,9 @@
       "11-evals/llm-as-judge",
       "11-evals/does-the-judge-agree",
       "11-evals/synthetic-eval-data",
-      "11-evals/multi-turn-evals"
+      "11-evals/multi-turn-evals",
+      "12-production/quality-monitoring-and-drift",
+      "12-production/the-feedback-loop"
     ]
   },
   {
@@ -3264,7 +3266,8 @@
       "11-evals/code-checks-first",
       "11-evals/llm-as-judge",
       "11-evals/does-the-judge-agree",
-      "11-evals/synthetic-eval-data"
+      "11-evals/synthetic-eval-data",
+      "12-production/the-feedback-loop"
     ]
   },
   {
@@ -3285,7 +3288,9 @@
       "11-evals/agent-evals-final-result",
       "11-evals/agent-evals-path-and-tools",
       "11-evals/llm-as-judge",
-      "11-evals/multi-turn-evals"
+      "11-evals/multi-turn-evals",
+      "12-production/quality-monitoring-and-drift",
+      "12-production/the-feedback-loop"
     ]
   },
   {
@@ -5208,7 +5213,8 @@
     "adds": "A release that passed offline evals and an A/B test and was rolled back within days, with the list of what the company changed.",
     "date": "2025-05-02",
     "lessons": [
-      "12-production/cicd-canary-and-rollback"
+      "12-production/cicd-canary-and-rollback",
+      "12-production/the-feedback-loop"
     ]
   },
   {
@@ -6136,6 +6142,54 @@
     "date": "2026-12-26",
     "lessons": [
       "9-rag/reranking"
+    ]
+  },
+  {
+    "id": "evidently-data-drift",
+    "title": "Evidently: Data drift",
+    "url": "https://docs.evidentlyai.com/metrics/explainer_drift.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which drift test an open library picks for categories, numbers and raw text, and with which default limits. Read the part on text: a classifier that tells old from new.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/quality-monitoring-and-drift"
+    ]
+  },
+  {
+    "id": "mlops-zoomcamp-monitoring",
+    "title": "DataTalksClub: MLOps Zoomcamp, Module 5, Model Monitoring",
+    "url": "https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/05-monitoring",
+    "kind": "course",
+    "cost": "free",
+    "adds": "The same idea with real parts: metrics from Evidently, stored in PostgreSQL, shown in Grafana. Needs Docker.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/quality-monitoring-and-drift"
+    ]
+  },
+  {
+    "id": "langfuse-user-feedback",
+    "title": "Langfuse: User Feedback",
+    "url": "https://langfuse.com/docs/observability/features/user-feedback",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a thumb in the browser reaches the right trace, with code, and a short table of what explicit and implicit feedback are good for.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/the-feedback-loop"
+    ]
+  },
+  {
+    "id": "prelude-user-edits",
+    "title": "Gao et al.: Aligning LLM Agents by Learning Latent Preference from User Edits",
+    "url": "https://arxiv.org/abs/2404.15269",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Uses edits without training: a model writes down what the user seems to prefer, and later prompts include it. We read the abstract.",
+    "date": "2024-04-23, revised 2024-11-23",
+    "lessons": [
+      "12-production/the-feedback-loop"
     ]
   }
 ]

@@ -1,0 +1,57 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of reranking. A fast search orders everything, a cross-encoder reads the question with each of the first N pieces, sort by its score, keep five. Held out, 24 questions: MRR 0.774 before, 0.876 at depth 10, 0.875 at depth 50; right piece in the first five 20, 23 and 24. On practice the gain was smaller. Time grows with depth: 45, 93 and 267 milliseconds for 10, 20 and 50 pieces. The depth is a ceiling: a piece at place 42 stays there when 20 are read. The score is not a probability and knows nothing about dates.">
+  <text x="20" y="42" font-size="30">Search fast, then read carefully</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 422 54"/>
+
+  <text x="20" y="96" font-size="19">all pieces</text>
+  <path class="ink" d="M108 90 L142 90 M132 83 L144 90 L132 97"/>
+  <text x="154" y="96" font-size="19">first N</text>
+  <path class="ink" d="M218 90 L252 90 M242 83 L254 90 L242 97"/>
+  <text x="264" y="96" font-size="19">sort by score</text>
+  <path class="ink" d="M376 90 L404 90 M394 83 L406 90 L394 97"/>
+  <text x="414" y="96" font-size="19">5</text>
+  <text x="20" y="122" font-size="16" class="soft">BM25 + embeddings</text>
+  <text x="222" y="122" font-size="16" class="soft">question and piece read together</text>
+
+  <text x="38" y="170" font-size="22">head = first N, by score. then the tail</text>
+  <path class="ink hl" d="M36 180 Q200 188 388 179"/>
+
+  <text x="20" y="228" font-size="20">24 held-out questions</text>
+  <text x="212" y="254" font-size="16" class="soft">MRR</text>
+  <text x="292" y="254" font-size="16" class="soft">first</text>
+  <text x="362" y="254" font-size="16" class="soft">in 5</text>
+  <text x="38" y="280" font-size="18">first search</text>
+  <text x="208" y="280" font-size="18">0.774</text>
+  <text x="298" y="280" font-size="18">17</text>
+  <text x="366" y="280" font-size="18">20</text>
+  <text x="38" y="306" font-size="18">reranked, 10</text>
+  <text x="208" y="306" font-size="18">0.876</text>
+  <text x="298" y="306" font-size="18">19</text>
+  <text x="366" y="306" font-size="18">23</text>
+  <text x="38" y="332" font-size="18">reranked, 50</text>
+  <text x="208" y="332" font-size="18">0.875</text>
+  <text x="298" y="332" font-size="18">18</text>
+  <text x="366" y="332" font-size="18">24</text>
+  <path class="ink hl" d="M358 340 Q376 345 396 339"/>
+  <text x="38" y="362" font-size="16" class="soft">practice: 0.751 → 0.787, and embeddings alone 0.813.</text>
+  <text x="38" y="382" font-size="16" class="soft">another judge, not always a better one: measure</text>
+
+  <text x="20" y="430" font-size="20">the depth N is a price</text>
+  <text x="38" y="458" font-size="18">10: 45 ms    20: 93 ms    50: 267 ms</text>
+  <text x="38" y="482" font-size="16" class="soft">a second server took about twice as long</text>
+  <text x="38" y="502" font-size="16" class="soft">time = pieces × longest pair. sort by length first</text>
+
+  <text x="20" y="550" font-size="20">and a ceiling</text>
+  <text x="38" y="578" font-size="18">right piece at 42, N = 20: it stays at 42</text>
+  <text x="38" y="602" font-size="16" class="soft">never better than the first search's recall at N</text>
+
+  <text x="20" y="650" font-size="21">What the score is not</text>
+  <text x="38" y="678" font-size="18">a probability</text>
+  <path class="ink no" d="M34 673 L144 667"/>
+  <text x="190" y="678" font-size="16" class="soft">−9 can be right, +5 can be wrong</text>
+  <text x="38" y="706" font-size="18">"below 0: no answer"</text>
+  <path class="ink no" d="M34 701 L196 695"/>
+  <text x="210" y="706" font-size="16" class="soft">kept 0 of 8 everyday questions</text>
+  <text x="38" y="734" font-size="18">a sign of freshness</text>
+  <path class="ink no" d="M34 729 L186 723"/>
+  <text x="210" y="734" font-size="16" class="soft">old version on top: 2 of 6</text>
+</svg>

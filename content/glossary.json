@@ -691,6 +691,13 @@
     "lesson": "10-agents/tool-design-inputs-and-errors~exercise-pages-that-move"
   },
   {
+    "id": "data-leakage",
+    "term": "data leakage",
+    "short": "Something from the test was in the training, so the score is higher than the system deserves.",
+    "example": "\"How long does delivery take?\" was trained on, and \"When will my rake arrive?\" is in the test with the same answer.",
+    "lesson": "12-production/the-feedback-loop~break-it"
+  },
+  {
     "id": "data-poisoning",
     "term": "Data poisoning",
     "short": "Putting false or harmful content into data that a system learns from or looks things up in, so that it later repeats it. It needs no instruction to the model.",
@@ -998,6 +1005,13 @@
     "short": "The average result over many tries: each possible outcome multiplied by how often it happens, then added up.",
     "example": "A feature is right 90% of the time and earns $2, and wrong 10% of the time and costs $18. Its expected value per request is 0.90 × 2 − 0.10 × 18 = $0.",
     "lesson": "8-building/is-this-worth-building~the-idea"
+  },
+  {
+    "id": "explicit-feedback",
+    "term": "explicit feedback",
+    "short": "A user tells you what they think of an answer, by a thumb, stars or a comment. Few do.",
+    "example": "Thumbs down on a reply.",
+    "lesson": "12-production/the-feedback-loop~the-idea"
   },
   {
     "id": "exponential-backoff",
@@ -1404,6 +1418,13 @@
     "lesson": "8-building/prompt-versioning~the-idea"
   },
   {
+    "id": "implicit-feedback",
+    "term": "implicit feedback",
+    "short": "A hint about an answer that you read from behaviour, without asking.",
+    "example": "A colleague changes the draft before sending it, or the customer asks again.",
+    "lesson": "12-production/the-feedback-loop~the-idea"
+  },
+  {
     "id": "in-context-learning",
     "term": "In-context learning",
     "short": "A model picking up a task from the examples in its prompt, during one request, with no training.",
@@ -1432,6 +1453,14 @@
     "example": "Looking up the row for “the” and dividing each count by the total is one inference call. A thousand calls change 0 numbers.",
     "loose": "Vendors also say “serving” or “running” the model.",
     "lesson": "0-start/training-vs-inference~life-two-inference-reads-them"
+  },
+  {
+    "id": "input-drift",
+    "term": "input drift",
+    "short": "A change in what users send, compared with an earlier period: other topics, languages or lengths. It says nothing about whether the answers are good.",
+    "example": "Questions about invoices go from 8% to 36% of the traffic after a mailing.",
+    "loose": "Many people say data drift.",
+    "lesson": "12-production/quality-monitoring-and-drift~the-idea"
   },
   {
     "id": "input-tokens",
@@ -2191,6 +2220,13 @@
     "lesson": "9-rag/retrieval-metrics~break-it"
   },
   {
+    "id": "population-stability-index",
+    "term": "population stability index (PSI)",
+    "short": "One number for how far the shares of groups have moved: for each group (new share − old share) × ln(new ÷ old), added up. 0 means nothing moved.",
+    "example": "From 50/50 to 80/20 gives 0.42.",
+    "lesson": "12-production/quality-monitoring-and-drift~step-3-measure-the-drift"
+  },
+  {
     "id": "position-bias",
     "term": "Position bias (primacy and recency)",
     "short": "A model using a passage more or less depending on where it sits in the prompt. Primacy bias favours the start. Recency bias favours the end.",
@@ -2245,6 +2281,13 @@
     "short": "The share of the first k results that is relevant. The divisor is k, not the number of relevant documents.",
     "example": "One useful document in the first three: precision@3 is 0.33, even if it was the only useful one that exists.",
     "lesson": "9-rag/retrieval-metrics~precision-and-why-rag-people-talk-about-recall"
+  },
+  {
+    "id": "preference-pair",
+    "term": "preference pair",
+    "short": "One input with two answers, one marked as better. Some training methods learn from such pairs.",
+    "example": "The assistant's draft (rejected) and the colleague's corrected reply (preferred).",
+    "lesson": "12-production/the-feedback-loop~three-shapes-for-one-failure"
   },
   {
     "id": "prefill",
@@ -2556,6 +2599,13 @@
     "short": "A known way to solve an eval task that passes all its checks. It proves that the task can be solved and that the checks are set up correctly.",
     "example": "The task: refund two lamps. The reference solution: two refund requests, one per order.",
     "lesson": "11-evals/agent-evals-final-result~where-the-goal-comes-from"
+  },
+  {
+    "id": "reference-window",
+    "term": "reference window",
+    "short": "The earlier period that today is compared with when you look for drift.",
+    "example": "The first week of the service, when every answer was judged.",
+    "lesson": "12-production/quality-monitoring-and-drift~the-idea"
   },
   {
     "id": "reflection",
@@ -2911,6 +2961,13 @@
     "short": "A way to ask whether one of two prompts is better, using only the inputs where they disagree. If they were equally good, each disagreement would be a coin toss; the test gives the chance of a split at least that uneven.",
     "example": "6 to 0 happens with a fair coin 3.1% of the time, so it counts as real at the usual 5% line. 4 to 1 happens 37.5% of the time, so it does not.",
     "lesson": "8-building/prompt-optimisation~the-sign-test-step-by-step"
+  },
+  {
+    "id": "silent-failure",
+    "term": "silent failure",
+    "short": "A bad answer that leaves no sign: no error, no edit, no complaint, no second question.",
+    "example": "\"Gift cards never expire, enjoy it.\" The customer is pleased, and it is wrong.",
+    "lesson": "12-production/the-feedback-loop~the-idea"
   },
   {
     "id": "simulated-user",

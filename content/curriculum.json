@@ -1842,9 +1842,16 @@
         {
           "id": "9-rag/reranking",
           "title": "Better RAG 2: reranking",
-          "build": "Retrieve 50, rerank to 5 with a cross-encoder, measure the gain and the latency",
-          "status": "planned",
-          "moving": false
+          "build": "Let a careful model put the first results of a fast search in order, measure the gain on held-out questions, and choose how deep to go from the time it takes.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "cosine-similarity",
+            "python-slicing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/query-rewriting",
