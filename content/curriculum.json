@@ -488,9 +488,16 @@
         {
           "id": "1-neural-networks/linear-regression",
           "title": "Classical ML 1: linear regression",
-          "build": "Fit a line by gradient descent and by the closed form",
-          "status": "planned",
-          "moving": false
+          "build": "A line fitted in two ways, by one formula and by gradient descent. Then a fit with several inputs that splits the time of a model call into its parts, and an alert that says when a disk will be full.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "weights",
+            "dot-product"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/logistic-regression",
