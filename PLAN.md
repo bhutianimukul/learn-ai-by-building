@@ -100,7 +100,7 @@ One project that grows: question answering over your own documents.
 - [x] `agentic-search` **(m) RAG today 1: agentic search** — build: give the model a search tool and let it issue several queries · source: Anthropic, Effective context engineering for AI agents (2025)
 - [x] `file-search-with-grep` **(m) RAG today 2: file search with grep** — build: answer questions over a folder with only list, grep and read tools · source: Claude Code docs; Cursor, semantic search post (2025)
 - [ ] `long-context-and-caching` **(m) RAG today 3: long context and prompt caching** — build: put the whole corpus in the prompt with caching and compute cost per question · source: Anthropic prompt caching docs
-- [ ] `rag-or-not` **(m) RAG today 4: which one, when** — build: run the same 30 questions through RAG, agentic search, grep and long context; compare quality, cost and speed · source: this module's own measurements
+- [x] `rag-or-not` **(m) RAG today 4: which one, when** — build: run the same 30 questions through RAG, agentic search, grep and long context; compare quality, cost and speed · source: this module's own measurements
 - [x] `access-control` **Production 1: access control per user** — build: filter by permission at query time and prove a user cannot retrieve another user's chunk · source: OWASP LLM Top 10
 - [x] `stale-documents` **Production 2: stale documents** — build: freshness metadata, time-aware ranking and an expiry job · source: Notion (2026)
 - [x] `injection-through-documents` **Production 3: prompt injection through documents** — build: poison one document, see whether the assistant obeys it, then defend and measure · source: Greshake et al., Not what you've signed up for (2023)

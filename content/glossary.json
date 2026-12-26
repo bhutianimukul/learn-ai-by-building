@@ -1867,6 +1867,13 @@
     "lesson": "0-start/training-vs-inference~life-two-inference-reads-them"
   },
   {
+    "id": "infrastructure-as-code",
+    "term": "Infrastructure as code",
+    "short": "Machines, networks and services described in files. A tool compares the files with what exists and makes the changes.",
+    "example": "A file says that the GPU pool has at most 3 machines. Somebody sets 5 by hand, and the next run sets 3 again.",
+    "lesson": "12-production/kubernetes-for-model-servers~infrastructure-as-code"
+  },
+  {
     "id": "input-drift",
     "term": "input drift",
     "short": "A change in what users send, compared with an earlier period: other topics, languages or lengths. It says nothing about whether the answers are good.",
@@ -2460,6 +2467,13 @@
     "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
   },
   {
+    "id": "node-pool",
+    "term": "Node and node pool",
+    "short": "A node is one machine of a Kubernetes cluster. A node pool is a group of equal machines that can grow and shrink.",
+    "example": "A pool of machines with one L4 GPU each, at least 2 and at most 3 of them.",
+    "lesson": "12-production/kubernetes-for-model-servers~the-idea"
+  },
+  {
     "id": "null-hypothesis",
     "term": "Null hypothesis",
     "short": "The assumption that a test starts from: nothing is going on, and what you see is luck.",
@@ -2760,6 +2774,13 @@
     "lesson": "10-agents/pattern-planning~the-idea"
   },
   {
+    "id": "kubernetes-pod",
+    "term": "Pod",
+    "short": "The smallest thing Kubernetes runs: one or a few containers with their settings, placed together on one machine.",
+    "example": "Two copies of a model server are two pods, and each needs its own GPU.",
+    "lesson": "12-production/kubernetes-for-model-servers~the-idea"
+  },
+  {
     "id": "poisson-arrivals",
     "term": "Poisson process",
     "short": "Arrivals that happen independently at an average rate. The gaps between them are random: many short, a few long.",
@@ -2884,6 +2905,14 @@
     "short": "A list of numbers, one for each possible outcome, each between 0 and 1, that together add up to 1.",
     "example": "girl 0.6, boy 0.3, dog 0.1, and 0 for every other token: 0.6 + 0.3 + 0.1 = 1.",
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "probe",
+    "term": "Probe (Kubernetes)",
+    "short": "A regular check of a container by Kubernetes. The startup probe asks whether it has finished loading, readiness whether it can take requests, liveness whether it is stuck.",
+    "example": "A startup probe every 10 seconds with 60 tries gives a model 600 seconds to load.",
+    "loose": "In interpretability, a probe is something else: a small classifier trained on the inside of a model.",
+    "lesson": "12-production/kubernetes-for-model-servers~the-idea"
   },
   {
     "id": "probe-question",
@@ -3627,6 +3656,13 @@
     "lesson": "8-building/streaming~the-idea"
   },
   {
+    "id": "serverless",
+    "term": "Serverless",
+    "short": "A provider starts your code or model when a request comes and stops it afterwards. You pay for the time it is awake.",
+    "example": "A GPU at $5.89 an hour that is awake for 5.2 hours costs $30.58 that day. For the other hours you pay nothing.",
+    "lesson": "12-production/queues-serverless-and-always-on~the-idea"
+  },
+  {
     "id": "session",
     "term": "Session",
     "short": "One whole conversation between a user and an assistant, from the first message to the last, with everything it changed.",
@@ -3985,6 +4021,13 @@
     "short": "How long the slowest few requests take: the far end of the sorted list, usually described by p95 or p99.",
     "example": "In a simulated service, p50 is 4.33 s and p99 is 21.62 s. The tail is the part near 21.62.",
     "lesson": "12-production/measuring-latency~the-idea"
+  },
+  {
+    "id": "taint",
+    "term": "Taint and toleration",
+    "short": "A taint is a \"keep off\" sign on a Kubernetes machine. Only pods with the matching toleration may be placed there.",
+    "example": "GPU machines carry the taint nvidia.com/gpu, so that ordinary web pods do not fill them.",
+    "lesson": "12-production/kubernetes-for-model-servers~the-idea"
   },
   {
     "id": "temperature",

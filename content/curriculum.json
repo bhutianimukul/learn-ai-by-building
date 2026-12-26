@@ -2024,9 +2024,16 @@
         {
           "id": "9-rag/rag-or-not",
           "title": "RAG today 4: which one, when",
-          "build": "Run the same 30 questions through RAG, agentic search, grep and long context; compare quality, cost and speed",
-          "status": "planned",
-          "moving": true
+          "build": "A comparison of four ways to answer the same 30 questions: right, refused and wrong answers, which half failed, dollars per 1,000 questions, and the point where the winner changes.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "token-pricing",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/access-control",

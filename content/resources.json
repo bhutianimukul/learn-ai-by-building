@@ -6746,7 +6746,8 @@
     "adds": "One short page: what each check decides, and the warning about restarts that spread.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/a-containerised-api"
+      "12-production/a-containerised-api",
+      "12-production/kubernetes-for-model-servers"
     ]
   },
   {
@@ -8132,6 +8133,138 @@
     "date": "2025-10-02",
     "lessons": [
       "11-evals/system-design-evals"
+    ]
+  },
+  {
+    "id": "runpod-serverless-billing",
+    "title": "Runpod: Serverless pricing",
+    "url": "https://docs.runpod.io/serverless/pricing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What exactly is billed during a cold start, an answer and the wait after it. Clearer than most price pages.",
+    "date": "2026-12-11",
+    "lessons": [
+      "12-production/queues-serverless-and-always-on"
+    ]
+  },
+  {
+    "id": "runpod-endpoint-settings",
+    "title": "Runpod: Endpoint settings",
+    "url": "https://docs.runpod.io/serverless/endpoints/endpoint-configurations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every dial of a serverless GPU with its default: the window, active workers, the scaling rule and the limits.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/queues-serverless-and-always-on"
+    ]
+  },
+  {
+    "id": "cloud-run-gpu",
+    "title": "Google Cloud Run: GPU support for services",
+    "url": "https://docs.cloud.google.com/run/docs/configuring/services/gpu",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A container platform that gives a service one GPU and scales it to zero. Read the part about billing.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/queues-serverless-and-always-on"
+    ]
+  },
+  {
+    "id": "cloud-run-autoscaling",
+    "title": "Google Cloud Run: About instance autoscaling",
+    "url": "https://docs.cloud.google.com/run/docs/about-instance-autoscaling",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a platform goes from zero to one, how long a request may wait, and when it fails with 429.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/queues-serverless-and-always-on"
+    ]
+  },
+  {
+    "id": "modal-cold-start",
+    "title": "Modal: Cold start performance",
+    "url": "https://modal.com/docs/guide/cold-start",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Splits a cold start into waiting for a container and preparing it, with a cure for each.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/queues-serverless-and-always-on"
+    ]
+  },
+  {
+    "id": "vllm-kubernetes",
+    "title": "vLLM: Using Kubernetes",
+    "url": "https://docs.vllm.ai/en/latest/deployment/k8s/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A complete example to compare with ours. Its checks give the model about 90 seconds, and it explains the restart loop at the end.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/kubernetes-for-model-servers"
+    ]
+  },
+  {
+    "id": "vllm-security",
+    "title": "vLLM: Security",
+    "url": "https://docs.vllm.ai/en/latest/usage/security/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The list of addresses that the API key does not protect. Read it before you open any port.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/kubernetes-for-model-servers"
+    ]
+  },
+  {
+    "id": "kubernetes-gpus",
+    "title": "Kubernetes: Schedule GPUs",
+    "url": "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One short page with the rules for asking for a GPU, and what a cluster needs before it can give you one.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/kubernetes-for-model-servers"
+    ]
+  },
+  {
+    "id": "kubernetes-network-policies",
+    "title": "Kubernetes: Network Policies",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Who may talk to a pod. Includes ready examples for \"deny everything\", and the warning that some networks ignore the rule.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/kubernetes-for-model-servers"
+    ]
+  },
+  {
+    "id": "gke-gpu-node-pools",
+    "title": "Google Cloud: Run GPUs in GKE Standard node pools",
+    "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Quota, drivers, taints and the command for a GPU node pool at one cloud.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/kubernetes-for-model-servers"
+    ]
+  },
+  {
+    "id": "vllm-stack-helm-values",
+    "title": "vLLM production stack: Helm chart values",
+    "url": "https://github.com/vllm-project/production-stack/blob/main/helm/values.yaml",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Every setting of a larger setup with its default. Look for the three probes and for vllmApiKey.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/kubernetes-for-model-servers"
     ]
   }
 ]
