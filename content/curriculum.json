@@ -303,9 +303,16 @@
         {
           "id": "1-neural-networks/backprop-build-micrograd-1",
           "title": "Backpropagation 1: a value that remembers",
-          "build": "A Value class that records how it was made",
-          "status": "planned",
-          "moving": false
+          "build": "A `Value` class that behaves like a number and records how it was made. You read its record back in two ways, as a formula and as a calculation you can run again with one number changed.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "python-classes-dunder",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/backprop-build-micrograd-2",

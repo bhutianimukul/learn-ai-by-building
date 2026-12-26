@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 724" style="max-width:34rem" role="img" aria-label="Summary of Backpropagation 1. A float holds a number. A Value holds data, op and parents. The loss of a small model: w times x is 6, plus b is 7, minus t is minus 3, squared is 9. Each result points back at its parents. One walk back gives the formula, or the number again with one leaf changed, which gives a slope: w minus 18, x minus 12, b minus 6, t 6. Changing w later does not change the loss: run forward again. Parents go in a tuple, not a set. Visit each Value once: 21 instead of 2,097,151. Holding a result holds everything behind it: 703 Values for 100 examples.">
+  <text x="20" y="42" font-size="29">A number that remembers</text>
+  <path class="ink hl" d="M18 52 C110 58 220 48 322 54"/>
+
+  <text x="20" y="92" font-size="20">a float keeps:  9.0</text>
+  <text x="20" y="122" font-size="20">a Value keeps:  data 9.0,  op *,</text>
+  <text x="152" y="148" font-size="20">parents (error, error)</text>
+  <path class="ink hl" d="M150 156 Q240 162 346 155"/>
+
+  <text x="20" y="206" font-size="19">w 2</text>
+  <text x="20" y="240" font-size="19">x 3</text>
+  <text x="108" y="222" font-size="19">wx 6</text>
+  <text x="108" y="272" font-size="19">b 1</text>
+  <text x="208" y="246" font-size="19">pred 7</text>
+  <text x="208" y="296" font-size="19">t 10</text>
+  <text x="312" y="270" font-size="19">error -3</text>
+  <text x="416" y="270" font-size="19">loss 9</text>
+  <path class="ink" d="M54 202 L98 214 M54 234 L98 220 M154 218 L200 236 M140 266 L200 246 M264 242 L304 260 M250 290 L304 270"/>
+  <path class="ink" d="M384 260 Q398 252 410 260 M384 268 Q398 278 410 268"/>
+  <text x="20" y="326" font-size="16" class="soft">each result points back at what it was made from</text>
+
+  <text x="20" y="370" font-size="21">One record, two walks</text>
+  <text x="38" y="398" font-size="18">as text:  (((w * x) + b) - t)</text>
+  <text x="38" y="424" font-size="18">as a number, with one leaf nudged:</text>
+  <text x="38" y="450" font-size="18">slopes  w -18   x -12   b -6   t 6</text>
+  <text x="38" y="472" font-size="16" class="soft">two runs for each slope. the next lesson does better.</text>
+
+  <text x="20" y="518" font-size="20">w.data = 3, so loss is 0 now</text>
+  <path class="ink no" d="M14 513 L282 506"/>
+  <text x="38" y="544" font-size="18">loss still says 9. run forward again.</text>
+
+  <text x="20" y="590" font-size="21">Three rules</text>
+  <text x="38" y="618" font-size="18">parents in a tuple. a set keeps one error.</text>
+  <text x="38" y="644" font-size="18">visit each Value once: 21, not 2,097,151</text>
+  <text x="38" y="670" font-size="18">hold a result, hold all behind it:</text>
+  <text x="38" y="694" font-size="18">100 examples = 703 Values. store .data</text>
+</svg>
