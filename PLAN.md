@@ -154,7 +154,7 @@ One project that grows: question answering over your own documents.
 - [x] `langgraph-state-nodes-edges` **(m) LangGraph 1: state, nodes, edges** — build: the from-scratch agent as a graph · source: LangGraph docs
 - [x] `langgraph-checkpoints` **(m) LangGraph 2: checkpoints and time travel** — build: persist, resume and replay · source: LangGraph docs
 - [x] `langgraph-human-approval` **(m) LangGraph 3: human approval** — build: interrupt before a tool and resume · source: LangGraph docs
-- [ ] `langsmith-tracing` **(m) LangGraph 4: tracing with LangSmith** — build: trace one run and find its slowest step · source: LangSmith docs
+- [x] `langsmith-tracing` **(m) LangGraph 4: tracing with LangSmith** — build: trace one run and find its slowest step · source: LangSmith docs
 - [x] `agent-sdks-compared` **(m) One agent, three SDKs** — build: the same agent in the OpenAI Agents SDK, the Claude Agent SDK and one more framework · source: each SDK's docs
 - [x] `the-framework-landscape` **(m) The framework landscape** — build: the same 20-line agent in two more frameworks and a dated comparison table of the rest, with how to judge a new one in an hour · source: each framework's docs
 - [x] `system-design-agents` **System design: a support agent with tools** — build: your design, then a scoring guide · source: this module

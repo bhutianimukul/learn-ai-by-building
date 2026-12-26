@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 750" style="max-width:34rem" role="img" aria-label="Summary of tracing with LangSmith. A run is a span, a trace is one request, a thread is one conversation. A decorator reads the current run as parent, sets itself, and puts the old one back. Own time is length without children: refund_order 2,270 minus 770 is 1,500. Slowest run: refund_order 1,500 ms. Slowest name: call_model 2,364 ms over three calls. Not decorated: the time goes to the parent and the error is gone. New thread: a second trace. Thread id on every run: 2,760 tokens instead of 0. Not everything may leave the building.">
+  <text x="20" y="42" font-size="28">Find the slowest step</text>
+  <path class="ink hl" d="M18 52 C100 58 200 48 280 54"/>
+
+  <text x="20" y="92" font-size="19">run = one step (a span)</text>
+  <text x="20" y="120" font-size="19">trace = one request, a tree of runs</text>
+  <text x="20" y="148" font-size="19">thread = one conversation</text>
+
+  <text x="20" y="196" font-size="21">Who is my parent?</text>
+  <text x="38" y="224" font-size="18">read current, set myself, run, put back</text>
+  <text x="38" y="248" font-size="16" class="soft">put back in "finally", also after an error</text>
+
+  <text x="20" y="296" font-size="21">Own time = length - children</text>
+  <text x="38" y="324" font-size="18">refund_order: 2,270 - 770 = 1,500 ms</text>
+  <path class="ink hl" d="M250 332 Q290 338 330 331"/>
+  <text x="38" y="352" font-size="16" class="soft">a wait before the retry. no line says so</text>
+
+  <text x="20" y="400" font-size="19">slowest run:   refund_order 1,500</text>
+  <text x="20" y="428" font-size="19">slowest name:  call_model 2,364 (3 calls)</text>
+  <text x="38" y="452" font-size="16" class="soft">fix the cheap and safe one first</text>
+
+  <text x="20" y="500" font-size="21">What goes wrong</text>
+  <text x="38" y="528" font-size="17">not decorated: the parent gets the blame,</text>
+  <text x="38" y="550" font-size="17">and the error is gone</text>
+  <text x="38" y="580" font-size="17">new thread: no parent, 2 traces</text>
+  <text x="38" y="610" font-size="17">thread_id on the root only: 0 tokens</text>
+  <text x="38" y="632" font-size="17">on every run: 2,760</text>
+
+  <text x="20" y="678" font-size="19">inputs and outputs leave your building</text>
+  <text x="38" y="702" font-size="16" class="soft">hide or mask before sending. flush before exit</text>
+  <text x="20" y="734" font-size="16" class="soft">our own tracer, simulated clock. LangSmith not run.</text>
+</svg>

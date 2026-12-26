@@ -3104,9 +3104,15 @@
         {
           "id": "10-agents/langsmith-tracing",
           "title": "LangGraph 4: tracing with LangSmith",
-          "build": "Trace one run and find its slowest step",
-          "status": "planned",
-          "moving": true
+          "build": "A small tracer with LangSmith's words. A decorator that turns each call into a run, a key that sorts runs into a tree, and a search for the slowest step of the refund agent.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/agent-sdks-compared",
