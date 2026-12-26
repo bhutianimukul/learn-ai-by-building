@@ -498,7 +498,7 @@ What we expect to last:
 | Turns | `max_turns`, default "No limit" | `max_turns`, default 10. `None` switches it off | `stopWhen: stepCountIs(n)` |
 | Money | `max_budget_usd`, default "No limit" | none on the page we read | `stopWhen: maxCost(n)` |
 | Loop detection | none on the page we read | none on the page we read | `doomLoop: true`, off by default |
-| At the limit | a result with the subtype `error_max_turns` or `error_max_budget_usd`, and no `result` text | raises `MaxTurnsExceeded`, unless a handler returns a final output | one last turn "with tool calling disabled, so the run ends with a written answer" |
+| At the limit | a result with the subtype `error_max_turns` or `error_max_budget_usd`, and no `result` text. A one-off `query()` in Python then also raises an error, so catch it | raises `MaxTurnsExceeded`, unless a handler returns a final output | one last turn "with tool calling disabled, so the run ends with a written answer" |
 
 - **Anthropic's budget works like `spent < budget`.** The spend is compared after a response arrives, and "can therefore pass the cap by up to the cost of that one response", plus what helper agents that are still running spend before they stop. They advise: "Leave headroom for this when you set the cap."
 - **What loops look like in a test.** OpenRouter ran six models three times each with a prompt that said to retry until it worked. "Without it, 4 of 18 runs retried until a 40-step cap. With it, 16 of 18 runs ended after two real tool calls." "It" is their loop detection, a feature of their own SDK. In total it cut tool calls "from 314 to 64 and spend from $0.29 to $0.05". This is 18 runs of one task with a prompt that asks for trouble, so it shows that it happens and not how often.
