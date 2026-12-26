@@ -1214,7 +1214,8 @@
       "9-rag/rag-or-not",
       "9-rag/long-context-and-caching",
       "8-building/system-design-building",
-      "12-production/project-assistant-in-production"
+      "12-production/project-assistant-in-production",
+      "9-rag/rag-caching-and-cost"
     ]
   },
   {
@@ -1230,7 +1231,8 @@
       "12-production/cost-per-successful-task",
       "12-production/estimating-cost-and-latency",
       "12-production/routing-cheap-and-strong",
-      "12-production/build-or-buy"
+      "12-production/build-or-buy",
+      "9-rag/rag-caching-and-cost"
     ]
   },
   {
@@ -1285,7 +1287,8 @@
       "10-agents/context-engineering-trimming",
       "9-rag/rag-or-not",
       "9-rag/long-context-and-caching",
-      "13-inside-claude-codex/caching-in-the-loop"
+      "13-inside-claude-codex/caching-in-the-loop",
+      "9-rag/rag-caching-and-cost"
     ]
   },
   {
@@ -1900,14 +1903,15 @@
     "url": "https://github.com/chiphuyen/aie-book/blob/main/ToC.md",
     "kind": "book",
     "cost": "paid",
-    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. Chapter 5 has a part on organising and versioning prompts. Chapter 4 also has a section called Design Your Evaluation Pipeline, whose first step is to evaluate all components in a system. The table of contents is free. The book is not.",
+    "adds": "Chapter 1 has a part on planning AI applications: use case evaluation, setting expectations, milestone planning, maintenance. Chapter 4 covers model selection, build against buy, and reading public benchmarks at book length. Chapter 5 has a part on organising and versioning prompts. Chapter 4 also has a section called Design Your Evaluation Pipeline, whose first step is to evaluate all components in a system. Chapter 8 has a part on data processing: inspect, deduplicate, clean and filter, format. The table of contents is free. The book is not.",
     "date": "2025",
     "lessons": [
       "8-building/choosing-a-model",
       "8-building/is-this-worth-building",
       "8-building/prompt-versioning",
       "8-building/testing-code-that-calls-a-model",
-      "8-building/prompt-attacks"
+      "8-building/prompt-attacks",
+      "9-rag/cleaning-and-metadata"
     ]
   },
   {
@@ -9992,6 +9996,78 @@
     "date": "2026-05-27",
     "lessons": [
       "9-rag/when-postgres-is-enough"
+    ]
+  },
+  {
+    "id": "voyage-pricing",
+    "title": "Voyage AI: Pricing",
+    "url": "https://docs.voyageai.com/docs/pricing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What embedding and reranking cost, and how a reranker counts tokens.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/rag-caching-and-cost"
+    ]
+  },
+  {
+    "id": "langchain-embedding-cache",
+    "title": "LangChain: Embedding models, caching",
+    "url": "https://docs.langchain.com/oss/python/integrations/embeddings",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A ready embedding cache for documents, with the setting that keeps two models apart.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/rag-caching-and-cost"
+    ]
+  },
+  {
+    "id": "unicode-tr15",
+    "title": "Unicode Standard Annex 15: Unicode Normalization Forms",
+    "url": "https://unicode.org/reports/tr15/",
+    "kind": "spec",
+    "cost": "free",
+    "adds": "What NFC and NFKC do to a sign, with pictures. Section 1 is enough, and it holds the warning about the forms with a K.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/cleaning-and-metadata"
+    ]
+  },
+  {
+    "id": "lee-dedup-2022",
+    "title": "Lee and others: Deduplicating Training Data Makes Language Models Better (ACL 2022)",
+    "url": "https://arxiv.org/abs/2107.06499",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Exact and near-duplicate removal at the size of the web, with MinHash, and what it changes in the trained model.",
+    "date": "2022",
+    "lessons": [
+      "9-rag/cleaning-and-metadata"
+    ]
+  },
+  {
+    "id": "trafilatura-dedup",
+    "title": "Trafilatura: Deduplication",
+    "url": "https://trafilatura.readthedocs.io/en/latest/deduplication.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Both tests of the lesson in a real package, with Simhash as the measure for near-duplicates.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/cleaning-and-metadata"
+    ]
+  },
+  {
+    "id": "google-canonicalization",
+    "title": "Google Search Central: What is URL canonicalization",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Why one page has many addresses, and how a search engine picks one.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/cleaning-and-metadata"
     ]
   }
 ]

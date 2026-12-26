@@ -2285,6 +2285,13 @@
     "lesson": "9-rag/keyword-search-bm25~step-1-build-the-inverted-index"
   },
   {
+    "id": "jaccard-index",
+    "term": "Jaccard index",
+    "short": "How much two sets have in common: the items in both, divided by the items in either.",
+    "example": "{a, b, c} and {b, c, d}: 2 shared, 4 in all, so 0.5.",
+    "lesson": "9-rag/cleaning-and-metadata~step-3-nearly-the-same"
+  },
+  {
     "id": "jailbreak",
     "term": "Jailbreak",
     "short": "An input written to make a model break the safety rules its maker trained into it.",
@@ -2869,6 +2876,13 @@
     "lesson": "0-start/sampling~min-p-and-other-ways-to-cut"
   },
   {
+    "id": "minhash",
+    "term": "MinHash",
+    "short": "A short list of numbers for a text. The share of places where two lists agree estimates the Jaccard index of the texts.",
+    "example": "For two texts that share 58 of 70 pieces (83%), 64 numbers gave an estimate of 83%. For another pair at 62% they gave 81%.",
+    "lesson": "9-rag/cleaning-and-metadata~exercise-compare-without-comparing"
+  },
+  {
     "id": "mini-batch",
     "term": "Mini-batch",
     "short": "A small random sample of the examples, used to estimate the slopes for one step.",
@@ -3030,6 +3044,13 @@
     "short": "Scores the whole order of the first k results with graded labels. Each label is divided by log2(position + 1), the results are added up, and the sum is divided by that of the best possible order. 1 means the order could not be better.",
     "example": "Labels 0, 2, 1 in that order earn 1.76. The best order earns 2.63. nDCG@3 is 0.67.",
     "lesson": "9-rag/retrieval-metrics~step-3-ndcgk"
+  },
+  {
+    "id": "near-duplicate",
+    "term": "Near-duplicate",
+    "short": "A text that is almost the same as another one. It may be a copy, or a new version with one changed number.",
+    "example": "A web page and its PDF leaflet: 62% similar, same rule. The web page and the wiki page of 2025: 83% similar, another rule.",
+    "lesson": "9-rag/cleaning-and-metadata~the-idea"
   },
   {
     "id": "nearest-neighbour",
@@ -4514,6 +4535,14 @@
     "short": "A licence term: if you pass on a changed version, it must carry the same licence.",
     "example": "You correct a data set under CC BY-SA and publish the result. It must be CC BY-SA too.",
     "lesson": "12-production/licences-and-regulation~the-idea"
+  },
+  {
+    "id": "shingle",
+    "term": "Shingle",
+    "short": "A run of n words from a text. Each one starts one word after the last, so they overlap like roof tiles.",
+    "example": "\"Keep the receipt until\" with n = 3 gives \"keep the receipt\" and \"the receipt until\".",
+    "loose": "Also called a word n-gram.",
+    "lesson": "9-rag/cleaning-and-metadata~step-3-nearly-the-same"
   },
   {
     "id": "shuffle-sharding",

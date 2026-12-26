@@ -404,9 +404,16 @@
         {
           "id": "1-neural-networks/weight-initialisation",
           "title": "Weight initialisation",
-          "build": "Watch activations die or explode by layer, then fix them with Xavier and Kaiming",
-          "status": "planned",
-          "moving": false
+          "build": "A meter that shows the numbers in a deep network die or explode layer by layer, and the two starting scales, Xavier and Kaiming, that stop it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "neuron",
+            "weights"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/regularisation-and-dropout",

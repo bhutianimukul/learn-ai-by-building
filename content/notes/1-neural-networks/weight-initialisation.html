@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of weight initialisation. A layer multiplies the size of the signal by weight size times the square root of n. Start with one over root n for tanh, Xavier, and the square root of two over n for ReLU, Kaiming. After ten ReLU layers of 64: weights of size 1 give 23 million, 0.01 gives 2 times ten to the minus 13, Kaiming gives 0.67. The same network learned only from the Kaiming start. Equal weights stay equal. The first loss should be the logarithm of the number of choices.">
+  <text x="20" y="40" font-size="28">Every layer multiplies</text>
+  <path class="ink hl" d="M18 50 C110 56 220 46 302 52"/>
+
+  <text x="20" y="88" font-size="20">size out = weight size × √n × size in</text>
+  <text x="38" y="114" font-size="16" class="soft">n = inputs per neuron. make the factor 1</text>
+
+  <text x="38" y="158" font-size="21">tanh   1 / √n</text>
+  <text x="250" y="158" font-size="19">Xavier</text>
+  <text x="38" y="192" font-size="21">ReLU   √(2 / n)</text>
+  <text x="250" y="192" font-size="19">Kaiming</text>
+  <path class="ink hl" d="M36 201 Q110 207 196 200"/>
+  <text x="38" y="224" font-size="16" class="soft">the 2 pays for the half that ReLU sets to 0</text>
+
+  <text x="20" y="274" font-size="22">10 ReLU layers, 64 wide</text>
+  <text x="38" y="304" font-size="18">weights of size 1</text>
+  <text x="250" y="304" font-size="18">23,000,000</text>
+  <text x="38" y="332" font-size="18">weights of 0.01</text>
+  <text x="250" y="332" font-size="18">0.0000000000002</text>
+  <text x="38" y="360" font-size="18">Kaiming, 0.177</text>
+  <text x="250" y="360" font-size="18">0.67</text>
+  <path class="ink hl" d="M248 368 Q270 372 292 367"/>
+
+  <text x="20" y="410" font-size="22">Same net, same data, 60 steps</text>
+  <text x="38" y="440" font-size="18">0.01: loss 0.426, and still 0.426</text>
+  <text x="38" y="466" font-size="18">1: loss 3.6 million, then nan</text>
+  <text x="38" y="492" font-size="18">Kaiming: 0.481 down to 0.061</text>
+
+  <text x="20" y="542" font-size="22">All weights equal</text>
+  <path class="ink no" d="M16 536 L200 530"/>
+  <text x="38" y="570" font-size="18">16 neurons stay one neuron, 16 times</text>
+  <text x="38" y="594" font-size="16" class="soft">biases may start at 0</text>
+
+  <text x="20" y="640" font-size="22">Free test: the first loss is ln(choices)</text>
+  <text x="38" y="668" font-size="18">27 letters 3.30     50,257 tokens 10.82</text>
+  <text x="38" y="692" font-size="16" class="soft">far above? the last layer starts too large</text>
+
+  <text x="20" y="726" font-size="16" class="soft">one seed. 20 seeds with Kaiming: 0.67 to 3.18</text>
+</svg>
