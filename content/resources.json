@@ -10111,7 +10111,8 @@
     "lessons": [
       "1-neural-networks/linear-regression",
       "1-neural-networks/logistic-regression",
-      "1-neural-networks/decision-trees"
+      "1-neural-networks/decision-trees",
+      "1-neural-networks/gradient-boosting"
     ]
   },
   {
@@ -10436,6 +10437,91 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "1-neural-networks/decision-trees"
+    ]
+  },
+  {
+    "id": "distill-misread-tsne",
+    "title": "Wattenberg, Viégas and Johnson: How to Use t-SNE Effectively",
+    "url": "https://distill.pub/2016/misread-tsne/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Real t-SNE plots that you can play with: change the perplexity and watch groups appear, merge and change size. The best half hour before you trust such a plot.",
+    "date": "2016-10-13",
+    "lessons": [
+      "1-neural-networks/dimensionality-reduction"
+    ]
+  },
+  {
+    "id": "sklearn-decomposition",
+    "title": "scikit-learn: Decomposing signals in components",
+    "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "PCA as you will use it at work, with the versions for data that does not fit in memory and for sparse tables.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/dimensionality-reduction"
+    ]
+  },
+  {
+    "id": "umap-clustering-docs",
+    "title": "UMAP documentation: Using UMAP for Clustering",
+    "url": "https://umap-learn.readthedocs.io/en/latest/clustering.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "UMAP's own warnings about density and false tears, and a worked example of using it with care.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/dimensionality-reduction"
+    ]
+  },
+  {
+    "id": "xgboost-paper",
+    "title": "Chen and Guestrin: XGBoost, A Scalable Tree Boosting System",
+    "url": "https://arxiv.org/abs/1603.02754",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 2 derives the leaf value and the gain from the exercise on one page. The rest is good systems engineering: sorted blocks, missing values, data larger than memory.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/gradient-boosting"
+    ]
+  },
+  {
+    "id": "grinsztajn-trees-tabular",
+    "title": "Grinsztajn, Oyallon and Varoquaux: Why do tree-based models still outperform deep learning on tabular data?",
+    "url": "https://arxiv.org/abs/2207.08815",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "45 tables, trees against networks, and the experiments behind the reasons: rotated columns, useless columns, and smoothed targets.",
+    "date": "2022-07-18",
+    "lessons": [
+      "1-neural-networks/gradient-boosting"
+    ]
+  },
+  {
+    "id": "sklearn-ensembles",
+    "title": "scikit-learn 1.10 user guide: Ensembles",
+    "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Boosting and forests side by side, with advice on the learning rate, early stopping, missing values and categories.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/gradient-boosting",
+      "1-neural-networks/decision-trees"
+    ]
+  },
+  {
+    "id": "xgboost-parameters",
+    "title": "XGBoost documentation: parameters",
+    "url": "https://xgboost.readthedocs.io/en/stable/parameter.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every setting with its default. After this lesson you can read eta, gamma, lambda, max_depth and the sampling settings without help.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/gradient-boosting"
     ]
   }
 ]

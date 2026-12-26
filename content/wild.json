@@ -2067,5 +2067,31 @@
       "type": "paper by the company's engineers"
     },
     "as_of": "reported in 2024"
+  },
+  {
+    "id": "uber-deepeta",
+    "company": "Uber",
+    "industry": "Transport",
+    "country": "USA",
+    "topics": [
+      "gradient boosting",
+      "tables",
+      "arrival times"
+    ],
+    "lessons": [
+      "1-neural-networks/gradient-boosting"
+    ],
+    "problem": "A routing engine estimates each trip's arrival time. A model then predicts \"the residual\" between that estimate and what really happened: the leftover, as in this lesson. Uber says that for several years it used \"gradient-boosted decision tree ensembles\" for this, and that model and training data grew with every release, up to \"one of the largest and deepest XGBoost ensembles in the world at that time\". Then \"increasing the dataset and model size using XGBoost became untenable\".",
+    "built": "A neural network in its place. The conditions for the switch were an answer \"within a few milliseconds at most\", an average miss significantly smaller than that of the XGBoost model, and one model for all of Uber's lines of business.",
+    "happened": "Uber reports that the network predicts arrival times better than its XGBoost approaches (2022). The passages we read give no figure for the improvement.",
+    "surprise": "Boosted trees did not lose because they were bad at the task. They served for years and set the bar that the network had to beat. What ended them was scale. Our reading: with a few hundred thousand rows you are not in that situation.",
+    "turn": "Your boosted trees work, but each release needs more rows and deeper trees, and training no longer fits your machines. What would you measure before you replace them, and what must the new model prove?",
+    "source": {
+      "title": "DeepETA: How Uber Predicts Arrival Times Using Deep Learning",
+      "url": "https://www.uber.com/en-GB/blog/deepeta-how-uber-predicts-arrival-times/",
+      "date": "2022-02-10",
+      "type": "company blog"
+    },
+    "as_of": "reported in 2022"
   }
 ]

@@ -87,7 +87,7 @@ One project that grows: question answering over your own documents.
 - [x] `reranking` **Better RAG 2: reranking** — build: retrieve 50, rerank to 5 with a cross-encoder, measure the gain and the latency · source: Nogueira and Cho, Passage Re-ranking with BERT (2019)
 - [x] `query-rewriting` **Better RAG 3: query rewriting** — build: multi-query, HyDE and decomposition; find when each hurts · source: Gao et al., HyDE (2022)
 - [ ] `contextual-retrieval` **Better RAG 4: contextual retrieval** — build: prepend a generated context line to each chunk before indexing and measure failed retrievals · source: Anthropic, Introducing Contextual Retrieval (2024)
-- [ ] `parent-child-chunks` **Better RAG 5: parent and child chunks** — build: search small, return large · source: LlamaIndex auto-merging retriever docs
+- [x] `parent-child-chunks` **Better RAG 5: parent and child chunks** — build: search small, return large · source: LlamaIndex auto-merging retriever docs
 - [ ] `fine-tuning-embeddings` **Better RAG 5b: fine-tune the embedding model** — build: mine hard negatives from your own queries and measure recall before and after (Colab) · source: Sentence Transformers training docs
 - [x] `graphrag` **(m) Better RAG 6: GraphRAG** — build: extract entities and relations into a small graph and answer a question no single chunk can · source: Edge et al., From Local to Global (2024); LinkedIn (2024)
 - [x] `tree-retrieval` **(m) Better RAG 7: tree and page-index retrieval** — build: a table-of-contents tree the model navigates instead of a vector index · source: RAPTOR (2024); PageIndex repository

@@ -1133,6 +1133,14 @@
     "lesson": "10-agents/tracing-an-agent~step-3-decide-again-without-the-suspect"
   },
   {
+    "id": "covariance",
+    "term": "Covariance",
+    "short": "How two columns move together: the average product of their distances from their own averages. Positive when both are high in the same rows. A column with itself gives its variance.",
+    "example": "CPU and memory of five machines: 2.4, so they tend to rise together.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~step-1-centre-then-the-covariance-table"
+  },
+  {
     "id": "coverage",
     "term": "Coverage (of an interval)",
     "short": "The share of repetitions in which an interval really contains the true value. A 95% interval should reach 95%.",
@@ -1364,6 +1372,14 @@
     "lesson": "0-start/embeddings-map"
   },
   {
+    "id": "dimensionality-reduction",
+    "term": "Dimensionality reduction",
+    "short": "Replacing many columns with a few new ones that keep most of what differs between the rows.",
+    "example": "Five metrics per machine become two numbers that keep 97.5% of the spread.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~the-idea"
+  },
+  {
     "id": "dispatcher",
     "term": "Dispatcher",
     "short": "The code that receives a model's tool requests: it parses each one, checks it, runs the function it names and sends back a result.",
@@ -1546,6 +1562,13 @@
     "example": "Anthropic's Messages API is POST https://api.anthropic.com/v1/messages. OpenAI's Responses API is POST https://api.openai.com/v1/responses.",
     "loose": "People also say endpoint for a deployed model as a whole, as in “we put the model behind an endpoint”.",
     "lesson": "8-building/first-api-call~one-post"
+  },
+  {
+    "id": "ensemble",
+    "term": "Ensemble",
+    "short": "One model made of several, whose answers are averaged, voted on or added up.",
+    "example": "A random forest averages big trees. Gradient boosting adds up small ones.",
+    "lesson": "1-neural-networks/gradient-boosting~fit-the-leftovers"
   },
   {
     "id": "entailment",
@@ -2025,6 +2048,13 @@
     "short": "Working through a large batch in parts, adding up the slopes, and moving the weights once at the end. It saves memory, not time.",
     "example": "Parts of 4, 20 and 40 replies: turn each part's average back into a total before adding, then divide by 64.",
     "lesson": "1-neural-networks/gradient-descent~exercise-one-step-in-parts"
+  },
+  {
+    "id": "gradient-boosting",
+    "term": "Gradient boosting",
+    "short": "A model built from many small decision trees in a row. Each tree is fitted to what the trees before it left over, and a small part of its answer is added.",
+    "example": "The guess is 10 seconds, the call took 18, the next tree says +6. At a learning rate of 0.1 the guess becomes 10.6.",
+    "lesson": "1-neural-networks/gradient-boosting~the-idea"
   },
   {
     "id": "gradient-check",
@@ -3618,6 +3648,14 @@
     "lesson": "9-rag/a-dedicated-vector-database~the-idea"
   },
   {
+    "id": "pca",
+    "term": "PCA (principal component analysis)",
+    "short": "Finds the direction along which the rows spread the most, then the next one at a right angle to it, and stores each row's position along them.",
+    "example": "For five machines one direction keeps a spread of 8 out of 10, or 80%.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~the-idea"
+  },
+  {
     "id": "peak-factor",
     "term": "Peak factor",
     "short": "The traffic of the busiest hour divided by the average. Machines are rented for the peak and paid for all day.",
@@ -3809,6 +3847,14 @@
     "lesson": "11-evals/sample-size-and-confidence~step-4-plan-the-size"
   },
   {
+    "id": "power-iteration",
+    "term": "Power iteration",
+    "short": "Finding a table's strongest direction by guessing, multiplying by the table, cutting back to length 1, and repeating.",
+    "example": "With spreads of 8 and 2, the wrong part of the guess shrinks to a quarter each round.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~step-2-find-the-best-direction-by-repeating-one-line"
+  },
+  {
     "id": "pre-filter",
     "term": "Pre-filtering",
     "short": "Removing rows that do not qualify before or during the search, so that they never compete for a place in the results.",
@@ -3863,6 +3909,14 @@
     "short": "A name that a permission can be given to: one person, a group, or a program.",
     "example": "Omar has three principals here: user:omar, staff and engineering.",
     "lesson": "9-rag/access-control~the-idea"
+  },
+  {
+    "id": "principal-component",
+    "term": "Principal component",
+    "short": "One of the directions that PCA finds: a fixed mix of the columns, with length 1.",
+    "example": "0.53 of requests, 0.55 of CPU, 0.54 of network, and 0.25 each of memory and open files.",
+    "loose": "People also use it for the rows' positions along that direction.",
+    "lesson": "1-neural-networks/dimensionality-reduction~the-idea"
   },
   {
     "id": "probability-distribution",
@@ -4247,6 +4301,14 @@
     "short": "Comparing a copy with its source directly, to find differences that the normal process did not notice.",
     "example": "The audit lists missing, stale and orphaned rows. It does not trust the notes of the job.",
     "lesson": "9-rag/keeping-an-index-in-sync~step-4-an-audit-that-trusts-nothing"
+  },
+  {
+    "id": "reconstruction-error",
+    "term": "Reconstruction error",
+    "short": "The squared distance between a row and what can be rebuilt from its few stored numbers.",
+    "example": "A machine at [-1, 2] rebuilt as [0, 0] has an error of 5.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~step-4-how-many-to-keep-and-what-is-lost"
   },
   {
     "id": "record-and-replay",
@@ -4827,6 +4889,13 @@
     "lesson": "9-rag/cleaning-and-metadata~step-3-nearly-the-same"
   },
   {
+    "id": "shrinkage",
+    "term": "Shrinkage",
+    "short": "In boosting: multiplying each new tree by a small learning rate, so that no single tree decides much and later trees can still improve the model.",
+    "example": "After 200 trees the miss on new calls is 1.35 seconds at a rate of 0.1, and 1.66 at a rate of 1.",
+    "lesson": "1-neural-networks/gradient-boosting~break-it"
+  },
+  {
     "id": "shuffle-sharding",
     "term": "Shuffle sharding",
     "short": "Each customer gets its own small mix of the workers, so that two customers rarely have exactly the same ones.",
@@ -5215,6 +5284,14 @@
     "lesson": "0-start/messages~one-more-piece-the-system-prompt"
   },
   {
+    "id": "t-sne",
+    "term": "t-SNE",
+    "short": "A method that draws a two-dimensional map in which near neighbours stay near. Sizes of groups and distances between them are not reliable.",
+    "example": "A tight group and one 10 times as wide can look equally large.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~in-real-models"
+  },
+  {
     "id": "tagged-pdf",
     "term": "Tagged PDF",
     "short": "A PDF that also describes its structure: headings, tables and the order to read them in. Many PDFs are not tagged.",
@@ -5601,6 +5678,14 @@
     "example": "def scale(x: float) -> float says x and the result should be decimal numbers.",
     "loose": "Also called a type annotation.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "umap",
+    "term": "UMAP",
+    "short": "A mapping method with the same aim as t-SNE: keep near neighbours near. Its makers warn that it can tear one group into several.",
+    "example": "Two islands on the map may be one group in the data.",
+    "loose": "",
+    "lesson": "1-neural-networks/dimensionality-reduction~in-real-models"
   },
   {
     "id": "unbiased-estimator",

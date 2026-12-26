@@ -2166,9 +2166,17 @@
         {
           "id": "9-rag/parent-child-chunks",
           "title": "Better RAG 5: parent and child chunks",
-          "build": "Search small, return large",
-          "status": "planned",
-          "moving": false
+          "build": "Search small pieces, send the section around them, and count on 14 questions what that finds and what it costs in words.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "embedding",
+            "context-window",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/fine-tuning-embeddings",
