@@ -9945,5 +9945,53 @@
     "lessons": [
       "9-rag/web-pages"
     ]
+  },
+  {
+    "id": "karpathy-makemore-3-video",
+    "title": "Karpathy: Building makemore Part 3, activations and gradients, BatchNorm",
+    "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The same repairs on a network that generates names, with histograms of every layer, and then batch normalisation.",
+    "date": "2022-10-04",
+    "lessons": [
+      "1-neural-networks/weight-initialisation"
+    ]
+  },
+  {
+    "id": "he-init-paper",
+    "title": "He et al.: Delving Deep into Rectifiers",
+    "url": "https://arxiv.org/abs/1502.01852",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The derivation for ReLU in both directions, and the 30-layer network that only trains with it.",
+    "date": "2015-02-06",
+    "lessons": [
+      "1-neural-networks/weight-initialisation"
+    ]
+  },
+  {
+    "id": "pytorch-init-source",
+    "title": "PyTorch: source of torch.nn.init",
+    "url": "https://github.com/pytorch/pytorch/blob/main/torch/nn/init.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Every rule of this lesson in a few lines each, with the table of gains.",
+    "date": "2026-12-26",
+    "lessons": [
+      "1-neural-networks/weight-initialisation"
+    ]
+  },
+  {
+    "id": "yelp-beyond-the-menu-tree",
+    "title": "Yelp: Beyond the Menu Tree",
+    "url": "https://engineeringblog.yelp.com/2026/05/beyond-menu-tree.html",
+    "kind": "post",
+    "cost": "free",
+    "adds": "A search by meaning in production with no vector database: about 8 megabytes, loaded into memory when the service starts.",
+    "date": "2026-05-27",
+    "lessons": [
+      "9-rag/when-postgres-is-enough"
+    ]
   }
 ]

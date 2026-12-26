@@ -1987,5 +1987,32 @@
       "type": "company engineering blog"
     },
     "as_of": "2026-12-26"
+  },
+  {
+    "id": "notion-vector-stores",
+    "company": "Notion",
+    "industry": "Workspace software",
+    "country": "United States",
+    "topics": [
+      "vector search",
+      "vector storage",
+      "scaling",
+      "cost"
+    ],
+    "lessons": [
+      "9-rag/when-postgres-is-enough"
+    ],
+    "problem": "Notion's AI answers questions by searching a workspace by meaning. After the launch in November 2023 they had a waiting list of millions of workspaces, and report that one month later their first indexes were \"close to capacity\". The vector database was billed by uptime, so buying room in advance was too expensive.",
+    "turn": "Your vector indexes are nearly full after a month, millions of customers wait, and the store costs money for every hour it is on. Would you divide the data again, buy room for the final size, or do something else?",
+    "built": "They did neither of the two obvious things. When a set of indexes filled up, they opened a new set and sent new workspaces there. In May 2024 they moved everything to a service that keeps storage and computing apart and bills by use. In late 2024 they committed to a second move, to turbopuffer, which is built on object storage, and changed the embedding model on the way.",
+    "happened": "They report 50% lower cost than at the peak after the first move, and 60% less spending on the search engine after the second. The median query time went from 70-100 ms to 50-70 ms. These are their own numbers, for a workload of \"multi billion\" objects.",
+    "surprise": "After the first saving the bill was still \"millions per year for vector database costs alone\". The post never says that the vectors were tried in Postgres, though Notion runs a sharded Postgres and copied its way of dividing by workspace.",
+    "source": {
+      "title": "Two years of vector search at Notion: 10x scale, 1/10th cost",
+      "url": "https://www.notion.com/blog/two-years-of-vector-search-at-notion",
+      "date": "2026-02-19",
+      "type": "company engineering blog"
+    },
+    "as_of": "2026-12-26"
   }
 ]

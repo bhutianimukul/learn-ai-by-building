@@ -1692,6 +1692,13 @@
     "lesson": "12-production/bias-and-fairness~the-idea"
   },
   {
+    "id": "fan-in",
+    "term": "Fan-in",
+    "short": "How many inputs a neuron reads. The number of its outputs' readers is the fan-out.",
+    "example": "In a layer with 512 inputs and 2,048 neurons the fan-in is 512 and the fan-out is 2,048.",
+    "lesson": "1-neural-networks/weight-initialisation~the-idea"
+  },
+  {
     "id": "join-fan-out",
     "term": "Fan-out (in a join)",
     "short": "A join that repeats a row once for every row it matches, so that adding up the row's value counts it several times.",
@@ -1759,6 +1766,13 @@
     "short": "A few lines of facts about a file, at its top between two lines of ---. In a skill they hold the name and the description.",
     "example": "name: refund-reply on one line, and description: Drafts the answer to a customer who asks for money back on the next.",
     "lesson": "10-agents/skills~the-idea"
+  },
+  {
+    "id": "init-gain",
+    "term": "Gain (initialisation)",
+    "short": "A factor on the starting weights that makes up for what the activation function takes away.",
+    "example": "PyTorch uses √2 for ReLU, 5/3 for tanh and 1 for no activation.",
+    "lesson": "1-neural-networks/weight-initialisation~two-directions-two-fans"
   },
   {
     "id": "release-gate",
@@ -2328,6 +2342,14 @@
     "short": "A method that sorts vectors into k groups. It repeats two steps: give each vector to its nearest centre, then move each centre to the average of its vectors.",
     "example": "Notes at 1, 2, 9 and 10 with two centres end in the groups 1, 2 and 9, 10, with centres at 1.5 and 9.5.",
     "lesson": "9-rag/ivf~the-idea"
+  },
+  {
+    "id": "kaiming-initialisation",
+    "term": "Kaiming initialisation",
+    "short": "Starting weights drawn with a typical size of √(2/n) for n inputs. The 2 makes up for the half of the signal that ReLU sets to 0.",
+    "example": "For 64 inputs: √(2/64), about 0.177.",
+    "loose": "Also called He initialisation.",
+    "lesson": "1-neural-networks/weight-initialisation~the-idea"
   },
   {
     "id": "kappa",
@@ -5344,6 +5366,13 @@
     "lesson": "1-neural-networks/vectors-and-dot-products~step-4-mix-what-the-words-hand-over"
   },
   {
+    "id": "vanishing-gradient",
+    "term": "Vanishing gradient",
+    "short": "Slopes that shrink at every layer on the way back, until the first layers get almost none and stop learning. The opposite, slopes that grow, is an exploding gradient.",
+    "example": "With weights of size 0.01 the first of 8 hidden layers got slopes of about 0.00000000000001, and the loss never moved.",
+    "lesson": "1-neural-networks/weight-initialisation~the-idea"
+  },
+  {
     "id": "variance",
     "term": "Variance",
     "short": "How spread out values are: the average squared distance from the mean. For grades of 1 and 0 with pass rate p it is p × (1 − p).",
@@ -5467,6 +5496,14 @@
     "short": "A second working folder of the same git repository, with its own files and its own checked-out branch. History and branches are shared.",
     "example": "git worktree add ../shop-euros -b euros gives one agent its own copy, while another agent works in ../shop-links.",
     "lesson": "10-agents/coding-agents-in-parallel~the-idea"
+  },
+  {
+    "id": "xavier-initialisation",
+    "term": "Xavier initialisation",
+    "short": "Starting weights drawn with a typical size of 1/√n for n inputs, so that a signal keeps its size through layers with tanh or no activation.",
+    "example": "For 64 inputs: 1/√64 = 0.125.",
+    "loose": "Also called Glorot initialisation. The full formula is √(2 / (fan-in + fan-out)), which is 1/√n when the two are equal.",
+    "lesson": "1-neural-networks/weight-initialisation~the-idea"
   },
   {
     "id": "zero-shot",

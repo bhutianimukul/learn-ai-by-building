@@ -390,9 +390,16 @@
         {
           "id": "1-neural-networks/overfitting-and-splits",
           "title": "Overfitting, and train/validation/test splits",
-          "build": "Fit noise on purpose, then catch it with a held-out set",
-          "status": "planned",
-          "moving": false
+          "build": "A network that memorises noise, the three-way split that exposes it, a training loop that keeps the best epoch, and a test pile that is opened once.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "neuron",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/weight-initialisation",

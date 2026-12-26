@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 730" style="max-width:34rem" role="img" aria-label="Summary of overfitting and splits. Training loss falls all the time; validation loss turns at epoch 5 in our run; keep a copy from the turn. Three piles: training teaches the network, validation teaches you, test teaches nobody and is opened once. The network was right on 100% of training builds and 61% of validation builds, with a ceiling near 80%. It also learned coin flips: 99% on training, 53% on validation. The best of 200 guessers scored 80% on 20 validation rows and 51% on 1000 test rows. Related rows go in the same pile: 85% fell to 61%.">
+  <text x="20" y="40" font-size="28">Fit the rule, not the rows</text>
+  <path class="ink hl" d="M18 50 C120 56 240 46 344 52"/>
+
+  <path class="ink" d="M40 76 L40 210 L300 210"/>
+  <path class="ink" d="M44 100 C90 140 180 182 292 200"/>
+  <path class="ink hl" d="M44 96 C64 130 84 144 106 143 C170 138 230 112 292 84"/>
+  <text x="306" y="204" font-size="17">training 0.10</text>
+  <text x="306" y="90" font-size="17">validation 1.09</text>
+  <path class="ink" d="M104 206 L104 154 M97 163 L104 152 L111 163"/>
+  <text x="60" y="234" font-size="17">epoch 5: keep a COPY of this net</text>
+  <text x="306" y="146" font-size="16" class="soft">0.69 = always</text>
+  <text x="306" y="166" font-size="16" class="soft">saying 50%</text>
+
+  <text x="20" y="282" font-size="22">Three piles</text>
+  <text x="38" y="312" font-size="18">training teaches the network</text>
+  <text x="38" y="338" font-size="18">validation teaches you: epoch, width</text>
+  <text x="38" y="364" font-size="18">test teaches nobody. open it once</text>
+  <path class="ink hl" d="M36 372 Q160 378 306 371"/>
+
+  <text x="20" y="416" font-size="22">What our small net did</text>
+  <text x="38" y="446" font-size="17">20% flipped labels: 100% on training, 61% on new</text>
+  <text x="38" y="470" font-size="16" class="soft">nobody can beat about 80% on new builds</text>
+  <text x="38" y="498" font-size="17">coin-flip labels: 99% on training, 53% on new</text>
+  <text x="38" y="522" font-size="16" class="soft">a low training loss proves nothing</text>
+
+  <text x="20" y="566" font-size="22">Two ways to fool yourself</text>
+  <text x="38" y="596" font-size="17">best of 200 guessers: 80% of 20 rows,</text>
+  <text x="38" y="618" font-size="17">51% of 1,000 other rows</text>
+  <text x="38" y="646" font-size="17">copies in both piles: 85%. split by build: 61%</text>
+  <text x="38" y="670" font-size="16" class="soft">a score above the ceiling means a leak</text>
+
+  <text x="20" y="708" font-size="16" class="soft">made-up builds, real training runs. 100 rows: about ±5 points</text>
+</svg>
