@@ -1929,9 +1929,15 @@
         {
           "id": "9-rag/tables-scans-and-ocr",
           "title": "Getting data in 2: tables, scans, OCR and vision models",
-          "build": "Compare OCR and a vision model on a scanned table and score cell accuracy",
-          "status": "planned",
-          "moving": true
+          "build": "A tiny OCR that really reads pixels. Scan a table, read its letters, put each value back under its header, score the cells, and find out which mistakes code can catch.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/web-pages",
