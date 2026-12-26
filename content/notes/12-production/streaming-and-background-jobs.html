@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of streaming and background jobs. Is a person watching? A stream: when the reader leaves, stop the model. A job: when the reader leaves, keep working. A stream has three endings: done, failed, silence. Close the vendor's stream in finally: 3 pieces written instead of more than 100. A job: answer 202 and a number; the same key gives the same job. Claim borrows the job for 30 seconds, a heartbeat extends it, silence frees it, finish counts only if it is still yours. Leaving the queue when claimed loses the job silently. A 45 second job on a 30 second lease is paid for three times and never done; with a heartbeat, once.">
+  <text x="20" y="42" font-size="30">Is a person watching?</text>
+  <path class="ink hl" d="M18 52 C90 58 200 48 300 54"/>
+  <text x="38" y="88" font-size="18">stream: reader leaves</text>
+  <path class="ink" d="M226 82 L250 82 M242 76 L252 82 L242 88"/>
+  <text x="262" y="88" font-size="18">stop the model</text>
+  <text x="38" y="116" font-size="18">job: reader leaves</text>
+  <path class="ink" d="M226 110 L250 110 M242 104 L252 110 L242 116"/>
+  <text x="262" y="116" font-size="18">keep working</text>
+
+  <text x="20" y="164" font-size="21">Stream</text>
+  <text x="38" y="192" font-size="17">data is JSON: a blank line would end the event</text>
+  <text x="38" y="218" font-size="17">three endings: done, failed, silence</text>
+  <text x="38" y="244" font-size="17">finally: close the vendor's stream</text>
+  <path class="ink hl" d="M36 251 Q160 257 296 250"/>
+  <text x="38" y="272" font-size="16" class="soft">reader took 3 pieces. written: 3, or more than 100</text>
+
+  <text x="20" y="320" font-size="21">Job</text>
+  <text x="38" y="348" font-size="17">POST: 202 and a number. same key, same job</text>
+  <text x="38" y="376" font-size="17">claim: mine for 30 s</text>
+  <text x="38" y="402" font-size="17">heartbeat: 30 more</text>
+  <text x="38" y="428" font-size="17">silence: anyone's again</text>
+  <text x="38" y="454" font-size="17">finish: counts only if still mine</text>
+  <text x="38" y="478" font-size="16" class="soft">A dies at 15, B starts at 30, report at 50</text>
+
+  <text x="20" y="524" font-size="21">off the list when claimed</text>
+  <path class="ink no" d="M14 519 L256 511"/>
+  <text x="38" y="552" font-size="17">worker dies: job lost, queue says done</text>
+  <text x="38" y="576" font-size="16" class="soft">so: off the list last, and make a repeat harmless</text>
+
+  <text x="20" y="622" font-size="21">Slow is not dead</text>
+  <text x="38" y="650" font-size="17">45 s of work, 30 s lease: paid 3×, no report</text>
+  <text x="38" y="676" font-size="17">heartbeat every 10 s: paid once, done</text>
+  <path class="ink hl" d="M36 683 Q170 689 318 682"/>
+
+  <text x="20" y="728" font-size="19">BackgroundTasks is not a queue</text>
+  <text x="38" y="752" font-size="16" class="soft">same process. a release stops it, and no row remembers</text>
+  <text x="20" y="784" font-size="16" class="soft">watch: age of the oldest waiting job, number of failed ones</text>
+</svg>

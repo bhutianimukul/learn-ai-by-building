@@ -3022,9 +3022,16 @@
         {
           "id": "12-production/streaming-and-background-jobs",
           "title": "Ship 2: streaming and background jobs",
-          "build": "A streaming endpoint and a queue with a worker for long tasks",
-          "status": "planned",
-          "moving": false
+          "build": "A streaming endpoint that stops paying when the reader leaves, and a job queue whose work survives a dead worker.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "streaming-events",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/versioning-prompts-and-models",
