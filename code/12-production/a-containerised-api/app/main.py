@@ -4,12 +4,14 @@ Written from the FastAPI, Uvicorn and Anthropic docs on 2026-12-26. It has not b
 """
 import asyncio
 import os
+import secrets
 
 from anthropic import APIError, APITimeoutError, AsyncAnthropic
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 MODEL_ID = os.environ["MODEL_ID"]                      # no default: a missing setting stops the start, not a request
+SERVICE_KEY = os.environ["SERVICE_KEY"]                # what our own callers send. Not the key of the model
 FAKE = os.environ.get("FAKE_MODEL") == "yes"           # for the smoke test. No key, no bill
 # A missing key must stop the start too: the client alone would not complain until the first question
 client = None if FAKE else AsyncAnthropic(api_key=os.environ["ANTHROPIC_API_KEY"], timeout=25, max_retries=0)
@@ -19,6 +21,11 @@ app = FastAPI()
 
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
+
+
+def known_caller(x_service_key: str = Header("")):       # the header x-service-key. Without it, anybody spends your money
+    if not secrets.compare_digest(x_service_key.encode(), SERVICE_KEY.encode()):
+        raise HTTPException(401, "Unknown caller.")
 
 
 async def ask_model(question):
@@ -42,7 +49,7 @@ async def ready():
     return {}                                          # add: the database answers. Never: the model answers
 
 
-@app.post("/v1/answer")
+@app.post("/v1/answer", dependencies=[Depends(known_caller)])
 async def answer(body: Question):                      # FastAPI answers 422 by itself when the body does not fit
     try:
         text = await ask_model(body.question)

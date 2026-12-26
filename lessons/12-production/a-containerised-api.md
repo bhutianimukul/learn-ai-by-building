@@ -560,6 +560,7 @@ This is the FastAPI version of steps 1 and 2. **We have not run it.** It follows
 
 ```python
 MODEL_ID = os.environ["MODEL_ID"]             # no default: a missing setting stops the start, not a request
+SERVICE_KEY = os.environ["SERVICE_KEY"]       # what our own callers send. Not the key of the model
 FAKE = os.environ.get("FAKE_MODEL") == "yes"  # for the smoke test. No key, no bill
 client = None if FAKE else AsyncAnthropic(api_key=os.environ["ANTHROPIC_API_KEY"], timeout=25, max_retries=0)
 
@@ -568,11 +569,15 @@ app = FastAPI()
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
 
+def known_caller(x_service_key: str = Header("")):
+    if not secrets.compare_digest(x_service_key.encode(), SERVICE_KEY.encode()):
+        raise HTTPException(401, "Unknown caller.")
+
 @app.get("/live")
 async def live():
     return {}
 
-@app.post("/v1/answer")
+@app.post("/v1/answer", dependencies=[Depends(known_caller)])
 async def answer(body: Question):             # FastAPI answers 422 by itself when the body does not fit
     try:
         text = await ask_model(body.question)
@@ -582,6 +587,8 @@ async def answer(body: Question):             # FastAPI answers 422 by itself wh
         raise HTTPException(502, "The model could not answer. Try again.")
     return {"answer": text, "model": MODEL_ID}
 ```
+
+**`known_caller` is there because every answer costs you money.** An open address on the internet is found and used by strangers. One shared key is the minimum, for calls from your own backend; never put it in a web page. Keys per team and spending limits are in [Survive 3](#/l/12-production/a-model-gateway).
 
 Three choices to notice. The client is the **async** one, made once, so connections are reused. `timeout=25` matters because the SDK's default for an ordinary request is 10 minutes. And `max_retries=0`, because the SDK retries twice by default, and three tries of 25 seconds are 75. Where retries belong is the subject of [Survive 1](#/l/12-production/rate-limits-and-timeouts).
 
@@ -623,16 +630,17 @@ steps:
     run: docker build -t "$IMAGE" .
   - name: Start it with the pretend model
     run: |
-      docker run -d --name api -p 8000:8000 -e MODEL_ID=pretend -e FAKE_MODEL=yes "$IMAGE"
+      docker run -d --name api -p 127.0.0.1:8000:8000 -e MODEL_ID=pretend -e FAKE_MODEL=yes -e SERVICE_KEY=test "$IMAGE"
       for i in $(seq 30); do curl -fs localhost:8000/ready && exit 0; sleep 1; done
       docker logs api; exit 1
-  - name: One good question, one bad
+  - name: One good question, one bad, one stranger
     run: |
-      test "$($ASK -o /dev/null -w '%{http_code}' -d '{"question":"May I return it?"}')" = 200
-      test "$($ASK -o /dev/null -w '%{http_code}' -d '{"question":""}')" = 422
+      test "$($ASK -H x-service-key:wrong -o /dev/null -w '%{http_code}' -d '{"question":"Hello?"}')" = 401
+      test "$($ASK -H x-service-key:test -o /dev/null -w '%{http_code}' -d '{"question":"May I return it?"}')" = 200
+      test "$($ASK -H x-service-key:test -o /dev/null -w '%{http_code}' -d '{"question":""}')" = 422
   - name: Stop it in the middle of a reply
     run: |
-      $ASK -d '{"question":"May I return it?"}' > reply.json &
+      $ASK -H x-service-key:test -d '{"question":"May I return it?"}' > reply.json &
       sleep 1
       docker stop -t 40 api
       wait
