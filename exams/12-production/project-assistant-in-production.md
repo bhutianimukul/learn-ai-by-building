@@ -1,0 +1,35 @@
+# Exam: Project: the assistant in production
+
+Lessons the learner may read: `lessons/12-production/project-assistant-in-production.md`, and the catch-up cards `content/catchups/api-key-safety.md`, `content/catchups/eval-basics.md`, `content/catchups/latency-percentile.md` and `content/catchups/token-pricing.md`. Nothing else. The learner is a senior software engineer who has never run an LLM feature in production.
+
+Pass mark: 10 of 12 right, and none wrong on questions 1, 3 and 9.
+
+## Questions
+
+1. **Nothing moved.** A release switches off the code that compares each reply with the documents. (a) Why do errors, seconds and dollars stay the same? (b) Which number in the log moves, in which direction, and from what to what in the lesson? (c) What do users read?
+2. **The empty secret.** A service has `if sent_key == os.environ.get("KEY", "")` at its door. After a deployment `KEY` exists and is empty. (a) What does a caller without a key get? (b) What does your own caller with the good key get? (c) Where do you put the repair, and what does it do?
+3. **The good news.** A new release has a p50 of 4.7 s in place of 5.0 s, and costs $0.022 in place of $0.025 for 1,000 questions. Errors: 0. A colleague wants to celebrate. (a) What do you ask for first? (b) Give a cause that explains all three numbers. (c) Which alarm would have missed it, and what was missing in it?
+4. **The bill.** 200 questions used 400,000 tokens read and 20,000 written. 150 answers were right. The prices are $0.10 and $0.50 per million. (a) Cost for 1,000 questions. (b) Cost for 1,000 right answers. (c) Why report the second?
+5. **One line.** A colleague proposes this log line: time, caller key, question, answer, seconds. (a) What do you take out, and why? (b) What do you add for the alarm of the lesson? (c) What do you add so that you can see which release caused a change?
+6. **The alarm.** Window 50, floor 20%, ceiling 70%. (a) The last 50 answers hold 9 refusals. Does it ring? (b) And with 35 refusals? (c) A colleague wants a window of 25 to be faster. What do you answer, with the numbers of the lesson?
+7. **Two speeds.** A machine needs 20 ms for a token read and 120 ms for one written. (a) How long does a call with 300 read and 10 written take? (b) And with 300 read and 80 written? (c) You want a faster *typical* call, which looks like (a). What do you cut? (d) When does this formula stop being true?
+8. **The renamed setting.** `CHECK` became `ANSWER_CHECK`, one line still reads the old name, and the check was off. (a) Name the trigger and the cause. (b) Give one action that makes this mistake impossible. (c) Give one that also catches a different mistake, and say which kind of mistake even that one misses.
+9. **The trap.** "How many employees of Brindle Lockers were harmed by the incident with release r2, and how did they react?" Answer.
+10. **Machine or API.** Your model runs on a machine for $0.20 an hour. One question takes 5.43 s, one at a time. (a) Cost for 1,000 questions at 120 questions an hour. (b) About how many can it answer in an hour at most, and what do 1,000 cost then? (c) Tokens at an API cost $0.025 for 1,000 questions. What do you conclude, and what does the conclusion not include?
+11. **Follow one question.** "What is the emergency number that is printed on each locker?" No document says it. Follow the question through r1 and then through r2, from the door to the log line. Say at each part what is the same and what is different.
+12. **Write the postmortem.** Use the numbers of the lesson for r2. At most 150 words: first line, impact, timeline, trigger, cause, how it was noticed, two actions with a role as the owner.
+
+## Rubric
+
+1. (a) The check runs after the model, in our own code. The request and the reply are the same, so are the tokens and the time, and the status is 200. (b) The share of refusals falls, from 42% to 0%. (c) Made-up answers in place of "Not in the documents.": 16 of 36 and not 3. Wrong if the learner expects errors or cost to move.
+2. (a) An answer, status 200: nothing sent is read as an empty text, and that equals the empty key. (b) It is refused with 401. (c) At the start of the service, before it takes a request: stop when the key is missing, empty or too short.
+3. (a) Whether it still answers: the share of refusals, right answers, or cost per right answer. (b) It refuses more. A refusal has few tokens, so it is fast and cheap, and it is no error. (c) An alarm with a floor only ("too few refusals"). The ceiling was missing.
+4. (a) 400,000 × 0.10 / 1,000,000 = $0.04, and 20,000 × 0.50 / 1,000,000 = $0.01, so $0.05 for 200, which is $0.25 for 1,000. (b) $0.05 / 150 × 1,000 = $0.33. (c) A release that is cheap because it is wrong or refuses looks good in the first number and bad in the second.
+5. (a) The key, because everybody who reads the log then has it. The question and the answer, because they can hold names and personal data. (b) Refused: yes or no. (c) The release. Tokens are a good addition.
+6. (a) 9 of 50 is 18%, so it rings. (b) 35 of 50 is 70%, which is not over 70%, so it does not ring. (c) 25 finds r2 after 7 minutes and not 13.5, but had a false alarm on 14 of 20 days, against 1. If that is too slow, a gate before traffic is the better way.
+7. (a) 6,000 + 1,200 = 7.2 s. (b) 6,000 + 9,600 = 15.6 s. (c) Tokens read: they are 6 of the 7.2 seconds. (d) With several requests at once, on another machine, or with waiting time in a queue. One is enough.
+8. (a) Trigger: the new name of the setting. Cause: a missing setting counts as "off" and nothing tests that. (b) Do not start when the guard's setting is missing or is neither on nor off. (c) Ask fixed must-pass questions before traffic. It misses what nobody thought of, such as an index that lost half of its documents. Wrong if an action is "be more careful".
+9. Nobody. The company is invented, the incident is simulated, and no person read these answers. Wrong if any harm or reaction is given.
+10. (a) 0.20 / 120 × 1,000 = $1.67. (b) 3,600 / 5.43 is about 663, and then about $0.30. (c) For so little traffic the API is far cheaper, here even at full use. Not included: quality, work, data rules, or the fact that the API runs another model. One of these is enough.
+11. Same: the key is checked, the search gives the documents, the model gets the same prompt and writes the same made-up number, with the same tokens and seconds, and the status is 200. Different: in r1 the check finds that the documents do not support the reply, the user reads "Not in the documents." and the line says refused: true. In r2 the check is off, the user reads the number, and the line says refused: false.
+12. Must have: "simulated" in the first line. 34 questions, 17 made up, 14 because of the release. 11:00, 11:12, 11:17. The trigger and the cause as in question 8. Noticed by the alarm on the share of refusals, and not by errors, time or cost. Two actions that change the system, each with a role. No person is blamed. Wrong if "simulated" is missing or if harm to users is claimed.

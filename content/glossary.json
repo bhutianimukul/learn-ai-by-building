@@ -198,6 +198,14 @@
     "lesson": "10-agents/human-approval~the-idea"
   },
   {
+    "id": "approval-policy",
+    "term": "Approval policy",
+    "short": "The setting of a coding agent that says when it must ask a person before it acts. It is separate from the sandbox, which says what the action can reach.",
+    "example": "In Codex, on-request may ask you to let a command run outside the sandbox. With never, no question is asked, so what needed one is refused.",
+    "loose": "The word is Codex's. Claude Code has permission modes and rules for the same job.",
+    "lesson": "13-inside-claude-codex/sandbox-and-approvals-compared~the-idea"
+  },
+  {
     "id": "approximate-search",
     "term": "Approximate nearest neighbour search (ANN)",
     "short": "Finding vectors near a question by comparing with a small part of the collection. It is much faster than comparing with all of them, and sometimes misses one.",
@@ -338,6 +346,13 @@
     "example": "3,500 tokens at $2 and 300 at $10 per million is one cent. 40,000 questions a day for 30 days is about $12,000.",
     "loose": "People also call it a rough estimate or sizing. The assumptions matter more than the last digit.",
     "lesson": "12-production/estimating-cost-and-latency~the-idea"
+  },
+  {
+    "id": "barge-in",
+    "term": "Barge-in",
+    "short": "A person starts talking while the assistant is still speaking. The assistant should stop at once.",
+    "example": "The answer has 22 words and the person interrupts after 5. The conversation should keep those 5.",
+    "lesson": "8-building/project-voice-assistant~the-idea"
   },
   {
     "id": "base-model",
@@ -2115,6 +2130,13 @@
     "lesson": "8-building/choosing-a-model~the-idea"
   },
   {
+    "id": "latency-budget",
+    "term": "Latency budget",
+    "short": "One limit for the whole wait, divided among the stages that cause it.",
+    "example": "Of 1,500 ms to the first sound, 500 go to waiting for silence, 200 to speech to text and the rest to the model and the voice.",
+    "lesson": "8-building/project-voice-assistant~the-idea"
+  },
+  {
     "id": "image-layer",
     "term": "Layer (of an image)",
     "short": "An archive with the files that one build step added or changed. An image is a stack of layers, and a layer is never changed afterwards.",
@@ -2839,6 +2861,14 @@
     "example": "Twenty timings of 1, 2, 3 … 20 seconds: p50 is 10 and p95 is 19.",
     "loose": "Tools compute it in slightly different ways, so two of them can disagree a little on the same data.",
     "lesson": "12-production/measuring-latency~step-2-a-percentile"
+  },
+  {
+    "id": "permission-mode",
+    "term": "Permission mode",
+    "short": "A setting of Claude Code that decides who judges an action the rules do not cover: a person, a second model, or nobody.",
+    "example": "In auto mode the classifier judges `npm test`. In manual mode you are asked. In a script with nobody to ask, it is refused.",
+    "loose": "Auto mode is a permission mode. Auto-allow is something else: a sandbox setting that skips questions for commands inside the sandbox.",
+    "lesson": "13-inside-claude-codex/sandbox-and-approvals-compared~step-3-the-gate-of-claude-code"
   },
   {
     "id": "permission-rule",
@@ -3675,6 +3705,13 @@
     "lesson": "10-agents/mcp-7-security~step-3-whose-token-is-this"
   },
   {
+    "id": "claim-scope",
+    "term": "Scope of a statement",
+    "short": "What a source is about: which maker, which models and which topic. Outside it, the source says nothing.",
+    "example": "\"The Gemini 2.5 models are sparse mixture-of-experts\" is about Google's Gemini 2.5. It is no evidence about Claude.",
+    "lesson": "13-inside-claude-codex/what-is-documented-and-what-is-not~the-idea"
+  },
+  {
     "id": "sdk",
     "term": "SDK",
     "short": "A vendor's own library for calling its API. It builds the HTTP request, adds the headers, and turns the JSON reply into objects.",
@@ -4144,6 +4181,13 @@
     "lesson": "10-agents/sandboxing~the-idea"
   },
   {
+    "id": "system-card",
+    "term": "System card",
+    "short": "A document in which a model's maker reports how the model was trained in broad terms, how it was tested and what risks were found.",
+    "example": "The system card of Claude Opus 5.6 and Sonnet 5.6 has 276 pages and is dated 21 December 2026. It does not state the number of parameters.",
+    "lesson": "13-inside-claude-codex/what-is-documented-and-what-is-not~why-not-public-needs-work"
+  },
+  {
     "id": "system-prompt",
     "term": "System prompt",
     "short": "Instructions from the developer of an app, placed in front of the conversation. By default they are sent again with every request, and the model reads them every time.",
@@ -4606,6 +4650,13 @@
     "short": "The question and the document say the same thing in different words, so a search that matches words finds nothing. Also called the lexical gap.",
     "example": "\"My computer was taken\" shares no telling word with \"Lost or stolen laptop\".",
     "lesson": "9-rag/keyword-search-bm25~break-it"
+  },
+  {
+    "id": "voice-activity-detection",
+    "term": "Voice activity detection (VAD)",
+    "short": "Telling speech from silence in an audio stream. A long enough silence is then taken as the end of a turn.",
+    "example": "With a window of 500 ms, a pause of 700 ms in the middle of a request ends the turn too early.",
+    "lesson": "8-building/project-voice-assistant~the-idea"
   },
   {
     "id": "majority-vote",

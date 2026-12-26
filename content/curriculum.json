@@ -3624,9 +3624,18 @@
         {
           "id": "12-production/project-assistant-in-production",
           "title": "Project: the assistant in production",
-          "build": "The portfolio service, version 4: deployed, monitored, with a cost and latency report and a postmortem",
-          "status": "planned",
-          "moving": false
+          "build": "Version 4 of the portfolio assistant, ready to be deployed: a door that needs a key, one log line for each request, a cost and latency report, an alarm for silent failures, and the postmortem of a simulated incident.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "api-key-safety",
+            "eval-basics",
+            "latency-percentile",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         }
       ]
     },

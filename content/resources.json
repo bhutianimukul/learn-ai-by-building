@@ -131,7 +131,8 @@
     "lessons": [
       "2-language-models/tokenization-bpe",
       "0-start/context-window-and-limits",
-      "10-agents/context-engineering-what-fills-the-window"
+      "10-agents/context-engineering-what-fills-the-window",
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
     ]
   },
   {
@@ -902,7 +903,8 @@
       "0-start/agent-loop-in-40-lines",
       "0-start/project-tiny-assistant",
       "10-agents/capstone-coding-agent",
-      "13-inside-claude-codex/one-prompt-end-to-end"
+      "13-inside-claude-codex/one-prompt-end-to-end",
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
     ]
   },
   {
@@ -1285,7 +1287,8 @@
       "0-start/tokens-and-cost",
       "12-production/cost-per-successful-task",
       "12-production/prompt-and-semantic-caching",
-      "9-rag/long-context-and-caching"
+      "9-rag/long-context-and-caching",
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
     ]
   },
   {
@@ -1603,7 +1606,8 @@
     "adds": "What thinking is for Claude, what comes back (a signature and a summary or nothing, never the raw text), and how to carry it into the next turn.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
     ]
   },
   {
@@ -1916,7 +1920,8 @@
       "0-start/project-tiny-assistant",
       "10-agents/human-approval",
       "10-agents/permissions",
-      "10-agents/coding-agents-specs-and-tests"
+      "10-agents/coding-agents-specs-and-tests",
+      "13-inside-claude-codex/sandbox-and-approvals-compared"
     ]
   },
   {
@@ -1940,7 +1945,8 @@
     "adds": "What Codex may do without asking, by default and in each mode: where it can write, when it asks, and that network access starts switched off.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "13-inside-claude-codex/sandbox-and-approvals-compared"
     ]
   },
   {
@@ -1955,7 +1961,8 @@
       "0-start/project-tiny-assistant",
       "9-rag/file-search-with-grep",
       "13-inside-claude-codex/one-prompt-end-to-end",
-      "13-inside-claude-codex/how-context-is-assembled"
+      "13-inside-claude-codex/how-context-is-assembled",
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
     ]
   },
   {
@@ -3892,7 +3899,8 @@
     "lessons": [
       "10-agents/context-engineering-what-fills-the-window",
       "10-agents/compaction-build-it",
-      "13-inside-claude-codex/how-context-is-assembled"
+      "13-inside-claude-codex/how-context-is-assembled",
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
     ]
   },
   {
@@ -4044,7 +4052,8 @@
     "adds": "The compaction step of a real agent. Look for the budget for the user's own messages, and compare how the new list is built with your compact().",
     "date": "commit of 2026-12-25",
     "lessons": [
-      "10-agents/compaction-build-it"
+      "10-agents/compaction-build-it",
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
     ]
   },
   {
@@ -4189,7 +4198,8 @@
     "adds": "Command rules with their own tests, and exactly which shell lines are split and which are left whole.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/permissions"
+      "10-agents/permissions",
+      "13-inside-claude-codex/sandbox-and-approvals-compared"
     ]
   },
   {
@@ -4275,7 +4285,8 @@
     "lessons": [
       "12-production/fallbacks-and-outages",
       "12-production/alerts-worth-waking-for",
-      "12-production/cicd-canary-and-rollback"
+      "12-production/cicd-canary-and-rollback",
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
     ]
   },
   {
@@ -5607,7 +5618,8 @@
     "adds": "Every field of the front matter, the budget for the list, what happens after compaction, and a checklist for a skill that does not trigger.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/skills"
+      "10-agents/skills",
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
     ]
   },
   {
@@ -6167,7 +6179,8 @@
     "adds": "Plan mode in a product: what the agent may do while it plans, and what you can answer when it shows the plan.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/pattern-planning"
+      "10-agents/pattern-planning",
+      "13-inside-claude-codex/sandbox-and-approvals-compared"
     ]
   },
   {
@@ -6891,7 +6904,8 @@
     "adds": "What a shipped sandbox covers and what stays outside it, with a plain warning that it is not a security boundary.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/sandboxing"
+      "10-agents/sandboxing",
+      "13-inside-claude-codex/sandbox-and-approvals-compared"
     ]
   },
   {
@@ -6915,7 +6929,8 @@
     "adds": "A second product with other defaults. It separates clearly what the agent can do from when it has to ask.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/sandboxing"
+      "10-agents/sandboxing",
+      "13-inside-claude-codex/sandbox-and-approvals-compared"
     ]
   },
   {
@@ -8679,6 +8694,126 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "13-inside-claude-codex/one-prompt-end-to-end"
+    ]
+  },
+  {
+    "id": "anthropic-opus-5-6-system-card",
+    "title": "Anthropic: System card for Claude Opus 5.6 and Sonnet 5.6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-system-card",
+    "kind": "model card",
+    "cost": "free",
+    "adds": "276 pages. Section 1.1 is the short one on training data. Search it yourself for the size of the model and see what you find.",
+    "date": "2026-12-21",
+    "lessons": [
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
+    ]
+  },
+  {
+    "id": "openai-gpt-4-technical-report",
+    "title": "OpenAI: GPT-4 Technical Report",
+    "url": "https://arxiv.org/abs/2303.08774",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 2 is the clearest example of a maker saying what it will not tell, and why.",
+    "date": "2023-03-15, revised 2024-03-04",
+    "lessons": [
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
+    ]
+  },
+  {
+    "id": "google-gemini-2-5-report",
+    "title": "Google: Gemini 2.5 report",
+    "url": "https://arxiv.org/abs/2507.06261",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 2.1 states that a closed model family is a sparse mixture of experts. A closed model can still have a documented design.",
+    "date": "version 6, 2025-12-19",
+    "lessons": [
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
+    ]
+  },
+  {
+    "id": "openai-gpt-6-astra-training-summary",
+    "title": "OpenAI: Public summary of training content for GPT-6 Astra",
+    "url": "https://cdn.openai.com/pdf/gpt-6-astra-eu-ai-act-public-summary-of-training-content.pdf",
+    "kind": "model card",
+    "cost": "free",
+    "adds": "A filled-in form about training data, with sizes as ranges. Read it to see how much a range says and how much it leaves open.",
+    "date": "2026-09-02",
+    "lessons": [
+      "13-inside-claude-codex/what-is-documented-and-what-is-not"
+    ]
+  },
+  {
+    "id": "openai-voice-agents-guide",
+    "title": "OpenAI: Voice agents",
+    "url": "https://developers.openai.com/api/docs/guides/voice-agents",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The choice between one speech-to-speech model and a chain of three parts, with what each is for.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-voice-assistant"
+    ]
+  },
+  {
+    "id": "openai-realtime-conversations",
+    "title": "OpenAI: Realtime conversations",
+    "url": "https://developers.openai.com/api/docs/guides/realtime-conversations",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which side stops the sound when a person interrupts, over WebRTC and over a WebSocket, and the event that tells the server what was played.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-voice-assistant"
+    ]
+  },
+  {
+    "id": "openai-realtime-vad",
+    "title": "OpenAI: Voice activity detection",
+    "url": "https://developers.openai.com/api/docs/guides/realtime-vad",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The settings that decide when a turn has ended, and a detector that judges by the words instead of the silence.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-voice-assistant"
+    ]
+  },
+  {
+    "id": "google-live-api-capabilities",
+    "title": "Google: Live API capabilities",
+    "url": "https://aistudio.google.com/docs/live-api/capabilities",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Another vendor's rules for interruptions. Compare what stays in the history with OpenAI's rule.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-voice-assistant"
+    ]
+  },
+  {
+    "id": "mdn-using-web-speech",
+    "title": "MDN: Using the Web Speech API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Working examples of listening and speaking in a browser, with the check for on-device recognition and the language pack.",
+    "date": "2026-12-22",
+    "lessons": [
+      "8-building/project-voice-assistant"
+    ]
+  },
+  {
+    "id": "mdn-speech-recognition",
+    "title": "MDN: SpeechRecognition",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The note about audio that is sent to a web service, and every event you can time a turn with.",
+    "date": "2026-11-16",
+    "lessons": [
+      "8-building/project-voice-assistant"
     ]
   }
 ]
