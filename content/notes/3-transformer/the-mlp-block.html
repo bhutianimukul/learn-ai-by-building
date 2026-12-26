@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of the feed-forward block. Attention works between words, this block inside one word. Each neuron reads with a key, bends, and writes its value. The neuron with key 1 0 1 0 and bias minus 3 fires only for cat, and writes a new fact, 0.97. Bends: ReLU, GELU, SiLU. SwiGLU multiplies silu of key times word by gate times word. Three matrices, so two thirds of four d neurons. Without a bend two matrices are one.">
+  <text x="20" y="42" font-size="30">One word, alone: so what?</text>
+  <path class="ink hl" d="M18 52 C100 58 240 48 344 54"/>
+  <text x="20" y="84" font-size="18" class="soft">attention brings pieces. this block draws conclusions.</text>
+
+  <text x="20" y="132" font-size="21">hidden = act( key · word + bias )</text>
+  <text x="20" y="162" font-size="21">word = word + hidden × value + …</text>
+  <text x="38" y="190" font-size="17" class="soft">key: what switches it on. value: what it writes.</text>
+
+  <text x="20" y="238" font-size="20">key [1, 0, 1, 0], bias −3: a thing AND described</text>
+  <text x="38" y="266" font-size="18">cat       2.04 + 1.93 − 3 = 0.97 → written</text>
+  <text x="38" y="292" font-size="18">tired    0 + 3 − 3 = 0 → silent</text>
+  <text x="38" y="318" font-size="18">slept    1.62 + 0.08 − 3 → below 0 → silent</text>
+
+  <text x="20" y="366" font-size="21">the bend</text>
+  <text x="38" y="394" font-size="18">score −1:   ReLU 0    GELU −.159   SiLU −.269</text>
+  <text x="38" y="420" font-size="18">none: two matrices melt into one</text>
+  <path class="ink no" d="M34 415 L82 410"/>
+
+  <text x="20" y="468" font-size="21">SwiGLU = silu( key · word ) × ( gate · word )</text>
+  <path class="ink hl" d="M18 477 Q200 484 402 475"/>
+  <text x="38" y="504" font-size="18">is this my case?  ×  how much?</text>
+  <text x="38" y="530" font-size="18">3 matrices, so ⅔ of 4d neurons</text>
+  <text x="38" y="556" font-size="18">d = 576:  2,304 plain = 1,536 gated</text>
+
+  <text x="20" y="604" font-size="20">GLU paper, loss at equal weights</text>
+  <text x="38" y="632" font-size="18">ReLU 1.677   GELU 1.679   SwiGLU 1.636</text>
+  <text x="38" y="658" font-size="17" class="soft">the gate helps. nobody has proved why.</text>
+
+  <text x="20" y="706" font-size="18">cost: grows with tokens, not with tokens²</text>
+  <text x="20" y="740" font-size="16" class="soft">words and neurons chosen by hand.</text>
+</svg>

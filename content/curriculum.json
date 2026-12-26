@@ -928,9 +928,17 @@
         {
           "id": "3-transformer/the-mlp-block",
           "title": "The feed-forward block",
-          "build": "The per-token MLP, GELU and SwiGLU",
-          "status": "planned",
-          "moving": false
+          "build": "The second half of every transformer layer. Neurons that read one word at a time and write new facts into it, first with ReLU, then with GELU, then with the gate that Llama uses.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "neuron",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/assembling-a-gpt",
