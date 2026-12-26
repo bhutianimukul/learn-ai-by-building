@@ -325,6 +325,13 @@
     "lesson": "8-building/choosing-a-model~the-idea"
   },
   {
+    "id": "candidate-pool",
+    "term": "Candidates",
+    "short": "The first results of a search, before a later step reorders them or cuts them down.",
+    "example": "The search returns 5 of 25 documents. Those 5 are the candidates, and the best 3 of them go into the prompt.",
+    "lesson": "9-rag/retrieval-or-generation~the-idea"
+  },
+  {
     "id": "cascade",
     "term": "Cascade",
     "short": "Two candidates in a row: a cheap one answers first, and a dearer one is asked only when the first cannot answer.",
@@ -415,6 +422,13 @@
     "example": "An answer sentence that carries the cited text \"The sky is blue.\" with the number of the document and the character positions where that text starts and ends.",
     "loose": "Can mean a link the model typed, which may point at nothing, or a pointer made by the API from the document itself, which always points at real text. Ask which.",
     "lesson": "8-building/prompting-long-documents~in-real-models"
+  },
+  {
+    "id": "claim",
+    "term": "Claim",
+    "short": "One statement that can be true or false on its own.",
+    "example": "\"The BX-200 starts again in about 2 minutes.\" is a claim. \"Follow these steps:\" is not.",
+    "lesson": "9-rag/faithfulness~the-idea"
   },
   {
     "id": "classifier",
@@ -614,6 +628,13 @@
     "lesson": "12-production/rate-limits-and-timeouts~step-3-pass-the-deadline-down"
   },
   {
+    "id": "decision-list",
+    "term": "Decision list",
+    "short": "Tests in a fixed order. The first one that applies decides, and the rest are skipped.",
+    "example": "Is the reply right? Then stop. Was the passage missing from the prompt? Then it is a search problem. Otherwise it is a generation error.",
+    "lesson": "9-rag/retrieval-or-generation~the-four-gates-and-what-they-leave-out"
+  },
+  {
     "id": "degradation-ladder",
     "term": "Degradation ladder",
     "short": "The order in which a product gives cheaper answers as a limit gets near, ending with one that costs nothing.",
@@ -793,6 +814,13 @@
     "lesson": "8-building/first-api-call~one-post"
   },
   {
+    "id": "entailment",
+    "term": "Entailment",
+    "short": "A text entails a claim when a reader who believes the text must also accept the claim.",
+    "example": "\"Everyone has 28 days of leave\" entails \"You have 28 days of leave\", and does not entail \"You can take them in one go\".",
+    "lesson": "9-rag/faithfulness~three-kinds-of-verifier"
+  },
+  {
     "id": "entropy",
     "term": "Entropy",
     "short": "One number for how spread out a list of probabilities is. In bits: 0 for a certain outcome, 1 for a fair coin, 3 for eight equally likely choices.",
@@ -895,6 +923,14 @@
     "example": "For one help desk: adds a detail, fills a gap, refuses, runs on, misreads the customer, leaks.",
     "loose": "Some people start from a ready-made list. Such a list can suggest names, but it does not know your product.",
     "lesson": "11-evals/error-analysis-name-and-count~the-idea"
+  },
+  {
+    "id": "answer-faithfulness",
+    "term": "Faithfulness (of an answer)",
+    "short": "The share of an answer's claims that the retrieved passages support. It does not say whether the passages are true.",
+    "example": "Three claims, two of them in the passages: 2 ÷ 3 = 0.67.",
+    "loose": "Also called groundedness. Not the same as faithfulness of reasoning, which asks whether a model's written reasoning is how it really got to its answer.",
+    "lesson": "9-rag/faithfulness~the-idea"
   },
   {
     "id": "reasoning-faithfulness",
@@ -1017,6 +1053,13 @@
     "short": "The code around a model that makes text: call the model, pick one token from its probabilities, add it to the text, and repeat until a stop rule fires.",
     "example": "To write 20 tokens, the loop calls the model 20 times, each time with everything written so far.",
     "lesson": "0-start/run-a-tiny-model~the-loop-is-your-code"
+  },
+  {
+    "id": "generation-error",
+    "term": "Generation error",
+    "short": "The model had what it needed in the prompt, and the reply is still wrong. Also: no document answers, and the model invents an answer.",
+    "example": "The passage with the answer is in the prompt, and the reply is \"Not in the documents\".",
+    "lesson": "9-rag/retrieval-or-generation~the-idea"
   },
   {
     "id": "generation-prompt",
@@ -2140,6 +2183,13 @@
     "lesson": "9-rag/retrieval-metrics~the-idea"
   },
   {
+    "id": "ranking-miss",
+    "term": "Ranking miss",
+    "short": "The search found the right passage, but ranked it too low to be put into the prompt.",
+    "example": "The right document is at place 5 and the prompt takes the best 3.",
+    "lesson": "9-rag/retrieval-or-generation~the-idea"
+  },
+  {
     "id": "rate-limit",
     "term": "Rate limit",
     "short": "The most a provider lets you use in a short period, counted in requests per minute and in tokens per minute.",
@@ -2283,6 +2333,14 @@
     "example": "claude-opus-4-5-20251101 retires on 22 January 2027. If a move takes 30 days, start by 23 December.",
     "loose": "Also called shutdown. Deprecation is the announcement, retirement is the end.",
     "lesson": "12-production/versioning-prompts-and-models~the-idea"
+  },
+  {
+    "id": "retrieval-miss",
+    "term": "Retrieval miss",
+    "short": "The passage that answers the question is not even among the candidates of the search.",
+    "example": "The right document is at place 8 and the search hands on 5. Reordering those 5 cannot help.",
+    "loose": "Often used for every failure of the search, including a passage that was found and then cut off.",
+    "lesson": "9-rag/retrieval-or-generation~the-idea"
   },
   {
     "id": "retry-budget",

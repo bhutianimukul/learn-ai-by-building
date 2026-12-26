@@ -2075,9 +2075,16 @@
         {
           "id": "10-agents/pattern-chaining-and-routing",
           "title": "Patterns 1: chaining and routing",
-          "build": "A prompt chain with a gate, and a router that sends easy and hard requests to different prompts",
-          "status": "planned",
-          "moving": false
+          "build": "A chain of three model calls with a check in code between them, one retry and a clean stop. Then a router that sends each message to its own prompt, and to a person when the model names a desk that does not exist.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "system-prompt",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/pattern-parallel-and-voting",

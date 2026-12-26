@@ -1,0 +1,43 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of chaining and routing. Chain: each call reads the reply of the one before, so a wrong fact travels on. Put a gate in code after each step, compare with the input, allow one retry with the complaint, then stop. With only a gate at the end, three of four incidents were published wrongly. Router: the reply is text, look it up in a list in code, and send anything else to a person. With a desk as the fallback, wrong desks went from 2 to 4 of 12. Three steps right in 90 percent each: 72.9 percent all right without gates, 91.8 with gates that notice 80 percent.">
+  <text x="20" y="42" font-size="29">Your code picks the steps.</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 356 54"/>
+
+  <text x="20" y="96" font-size="22">Chain</text>
+  <text x="20" y="128" font-size="19">call</text>
+  <path class="ink" d="M58 122 L82 122 M74 116 L84 122 L74 128"/>
+  <text x="92" y="128" font-size="19">gate</text>
+  <path class="ink" d="M134 122 L158 122 M150 116 L160 122 L150 128"/>
+  <text x="168" y="128" font-size="19">call</text>
+  <path class="ink" d="M206 122 L230 122 M222 116 L232 122 L222 128"/>
+  <text x="240" y="128" font-size="19">gate</text>
+  <path class="ink" d="M282 122 L306 122 M298 116 L308 122 L298 128"/>
+  <text x="316" y="128" font-size="19">call</text>
+  <text x="38" y="160" font-size="17">each call sees only the reply before it.</text>
+  <text x="38" y="184" font-size="17">a wrong fact travels on, well written</text>
+
+  <text x="20" y="228" font-size="21">A gate is code that compares</text>
+  <text x="38" y="256" font-size="17">with the input, a list, or a number</text>
+  <text x="38" y="280" font-size="17">no: once more, with the text AND the complaint</text>
+  <text x="38" y="304" font-size="17">no again: stop. a person looks</text>
+  <path class="ink hl" d="M36 311 Q130 318 254 310"/>
+
+  <text x="20" y="352" font-size="19">one gate, at the very end</text>
+  <path class="ink no" d="M14 347 L226 341"/>
+  <text x="38" y="380" font-size="17">4 of 4 published, 3 should not have been</text>
+
+  <text x="20" y="426" font-size="22">Router</text>
+  <text x="38" y="454" font-size="17">the reply is text. is it on MY list?</text>
+  <text x="38" y="478" font-size="17">"Billing."  clean it, then compare the whole word</text>
+  <text x="38" y="502" font-size="17">"Refunds."  not on the list: a person</text>
+  <path class="ink hl" d="M36 509 Q150 516 300 508"/>
+  <text x="38" y="536" font-size="17">12 messages: 9 right, 1 to a person, 2 wrong</text>
+  <text x="38" y="560" font-size="17">fallback = a desk: 8 right, 0, 4 wrong</text>
+  <text x="38" y="584" font-size="16" class="soft">a valid name can still be the wrong desk: use labels</text>
+
+  <text x="20" y="628" font-size="21">What it costs</text>
+  <text x="38" y="656" font-size="17">chain: the times add up. 2.2 s against 1.19 s</text>
+  <text x="38" y="680" font-size="17">router: the message is read twice</text>
+  <text x="38" y="704" font-size="17">3 steps at 90%: 72.9% right. with 80% gates: 91.8%</text>
+
+  <text x="20" y="744" font-size="16" class="soft">the model was a stand-in. tokens / 4, speed is our setting.</text>
+</svg>

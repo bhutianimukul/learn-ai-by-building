@@ -3189,7 +3189,8 @@
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/error-analysis-name-and-count",
       "11-evals/golden-datasets",
-      "11-evals/code-checks-first"
+      "11-evals/code-checks-first",
+      "9-rag/retrieval-or-generation"
     ]
   },
   {
@@ -4968,6 +4969,66 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/budgets-and-graceful-failure"
+    ]
+  },
+  {
+    "id": "barnett-seven-failure-points",
+    "title": "Barnett et al.: Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+    "url": "https://arxiv.org/abs/2401.05856",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A short paper from three case studies. Seven places where a RAG system can fail, each with an example, and lessons for engineers. Good as a checklist beside your own triage labels.",
+    "date": "2024-01-11",
+    "lessons": [
+      "9-rag/retrieval-or-generation"
+    ]
+  },
+  {
+    "id": "joren-sufficient-context",
+    "title": "Joren et al.: Sufficient Context, A New Lens on Retrieval Augmented Generation Systems",
+    "url": "https://arxiv.org/abs/2411.06037",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Splits RAG errors by whether the prompt held enough to answer, and shows what large and small models do in each case. ICLR 2025.",
+    "date": "2024-11-09, revised 2025-04-23",
+    "lessons": [
+      "9-rag/retrieval-or-generation"
+    ]
+  },
+  {
+    "id": "es-ragas-paper",
+    "title": "Es et al.: Ragas, Automated Evaluation of Retrieval Augmented Generation",
+    "url": "https://arxiv.org/abs/2309.15217",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The definition of faithfulness that this lesson builds, with the two prompts, and two more measures: answer relevance and context relevance.",
+    "date": "2023-09-26, revised 2025-04-28",
+    "lessons": [
+      "9-rag/faithfulness"
+    ]
+  },
+  {
+    "id": "ragas-faithfulness-docs",
+    "title": "Ragas documentation: Faithfulness",
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The formula, a worked example, and the code to run it with a model or with a small classifier as the verifier.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/faithfulness"
+    ]
+  },
+  {
+    "id": "min-factscore",
+    "title": "Min et al.: FActScore, Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+    "url": "https://arxiv.org/abs/2305.14251",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same idea for biographies: split a text into atomic facts and count the share that a source supports. Useful on how small a claim should be.",
+    "date": "2023-05-23, revised 2023-10-11",
+    "lessons": [
+      "9-rag/faithfulness"
     ]
   }
 ]
