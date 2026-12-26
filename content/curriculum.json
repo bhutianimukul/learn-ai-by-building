@@ -2377,9 +2377,17 @@
         {
           "id": "10-agents/mcp-9-when-not-to",
           "title": "MCP 9: when not to use MCP",
-          "build": "The same capability as a function, a CLI, a skill and an MCP server; count tokens and moving parts",
-          "status": "planned",
-          "moving": true
+          "build": "One capability, \"who is on call?\", offered in four ways. A function, a command, a skill and an MCP server, all around the same ten lines of code. Then two counts, tokens and moving parts, and a chooser that starts from the app that needs the answer.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics",
+            "agent-loop",
+            "context-window"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/context-engineering-what-fills-the-window",
