@@ -1706,9 +1706,17 @@
         {
           "id": "9-rag/brute-force-search",
           "title": "Vector search by brute force",
-          "build": "Exact k-nearest-neighbour in NumPy, timed at 1k, 100k and 1M vectors",
-          "status": "planned",
-          "moving": false
+          "build": "Exact nearest-neighbour search in NumPy. Pick the best k without sorting everything, time it at three sizes, compute the time at a million rows, and search in blocks when the rows do not fit in memory.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "dot-product",
+            "numpy-matmul",
+            "numpy-shapes"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/hnsw-1-the-graph",
