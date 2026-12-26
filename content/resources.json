@@ -818,7 +818,8 @@
       "10-agents/stopping-safely",
       "10-agents/workflow-or-agent",
       "10-agents/pattern-chaining-and-routing",
-      "10-agents/pattern-orchestrator"
+      "10-agents/pattern-orchestrator",
+      "12-production/ai-system-design"
     ]
   },
   {
@@ -831,7 +832,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "10-agents/the-loop"
+      "10-agents/the-loop",
+      "10-agents/react"
     ]
   },
   {
@@ -1925,7 +1927,8 @@
     "adds": "Forty-three rules from Google's engineers, written for classic machine learning. Rules 1 to 3 are this lesson in three sentences: launch without a model, measure first, and move to a model when the heuristics get complex.",
     "date": "2025-08-25",
     "lessons": [
-      "8-building/when-not-to-use-an-llm"
+      "8-building/when-not-to-use-an-llm",
+      "12-production/ai-system-design"
     ]
   },
   {
@@ -3654,7 +3657,8 @@
     "date": "2026-07-28",
     "lessons": [
       "10-agents/mcp-1-why",
-      "10-agents/mcp-2-messages-by-hand"
+      "10-agents/mcp-2-messages-by-hand",
+      "10-agents/mcp-3-a-real-server"
     ]
   },
   {
@@ -4427,7 +4431,8 @@
     "adds": "One design taken from a whiteboard to counts of machines, step by step, with the assumptions written down.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/estimating-cost-and-latency"
+      "12-production/estimating-cost-and-latency",
+      "12-production/ai-system-design"
     ]
   },
   {
@@ -5337,6 +5342,102 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/agentic-search"
+    ]
+  },
+  {
+    "id": "google-pair-user-needs",
+    "title": "Google: People + AI Guidebook, User Needs + Defining Success",
+    "url": "https://pair.withgoogle.com/chapter/user-needs/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Questions for the first meeting: does AI help here at all, should it do the task or help a person, and which mistake is worse. Written for product teams, with worksheets.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/ai-system-design"
+    ]
+  },
+  {
+    "id": "react-paper",
+    "title": "Yao et al.: ReAct: Synergizing Reasoning and Acting in Language Models",
+    "url": "https://arxiv.org/abs/2210.03629",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The original. Table 1 shows where the method was behind, section 3.3 sorts the failures by hand, and the appendix prints the full prompts.",
+    "date": "2022-10-06",
+    "lessons": [
+      "10-agents/react"
+    ]
+  },
+  {
+    "id": "react-code",
+    "title": "ReAct: the authors' code",
+    "url": "https://github.com/ysymyth/ReAct",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The notebook hotpotqa.ipynb is short. Look for the stop string and for what happens when a reply holds no action.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/react"
+    ]
+  },
+  {
+    "id": "anthropic-interleaved-thinking",
+    "title": "Anthropic: Interleaved thinking",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What became of the thought between two actions: the model reasons after a tool result, in its own kind of block.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/react"
+    ]
+  },
+  {
+    "id": "mcp-python-sdk-docs",
+    "title": "MCP Python SDK: documentation",
+    "url": "https://py.sdk.modelcontextprotocol.io/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Start with First steps, then Tools. The code is complete and short. Check that the page says version 2 before you copy from it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-3-a-real-server"
+    ]
+  },
+  {
+    "id": "mcp-python-sdk-errors",
+    "title": "MCP Python SDK: Handling errors",
+    "url": "https://py.sdk.modelcontextprotocol.io/servers/handling-errors/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which exception reaches the model, which reaches the client's code and which stays in your log, with the answer printed for each.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-3-a-real-server"
+    ]
+  },
+  {
+    "id": "mcp-resources-2026-07-28",
+    "title": "MCP specification: resources",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every field of a resource and a template, how an app may show them, and the error for an address that does not exist.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-3-a-real-server"
+    ]
+  },
+  {
+    "id": "mcp-prompts-2026-07-28",
+    "title": "MCP specification: prompts",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a prompt may contain besides text, and the picture of a menu that explains what the authors had in mind.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-3-a-real-server"
     ]
   }
 ]

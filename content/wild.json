@@ -594,7 +594,8 @@
       "starting narrow"
     ],
     "lessons": [
-      "8-building/is-this-worth-building"
+      "8-building/is-this-worth-building",
+      "12-production/ai-system-design"
     ],
     "problem": "Honeycomb's customers get value by querying their data, and new users struggled to write a first query: “that initial hump can be hard to get over”. The company says active querying “typically leads to teams upgrading to a paid pricing tier”. So the question was narrow: can a language model get a new user to a first working query?",
     "built": "Query Assistant: the user types a question in plain English and gets a Honeycomb query back. The launch post (“Observability, Meet Natural Language Querying with Query Assistant”, on the same blog) asks users to “take what Query Assistant builds for you and tweak it with the Query Builder UI, run it again”. They report: “About a month later, we released Query Assistant to all customers as an experimental feature.” It ran on GPT-3.5-turbo and an embedding model. The post lists the measures they hoped would go up, and compares them for new teams created after the feature shipped.",

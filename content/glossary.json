@@ -681,6 +681,13 @@
     "lesson": "9-rag/retrieval-or-generation~the-four-gates-and-what-they-leave-out"
   },
   {
+    "id": "decorator",
+    "term": "Decorator",
+    "short": "In Python, a line that starts with @ above a function. It hands the function to other code, which can remember it or change it.",
+    "example": "@mcp.tool() above def add(a, b) registers add as a tool of the server.",
+    "lesson": "10-agents/mcp-3-a-real-server~the-idea"
+  },
+  {
     "id": "degradation-ladder",
     "term": "Degradation ladder",
     "short": "The order in which a product gives cheaper answers as a limit gets near, ending with one that costs nothing.",
@@ -1226,6 +1233,14 @@
     "short": "A requirement a candidate either meets or does not, such as a language, a data rule, a response time or an input size. Failing one removes the candidate, whatever it scores.",
     "example": "A model that passes 20 of 20 but sends customer text to servers your contract forbids is out.",
     "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "hard-requirement",
+    "term": "Hard requirement",
+    "short": "A limit with a number that a design must keep. A design that breaks one is out, however good it is otherwise.",
+    "example": "At most 3 urgent messages a month may wait in the normal queue. A design with 8.1 is out, although it saves the most work.",
+    "loose": "Also called a constraint. The opposite is a wish: more is better, but it decides nothing alone.",
+    "lesson": "12-production/ai-system-design~the-idea"
   },
   {
     "id": "harness",
@@ -2151,6 +2166,14 @@
     "lesson": "0-start/run-a-tiny-model~play"
   },
   {
+    "id": "mcp-prompt",
+    "term": "Prompt (MCP)",
+    "short": "A ready message with blanks that an MCP server offers. The user picks it, often from a menu.",
+    "example": "incident(service, symptom) becomes: The service checkout has a problem: slow. Check the last deploy first.",
+    "loose": "In every other lesson a prompt is simply the text you send to a model.",
+    "lesson": "10-agents/mcp-3-a-real-server~the-idea"
+  },
+  {
     "id": "prompt-specification",
     "term": "Prompt as a specification",
     "short": "Treating the prompt as the full written description of a job: the task, who reads the result, the format, the limits, and what to do when the input does not fit.",
@@ -2319,6 +2342,14 @@
     "lesson": "12-production/rate-limits-and-timeouts~step-2-two-buckets-one-line"
   },
   {
+    "id": "react",
+    "term": "ReAct",
+    "short": "A way to run an agent, from a paper of 2022: the model writes a thought and an action, the program runs the action and writes back an observation, and so on.",
+    "example": "Thought 1: I need the elevation range. Action 1: Search[High Plains]. Then the program adds Observation 1: ….",
+    "loose": "Short for reasoning and acting. It has nothing to do with React, the JavaScript library. People also use the name for any agent loop, with or without written thoughts.",
+    "lesson": "10-agents/react~the-idea"
+  },
+  {
     "id": "reasoning-model",
     "term": "Reasoning model",
     "short": "A chat model trained to write its working first and its answer second. The working is billed as output and delays the answer.",
@@ -2439,6 +2470,21 @@
     "short": "A CI job that a branch's protection rule insists on. Until it is green, the pull request cannot be merged. A job that is not required can be red and ignored.",
     "example": "The job eval-gate runs on every pull request. Only after it is marked as required does a red result stop the merge.",
     "lesson": "11-evals/regression-gates-in-ci~the-workflow-file"
+  },
+  {
+    "id": "mcp-resource",
+    "term": "Resource (MCP)",
+    "short": "Content that an MCP server offers at an address. The app decides when to load it, not the model.",
+    "example": "runbook://checkout returns the text of the checkout runbook.",
+    "lesson": "10-agents/mcp-3-a-real-server~the-idea"
+  },
+  {
+    "id": "resource-template",
+    "term": "Resource template",
+    "short": "The address of an MCP resource with a blank in braces. One function then serves many addresses.",
+    "example": "runbook://{service} fits runbook://checkout and runbook://billing.",
+    "loose": "Templates have their own list, resources/templates/list. They do not show up in resources/list.",
+    "lesson": "10-agents/mcp-3-a-real-server~what-a-client-asks-first"
   },
   {
     "id": "model-retirement",

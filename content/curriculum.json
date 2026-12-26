@@ -2903,10 +2903,17 @@
         },
         {
           "id": "12-production/budgets-and-graceful-failure",
-          "title": "Survive 4: budgets and graceful failure",
-          "build": "Per-user and per-feature budgets, and what the product does when they run out",
-          "status": "planned",
-          "moving": false
+          "title": "Budgets and graceful failure",
+          "build": "Spending limits per request, per user and per day that hold the money before a call is made, a ladder of cheaper answers for the moment a limit is near, and the sentence the user reads when it is reached.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "token-pricing",
+            "max-output-tokens"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/routing-cheap-and-strong",
