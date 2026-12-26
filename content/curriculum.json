@@ -2863,9 +2863,15 @@
         {
           "id": "11-evals/online-evals-and-ab-tests",
           "title": "Evals in the workflow 2: online checks and A/B tests",
-          "build": "Sample production traffic, judge it, and analyse an A/B test",
-          "status": "planned",
-          "moving": false
+          "build": "The analysis behind an online eval and an A/B test. You sample live traffic for a judge, give each user a version, check that the split is fair, and turn thousands of conversations into one honest range.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/public-benchmarks",

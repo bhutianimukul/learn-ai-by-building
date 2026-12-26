@@ -370,6 +370,20 @@
     }
   },
   {
+    "date": "2026-11-19",
+    "title": "Spotify: when can you ship on offline evals alone?",
+    "what": "Only under strong assumptions that are hard to verify. A judge whose errors differ by version can flip the result.",
+    "why": "Check the judge on each version before trusting an A/B test.",
+    "solidity": "Vendor claim",
+    "lessons": [
+      "11-evals/online-evals-and-ab-tests"
+    ],
+    "source": {
+      "title": "Spotify Engineering",
+      "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone"
+    }
+  },
+  {
     "date": "2026-11-18",
     "title": "Mercury 2: a diffusion language model offered as an API",
     "what": "Inception Labs describes a reasoning model that refines several tokens at once and reports about 1,009 tokens per second. The vendor page shows this date while press coverage dates the launch to February, so the date is unconfirmed.",

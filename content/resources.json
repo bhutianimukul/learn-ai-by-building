@@ -912,7 +912,8 @@
       "8-building/tool-calling",
       "10-agents/tool-design-names-and-descriptions",
       "10-agents/tool-design-inputs-and-errors",
-      "10-agents/tracing-an-agent"
+      "10-agents/tracing-an-agent",
+      "10-agents/mcp-6-a-useful-one"
     ]
   },
   {
@@ -3764,7 +3765,8 @@
     "date": "2026-07-28",
     "lessons": [
       "10-agents/mcp-2-messages-by-hand",
-      "10-agents/mcp-7-security"
+      "10-agents/mcp-7-security",
+      "10-agents/mcp-6-a-useful-one"
     ]
   },
   {
@@ -5457,7 +5459,8 @@
     "adds": "Start with First steps, then Tools. The code is complete and short. Check that the page says version 2 before you copy from it.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/mcp-3-a-real-server"
+      "10-agents/mcp-3-a-real-server",
+      "10-agents/mcp-6-a-useful-one"
     ]
   },
   {
@@ -5469,7 +5472,8 @@
     "adds": "Which exception reaches the model, which reaches the client's code and which stays in your log, with the answer printed for each.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/mcp-3-a-real-server"
+      "10-agents/mcp-3-a-real-server",
+      "10-agents/mcp-6-a-useful-one"
     ]
   },
   {
@@ -6565,6 +6569,18 @@
     "date": "2024-03-07",
     "lessons": [
       "9-rag/metadata-filtering"
+    ]
+  },
+  {
+    "id": "mcp-pagination-2026-07-28",
+    "title": "MCP specification: pagination",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/pagination",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One short page: which lists the protocol pages, what a client may do with a cursor, and why an empty string is not the end.",
+    "date": "2026-07-28",
+    "lessons": [
+      "10-agents/mcp-6-a-useful-one"
     ]
   }
 ]
