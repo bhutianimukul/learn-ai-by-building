@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 784" style="max-width:34rem" role="img" aria-label="Summary of Sandboxes and approvals compared: two questions, who decides before an action runs and what stops it while it runs. By default Claude Code lets a second model judge and has no sandbox; Codex runs commands in a sandbox that writes only in the project and has no network. Of ten actions, Claude Code ran 3 and sent 7 to the classifier; Codex ran 4, asked about 3 and stopped 3. An allow rule in Codex means outside the sandbox. Never means refused. Neither product was run.">
+  <text x="20" y="42" font-size="29">Who decides? What stops it?</text>
+  <path class="ink hl" d="M18 52 C120 58 270 48 398 54"/>
+
+  <text x="20" y="92" font-size="20">gate</text>
+  <text x="86" y="92" font-size="18">before it runs. it reads the text.</text>
+  <text x="20" y="122" font-size="20">wall</text>
+  <text x="86" y="122" font-size="18">while it runs. it sees the effect.</text>
+
+  <text x="20" y="172" font-size="21">Claude Code, by default</text>
+  <text x="38" y="200" font-size="18">gate: a second model. wall: none</text>
+  <text x="38" y="226" font-size="18">ten actions: 3 run, 7 judged by a model</text>
+  <text x="38" y="250" font-size="16" class="soft">/sandbox turns the wall on, for commands only</text>
+
+  <text x="20" y="298" font-size="21">Codex, by default</text>
+  <text x="38" y="326" font-size="18">gate: open, but rm -rf asks</text>
+  <text x="38" y="352" font-size="18">wall: writes in the project, no network</text>
+  <text x="38" y="378" font-size="18">ten actions: 4 run, 3 ask, 3 stopped</text>
+  <text x="38" y="402" font-size="16" class="soft">.git is read-only: a commit is stopped at first</text>
+
+  <text x="20" y="450" font-size="21">Two words that mislead</text>
+  <text x="38" y="480" font-size="18">allow</text>
+  <text x="104" y="480" font-size="17">Claude Code: no question, still in the wall</text>
+  <text x="104" y="504" font-size="17">Codex: no question, OUTSIDE the wall</text>
+  <text x="38" y="534" font-size="18">never</text>
+  <text x="104" y="534" font-size="17">never ask. so: refused</text>
+  <path class="ink hl" d="M102 543 Q180 548 270 542"/>
+
+  <text x="20" y="584" font-size="20">nobody asks before cat ~/.npmrc</text>
+  <text x="38" y="608" font-size="16" class="soft">in either. a wall for writing is not a wall for reading</text>
+
+  <text x="20" y="654" font-size="20">first a wall, then fewer questions</text>
+  <text x="38" y="680" font-size="17">at night, no wall: 1 of 10 done</text>
+  <text x="38" y="704" font-size="17">at night, with the wall: 5 of 10 (Claude Code)</text>
+
+  <text x="20" y="744" font-size="16" class="soft">computed from the docs and the source, first try only.</text>
+  <text x="20" y="766" font-size="16" class="soft">we ran neither product. test your own in an empty folder.</text>
+</svg>

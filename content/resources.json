@@ -963,7 +963,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/embeddings-map",
-      "9-rag/semantic-search"
+      "9-rag/semantic-search",
+      "9-rag/brute-force-search"
     ]
   },
   {
@@ -8981,6 +8982,154 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "13-inside-claude-codex/tools-of-a-coding-agent"
+    ]
+  },
+  {
+    "id": "faiss-choose-an-index",
+    "title": "FAISS wiki: Guidelines to choose an index",
+    "url": "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The questions to ask before you pick an index, in order: exact or not, how much memory, how many vectors. With rules for the number of cells at each size.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/brute-force-search",
+      "9-rag/ivf"
+    ]
+  },
+  {
+    "id": "faiss-brute-force",
+    "title": "FAISS wiki: Brute force search without an index",
+    "url": "https://github.com/facebookresearch/faiss/wiki/Brute-force-search-without-an-index",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to call the fast exact search of FAISS directly on your own arrays, without building an index object.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/brute-force-search"
+    ]
+  },
+  {
+    "id": "numpy-argpartition",
+    "title": "NumPy: argpartition",
+    "url": "https://numpy.org/doc/2.4/reference/generated/numpy.argpartition.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The exact promise of the function behind step 1, including what it leaves undefined.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/brute-force-search"
+    ]
+  },
+  {
+    "id": "faiss-library-paper",
+    "title": "The Faiss library",
+    "url": "https://arxiv.org/abs/2401.08281",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The design of FAISS by the people who build it: the trade between speed, memory and accuracy, and how its indexes fit together.",
+    "date": "first version 2024-01-16, version 4 of 2025-10-23",
+    "lessons": [
+      "9-rag/brute-force-search",
+      "9-rag/ivf"
+    ]
+  },
+  {
+    "id": "faiss-faster-search",
+    "title": "FAISS wiki: Faster search",
+    "url": "https://github.com/facebookresearch/faiss/wiki/Faster-search",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same step from a full scan to cells, in a few lines with the real library.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/ivf"
+    ]
+  },
+  {
+    "id": "faiss-indexes",
+    "title": "FAISS wiki: Faiss indexes",
+    "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A table of all indexes with their memory per vector, and the section on cell-probe methods.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/ivf"
+    ]
+  },
+  {
+    "id": "pgvector-ivfflat",
+    "title": "pgvector: IVFFlat",
+    "url": "https://github.com/pgvector/pgvector#ivfflat",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The index as SQL: how many lists, how many probes, and how to watch it being built.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/ivf"
+    ]
+  },
+  {
+    "id": "hnsw-paper",
+    "title": "Malkov and Yashunin: Hierarchical Navigable Small World graphs",
+    "url": "https://arxiv.org/abs/1603.09320",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The original. Algorithms 1, 2, 4 and 5 are the insert, the walk, the link rule and the search of these two lessons. Section 3 explains why layers help.",
+    "date": "2016-03-30, revised 2018-08-14",
+    "lessons": [
+      "9-rag/hnsw-1-the-graph",
+      "9-rag/hnsw-2-layers-and-recall"
+    ]
+  },
+  {
+    "id": "hnswlib-testing-recall",
+    "title": "hnswlib: Testing recall",
+    "url": "https://github.com/nmslib/hnswlib/blob/master/TESTING_RECALL.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The exact index that ships beside the graph, and a script that compares the two. The Monday task with a real library.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/hnsw-1-the-graph",
+      "9-rag/hnsw-2-layers-and-recall"
+    ]
+  },
+  {
+    "id": "hnswlib-parameters",
+    "title": "hnswlib: Algorithm parameters",
+    "url": "https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One page on M, ef_construction and ef from the authors' own library, with useful ranges and a test for a good enough build.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/hnsw-2-layers-and-recall"
+    ]
+  },
+  {
+    "id": "hnsw-hubs-paper",
+    "title": "Munyampirwa and others: Down with the Hierarchy",
+    "url": "https://arxiv.org/abs/2412.01940",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case against the upper layers: on vectors with many numbers a flat graph did as well with less memory.",
+    "date": "2024-12-02, revised 2025-07-03",
+    "lessons": [
+      "9-rag/hnsw-2-layers-and-recall"
+    ]
+  },
+  {
+    "id": "faiss-choose-index",
+    "title": "FAISS wiki: Guidelines to choose an index",
+    "url": "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A short decision guide by memory and size, with the memory formula of the first exercise.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/hnsw-2-layers-and-recall"
     ]
   }
 ]

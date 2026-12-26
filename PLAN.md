@@ -51,7 +51,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [x] `project-classification-at-scale` **(m) Project: classification at scale** — build: classify 10,000 support tickets with batching, caching and a confusion matrix; compare with a logistic-regression baseline · source: vendor batch API docs
 - [x] `project-summarising` **Project: summarising** — build: summarise a long document with stuff, map-reduce and refine, and check each for missing facts · source: Chip Huyen, AI Engineering (2025)
 - [x] `project-text-to-sql` **Project: text to SQL** — build: a question becomes SQL over SQLite, with schema selection, a dry run and execution checks · source: Swiggy Bytes, Hermes; BIRD benchmark
-- [ ] `project-voice-assistant` **(m) Project: a voice assistant** — build: speech to text, a model turn and text to speech, with a latency budget for each stage and barge-in · source: vendor realtime API docs
+- [x] `project-voice-assistant` **(m) Project: a voice assistant** — build: speech to text, a model turn and text to speech, with a latency budget for each stage and barge-in · source: vendor realtime API docs
 - [x] `ux-showing-uncertainty` **Design: showing uncertainty** — build: three interfaces for the same answer (bare, with sources, with confidence) and decide which misleads least · source: Google PAIR Guidebook
 - [x] `ux-correction-and-undo` **Design: correction, waiting and undo** — build: a streaming answer with stop, edit, regenerate, undo and a waiting state that tells the truth · source: Microsoft HAX guidelines (2019)
 - [x] `system-design-building` **System design: an extraction service** — build: your own design on a blank canvas, then a scoring guide · source: this module
@@ -232,7 +232,7 @@ One project that grows: question answering over your own documents.
 - [ ] `caching-in-the-loop` **(m) Caching inside the loop** — build: measure cached against uncached tokens across ten turns and see what breaks the cache · source: prompt caching docs; Codex post (2026)
 - [ ] `tools-of-a-coding-agent` **(m) The tools of a coding agent** — build: compare the tool lists and edit formats of both agents · source: openai/codex repository; Claude Code docs
 - [ ] `compaction-in-claude-code-and-codex` **(m) Compaction in both** — build: trigger compaction in each and compare what survives · source: openai/codex repository; Claude Code docs
-- [ ] `sandbox-and-approvals-compared` **(m) Sandboxes and approvals compared** — build: a table of what each allows by default, verified by trying · source: both docs
+- [x] `sandbox-and-approvals-compared` **(m) Sandboxes and approvals compared** — build: a table of what each allows by default, verified by trying · source: both docs
 - [ ] `claude-code-against-codex` **(m) Claude Code against Codex CLI** — build: the same three tasks in both, with traces side by side · source: both docs
 - [ ] `other-harnesses` **(m) Other harnesses: Google's command-line agent and open-source agents** — build: run the same task in one more harness and map its loop, tools and context handling onto what you built · source: each project's repository and docs
 - [ ] `what-is-documented-and-what-is-not` **(m) What is documented, inferred and not public** — build: an evidence table for ten common claims about closed models · source: vendor docs and system cards

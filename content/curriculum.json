@@ -1596,9 +1596,17 @@
         {
           "id": "8-building/project-voice-assistant",
           "title": "Project: a voice assistant",
-          "build": "Speech to text, a model turn and text to speech, with a latency budget for each stage and barge-in",
-          "status": "planned",
-          "moving": true
+          "build": "The code around a spoken turn. A latency budget for each stage, speech that starts after the first sentence, and an interruption that stops the sound and keeps only what was heard.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "streaming-events",
+            "messages-list",
+            "latency-percentile"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "8-building/ux-showing-uncertainty",
@@ -3733,9 +3741,16 @@
         {
           "id": "13-inside-claude-codex/sandbox-and-approvals-compared",
           "title": "Sandboxes and approvals compared",
-          "build": "A table of what each allows by default, verified by trying",
-          "status": "planned",
-          "moving": true
+          "build": "A table of what two coding agents let through by default, computed from their documented rules. For each of ten actions it shows who decides before it runs and what stops it while it runs.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics",
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/claude-code-against-codex",

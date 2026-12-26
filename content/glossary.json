@@ -607,6 +607,13 @@
     "lesson": "8-building/is-this-worth-building~the-idea"
   },
   {
+    "id": "centroid",
+    "term": "Centroid",
+    "short": "The average place of a group of vectors: add them up and divide by how many there are.",
+    "example": "The centroid of the points (0, 0) and (4, 2) is (2, 1).",
+    "lesson": "9-rag/ivf~the-idea"
+  },
+  {
     "id": "chain-of-thought",
     "term": "Chain of thought (written steps)",
     "short": "Asking a model to write its working before its answer, so that the answer is computed from the working. Often shortened to CoT.",
@@ -1242,6 +1249,22 @@
     "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
   },
   {
+    "id": "search-list-ef",
+    "term": "ef (length of the search list)",
+    "short": "How many of the best items so far a graph search keeps and goes on from. Longer finds more of the true neighbours and compares more. It can be set for each search.",
+    "example": "On 300 notes a list of 5 had recall 0.905 for 42 comparisons, a list of 20 had 1.0 for 57.",
+    "loose": "pgvector calls it hnsw.ef_search, FAISS efSearch.",
+    "lesson": "9-rag/hnsw-1-the-graph~step-2-keep-a-list"
+  },
+  {
+    "id": "ef-construction",
+    "term": "ef_construction",
+    "short": "How long the search list is while an HNSW index looks for the neighbours of a new item. Longer gives better links and a slower build. Changing it means building again.",
+    "example": "Built with a list of 4, a small index never got above recall 0.725. Built with 40, it reached 1.0.",
+    "loose": "Qdrant calls it ef_construct, FAISS efConstruction.",
+    "lesson": "9-rag/hnsw-2-layers-and-recall~the-idea"
+  },
+  {
     "id": "reasoning-effort",
     "term": "Effort (reasoning effort)",
     "short": "A setting that tells a reasoning model how much to think before it answers. More effort means more thinking tokens, more cost and a longer wait.",
@@ -1381,6 +1404,13 @@
     "short": "The simplest check: an answer passes only if it equals the wanted answer.",
     "example": "The label is delivery. The candidate answers billing. That is a failure, however reasonable it looks.",
     "lesson": "8-building/choosing-a-model~the-idea"
+  },
+  {
+    "id": "exact-search",
+    "term": "Exact search",
+    "short": "A vector search that compares the question with every row, so no nearer row can be missed. Also called brute force, a full scan or a flat index.",
+    "example": "A million rows of 384 numbers cost 384 million multiplications for each question.",
+    "lesson": "9-rag/brute-force-search~the-idea"
   },
   {
     "id": "exit-code",
@@ -1725,6 +1755,13 @@
     "lesson": "0-start/run-a-tiny-model~step-2-pick-the-top-token"
   },
   {
+    "id": "greedy-graph-search",
+    "term": "Greedy search (in a graph)",
+    "short": "A walk that always steps to the linked item nearest to the question, and stops when no linked item is nearer. It never goes back.",
+    "example": "From note 0 to 16 to 55: three notes stood on, 35 of 300 compared, and note 55 was the nearest.",
+    "lesson": "9-rag/hnsw-1-the-graph~the-idea"
+  },
+  {
     "id": "grep",
     "term": "grep",
     "short": "A program that prints every line of a set of files that fits a pattern.",
@@ -1806,6 +1843,13 @@
     "short": "The program around a model that runs the agent loop, provides the tools and decides what the model sees.",
     "example": "Claude Code and Codex CLI are harnesses. The 40 lines in “An agent in 40 lines” are a very small one.",
     "lesson": "0-start/agent-loop-in-40-lines~in-real-models"
+  },
+  {
+    "id": "heap",
+    "term": "Heap",
+    "short": "A list arranged so that its smallest entry is always at the front, and stays there cheaply when entries change.",
+    "example": "To keep the best ten scores, hold ten in a heap and compare each new score only with the weakest, at the front.",
+    "lesson": "9-rag/brute-force-search~why-keeping-the-best-ten-is-nearly-free"
   },
   {
     "id": "heartbeat",
@@ -2056,6 +2100,13 @@
     "lesson": "10-agents/mcp-2-messages-by-hand~the-idea"
   },
   {
+    "id": "k-means",
+    "term": "K-means",
+    "short": "A method that sorts vectors into k groups. It repeats two steps: give each vector to its nearest centre, then move each centre to the average of its vectors.",
+    "example": "Notes at 1, 2, 9 and 10 with two centres end in the groups 1, 2 and 9, 10, with centres at 1.5 and 9.5.",
+    "lesson": "9-rag/ivf~the-idea"
+  },
+  {
     "id": "kappa",
     "term": "Kappa",
     "short": "A number for how well two readers agree, after taking away the agreement that chance alone would give. 1 is perfect, 0 is no better than chance.",
@@ -2241,6 +2292,14 @@
     "short": "Sending a service more and more requests on purpose, to learn how many it can take and what happens after that.",
     "example": "From 1 to 8 users an endpoint went from 0.5 to 4 answers a second. With 16 users it still gave 4, and each took twice as long.",
     "lesson": "12-production/load-testing~the-idea"
+  },
+  {
+    "id": "local-minimum",
+    "term": "Local minimum",
+    "short": "A place that is better than everything next to it, and still not the best one there is.",
+    "example": "Note 214 is 75 away from the question and its linked notes are 90 or more away. Note 145 is only 6 away, but no link leads there.",
+    "loose": "In training a neural network it means the same for the loss: no small step improves it.",
+    "lesson": "9-rag/hnsw-1-the-graph~the-idea"
   },
   {
     "id": "logistic-regression",
@@ -2608,6 +2667,20 @@
     "short": "A customer whose load makes the service slow or unavailable for the others who share it.",
     "example": "One customer sends 2,000 requests in a minute where 600 fit. Without a rule only 26% of the others' requests get through.",
     "lesson": "12-production/system-design-production~the-idea"
+  },
+  {
+    "id": "nprobe",
+    "term": "nprobe",
+    "short": "How many cells of an IVF index are opened for a question. More cells find more of the true neighbours and cost more work.",
+    "example": "On the lesson's 1,000 notes, one open cell found 0.778 of the ten nearest, and three found 0.992.",
+    "lesson": "9-rag/ivf~the-idea"
+  },
+  {
+    "id": "navigable-graph",
+    "term": "NSW (navigable small world graph)",
+    "short": "One layer of links in which a few steps lead from any item to nearly any other: most links are near, a few are long. The older relative of HNSW.",
+    "example": "300 notes, about six links each. A walk from the start needs about three steps.",
+    "lesson": "9-rag/hnsw-1-the-graph~step-3-where-do-the-links-come-from"
   },
   {
     "id": "null-hypothesis",
@@ -3930,6 +4003,13 @@
     "example": "A file SKILL.md called refund-reply holds the rules for answering refund requests. The question \"What is the capital of Norway?\" never loads it.",
     "loose": "Also used for anything an agent is good at.",
     "lesson": "10-agents/skills~the-idea"
+  },
+  {
+    "id": "skip-list",
+    "term": "Skip list",
+    "short": "A sorted linked list with shorter lists on top. Chance decides which entries also stand on the upper lists, so a search skips over most entries.",
+    "example": "To find 730 of 1,000 you jump along the top list in big steps, then go down and finish in small ones.",
+    "lesson": "9-rag/hnsw-2-layers-and-recall~the-idea"
   },
   {
     "id": "sli",

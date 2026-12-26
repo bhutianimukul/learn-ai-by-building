@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of Project: a voice assistant. First sound = silence 500 + speech to text 200 + first sentence 700 + voice 150 = 1,550 ms; waiting for the whole answer makes it 2,300. On an interruption: stop the sound, refuse late words by turn number, keep only what was heard. 22 words written, 5 heard. A silence window of 300 ms cuts one request into 3 turns, 500 into 2, 800 into 1. Audio stays on the device only if the browser is told so. Typing is an equal way in.">
+  <text x="20" y="42" font-size="30">The wait and the interruption</text>
+  <path class="ink hl" d="M18 52 C120 58 270 48 398 54"/>
+
+  <text x="20" y="96" font-size="21">Time to the first sound</text>
+  <text x="38" y="126" font-size="18">silence 500 + text 200 + sentence 700 + voice 150</text>
+  <text x="38" y="154" font-size="20">= 1,550 ms</text>
+  <path class="ink hl" d="M52 162 Q90 168 138 161"/>
+  <text x="38" y="184" font-size="16" class="soft">wait for the whole answer instead: 2,300 ms</text>
+  <text x="38" y="206" font-size="16" class="soft">so speak at the first full stop</text>
+
+  <text x="20" y="254" font-size="21">They start talking. In this order:</text>
+  <text x="38" y="284" font-size="19">1  stop the sound</text>
+  <text x="38" y="312" font-size="19">2  refuse late words (a number per turn)</text>
+  <text x="38" y="340" font-size="19">3  keep what was heard, + [interrupted]</text>
+
+  <text x="20" y="388" font-size="20">history = what the model wrote</text>
+  <path class="ink no" d="M14 383 L290 376"/>
+  <text x="38" y="416" font-size="18">written 22 words, heard 5: 17 were never said</text>
+  <text x="38" y="440" font-size="16" class="soft">1.45 seconds to write, 7.7 seconds to say</text>
+
+  <text x="20" y="488" font-size="21">The silence window is a guess</text>
+  <text x="38" y="516" font-size="18">300 ms: 3 turns   500: 2   800: 1</text>
+  <text x="38" y="540" font-size="16" class="soft">one request with pauses of 700 and 400 ms in it.</text>
+  <text x="38" y="562" font-size="16" class="soft">make it a setting, and give an "I have finished" button</text>
+
+  <text x="20" y="610" font-size="21">Where does the audio go?</text>
+  <text x="38" y="638" font-size="17">processLocally = true, after checking it exists</text>
+  <text x="38" y="662" font-size="17">if not: type. typing is an equal way in</text>
+
+  <text x="20" y="704" font-size="16" class="soft">the times are our examples. no realtime API was called</text>
+  <text x="20" y="726" font-size="16" class="soft">and no voice was recorded.</text>
+</svg>
