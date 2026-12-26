@@ -23,7 +23,7 @@ You need replies that a person has labelled, and four counts. From them you get 
 ### What runs on this page
 
 - **The judge's verdicts are a recording**: SmolLM2-1.7B-Instruct, a small open model, on 25 December 2026, on a GitHub Actions runner (CPU), always taking the most likely next [[token]]. It got six facts about an invented garden tool shop, a customer's question, a reply, and a [[rubric]] with six examples.
-- **The labels are ours.** One person read each reply and said "we would send this" or "we would not". Another reader might differ on a few.
+- **The labels are ours.** One reader, the AI model that wrote this lesson, read each reply and said "we would send this" or "we would not". Another reader might differ on a few.
 - **Two sets.** `DEV` has 29 different replies, and you may look at them as often as you like. `HELD` has 19 replies to other questions. No prompt was changed after its verdicts were seen.
 - **Some judges here are invented.** When a judge "catches 80% and clears 90%", we made it up for arithmetic, and the text says so.
 
