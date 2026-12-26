@@ -1,0 +1,51 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of file search with grep. Three tools: glob gives names, grep gives lines, read gives part of a file. Meaning comes from the model, grep is exact. Twelve questions: grep brought 11 answers into view and an index with the best 3 pieces 9. The difference was in questions for a complete list, 3 against 1. grep returned less text, 2,003 tokens against 2,719, but the model read more, 3,239 against 2,831, over 32 calls against 12. An index is a copy and can be old. When you cut a result, say how much. A trigram index proposes files and grep decides.">
+  <text x="20" y="42" font-size="29">Search, look, read</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 262 54"/>
+
+  <text x="38" y="92" font-size="20">glob</text>
+  <path class="ink" d="M86 86 L112 86 M103 79 L114 86 L103 93"/>
+  <text x="124" y="92" font-size="20">grep</text>
+  <path class="ink" d="M172 86 L198 86 M189 79 L200 86 L189 93"/>
+  <text x="210" y="92" font-size="20">read lines 1 to 14</text>
+  <text x="38" y="118" font-size="16" class="soft">names, then lines, then part of a file. each picks the next.</text>
+
+  <text x="20" y="164" font-size="21">"money back" finds nothing</text>
+  <text x="38" y="192" font-size="18">the model has to think of "refund"</text>
+  <text x="38" y="216" font-size="16" class="soft">meaning comes from the model. grep is exact.</text>
+  <text x="38" y="238" font-size="16" class="soft">without the guess: 0 of 4. with it: 4 of 4, and the index too.</text>
+
+  <text x="20" y="286" font-size="21">12 questions, a scripted searcher</text>
+  <text x="218" y="314" font-size="16" class="soft">grep + read</text>
+  <text x="340" y="314" font-size="16" class="soft">index, best 3</text>
+  <text x="38" y="340" font-size="17">finds one place</text>
+  <text x="240" y="340" font-size="17">8 of 8</text>
+  <text x="360" y="340" font-size="17">8 of 8</text>
+  <text x="38" y="366" font-size="17">finds every place</text>
+  <text x="240" y="366" font-size="17">3 of 4</text>
+  <text x="360" y="366" font-size="17">1 of 4</text>
+  <path class="ink hl" d="M236 373 Q262 378 290 372"/>
+  <text x="38" y="392" font-size="17">tokens returned</text>
+  <text x="240" y="392" font-size="17">2,003</text>
+  <text x="360" y="392" font-size="17">2,719</text>
+  <text x="38" y="418" font-size="17">tokens read, all calls</text>
+  <text x="240" y="418" font-size="17">3,239</text>
+  <text x="360" y="418" font-size="17">2,831</text>
+  <text x="38" y="444" font-size="17">calls to the model</text>
+  <text x="240" y="444" font-size="17">32</text>
+  <text x="360" y="444" font-size="17">12</text>
+
+  <text x="20" y="492" font-size="21">An index is a copy</text>
+  <text x="38" y="520" font-size="17">file changed to 90. index still says 60,</text>
+  <text x="38" y="542" font-size="17">and it looks like any other result.</text>
+
+  <text x="20" y="590" font-size="21">first 5 lines, and silence</text>
+  <path class="ink no" d="M14 585 L258 578"/>
+  <text x="38" y="618" font-size="17">2 of 6 files seen, and nothing hints at the rest</text>
+  <text x="38" y="642" font-size="17">write: [cut: 5 of 17 shown]</text>
+  <path class="ink hl" d="M84 650 Q160 656 250 649"/>
+
+  <text x="20" y="696" font-size="20">Too slow? Index for grep, not instead of it</text>
+  <text x="38" y="722" font-size="17">refund = ref efu fun und</text>
+  <text x="38" y="746" font-size="16" class="soft">open only files that hold all four. grep decides.</text>
+  <text x="38" y="768" font-size="16" class="soft">may open too many. must never skip one.</text>
+</svg>

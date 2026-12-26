@@ -1953,9 +1953,16 @@
         {
           "id": "9-rag/file-search-with-grep",
           "title": "RAG today 2: file search with grep",
-          "build": "Answer questions over a folder with only list, grep and read tools",
-          "status": "planned",
-          "moving": true
+          "build": "Three small search tools over a repository, a loop that uses them, and a count of what they find and cost against an index on the same 12 questions.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "token"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/long-context-and-caching",

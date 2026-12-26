@@ -98,7 +98,7 @@ One project that grows: question answering over your own documents.
 - [ ] `langchain` **(m) The same project in LangChain** — build: rebuild the assistant with the current API and line it up against your version · source: LangChain docs
 - [ ] `llamaindex` **(m) The same project in LlamaIndex** — build: rebuild it again; what each framework hides, saves and costs · source: LlamaIndex docs
 - [ ] `agentic-search` **(m) RAG today 1: agentic search** — build: give the model a search tool and let it issue several queries · source: Anthropic, Effective context engineering for AI agents (2025)
-- [ ] `file-search-with-grep` **(m) RAG today 2: file search with grep** — build: answer questions over a folder with only list, grep and read tools · source: Claude Code docs; Cursor, semantic search post (2025)
+- [x] `file-search-with-grep` **(m) RAG today 2: file search with grep** — build: answer questions over a folder with only list, grep and read tools · source: Claude Code docs; Cursor, semantic search post (2025)
 - [ ] `long-context-and-caching` **(m) RAG today 3: long context and prompt caching** — build: put the whole corpus in the prompt with caching and compute cost per question · source: Anthropic prompt caching docs
 - [ ] `rag-or-not` **(m) RAG today 4: which one, when** — build: run the same 30 questions through RAG, agentic search, grep and long context; compare quality, cost and speed · source: this module's own measurements
 - [x] `access-control` **Production 1: access control per user** — build: filter by permission at query time and prove a user cannot retrieve another user's chunk · source: OWASP LLM Top 10
