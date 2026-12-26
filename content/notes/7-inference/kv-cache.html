@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 750" style="max-width:34rem" role="img" aria-label="Summary of the KV cache. Keep the key and the value of every old token, not the query. Old rows never change, because nobody looks at the future. A new word: append its key and value, compare its query with all keys, mix all values. New word i in a pass may see past plus i plus 1 rows. 19 letters in and 20 out: 570 letters read without a cache, 38 with it. One cache belongs to one text: empty it for a new text, cut it at the first changed word. Mistral 7B needs 131,072 bytes per token.">
+  <text x="20" y="42" font-size="30">The KV cache</text>
+  <path class="ink hl" d="M18 52 C70 58 130 48 188 54"/>
+  <text x="20" y="84" font-size="18" class="soft">what is computed once and never changes, keep</text>
+
+  <text x="20" y="130" font-size="20">keep of every old token: K and V</text>
+  <text x="38" y="158" font-size="18">for every head of every layer</text>
+  <text x="38" y="186" font-size="18">Q</text>
+  <path class="ink no" d="M32 182 L56 176"/>
+  <text x="70" y="186" font-size="18">is used once, then gone</text>
+
+  <text x="20" y="238" font-size="20">a new word</text>
+  <text x="38" y="266" font-size="18">1. add its k and v to the store</text>
+  <text x="38" y="294" font-size="18">2. its q meets all stored keys → shares</text>
+  <text x="38" y="322" font-size="18">3. shares × stored values</text>
+  <text x="38" y="350" font-size="18">several at once: word i sees past + i + 1</text>
+
+  <text x="20" y="402" font-size="20">19 in, 20 out</text>
+  <text x="38" y="430" font-size="18">without: 570 read.  with: 38 read</text>
+  <path class="ink hl" d="M206 440 Q256 446 314 438"/>
+  <text x="38" y="458" font-size="18">the text is the same, letter for letter</text>
+
+  <text x="20" y="510" font-size="21">one cache = one text</text>
+  <text x="38" y="538" font-size="18">next customer? empty it, or it leaks</text>
+  <text x="38" y="566" font-size="18">word t changed? cut at t, read the rest</text>
+  <text x="38" y="594" font-size="18">always read at least 1 token</text>
+
+  <text x="20" y="646" font-size="20">bytes per token</text>
+  <text x="38" y="674" font-size="18">2 × layers × KV heads × size × 2 bytes</text>
+  <text x="38" y="702" font-size="18">Mistral 7B: 131,072. all 32,768 tokens: 4.29 GB</text>
+  <text x="20" y="738" font-size="17" class="soft">saves arithmetic. still has to be read.</text>
+</svg>

@@ -379,7 +379,7 @@ One project that grows: question answering over your own documents.
 - [ ] `sampling-in-depth` **Sampling in depth** — build: top-k, top-p, min-p, repetition penalties and seeds; where each lives in a serving stack · source: Hugging Face generation docs
 - [ ] `constrained-decoding` **Constrained decoding** — build: mask the logits so your GPT can only emit valid JSON; the cost and the quality trap · source: Willard and Louf, Outlines (2023); vendor structured output docs
 - [x] `prefill-and-decode` **Prefill and decode** — build: time both phases of your GPT and see why they scale differently · source: vLLM docs
-- [ ] `kv-cache` **The KV cache** — build: add a KV cache to your GPT and run it beside the uncached version · source: Raschka, Understanding and Coding the KV Cache (2025)
+- [x] `kv-cache` **The KV cache** — build: add a KV cache to your GPT and run it beside the uncached version · source: Raschka, Understanding and Coding the KV Cache (2025)
 - [ ] `prompt-caching` **(m) Prompt caching** — build: a prefix cache keyed by token ids; what breaks a hit; the price arithmetic · source: Anthropic and OpenAI prompt caching docs
 - [ ] `gpu-basics` **GPU basics: memory and bandwidth** — build: a calculator for whether a model fits and how fast it can decode · source: vLLM docs; NVIDIA GPU specifications
 - [ ] `quantization` **Quantization** — build: 8-bit and 4-bit weights from scratch; measure error and size · source: Jacob et al. (2018); GGUF docs

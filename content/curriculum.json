@@ -1508,9 +1508,17 @@
         {
           "id": "7-inference/kv-cache",
           "title": "The KV cache",
-          "build": "Add a KV cache to your GPT and run it beside the uncached version",
-          "status": "planned",
-          "moving": false
+          "build": "A store for keys and values. You add it to one attention head, plug that head into a small GPT, and run it beside the version that reads everything again.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "generate-loop",
+            "dot-product",
+            "softmax"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "7-inference/prompt-caching",
