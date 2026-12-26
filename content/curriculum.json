@@ -1900,9 +1900,15 @@
         {
           "id": "9-rag/retrieval-or-generation",
           "title": "Measuring 3: did retrieval or generation fail?",
-          "build": "A triage script that labels every wrong answer as retrieval miss, ranking miss or generation error",
-          "status": "planned",
-          "moving": false
+          "build": "A triage script that labels every wrong answer as a ranking miss, a retrieval miss or a generation error, and says how many answers each repair could win.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/langchain",

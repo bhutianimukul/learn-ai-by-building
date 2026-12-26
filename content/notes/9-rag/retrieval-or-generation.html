@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of did retrieval or generation fail. Four gates in order: is the reply wrong, does any document answer, was it in the prompt, was it among the candidates. The labels are generation error, ranking miss and retrieval miss. On 34 cases with k 3 and depth 5: 15 right, 16 generation errors, 1 ranking miss, 2 retrieval misses. A perfect search reaches at most 18, perfect generation 31. The depth is your choice and moves the line between the two misses. Judge by the text that answers, not by the document. The swap test asks again with only the right passage.">
+  <text x="20" y="42" font-size="29">Wrong answer: which desk?</text>
+  <path class="ink hl" d="M18 52 C100 58 240 48 352 54"/>
+
+  <text x="20" y="92" font-size="20">four gates, in this order</text>
+  <text x="38" y="122" font-size="18">1  is the reply wrong?</text>
+  <text x="300" y="122" font-size="17" class="soft">no: right</text>
+  <text x="38" y="150" font-size="18">2  any document for it?</text>
+  <text x="300" y="150" font-size="17" class="soft">no: generation</text>
+  <text x="38" y="178" font-size="18">3  in the prompt? (best k)</text>
+  <text x="300" y="178" font-size="17" class="soft">yes: generation</text>
+  <text x="38" y="206" font-size="18">4  a candidate? (depth)</text>
+  <text x="300" y="206" font-size="17" class="soft">yes: ranking miss</text>
+  <text x="300" y="232" font-size="17" class="soft">no: retrieval miss</text>
+  <path class="ink" d="M26 110 L26 208 M19 199 L26 210 L33 199"/>
+
+  <text x="20" y="280" font-size="20">repairs</text>
+  <text x="38" y="308" font-size="17">ranking: reorder, or a larger k</text>
+  <text x="38" y="334" font-size="17">retrieval: chunks, embeddings, query</text>
+  <text x="38" y="360" font-size="17">generation: prompt, model, the neighbours</text>
+
+  <text x="20" y="408" font-size="20">34 cases, k = 3, depth = 5</text>
+  <text x="38" y="438" font-size="18">right 15   generation 16   misses 1 + 2</text>
+  <text x="38" y="468" font-size="18">perfect search: at most 18</text>
+  <text x="38" y="496" font-size="18">perfect generation: at most 31</text>
+  <path class="ink hl" d="M36 504 Q150 511 288 503"/>
+  <text x="38" y="524" font-size="16" class="soft">one small model, one recording. your mix will differ.</text>
+
+  <text x="20" y="572" font-size="20">depth is your choice</text>
+  <text x="38" y="600" font-size="17">depth 10: 3 ranking, 0 retrieval. same system.</text>
+
+  <text x="20" y="646" font-size="20">"the document was there"</text>
+  <path class="ink no" d="M16 641 L252 634"/>
+  <text x="38" y="674" font-size="17">was the TEXT that answers there?</text>
+  <text x="38" y="698" font-size="16" class="soft">16 long-document cases: 12 model errors became 9</text>
+
+  <text x="20" y="744" font-size="20">swap test: only the right passage</text>
+  <text x="38" y="772" font-size="17">right now: the input.  still wrong: prompt or model.</text>
+</svg>
