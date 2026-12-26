@@ -75,15 +75,18 @@ def main():
     assert round(first["plain"], 5) == 0.00024 and round(first["add"], 2) == 0.85
 
     print("5. to 7. training, 30 steps: the loss before and after, for three starts")
-    end = {}
+    end, peak = {}, {}
     for depth, size, wiring in ((2, 0.5, "plain"), (12, 0.5, "plain"), (12, 0.5, "add"), (12, 0.5, "norm"), (12, 0.5, "post"),
                                 (12, 0.5, "pre"), (12, 1, "add"), (12, 1, "pre")):
         runs = [learn(wiring, depth, size, seed) for seed in (1, 2, 3)]
         end[depth, size, wiring] = [round(run[-1], 3) for run in runs]
+        peak[depth, size, wiring] = [max(run) for run in runs]
         print(f"   {depth:2} layers, size {size}, {wiring:5}", "  ".join(f"{run[0]:.3f} -> {run[-1]:.3f}" for run in runs))
     assert end[12, 0.5, "plain"] == [0.702] * 3 and end[2, 0.5, "plain"] == [0.362, 0.386, 0.366]
     assert end[12, 0.5, "pre"] == [0.130, 0.134, 0.187] and end[12, 0.5, "norm"] == [0.465, 0.454, 0.450]
-    assert min(end[12, 1, "add"]) > 300 and max(end[12, 1, "pre"]) < 0.24
+    # The last loss of an exploding run differs from machine to machine, so only its highest loss is checked.
+    assert min(peak[12, 1, "add"]) > 10_000 and max(peak[12, 1, "pre"]) < 2.1 and max(end[12, 1, "pre"]) < 0.24
+    print("   highest loss on the way, size 1:  add", [f"{p:,.0f}" for p in peak[12, 1, "add"]], " pre", r(peak[12, 1, "pre"], 2))
 
     slow = [learn("add", 12, 1, seed, rate=0.01)[-1] for seed in (1, 2, 3)]
     print("   12 layers, size 1, add, learning rate 0.01:", r(slow, 3))

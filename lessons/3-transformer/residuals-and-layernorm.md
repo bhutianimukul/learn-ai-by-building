@@ -359,18 +359,20 @@ What happens to 12 layers with the plus only?
 <script type="text/x-python" data-part="starter">
 for wiring in ("add", "pre"):
     losses = learn(wiring, size=1)
-    print(f"{wiring:4} loss {losses[0]:.2f} -> {losses[-1]:,.3f}")
+    print(f"{wiring:4} loss {losses[0]:.2f} -> {losses[-1]:,.3f}   highest on the way {max(losses):,.2f}")
 # try: learn("add", size=1, rate=0.01)      the default rate is 0.05
 </script>
 </py-cell>
 
 <div slot="why">
 
-**From 10.49 to 671,682.** Every layer adds, and nothing sets the size back. The signal arrives at the top more than three times as large as it started. Large outputs make large misses, large misses make large slopes, and a step of the usual learning rate jumps too far. The next loss is larger still.
+**From 10.49 to more than a million on the way.** Every layer adds, and nothing sets the size back. The signal arrives at the top more than three times as large as it started. Large outputs make large misses, large misses make large slopes, and a step of the usual learning rate jumps too far. The next loss is larger still.
 
 With a learning rate of 0.01 the same stack learns: 0.183 after 30 steps. So the plus alone is not wrong, it is fragile. The right learning rate now depends on the depth and on the starting weights. With the normalisation, the same start goes from 1.96 to 0.155 at the old rate.
 
-We ran three random starts. All three exploded without it at 0.05, and none with it.
+We ran three random starts. Without the normalisation all three went above 60,000 at a rate of 0.05. With it none went above 2.1.
+
+Your last number for the plus alone will not match ours. An exploding run makes the smallest rounding difference huge, and computers round a little differently. On our Mac the first start ended at 671,682, and on a Linux machine at 541,719. The second start fell back to 309 on the Mac and to 1.2 on Linux. So never trust only the last loss of a run: look at the whole curve.
 
 </div>
 </break-it>
