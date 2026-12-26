@@ -1552,9 +1552,17 @@
         {
           "id": "8-building/project-classification-at-scale",
           "title": "Project: classification at scale",
-          "build": "Classify 10,000 support tickets with batching, caching and a confusion matrix; compare with a logistic-regression baseline",
-          "status": "planned",
-          "moving": true
+          "build": "A program that sorts 10,000 support messages into six queues, sends each different text once, shows where it goes wrong in a confusion matrix, and is compared with a small classifier you train in the page.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "softmax",
+            "numpy-matmul"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "8-building/project-summarising",
