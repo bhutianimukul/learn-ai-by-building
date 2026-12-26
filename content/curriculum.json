@@ -1603,9 +1603,16 @@
         {
           "id": "8-building/ux-showing-uncertainty",
           "title": "Design: showing uncertainty",
-          "build": "Three interfaces for the same answer (bare, with sources, with confidence) and decide which misleads least",
-          "status": "planned",
-          "moving": false
+          "build": "Three screens for the same recorded answers (bare, with a source, with confidence), and a count that decides which one misleads least.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "expected-value"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "8-building/ux-correction-and-undo",

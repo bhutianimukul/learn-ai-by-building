@@ -52,7 +52,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [x] `project-summarising` **Project: summarising** — build: summarise a long document with stuff, map-reduce and refine, and check each for missing facts · source: Chip Huyen, AI Engineering (2025)
 - [x] `project-text-to-sql` **Project: text to SQL** — build: a question becomes SQL over SQLite, with schema selection, a dry run and execution checks · source: Swiggy Bytes, Hermes; BIRD benchmark
 - [ ] `project-voice-assistant` **(m) Project: a voice assistant** — build: speech to text, a model turn and text to speech, with a latency budget for each stage and barge-in · source: vendor realtime API docs
-- [ ] `ux-showing-uncertainty` **Design: showing uncertainty** — build: three interfaces for the same answer (bare, with sources, with confidence) and decide which misleads least · source: Google PAIR Guidebook
+- [x] `ux-showing-uncertainty` **Design: showing uncertainty** — build: three interfaces for the same answer (bare, with sources, with confidence) and decide which misleads least · source: Google PAIR Guidebook
 - [ ] `ux-correction-and-undo` **Design: correction, waiting and undo** — build: a streaming answer with stop, edit, regenerate, undo and a waiting state that tells the truth · source: Microsoft HAX guidelines (2019)
 - [x] `system-design-building` **System design: an extraction service** — build: your own design on a blank canvas, then a scoring guide · source: this module
 
