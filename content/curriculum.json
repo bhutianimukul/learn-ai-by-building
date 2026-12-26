@@ -1735,9 +1735,16 @@
         {
           "id": "9-rag/hnsw-2-layers-and-recall",
           "title": "HNSW 2: layers, and speed against recall",
-          "build": "The full layered index; turn M and ef and plot recall against query time",
-          "status": "planned",
-          "moving": false
+          "build": "Stack graphs into a complete small HNSW index. Then turn its three settings, draw recall against cost, and pick the cheapest setting that is good enough.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "vectors",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/ivf",

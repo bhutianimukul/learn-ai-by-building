@@ -66,7 +66,7 @@ One project that grows: question answering over your own documents.
 - [ ] `choosing-an-embedding-model` **(m) Choosing an embedding model** — build: score three embedding models on your own 30 query-document pairs; dimensions, Matryoshka truncation, cost · source: MTEB leaderboard; Matryoshka Representation Learning (2022)
 - [x] `brute-force-search` **Vector search by brute force** — build: exact k-nearest-neighbour in NumPy, timed at 1k and 100k vectors, and worked out for 1M · source: FAISS wiki
 - [x] `hnsw-1-the-graph` **HNSW 1: a graph you can walk** — build: a single-layer navigable graph with greedy search · source: Malkov and Yashunin, HNSW (2016)
-- [ ] `hnsw-2-layers-and-recall` **HNSW 2: layers, and speed against recall** — build: the full layered index; turn `M` and `ef` and plot recall against query time · source: Malkov and Yashunin, HNSW (2016)
+- [x] `hnsw-2-layers-and-recall` **HNSW 2: layers, and speed against recall** — build: the full layered index; turn `M` and `ef` and plot recall against query time · source: Malkov and Yashunin, HNSW (2016)
 - [x] `ivf` **IVF: search only the nearby clusters** — build: k-means cells and `nprobe` · source: FAISS documentation
 - [ ] `product-quantization` **Product quantization: shrink the vectors** — build: PQ codes and asymmetric distance; measure memory saved and recall lost · source: Jégou et al., Product Quantization (2011)
 - [x] `metadata-filtering` **Metadata filtering** — build: pre-filter, post-filter and filtered graph search, and the query where each breaks · source: Qdrant filtering docs
