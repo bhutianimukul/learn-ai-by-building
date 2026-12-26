@@ -1977,9 +1977,16 @@
         {
           "id": "9-rag/web-pages",
           "title": "Getting data in 3: web pages",
-          "build": "HTML to clean main text; boilerplate removal; respecting robots.txt",
-          "status": "planned",
-          "moving": false
+          "build": "A page cleaner in plain Python. Cut HTML into blocks, keep the article and drop the menu, score what was lost and what slipped in, and check robots.txt before you fetch.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "python-comprehensions",
+            "python-classes-dunder"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/cleaning-and-metadata",
