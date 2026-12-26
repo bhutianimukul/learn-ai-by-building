@@ -2575,9 +2575,16 @@
         {
           "id": "11-evals/llm-as-judge",
           "title": "LLM as judge",
-          "build": "A binary judge prompt with a rubric and examples",
-          "status": "planned",
-          "moving": false
+          "build": "A judge prompt with a rubric and examples, a parser that never guesses, and a report by kind of failure. A small model ran the prompt on 29 replies that a person had already read, and you see what it caught.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "next-token-prediction"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/does-the-judge-agree",

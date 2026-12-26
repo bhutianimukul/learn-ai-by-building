@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of LLM as judge. A judge is a prompt, a model and a parser. The prompt holds the evidence, what fail means, examples of both kinds that are not in the test, and one case, with one word out. The parser returns pass, fail or no verdict. A small judge asked is it good passed all 29 replies, 19 of them bad. With a rubric and examples it caught 4 of 19 with one false alarm: 3 of 5 refusals and 0 of 8 added details. Asked which of two is better, it was right on 6 of 8 with the good one first and 3 of 8 with it second. Ask in both orders. Compare with a person before you trust the number.">
+  <text x="20" y="42" font-size="30">It always answers.</text>
+  <path class="ink hl" d="M18 52 C90 58 180 48 252 54"/>
+  <text x="20" y="82" font-size="18">that does not mean it knows.</text>
+
+  <text x="20" y="130" font-size="21">A judge prompt</text>
+  <text x="38" y="160" font-size="18">1 the evidence it needs, no more</text>
+  <text x="38" y="186" font-size="18">2 what "fail" means, for ONE failure</text>
+  <path class="ink hl" d="M36 193 Q160 200 312 192"/>
+  <text x="38" y="214" font-size="18">3 examples, both kinds, none from the test</text>
+  <text x="38" y="240" font-size="18">4 one case, then one word: pass or fail</text>
+
+  <text x="20" y="290" font-size="21">The parser has three answers</text>
+  <text x="38" y="320" font-size="18">pass     fail     it did not say</text>
+  <path class="ink" d="M168 326 Q230 332 294 325"/>
+  <text x="38" y="348" font-size="18">no "fail" found = pass</text>
+  <path class="ink no" d="M34 343 L216 337"/>
+  <text x="232" y="348" font-size="16" class="soft">an outage looks like 100%</text>
+
+  <text x="20" y="398" font-size="21">Our small judge, 29 replies, 19 bad</text>
+  <text x="38" y="428" font-size="18">"is it good?"</text>
+  <text x="250" y="428" font-size="18">caught 0 of 19</text>
+  <text x="38" y="454" font-size="18">rubric + examples</text>
+  <text x="250" y="454" font-size="18">caught 4 of 19, 1 false</text>
+  <text x="38" y="488" font-size="18">split it by kind:</text>
+  <text x="60" y="514" font-size="18">refuses 3 of 5</text>
+  <text x="250" y="514" font-size="18">adds a detail 0 of 8</text>
+  <path class="ink hl" d="M248 521 Q330 527 416 520"/>
+  <text x="38" y="542" font-size="16" class="soft">it hears "sorry". it does not check facts.</text>
+
+  <text x="20" y="592" font-size="21">Which of two is better?</text>
+  <text x="38" y="622" font-size="18">good one first: 6 of 8</text>
+  <text x="250" y="622" font-size="18">good one second: 3 of 8</text>
+  <text x="38" y="648" font-size="18">ask in both orders. a win must hold twice.</text>
+
+  <text x="20" y="698" font-size="21">Before you trust its number</text>
+  <text x="38" y="728" font-size="18">code checks first, then the judge,</text>
+  <text x="38" y="752" font-size="18">then the judge against a person</text>
+  <text x="20" y="780" font-size="16" class="soft">recording: SmolLM2-1.7B-Instruct. labels: ours.</text>
+</svg>
