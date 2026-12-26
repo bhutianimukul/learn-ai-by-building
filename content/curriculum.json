@@ -3777,9 +3777,17 @@
         {
           "id": "13-inside-claude-codex/what-is-documented-and-what-is-not",
           "title": "What is documented, inferred and not public",
-          "build": "An evidence table for ten common claims about closed models",
-          "status": "planned",
-          "moving": true
+          "build": "An evidence table for ten common claims about closed models. Code gives each claim its label from quoted, dated sources: documented, inferred or not public.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "open-weights",
+            "parameters",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         }
       ]
     },

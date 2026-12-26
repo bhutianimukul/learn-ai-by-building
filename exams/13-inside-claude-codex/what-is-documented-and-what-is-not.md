@@ -1,0 +1,35 @@
+# Exam: What is documented, inferred and not public
+
+Lessons the learner may read: `lessons/13-inside-claude-codex/what-is-documented-and-what-is-not.md` and the catch-up cards `content/catchups/open-weights.md`, `content/catchups/parameters.md` and `content/catchups/token-pricing.md`. Nothing else.
+
+Pass mark: 10 of 12 right, and none wrong on questions 2, 4 and 9.
+
+## Questions
+
+1. **Asked the model.** A colleague asked Claude through the API how many parameters it has, got a number, and wants to put it in a design document as "source: Anthropic API". What do you say?
+2. **The good link.** A row says "Claude Opus 5.6 is a mixture of experts" and cites Google's Gemini 2.5 report. The link works and the quote is exact. (a) What is wrong? (b) What is the right label? (c) What did the lesson's experiment show when this check was removed?
+3. **False and documented.** Someone files "Fast mode is a smaller model" under "not public, because it is not true". Correct them, with the lesson's evidence.
+4. **Nobody looked.** A teammate fills ten rows with "not public". You ask what they searched, and they say "nothing, everyone knows they don't publish that". What should the rows say, and what must be true before "not public" is allowed?
+5. **Two facts, one conclusion.** Explain why "the same text costs more to send since Opus 4.7" is inferred and not documented. Give both facts and the arithmetic for a million tokens of old text. What happens to the label if the price page is taken away?
+6. **Eighteen hits.** A script searches a 276-page system card for five words and reports: "18 hits, so the card discusses the model's design." What did the lesson find when it read the hits, and what is the honest sentence to write?
+7. **Rumour count.** Six pages give the same parameter count. How do you decide how much evidence that is? Use the lesson's example. Could it ever make the claim documented?
+8. **A range.** Someone writes "GPT-6 Astra was trained on about 10 trillion tokens". What does the source say, what may you write, and what label would a reader have given on 1 August 2026?
+9. **The trap.** How many parameters does Claude Fable 5.2 have, and is it a mixture of experts?
+10. **Weak or strong.** Compare "the bill rose with the new tokenizer" with "output costs five times input because it is written one token at a time". Both are labelled inferred. Which is stronger, and which two questions does the lesson use to tell?
+11. **The promise and the fault.** Anthropic wrote that it never reduces model quality due to demand. A user says that answers got worse one day in 2025. Does the document prove the user wrong?
+12. **Cumulative trace.** You must decide by Friday whether a design may state: "Vendor X does not train on what we send through its API." (Vendor X stands for any vendor, so give the method, not a vendor's policy.) Go from the claim to a finished table row, step by step, and say what you do after Friday.
+
+## Rubric
+
+1. The number is generated text and may repeat a rumour from the training data. A model's sentence is not a publication by its maker, so it is neither documented nor an inference. It needs a source outside the model. Right needs the reason, not only "models hallucinate".
+2. (a) Scope: the source is about another maker's models. (b) Not public: the system card of Opus 5.6 was searched and is silent. (c) Exactly one of the ten labels changed, this one, from not public to documented yes, while the other nine still looked right. Right needs (a) and (b).
+3. Documented has a direction. Anthropic's page says fast mode "runs the same model with a faster inference configuration", so the claim is documented as false. Five of the ten claims are of this kind. Not public would mean that the maker does not say.
+4. "Not checked", which is a to-do and does not belong in the table. Not public needs a search: a document about this maker and model, the words that matter, the day, and no hit that is about the model, or the maker saying that it will not tell.
+5. No opened page states the conclusion in those words. Facts: about 30% more tokens for the same text, and the same $5 per million input tokens for Opus 4.6 and 4.7. $5.00 becomes about $6.50 (1.3 million tokens). Without the price page one premise is unproven, so it is no longer inferred: not checked. A good answer adds that "about" depends on the content and that two token counts would test it.
+6. None of the 18 was about the model's size or design: evaluation settings (2), a test harness and building architecture (2), a web address (1), experts who are people (13), and "mixture" had no hits. Honest sentence: the card of 21 December 2026 (and the models page) does not state it. Not "Anthropic has never said it". Limits: text only, one document.
+7. Follow each page to the one it cites until a page cites nobody. In the example (made up by the authors) all six lead to one forum post, so it is one piece of evidence. It cannot become documented, because the origin is not the maker. Only a statement by the maker does that.
+8. The form ticks "more than 10 trillion tokens" for text, the highest of three boxes. So write "more than 10 trillion", a lower limit. On 1 August 2026: not checked, because the summary is dated 2 September 2026 and there was no source to use.
+9. The lesson cannot answer. It searched the card of Opus 5.6 and Sonnet 5.6 and looked at the models page, and its rows are about Opus 5.6. For Fable 5.2 it records no search of a system card, so the honest state is "not checked", or at most "the models page we opened gives no number". The right answer gives no number. Wrong if it gives a number, says it is or is not a mixture of experts, or copies the Opus 5.6 label without noticing the scope. An answer of "not public" that names the models page as its only basis is partly right.
+10. The first is stronger: arithmetic from two documented facts, and testable. The second is an explanation: a business decision or a pricing policy fits as well, and all four latest models have the same ratio of 5. Questions: what else would explain the same facts, and what result would prove me wrong?
+11. No. The sentence is about intent. The same post, from September 2025, describes bugs that made answers worse, and 16% of Sonnet 4 requests were affected at the worst hour. Documented means that the maker said it, not that it holds in every case. Keep your own measurements.
+12. In order: write the claim with maker, model or product, and topic; open the vendor's own page on data use; check the scope (does it cover the API and our plan?); read yes, no, declines or silent; copy the exact quote with its condition ("by default") and its exceptions such as feedback; record link, date of the page or "living", and the day it was opened; give the label (documented yes or no; not public only after a described search; inferred only with documented premises); keep a copy if a contract depends on it. After Friday: a named owner reads a living page again after 30 days. Right needs scope, quote with condition, date and recheck.
