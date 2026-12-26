@@ -201,6 +201,14 @@
     "lesson": "12-production/traces~the-idea"
   },
   {
+    "id": "auc",
+    "term": "AUC",
+    "short": "Take one good and one bad example at random: how often does the score put the good one higher? 0.5 is a coin, 1 is perfect. It judges a score without choosing a pass mark.",
+    "example": "On 48 replies ROUGE-L had an AUC of 0.99, on 32 new ones 0.86.",
+    "loose": "The letters stand for the area under a curve that plots right alarms against false alarms. The number is the same.",
+    "lesson": "11-evals/reference-metrics~test-a-metric-like-a-judge"
+  },
+  {
     "id": "token-audience",
     "term": "Audience (of an access token)",
     "short": "The service that an access token was issued for. Every other service must refuse it.",
@@ -335,6 +343,14 @@
     "lesson": "10-agents/system-design-agents~play"
   },
   {
+    "id": "bleu",
+    "term": "BLEU",
+    "short": "A score from 0 to 1 for how many of a reply's phrases of one to four words also occur in a reference, with a penalty for replies that are too short. Made in 2002 for translation, over a whole test set.",
+    "example": "“The phone line is open on Saturday from 9:00 to 17:00.” gets 0.57 against a reference that says Monday to Friday. The reply is wrong.",
+    "loose": "Often printed on a scale of 0 to 100. Two BLEU scores can be compared only with the same settings and references.",
+    "lesson": "11-evals/reference-metrics~step-2-bleu"
+  },
+  {
     "id": "bm25",
     "term": "BM25",
     "short": "The standard formula for ranking documents by the words they share with a question. Rare words count more, repeats count less and less, and long documents get a small handicap.",
@@ -459,6 +475,14 @@
     "example": "Asked to work step by step, a small model got the tank problem right in 198 tokens. Made to answer at once, it said 125.",
     "loose": "People also call a reasoning model's hidden thinking its chain of thought.",
     "lesson": "8-building/prompting-reasoning~the-idea"
+  },
+  {
+    "id": "chance-level",
+    "term": "Chance level",
+    "short": "The score that pure guessing gets. With ten options it is 10%, with four it is 25%.",
+    "example": "A model that knows 40% of the answers and guesses the rest scores 55% with four options and 46% with ten.",
+    "loose": "",
+    "lesson": "11-evals/public-benchmarks~step-2-the-letter-and-what-guessing-adds"
   },
   {
     "id": "chat-model",
@@ -1190,6 +1214,14 @@
     "short": "When a check itself breaks, the action goes ahead. The opposite is fail closed: a broken check stops the action.",
     "example": "A hook that guards a folder crashes on a typo. The program notes the error and writes the file anyway.",
     "lesson": "10-agents/hooks~break-it"
+  },
+  {
+    "id": "fail-to-pass",
+    "term": "Fail-to-pass and pass-to-pass tests",
+    "short": "The two lists of tests that decide a SWE-bench task. Fail-to-pass tests fail before the fix and must pass after it. Pass-to-pass tests passed before and must still pass. One failure in either list and the task is not resolved.",
+    "example": "astropy-12907 has 2 fail-to-pass and 13 pass-to-pass tests.",
+    "loose": "",
+    "lesson": "11-evals/public-benchmarks~step-3-the-patch-and-its-tests"
   },
   {
     "id": "failure-taxonomy",
@@ -2943,6 +2975,14 @@
     "lesson": "12-production/red-teaming-your-app~the-idea"
   },
   {
+    "id": "reference-answer",
+    "term": "Reference (reference answer)",
+    "short": "An answer that a person wrote in advance as an example of a right one. A metric or a judge compares the model's reply with it.",
+    "example": "Question: is the phone line open on Saturday? Reference: “No, the phone line is open Monday to Friday, from 9:00 to 17:00.”",
+    "loose": "Also called a gold answer or ground truth. For free text it is one right wording of many, not the only one.",
+    "lesson": "11-evals/reference-metrics~predict"
+  },
+  {
     "id": "reference-solution",
     "term": "Reference solution",
     "short": "A known way to solve an eval task that passes all its checks. It proves that the task can be solved and that the checks are set up correctly.",
@@ -3136,6 +3176,14 @@
     "short": "The first span of a trace, for the whole request. It has no parent. It starts first and is recorded last, because a span is recorded when it ends.",
     "example": "“POST /ask” is the root. The search, the two model calls and the tool are inside it.",
     "lesson": "12-production/traces~the-idea"
+  },
+  {
+    "id": "rouge",
+    "term": "ROUGE",
+    "short": "A family of scores from 0 to 1 for how much of a reference's wording is in a reply. ROUGE-1 and ROUGE-2 count single words and pairs. ROUGE-L uses the longest run of words that both have in the same order, gaps allowed.",
+    "example": "“police kill the gunman” against “police killed the gunman” gets ROUGE-L 0.75.",
+    "loose": "“ROUGE” without a letter or number does not say which one was computed.",
+    "lesson": "11-evals/reference-metrics~step-3-rouge-l"
   },
   {
     "id": "router",
@@ -3663,6 +3711,14 @@
     "example": "With a threshold of 0.6 the commit classifier keeps 17 of its 24 answers and passes 7 on. At 0.9 it keeps 8, all of them right.",
     "loose": "Also called a confidence threshold.",
     "lesson": "8-building/when-not-to-use-an-llm~step-3-the-layers"
+  },
+  {
+    "id": "time-horizon",
+    "term": "Time horizon",
+    "short": "The length of task, measured in the time a skilled person needs, at which a model is expected to succeed in half of its tries. It says how hard the tasks are, not how long the model works.",
+    "example": "METR's tests put GPT-5 at 203 minutes for half of the tries and at 38 minutes for 80% of them.",
+    "loose": "“The model can work alone for three hours.” That is a different claim.",
+    "lesson": "11-evals/public-benchmarks~a-score-in-minutes-the-time-horizon"
   },
   {
     "id": "time-to-first-token",

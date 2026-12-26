@@ -1879,9 +1879,15 @@
         {
           "id": "9-rag/query-rewriting",
           "title": "Better RAG 3: query rewriting",
-          "build": "Multi-query, HyDE and decomposition; find when each hurts",
-          "status": "planned",
-          "moving": false
+          "build": "Let a small model reword, answer or split a question before the search, and count on held-out questions how often each way helps and how often it hurts.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "cosine-similarity"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/contextual-retrieval",

@@ -1,0 +1,57 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of query rewriting. A model writes what is searched. Multi-query: other wordings, lists joined by position. HyDE: a made-up answer is searched, never shown. Split: one search per part, lists take turns. Share of facts in the first five, held out: as asked 0.781, multi-query 0.828, HyDE 0.781, HyDE with the question 0.828, split 0.766, hybrid search without a rewrite 0.859. How each hurts: drops the deciding detail, invents a neighbouring topic, makes parts that cannot stand alone. Keep the question, log every rewrite, count helped and hurt.">
+  <text x="20" y="42" font-size="30">Rewrite the question, then search</text>
+  <path class="ink hl" d="M18 52 C120 58 300 48 436 54"/>
+
+  <text x="20" y="96" font-size="20">multi-query</text>
+  <text x="170" y="96" font-size="18">question + 3 wordings, join by position</text>
+  <text x="20" y="130" font-size="20">HyDE</text>
+  <text x="170" y="130" font-size="18">search with a made-up answer</text>
+  <text x="170" y="152" font-size="16" class="soft">a search key, never a source</text>
+  <text x="20" y="186" font-size="20">split</text>
+  <text x="170" y="186" font-size="18">one search per part, take turns</text>
+
+  <text x="20" y="236" font-size="20">facts in the first 5</text>
+  <text x="222" y="236" font-size="16" class="soft">practice</text>
+  <text x="306" y="236" font-size="16" class="soft">held out</text>
+  <text x="386" y="236" font-size="16" class="soft">+ / −</text>
+  <text x="38" y="264" font-size="18">as asked</text>
+  <text x="226" y="264" font-size="18">.891</text>
+  <text x="312" y="264" font-size="18">.781</text>
+  <text x="38" y="290" font-size="18">multi-query</text>
+  <text x="226" y="290" font-size="18">.797</text>
+  <text x="312" y="290" font-size="18">.828</text>
+  <text x="386" y="290" font-size="18">4 / 3</text>
+  <text x="38" y="316" font-size="18">HyDE</text>
+  <text x="226" y="316" font-size="18">.797</text>
+  <text x="312" y="316" font-size="18">.781</text>
+  <text x="386" y="316" font-size="18">4 / 4</text>
+  <text x="38" y="342" font-size="18">HyDE + question</text>
+  <text x="226" y="342" font-size="18">.922</text>
+  <text x="312" y="342" font-size="18">.828</text>
+  <text x="386" y="342" font-size="18">4 / 2</text>
+  <text x="38" y="372" font-size="18">split</text>
+  <text x="226" y="372" font-size="18">.781</text>
+  <text x="312" y="372" font-size="18">.766</text>
+  <text x="386" y="372" font-size="18">0 / 1</text>
+  <text x="38" y="402" font-size="18">hybrid, no rewrite</text>
+  <text x="226" y="402" font-size="18">.891</text>
+  <text x="312" y="402" font-size="18">.859</text>
+  <text x="38" y="426" font-size="16" class="soft">32 questions each: too few to pick a winner. one small model</text>
+
+  <text x="20" y="476" font-size="21">How each one hurts</text>
+  <text x="38" y="504" font-size="18">drops the detail</text>
+  <text x="200" y="504" font-size="16" class="soft">"30 lockers offline" → "locker issues"</text>
+  <text x="38" y="532" font-size="18">invents a topic</text>
+  <text x="200" y="532" font-size="16" class="soft">SEV3 → a software version</text>
+  <text x="38" y="560" font-size="18">cuts too much</text>
+  <text x="200" y="560" font-size="16" class="soft">"is that time gone?" place 1 → 67</text>
+
+  <text x="20" y="610" font-size="21">So</text>
+  <text x="38" y="638" font-size="18">keep the question among the searches</text>
+  <path class="ink hl" d="M36 646 Q180 653 330 645"/>
+  <text x="38" y="670" font-size="18">drop a rewrite that lost a code or number</text>
+  <text x="38" y="698" font-size="18">log the rewrites, and read them</text>
+  <text x="38" y="726" font-size="18">time out, then search as asked</text>
+  <text x="38" y="754" font-size="18">hybrid search first: no model call</text>
+  <text x="38" y="778" font-size="16" class="soft">cost: 3 to 12 seconds on a CPU, before the search</text>
+</svg>

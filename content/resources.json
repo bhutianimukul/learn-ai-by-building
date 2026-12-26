@@ -4579,7 +4579,8 @@
     "adds": "A long list of ready-made checks for model output, those decided by code apart from those that ask a model. Useful as a menu even if you write your own.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "11-evals/code-checks-first"
+      "11-evals/code-checks-first",
+      "11-evals/reference-metrics"
     ]
   },
   {
@@ -4974,7 +4975,8 @@
     "adds": "The same idea for code: the agent's change is applied and the project's tests decide. Read how the tests are chosen.",
     "date": "2023-10-10",
     "lessons": [
-      "11-evals/agent-evals-final-result"
+      "11-evals/agent-evals-final-result",
+      "11-evals/public-benchmarks"
     ]
   },
   {
@@ -7103,6 +7105,150 @@
     "date": "2025-04",
     "lessons": [
       "10-agents/mcp-5-remote"
+    ]
+  },
+  {
+    "id": "papineni-bleu-2002",
+    "title": "Papineni et al.: BLEU: a Method for Automatic Evaluation of Machine Translation",
+    "url": "https://aclanthology.org/P02-1040.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Clipping and the brevity penalty with their examples, and the authors' own warning about single sentences. Eight readable pages.",
+    "date": "2002",
+    "lessons": [
+      "11-evals/reference-metrics"
+    ]
+  },
+  {
+    "id": "lin-rouge-2004",
+    "title": "Lin: ROUGE: A Package for Automatic Evaluation of Summaries",
+    "url": "https://aclanthology.org/W04-1013.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "All members of the family, with the gunman example for ROUGE-L. Read the sections on ROUGE-N and ROUGE-L.",
+    "date": "2004",
+    "lessons": [
+      "11-evals/reference-metrics"
+    ]
+  },
+  {
+    "id": "callison-burch-bleu-2006",
+    "title": "Callison-Burch et al.: Re-evaluating the Role of BLEU in Machine Translation Research",
+    "url": "https://aclanthology.org/E06-1032.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Why a better BLEU need not be a better translation, and a short list of what the metric is fit for.",
+    "date": "2006",
+    "lessons": [
+      "11-evals/reference-metrics"
+    ]
+  },
+  {
+    "id": "post-sacrebleu-2018",
+    "title": "Post: A Call for Clarity in Reporting BLEU Scores",
+    "url": "https://aclanthology.org/W18-6319.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "One name, many settings, different numbers. The best argument for writing your settings next to a score.",
+    "date": "2018",
+    "lessons": [
+      "11-evals/reference-metrics"
+    ]
+  },
+  {
+    "id": "google-rouge-python",
+    "title": "Google Research: Python ROUGE implementation",
+    "url": "https://github.com/google-research/google-research/tree/master/rouge",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A widely used ROUGE to compare with your own. Read tokenize.py to see how much is decided before any counting.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/reference-metrics"
+    ]
+  },
+  {
+    "id": "openai-graders-docs",
+    "title": "OpenAI: Graders",
+    "url": "https://developers.openai.com/api/docs/guides/graders",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Text similarity, string checks and model graders side by side in one product. See which metrics still ship and where you set the pass mark.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/reference-metrics"
+    ]
+  },
+  {
+    "id": "swe-bench-leaderboards",
+    "title": "SWE-bench: leaderboards",
+    "url": "https://www.swebench.com/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Results per task, not only totals. Pick two entries of the same model and look at which tasks differ.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/public-benchmarks"
+    ]
+  },
+  {
+    "id": "metr-time-horizons",
+    "title": "METR: Task-Completion Time Horizons of Frontier AI Models",
+    "url": "https://metr.org/time-horizons/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The chart behind “doubles every few months”, and a long list of questions and answers about what it does not mean. Read the answers first.",
+    "date": "last updated 2026-09-08, no longer updated",
+    "lessons": [
+      "11-evals/public-benchmarks"
+    ]
+  },
+  {
+    "id": "metr-time-horizon-paper",
+    "title": "METR: Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://arxiv.org/abs/2503.14499",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How the tasks were timed with people and how the curve is fitted. For readers who want to check the exercise of this lesson.",
+    "date": "2025-03-18, version 4 of 2026-07-10",
+    "lessons": [
+      "11-evals/public-benchmarks"
+    ]
+  },
+  {
+    "id": "gsm8k-repo",
+    "title": "OpenAI: grade-school-math (GSM8K)",
+    "url": "https://github.com/openai/grade-school-math",
+    "kind": "code",
+    "cost": "free",
+    "adds": "All 1,319 test questions in one file. Read twenty before you believe a sentence about “maths ability”.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/public-benchmarks"
+    ]
+  },
+  {
+    "id": "mmlu-pro-dataset",
+    "title": "TIGER-Lab: MMLU-Pro, dataset card and viewer",
+    "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Browse the questions of a widely quoted knowledge test, and read the card's log of corrected answers.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/public-benchmarks"
+    ]
+  },
+  {
+    "id": "lm-evaluation-harness-gsm8k",
+    "title": "EleutherAI: lm-evaluation-harness, the GSM8K task file",
+    "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/gsm8k/gsm8k.yaml",
+    "kind": "code",
+    "cost": "free",
+    "adds": "One short file with the prompt, the two ways to find the answer and what is ignored. This is what a “GSM8K score” is made of.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/public-benchmarks"
     ]
   }
 ]

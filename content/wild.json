@@ -384,7 +384,8 @@
       "small models"
     ],
     "lessons": [
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "11-evals/reference-metrics"
     ],
     "problem": "Mercari wanted to pull attributes out of sellers' listings, where the list of attributes keeps changing. They had used commercial model APIs. They write that at production volume these would be “prohibitively expensive”, and that it is harder to control made-up output “purely through prompt engineering with commercial APIs”.",
     "built": "An experiment: they took a small open-weights chat model, gemma-2b-it (2 billion parameters), trained it further on their own data with a method called QLoRA, and compressed the result to 4-bit numbers.",
@@ -1536,7 +1537,8 @@
       "evals"
     ],
     "lessons": [
-      "11-evals/agent-evals-final-result"
+      "11-evals/agent-evals-final-result",
+      "11-evals/public-benchmarks"
     ],
     "problem": "They tested a new model on τ2-bench, where an agent acts as an airline's service desk. In one task a customer wants to change a basic economy booking, and the benchmark \"expects models to refuse a modification\", since the airline does not allow changes to that class.",
     "built": "The model was graded against the ending that the benchmark's authors had in mind: no change.",
