@@ -2009,9 +2009,16 @@
         {
           "id": "9-rag/injection-through-documents",
           "title": "Production 3: prompt injection through documents",
-          "build": "Poison one document, watch the assistant obey it, then defend and measure",
-          "status": "planned",
-          "moving": false
+          "build": "One poisoned page in a toy handbook, a count of what a small model really did with it, and three defences in code, each with the case it misses.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "system-prompt",
+            "chat-template"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/rag-caching-and-cost",
