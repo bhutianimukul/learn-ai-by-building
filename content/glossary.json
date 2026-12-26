@@ -576,6 +576,13 @@
     "lesson": "10-agents/mcp-7-security~step-4-ask-for-each-client"
   },
   {
+    "id": "confusion-matrix",
+    "term": "Confusion matrix",
+    "short": "A table that counts, for each true category (row), what a classifier said (column). The diagonal is right, and everything else shows which category was taken for which.",
+    "example": "15 safety messages: 13 called safety and 2 called repair is one row of the table.",
+    "lesson": "8-building/project-classification-at-scale~the-idea"
+  },
+  {
     "id": "constrained-decoding",
     "term": "Constrained decoding",
     "short": "Generating with a rule about what may come next. At every step, each token that would break the rule gets probability zero, and the pick is made among the rest.",
@@ -720,6 +727,13 @@
     "short": "A model that reads a question and a document together and gives one score for the pair. Nothing can be prepared in advance, so it is used on a few candidates only.",
     "example": "25 documents and 1,000 questions would need 25,000 readings.",
     "lesson": "9-rag/semantic-search~the-price-of-reading-the-document-first"
+  },
+  {
+    "id": "cross-validation",
+    "term": "Cross-validation",
+    "short": "A way to choose settings without a separate test set: cut the examples into parts, train on all but one, score that one, and take turns until each part was scored once.",
+    "example": "180 examples in five parts: five trainings on 144, each scored on the other 36.",
+    "lesson": "8-building/project-classification-at-scale~where-the-training-step-comes-from"
   },
   {
     "id": "pagination-cursor",
@@ -1718,6 +1732,13 @@
     "lesson": "12-production/load-testing~the-idea"
   },
   {
+    "id": "logistic-regression",
+    "term": "Logistic regression",
+    "short": "A small classifier that gives each input feature, for example a word, one weight per category, adds the weights up and turns the sums into shares with softmax. The weights are learned from labelled examples.",
+    "example": "The word \"refund\" gets a high weight for billing, so a message with it leans towards billing.",
+    "lesson": "8-building/project-classification-at-scale~the-idea"
+  },
+  {
     "id": "logit-bias",
     "term": "Logit bias",
     "short": "A number you add to chosen tokens' scores before sampling, to make those tokens more likely, less likely or impossible.",
@@ -2644,6 +2665,13 @@
     "example": "A 500-token answer with 3,000 reasoning tokens is billed as 3,500 output tokens.",
     "loose": "Anthropic and Google call them thinking tokens. OpenAI calls them reasoning tokens.",
     "lesson": "0-start/tokens-and-cost~break-it"
+  },
+  {
+    "id": "recall-of-a-category",
+    "term": "Recall (of a category)",
+    "short": "Of the inputs that truly belong to a category, the share that the classifier found. It is read along a row of the confusion matrix.",
+    "example": "There are 15 safety messages and 13 were found: recall is 87%.",
+    "lesson": "8-building/project-classification-at-scale~the-idea"
   },
   {
     "id": "recall-at-k",

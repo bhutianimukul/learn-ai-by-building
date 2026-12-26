@@ -439,7 +439,8 @@
       "latency"
     ],
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "8-building/project-classification-at-scale"
     ],
     "problem": "Thumbtack connects customers with home-service professionals. Each project description, in text and sometimes photos, has to be sorted into a professional category such as “handyman” or “bathroom remodeling”. A language model was one prompt away.",
     "built": "Both, side by side, on their own customers' descriptions. One approach was “prompts that ask state-of-the-art LLM models to solve the same problem”. The model prompted was GPT-4o mini, with no examples (they report it did better than GPT-4o). The other approach turned each description into an embedding, a list of numbers that stands for its meaning, and trained a small classifier on top (“embeddings-based softmax models”) with their own labelled data.",

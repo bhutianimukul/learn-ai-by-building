@@ -215,6 +215,7 @@
     "why": "A hosted feature you build on can be withdrawn. Fine-tuning lessons here use vendors that still offer it, and treat the closure as a case for keeping your training data and evals portable.",
     "solidity": "Shipped",
     "lessons": [
+      "12-production/the-feedback-loop",
       "5-training/hosted-fine-tuning",
       "5-training/should-you-fine-tune"
     ],

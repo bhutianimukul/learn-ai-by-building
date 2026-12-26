@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Context engineering 2. Cut before a text enters the window: a tracker behind a search tool takes the run from 24,701 to 17,218 tokens, a short log to 9,886, and nothing is lost. Clear old results after use: two kept is fine, one kept loses the exact text to replace. Dropping old messages loses what the user forbade. With a prompt cache, clearing a little before every request sent 27 percent fewer tokens and cost 19 percent more. Clear rarely, a lot at once. A small recorded model went from 28 to 83 percent right without the extra text, a larger one stayed the same, and both got zero when the needed note was cut.">
+  <text x="20" y="42" font-size="29">Trim, and check what you lost</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 366 54"/>
+
+  <text x="20" y="98" font-size="21">1  Before it enters</text>
+  <text x="38" y="128" font-size="18">as it was                    24,701</text>
+  <text x="38" y="154" font-size="18">ten tools → one search   17,218</text>
+  <text x="38" y="180" font-size="18">log: last 10 lines              9,886</text>
+  <text x="38" y="204" font-size="16" class="soft">nothing lost, and cheaper with a cache too</text>
+
+  <text x="20" y="250" font-size="21">2  After it was used</text>
+  <text x="38" y="280" font-size="18">old result → a note, same id</text>
+  <text x="38" y="306" font-size="18">keep 2: fine.  keep 1: the edit has no text</text>
+  <text x="38" y="330" font-size="16" class="soft">what the agent wrote about it stays</text>
+
+  <text x="20" y="376" font-size="21">3  By age</text>
+  <path class="ink no" d="M44 371 L112 365"/>
+  <text x="38" y="406" font-size="18">the oldest message is the task</text>
+  <text x="38" y="430" font-size="16" class="soft">"do not change the retry settings" went first</text>
+
+  <text x="20" y="480" font-size="21">Fewer tokens, higher bill</text>
+  <text x="38" y="510" font-size="18">clear before every request:</text>
+  <text x="38" y="536" font-size="18">tokens −27%, cost with a cache +19%</text>
+  <path class="ink hl" d="M36 545 Q170 552 330 544"/>
+  <text x="38" y="570" font-size="16" class="soft">behind the cut everything is written again, 25 × a read</text>
+  <text x="38" y="592" font-size="16" class="soft">pays after 24 × (behind the cut) ÷ (cleared) requests</text>
+
+  <text x="20" y="640" font-size="21">Does less text answer better?</text>
+  <text x="38" y="670" font-size="18">small model:  28% → 83%</text>
+  <text x="38" y="696" font-size="18">larger model: 98% → 96%, an eighth of the text</text>
+  <text x="38" y="722" font-size="18">the needed note cut: 0% for both</text>
+
+  <text x="20" y="764" font-size="15" class="soft">a scripted run with real counts, and recordings of SmolLM2.</text>
+  <text x="20" y="784" font-size="15" class="soft">measure your own: solved tasks and cost per solved task.</text>
+</svg>

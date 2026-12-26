@@ -2363,9 +2363,17 @@
         {
           "id": "10-agents/context-engineering-trimming",
           "title": "Context engineering 2: trim it",
-          "build": "Cut tool definitions, results and history, and compare quality and cost",
-          "status": "planned",
-          "moving": true
+          "build": "Three cuts on one agent run: tool definitions, results and history. For each cut a test that says which facts the next step lost, and the bill with and without a prompt cache.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "context-window",
+            "stateless-api",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/compaction-build-it",
