@@ -2169,6 +2169,14 @@
     "lesson": "12-production/guardrails-and-personal-data~the-idea"
   },
   {
+    "id": "plan-and-execute",
+    "term": "Plan and execute",
+    "short": "A way to run an agent: the model writes all steps first, code runs them one after another, and the model is asked again only when a step fails or the plan is done.",
+    "example": "Find a day, find a room, order lunch, book, invite: one call for the plan, one for the answer, and none in between.",
+    "loose": "Also called planning or plan-then-execute. Some products use the word for a plan that a person approves before the agent starts.",
+    "lesson": "10-agents/pattern-planning~the-idea"
+  },
+  {
     "id": "poka-yoke",
     "term": "Poka-yoke",
     "short": "Shaping something so that it is hard to use wrongly. A word from Japanese manufacturing. For a tool: arguments that leave few ways to make a mistake.",
@@ -2458,6 +2466,13 @@
     "lesson": "12-production/rate-limits-and-timeouts~step-2-two-buckets-one-line"
   },
   {
+    "id": "re-planning",
+    "term": "Re-planning",
+    "short": "Asking the model for a new plan after a step failed. It gets the finished steps with their results and the failures, and plans only what is left.",
+    "example": "The room is taken, the day and the lunch still hold. The new plan is: find another room, book it, invite.",
+    "lesson": "10-agents/pattern-planning~the-idea"
+  },
+  {
     "id": "react",
     "term": "ReAct",
     "short": "A way to run an agent, from a paper of 2022: the model writes a thought and an action, the program runs the action and writes back an observation, and so on.",
@@ -2616,6 +2631,13 @@
     "short": "A CI job that a branch's protection rule insists on. Until it is green, the pull request cannot be merged. A job that is not required can be red and ignored.",
     "example": "The job eval-gate runs on every pull request. Only after it is marked as required does a red result stop the merge.",
     "lesson": "11-evals/regression-gates-in-ci~the-workflow-file"
+  },
+  {
+    "id": "reranking",
+    "term": "Reranking",
+    "short": "A second stage after a fast search: a slower model scores the first few results against the question, and they are sorted by that score. It cannot bring back what the search missed.",
+    "example": "The search returns 82 pieces in order. A cross-encoder reads the first 10, and the piece at place 7 moves to place 1.",
+    "lesson": "9-rag/reranking~the-idea"
   },
   {
     "id": "mcp-resource",

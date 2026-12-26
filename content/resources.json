@@ -3868,7 +3868,8 @@
       "9-rag/retrieval-metrics",
       "9-rag/hybrid-search",
       "9-rag/chunking",
-      "9-rag/rag-from-scratch"
+      "9-rag/rag-from-scratch",
+      "9-rag/reranking"
     ]
   },
   {
@@ -6015,6 +6016,126 @@
     "date": "2026-12-26",
     "lessons": [
       "9-rag/keeping-an-index-in-sync"
+    ]
+  },
+  {
+    "id": "rewoo-paper",
+    "title": "Xu and others: ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+    "url": "https://arxiv.org/abs/2305.18323",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The plan with placeholders, measured against ReAct. Read table 3, where every tool fails, and the section on limitations.",
+    "date": "2023-05-23",
+    "lessons": [
+      "10-agents/pattern-planning"
+    ]
+  },
+  {
+    "id": "llmcompiler-paper",
+    "title": "Kim and others: An LLM Compiler for Parallel Function Calling",
+    "url": "https://arxiv.org/abs/2312.04511",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A plan as a graph: steps that do not need each other run at the same time, and results can lead to a new plan. Section 3.4 is short and explains when.",
+    "date": "2023-12-07",
+    "lessons": [
+      "10-agents/pattern-planning"
+    ]
+  },
+  {
+    "id": "kambhampati-llm-modulo",
+    "title": "Kambhampati and others: LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks",
+    "url": "https://arxiv.org/abs/2402.01817",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case for a checker outside the model. A position from 2024 with a strong title: read it for the design, and test the claim on your own model.",
+    "date": "2024-02-02",
+    "lessons": [
+      "10-agents/pattern-planning"
+    ]
+  },
+  {
+    "id": "claude-code-permission-modes",
+    "title": "Claude Code docs: Permission modes",
+    "url": "https://code.claude.com/docs/en/permission-modes",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Plan mode in a product: what the agent may do while it plans, and what you can answer when it shows the plan.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/pattern-planning"
+    ]
+  },
+  {
+    "id": "berkeley-llm-agents-f24",
+    "title": "UC Berkeley: Large Language Model Agents (fall 2024)",
+    "url": "https://rdi.berkeley.edu/llm-agents/f24",
+    "kind": "course",
+    "cost": "free",
+    "adds": "A lecture course on agents with a reading list. For planning, see the readings of 21 and 28 October.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/pattern-planning"
+    ]
+  },
+  {
+    "id": "nogueira-cho-bert-reranking",
+    "title": "Nogueira and Cho: Passage Re-ranking with BERT",
+    "url": "https://arxiv.org/abs/1901.04085",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Five pages that started the design used here: BM25 finds 1,000 passages, a transformer scores each with the question. Read section 2 for the input and the training loss.",
+    "date": "2019-01-13",
+    "lessons": [
+      "9-rag/reranking"
+    ]
+  },
+  {
+    "id": "drowning-in-documents",
+    "title": "Jacob et al.: Drowning in Documents",
+    "url": "https://arxiv.org/abs/2411.11767",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What happens when a reranker reads far more candidates: gains first, then losses. Read it before you raise the depth.",
+    "date": "2025-07-11",
+    "lessons": [
+      "9-rag/reranking"
+    ]
+  },
+  {
+    "id": "sbert-retrieve-rerank",
+    "title": "Sentence Transformers: Retrieve and re-rank",
+    "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same two stages with the real library, and a notebook that searches Simple English Wikipedia.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/reranking"
+    ]
+  },
+  {
+    "id": "ms-marco-minilm-l6",
+    "title": "Model page: ms-marco-MiniLM-L6-v2",
+    "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The cross-encoder recorded in the lesson: code to run it, and a table of its smaller and larger relatives with quality and speed.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/reranking"
+    ]
+  },
+  {
+    "id": "cohere-rerank-best-practices",
+    "title": "Cohere: Best practices for using Rerank",
+    "url": "https://docs.cohere.com/docs/reranking-best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The limits of a hosted reranker, and a short recipe for finding a score threshold from your own examples.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/reranking"
     ]
   }
 ]

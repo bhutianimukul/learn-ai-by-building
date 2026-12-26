@@ -2143,9 +2143,15 @@
         {
           "id": "10-agents/pattern-reflection",
           "title": "Patterns 3: reflection and evaluator-optimizer",
-          "build": "A generate, critique, revise loop and a test of when it helps",
-          "status": "planned",
-          "moving": false
+          "build": "A loop that drafts, criticises and drafts again, run with three different critics on the same 20 questions. Then a count of what each critic fixed, missed and broke, and a formula that says when a second look pays.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/pattern-planning",
