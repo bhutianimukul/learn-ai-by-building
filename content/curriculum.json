@@ -647,9 +647,16 @@
         {
           "id": "1-neural-networks/baseline-first",
           "title": "When a simple baseline beats a neural network or an LLM",
-          "build": "Three tasks, three approaches each, one honest table",
-          "status": "planned",
-          "moving": false
+          "build": "Three tasks with three approaches each, from \"always say the same\" to a network or a language model, in one honest table. Then a monthly bill that decides which one to ship.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "python-comprehensions",
+            "expected-value"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/project-digit-classifier",

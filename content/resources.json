@@ -8404,7 +8404,8 @@
       "1-neural-networks/vectors-and-dot-products",
       "1-neural-networks/an-mlp",
       "3-transformer/attention-the-idea",
-      "3-transformer/self-attention"
+      "3-transformer/self-attention",
+      "3-transformer/positional-encoding"
     ]
   },
   {
@@ -10965,7 +10966,8 @@
     "date": "2023-01-17",
     "lessons": [
       "3-transformer/attention-the-idea",
-      "3-transformer/self-attention"
+      "3-transformer/self-attention",
+      "3-transformer/positional-encoding"
     ]
   },
   {
@@ -11087,6 +11089,18 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "2-language-models/mlp-language-model"
+    ]
+  },
+  {
+    "id": "kazemnejad-positional-encoding-2023",
+    "title": "Kazemnejad et al.: The Impact of Positional Encoding on Length Generalization",
+    "url": "https://arxiv.org/abs/2305.19466",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Compares the common ways of giving positions with giving none, on texts longer than the training texts. Read the abstract for the surprise: with a mask, a model without any positions does best on their tasks.",
+    "date": "2023-05-31",
+    "lessons": [
+      "3-transformer/positional-encoding"
     ]
   }
 ]

@@ -2915,6 +2915,13 @@
     "lesson": "8-building/prompting-examples~measure-the-lean"
   },
   {
+    "id": "learned-positions",
+    "term": "Learned position table",
+    "short": "One row of trained numbers per position, added to the token's vector. The longest text is fixed by the number of rows.",
+    "example": "GPT-2 has 1,024 rows. There is no row for a later token.",
+    "lesson": "3-transformer/positional-encoding~a-learned-table-and-its-empty-rows"
+  },
+  {
     "id": "learning-curve",
     "term": "Learning curve",
     "short": "The score on held-out data for growing amounts of training data. If it still climbs at the right end, more data will help.",
@@ -4100,6 +4107,13 @@
     "short": "An eval for long prompts: keep the question and the documents fixed, move the one document that holds the answer, and score recall at each position.",
     "example": "The same question with the right note 1st, 5th, 10th, 15th and 20th of 20. In this course's recording a small model was right 15, 10, 4, 3 and 1 times out of 24.",
     "lesson": "8-building/prompting-long-documents~the-idea"
+  },
+  {
+    "id": "positional-encoding",
+    "term": "Positional encoding",
+    "short": "Numbers that tell a model where a token stands. Attention alone does not see the order of earlier tokens, so the position must be put into the numbers.",
+    "example": "With a clock that takes a quarter turn per word, position 1 is [1, 0]. It is added to the word's vector.",
+    "lesson": "3-transformer/positional-encoding~the-idea"
   },
   {
     "id": "post-filter",
@@ -5293,6 +5307,13 @@
     "short": "A program, often a language model, that plays the user in a test conversation. It has a goal and some knowledge, answers the agent, and says when it is finished.",
     "example": "It wants a refund for the floor lamp and does not know the order number. Asked for the number, it says so and names the lamp.",
     "lesson": "11-evals/multi-turn-evals~the-idea"
+  },
+  {
+    "id": "sinusoidal-positions",
+    "term": "Sinusoidal positions",
+    "short": "Positions written as the hands of many clocks with different speeds: sine says how far right a hand points, cosine how far up. Nothing is learned.",
+    "example": "With 4 numbers per position, row 1 is [0.841, 0.54, 0.01, 1].",
+    "lesson": "3-transformer/positional-encoding~step-4-many-clocks"
   },
   {
     "id": "agent-skill",
