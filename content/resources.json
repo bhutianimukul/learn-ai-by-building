@@ -8,7 +8,8 @@
     "adds": "The same build in 2 hours 13 minutes, with the regex split, special tokens and SentencePiece. Chapters 23:50 to 57:36 match this lesson.",
     "date": "2024-02-20",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "2-language-models/tokenizers-in-practice"
     ]
   },
   {
@@ -82,7 +83,8 @@
     "adds": "Paste text and see token boundaries and ids for several OpenAI encodings.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "2-language-models/tokenizers-in-practice"
     ]
   },
   {
@@ -106,7 +108,8 @@
     "adds": "The production tokenizer library. Its model.py is the authoritative table of which model uses which encoding, and it includes a small educational BPE trainer.",
     "date": "2026-11-08",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "2-language-models/tokenizers-in-practice"
     ]
   },
   {
@@ -785,7 +788,8 @@
     "date": "2026-12-25",
     "lessons": [
       "0-start/messages",
-      "0-start/kinds-of-models"
+      "0-start/kinds-of-models",
+      "2-language-models/tokenizers-in-practice"
     ]
   },
   {
@@ -9975,7 +9979,8 @@
     "adds": "The same repairs on a network that generates names, with histograms of every layer, and then batch normalisation.",
     "date": "2022-10-04",
     "lessons": [
-      "1-neural-networks/weight-initialisation"
+      "1-neural-networks/weight-initialisation",
+      "2-language-models/batchnorm-and-activations"
     ]
   },
   {
@@ -10985,6 +10990,66 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "1-neural-networks/project-digit-classifier"
+    ]
+  },
+  {
+    "id": "hf-transformers-tokenizer-docs",
+    "title": "Hugging Face Transformers: Tokenizer",
+    "url": "https://huggingface.co/docs/transformers/main_classes/tokenizer",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The reference for every setting named here. Search the page for split_special_tokens and add_special_tokens.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/tokenizers-in-practice"
+    ]
+  },
+  {
+    "id": "ioffe-batchnorm-2015",
+    "title": "Ioffe and Szegedy: Batch Normalization",
+    "url": "https://arxiv.org/abs/1502.03167",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The original. Algorithm 1 is the formula you coded and section 3.1 is the switch to stored statistics for serving.",
+    "date": "2015-02-11",
+    "lessons": [
+      "2-language-models/batchnorm-and-activations"
+    ]
+  },
+  {
+    "id": "ba-layernorm-2016",
+    "title": "Ba, Kiros and Hinton: Layer Normalization",
+    "url": "https://arxiv.org/abs/1607.06450",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Why normalising along the row suits sequences. The abstract gives all the reasons.",
+    "date": "2016-07-21",
+    "lessons": [
+      "2-language-models/batchnorm-and-activations"
+    ]
+  },
+  {
+    "id": "santurkar-batchnorm-2018",
+    "title": "Santurkar et al.: How Does Batch Normalization Help Optimization?",
+    "url": "https://arxiv.org/abs/1805.11604",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Tests the original explanation and argues against it. A good example of a method that worked before anyone could say why.",
+    "date": "2018-05-29",
+    "lessons": [
+      "2-language-models/batchnorm-and-activations"
+    ]
+  },
+  {
+    "id": "pytorch-batchnorm1d",
+    "title": "PyTorch: BatchNorm1d",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.BatchNorm1d.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The defaults, what happens in evaluation mode, and the two different variance formulas.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/batchnorm-and-activations"
     ]
   }
 ]

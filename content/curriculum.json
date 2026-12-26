@@ -654,9 +654,16 @@
         {
           "id": "1-neural-networks/project-digit-classifier",
           "title": "Project: a classifier, trained and debugged",
-          "build": "An MLP on digits with a proper split, a learning curve and an error analysis",
-          "status": "planned",
-          "moving": false
+          "build": "A network that reads digits, with a split by writer, checks before the first training run, a held-out curve that picks the round to keep, an error analysis that says what to do next, and a learning curve that proves it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "softmax",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         }
       ]
     },

@@ -474,6 +474,14 @@
     "lesson": "0-start/tokens-and-cost~the-idea"
   },
   {
+    "id": "batch-normalisation",
+    "term": "Batch normalisation",
+    "short": "A layer that takes each neuron's scores over the batch, subtracts their mean and divides by their spread, then applies a trained gain and shift. When serving it uses stored averages.",
+    "example": "The scores 2, 4, 6 and 8 become −1.34, −0.45, 0.45 and 1.34.",
+    "loose": "Usually shortened to batch norm or BN.",
+    "lesson": "2-language-models/batchnorm-and-activations~the-idea"
+  },
+  {
     "id": "bayes-rule",
     "term": "Bayes' rule",
     "short": "The rule that turns P(b | a) into P(a | b). It needs to know how common a and b are.",
@@ -1230,6 +1238,13 @@
     "lesson": "11-evals/error-analysis-read-the-outputs~when-your-standard-moves"
   },
   {
+    "id": "cross-attention",
+    "term": "Cross-attention",
+    "short": "Attention where the queries come from one text and the keys and values from another.",
+    "example": "In translation, 3 words being written ask 5 words of the original. The table of scores is 3 × 5.",
+    "lesson": "3-transformer/self-attention~when-the-questions-come-from-another-text"
+  },
+  {
     "id": "cross-encoder",
     "term": "Cross-encoder",
     "short": "A model that reads a question and a document together and gives one score for the pair. Nothing can be prepared in advance, so it is used on a few candidates only.",
@@ -1285,6 +1300,13 @@
     "short": "The description of a database: its tables, their columns and how the tables are linked.",
     "example": "orders(id, customer_id, status, placed_on), where customer_id points to customers.id.",
     "lesson": "8-building/project-text-to-sql"
+  },
+  {
+    "id": "dead-neuron",
+    "term": "Dead neuron",
+    "short": "A ReLU neuron that answers 0 for every example. Its slope is 0 too, so training does not bring it back by itself.",
+    "example": "After a start with weights that were too large, all 20 neurons of four layers answered 0 and the loss stayed at guessing.",
+    "lesson": "2-language-models/batchnorm-and-activations~the-idea"
   },
   {
     "id": "dead-letter-queue",
@@ -2482,6 +2504,13 @@
     "lesson": "8-building/prompting-examples~what-the-papers-measured"
   },
   {
+    "id": "incremental-decoder",
+    "term": "Incremental decoder",
+    "short": "A decoder that keeps the bytes of an unfinished character until the rest arrives, so a stream never shows a broken character.",
+    "example": "After the bytes f0 9f 8f it shows nothing. After bd it shows the whole character.",
+    "lesson": "2-language-models/tokenizers-in-practice~when-the-bytes-never-become-text"
+  },
+  {
     "id": "independence",
     "term": "Independent",
     "short": "Two things are independent when knowing one tells you nothing about the other. Only then may you multiply their plain probabilities.",
@@ -2833,6 +2862,14 @@
     "example": "A key copied in step 2 and deleted in step 3 is still in layer 2.",
     "loose": "Nothing to do with the layers of a neural network.",
     "lesson": "12-production/a-containerised-api~the-idea"
+  },
+  {
+    "id": "layer-normalisation",
+    "term": "Layer normalisation",
+    "short": "Normalising over the neurons of one example, not over the batch. It needs no other examples and does the same in training and in serving.",
+    "example": "A row with the values 1 and 3 becomes −1 and 1, whatever else is in the batch.",
+    "loose": "Usually shortened to layer norm.",
+    "lesson": "2-language-models/batchnorm-and-activations~layer-normalisation"
   },
   {
     "id": "layout-analysis",
@@ -5064,6 +5101,13 @@
     "lesson": "12-production/traces~the-idea"
   },
   {
+    "id": "self-attention",
+    "term": "Self-attention",
+    "short": "Attention where queries, keys and values all come from the same text: each token looks at the others in its own sequence.",
+    "example": "In \"the tired cat slept\", slept gives cat a share of 0.81 in our hand-made head.",
+    "lesson": "3-transformer/self-attention~the-idea"
+  },
+  {
     "id": "self-consistency",
     "term": "Self-consistency (voting)",
     "short": "Run the same step-by-step prompt several times with sampling and take the answer that comes up most often. It costs one full run for every vote.",
@@ -5357,6 +5401,13 @@
     "example": "OpenAI lets you set a hard monthly limit on one API key; over it, requests return 429 with the code api_key_spend_limit_exceeded.",
     "loose": "A spend alert is not a limit: it sends a notification and traffic continues.",
     "lesson": "8-building/first-api-call~before-you-spend-anything"
+  },
+  {
+    "id": "split-pattern",
+    "term": "Split pattern",
+    "short": "The regular expression that cuts text into chunks before a tokenizer merges anything. Merges never cross a chunk, so the pattern is part of the tokenizer.",
+    "example": "GPT-4o's pattern takes at most three digits at a time: 1234567 becomes 123, 456, 7.",
+    "lesson": "2-language-models/tokenizers-in-practice~the-idea"
   },
   {
     "id": "change-split",

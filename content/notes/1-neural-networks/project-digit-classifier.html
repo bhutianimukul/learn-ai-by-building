@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary: check the starting loss, 2.303 for ten classes, and that ten pictures can be learned by heart. Split by writer: 98 percent with a split by picture, 83 on new writers. Keep the round with the lowest held-out loss. Group the mistakes: 2 of 20 writers made 11 of 30. The learning curve climbs from 82.5 to 96.0 percent, so collect more writers. One pixel to the side costs 28 points. On the test set: 91.2, and 97.0 with 120 writers, while the nearest picture gets 99.2.">
+  <text x="20" y="42" font-size="30">Train it, then debug it</text>
+  <path class="ink hl" d="M20 54 C100 60 210 50 318 56"/>
+
+  <text x="20" y="96" font-size="21">Before the long run</text>
+  <text x="38" y="124" font-size="17">starting loss = ln(classes): 2.303 for ten</text>
+  <text x="38" y="150" font-size="17">ten pictures by heart, or there is a bug</text>
+
+  <text x="20" y="196" font-size="21">Split by writer</text>
+  <text x="38" y="224" font-size="17">by picture: 98.3%. new writers: 83.0%</text>
+  <path class="ink no" d="M36 218 L166 218"/>
+  <text x="38" y="248" font-size="16" class="soft">what will be new in production? split by that</text>
+
+  <text x="20" y="294" font-size="21">The slope is short</text>
+  <text x="38" y="322" font-size="17">share − 1 for the right digit, share − 0 else</text>
+
+  <text x="20" y="368" font-size="21">Read the mistakes</text>
+  <text x="38" y="396" font-size="17">by digit: spread. 2 of 20 writers: 11 of 30</text>
+  <path class="ink hl" d="M180 404 C230 408 290 402 344 406"/>
+
+  <text x="20" y="450" font-size="21">Learning curve: 5, 10, 20, 40 writers</text>
+  <text x="38" y="478" font-size="17">82.5 → 87.5 → 92.8 → 96.0%: collect more</text>
+  <text x="38" y="502" font-size="16" class="soft">4 × neurons 93.0, 4 × rounds 93.5, 4 × writers 96.8</text>
+
+  <text x="20" y="548" font-size="21">One pixel to the right: 91 → 63%</text>
+  <text x="38" y="576" font-size="17">train on moved copies too</text>
+  <text x="38" y="600" font-size="16" class="soft">the held-out set never showed it</text>
+
+  <text x="20" y="646" font-size="21">Test set, once, at the end</text>
+  <text x="38" y="674" font-size="17">30 writers 91.2%, 120 writers 97.0%</text>
+  <text x="38" y="700" font-size="17">nearest picture, 120 writers: 99.2%</text>
+  <text x="38" y="724" font-size="16" class="soft">1,210 numbers against 153,600</text>
+  <text x="20" y="770" font-size="16" class="soft">all digits were drawn by a program.</text>
+</svg>

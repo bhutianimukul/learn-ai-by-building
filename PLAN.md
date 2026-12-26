@@ -274,7 +274,7 @@ One project that grows: question answering over your own documents.
 - [x] `time-series` **Classical ML 9: time series** — build: a naive, a seasonal and a regression forecast, with a correct time-based split · source: Hyndman and Athanasopoulos, Forecasting: Principles and Practice
 - [x] `anomaly-detection` **Classical ML 10: anomaly detection** — build: z-scores and an isolation forest on a metrics stream · source: Liu et al., Isolation Forest (2008)
 - [ ] `baseline-first` **When a simple baseline beats a neural network or an LLM** — build: three tasks, three approaches each, one honest table · source: Grinsztajn et al., Why do tree-based models still outperform deep learning on tabular data? (2022)
-- [ ] `project-digit-classifier` **Project: a classifier, trained and debugged** — build: an MLP on digits with a proper split, a learning curve and an error analysis · source: this module
+- [x] `project-digit-classifier` **Project: a classifier, trained and debugged** — build: an MLP on digits with a proper split, a learning curve and an error analysis · source: this module
 
 ## 2 · Language models — `2-language-models`
 
