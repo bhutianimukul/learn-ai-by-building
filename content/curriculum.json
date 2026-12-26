@@ -1956,9 +1956,17 @@
         {
           "id": "9-rag/choosing-an-embedding-model",
           "title": "Choosing an embedding model",
-          "build": "Score three embedding models on your own 30 query-document pairs; dimensions, Matryoshka truncation, cost",
-          "status": "planned",
-          "moving": true
+          "build": "Score three embedding models on 32 questions of your own, decide with a rule you fixed in advance, and cut a vector to a twelfth of its size to see what is lost.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "cosine-similarity",
+            "reading-a-benchmark-claim"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/brute-force-search",

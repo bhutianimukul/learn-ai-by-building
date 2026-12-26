@@ -224,7 +224,8 @@
       "fine-tuning"
     ],
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/choosing-an-embedding-model"
     ],
     "problem": "Food searches in India mix dish names, cuisines, diets and occasions, and a customer can only order from restaurants within about 5 kilometres. They report a limit of 100 milliseconds to turn a search query into a vector, on machines without graphics cards.",
     "built": "They started from two small open embedding models, all-mpnet-base-v2 and all-MiniLM-L6-v2 (the model that runs in this lesson), chosen as \"the smallest available models\" that met the time limit. They trained both further on their own data in two stages: first on 996,000 texts built from past orders, then on more than 300,000 pairs of a query and a matching dish. They compared the results with keyword search.",

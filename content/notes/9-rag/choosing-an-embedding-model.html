@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 748" style="max-width:34rem" role="img" aria-label="Summary of choosing an embedding model. A scoreboard makes the shortlist, your own questions decide. Compare in pairs, ignore ties, and use a rule fixed in advance: replace the cheapest model only if a coin would split that unevenly less than 5 times in 100. On 32 practice questions E5 was 6 better and 5 worse than MiniLM, Nomic 6 better and 2 worse, so neither replaced it. MRR on practice and held out: MiniLM 0.814 and 0.737, E5 0.830 and 0.859, Nomic 0.864 and 0.830. Matryoshka: keep the first numbers and scale to length 1. Nomic from 768 to 64 went from 0.864 to 0.824, MiniLM from 384 to 64 went from 0.814 to 0.645. The cutoff and the prefix belong to one model.">
+  <text x="20" y="42" font-size="28">Which embedding model?</text>
+  <path class="ink hl" d="M18 52 C110 58 230 48 322 54"/>
+
+  <text x="20" y="92" font-size="20">scoreboard</text>
+  <path class="ink" d="M124 86 L152 86 M142 79 L154 86 L142 93"/>
+  <text x="164" y="92" font-size="20">2 or 3 names</text>
+  <text x="20" y="122" font-size="20">your questions</text>
+  <path class="ink" d="M162 116 L190 116 M180 109 L192 116 L180 123"/>
+  <text x="202" y="122" font-size="20">1 model</text>
+
+  <text x="20" y="170" font-size="20">rule first, then scores</text>
+  <text x="38" y="198" font-size="17">start from the cheapest model</text>
+  <text x="38" y="222" font-size="17">count better and worse. ties say nothing</text>
+  <text x="38" y="246" font-size="17">replace it only if a coin does this</text>
+  <text x="38" y="270" font-size="17">less than 5 times in 100</text>
+  <path class="ink hl" d="M36 279 Q130 285 232 278"/>
+
+  <text x="20" y="318" font-size="20">MRR, 32 questions each</text>
+  <text x="142" y="344" font-size="16" class="soft">practice</text>
+  <text x="236" y="344" font-size="16" class="soft">held out</text>
+  <text x="330" y="344" font-size="16" class="soft">better : worse</text>
+  <text x="38" y="370" font-size="18">MiniLM</text>
+  <text x="146" y="370" font-size="18">0.814</text>
+  <text x="240" y="370" font-size="18">0.737</text>
+  <text x="38" y="396" font-size="18">E5</text>
+  <text x="146" y="396" font-size="18">0.830</text>
+  <text x="240" y="396" font-size="18">0.859</text>
+  <text x="346" y="396" font-size="18">6 : 5</text>
+  <text x="38" y="422" font-size="18">Nomic</text>
+  <text x="146" y="422" font-size="18">0.864</text>
+  <text x="240" y="422" font-size="18">0.830</text>
+  <text x="346" y="422" font-size="18">6 : 2</text>
+  <text x="38" y="450" font-size="17">nobody wins. 6 : 2 needs about 96 questions</text>
+
+  <text x="20" y="500" font-size="20">Matryoshka: keep the first numbers,</text>
+  <text x="20" y="526" font-size="20">then scale to length 1</text>
+  <path class="ink hl" d="M18 535 Q110 541 212 534"/>
+  <text x="38" y="562" font-size="17">Nomic 768 to 64:  0.864 to 0.824</text>
+  <text x="38" y="586" font-size="17">MiniLM 384 to 64:  0.814 to 0.645</text>
+  <text x="38" y="608" font-size="16" class="soft">MiniLM was not trained for it</text>
+
+  <text x="20" y="654" font-size="20">belongs to one model:</text>
+  <text x="38" y="682" font-size="17">its vectors, its cutoff, its prefix</text>
+  <text x="38" y="706" font-size="16" class="soft">E5 never scores below 0.69 here.</text>
+  <text x="38" y="728" font-size="16" class="soft">no error when one of them is wrong</text>
+</svg>

@@ -493,7 +493,8 @@
     "date": "2026-08-19",
     "lessons": [
       "0-start/what-an-llm-is",
-      "2-language-models/bigram-model"
+      "2-language-models/bigram-model",
+      "2-language-models/perplexity"
     ]
   },
   {
@@ -1040,7 +1041,8 @@
     "adds": "How a hosted embedding API is called, with search, clustering and classification examples. Its FAQ answers which distance to use and why a score is not a probability. Calling the API costs money.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/choosing-an-embedding-model"
     ]
   },
   {
@@ -1064,7 +1066,8 @@
     "adds": "The public scoreboard for embedding models, by language and by task. Use it to shortlist models, then test on your own text.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/choosing-an-embedding-model"
     ]
   },
   {
@@ -1076,7 +1079,8 @@
     "adds": "The source of shortened embeddings: how to train so that the first numbers of a vector are a usable embedding by themselves.",
     "date": "2022-05-26",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/choosing-an-embedding-model"
     ]
   },
   {
@@ -1088,7 +1092,8 @@
     "adds": "The Matryoshka idea explained for text models, with code to train and to cut vectors short using the Sentence Transformers library.",
     "date": "2024-02-23",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "9-rag/choosing-an-embedding-model"
     ]
   },
   {
@@ -8405,7 +8410,10 @@
       "1-neural-networks/an-mlp",
       "3-transformer/attention-the-idea",
       "3-transformer/self-attention",
-      "3-transformer/positional-encoding"
+      "3-transformer/positional-encoding",
+      "3-transformer/scaling-and-the-causal-mask",
+      "2-language-models/rnns-and-lstms",
+      "3-transformer/multi-head-attention"
     ]
   },
   {
@@ -9416,7 +9424,8 @@
     "adds": "Measures GPT-2 Large on one text in two ways and gets 19.44 and 16.44. With code.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "1-neural-networks/entropy-and-cross-entropy"
+      "1-neural-networks/entropy-and-cross-entropy",
+      "2-language-models/perplexity"
     ]
   },
   {
@@ -10967,7 +10976,9 @@
     "lessons": [
       "3-transformer/attention-the-idea",
       "3-transformer/self-attention",
-      "3-transformer/positional-encoding"
+      "3-transformer/positional-encoding",
+      "3-transformer/scaling-and-the-causal-mask",
+      "3-transformer/multi-head-attention"
     ]
   },
   {
@@ -11061,10 +11072,11 @@
     "url": "https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf",
     "kind": "paper",
     "cost": "free",
-    "adds": "The paper behind this lesson. Section 1.1 explains in one page why shared word features help with sentences never seen. Equation 1 is your forward function.",
+    "adds": "The first neural model of the kind you build in this module. Section 1.1 explains in one page why shared word features help with sentences never seen. Section 4 grades it by perplexity.",
     "date": "2003-02",
     "lessons": [
-      "2-language-models/mlp-language-model"
+      "2-language-models/mlp-language-model",
+      "2-language-models/perplexity"
     ]
   },
   {
@@ -11101,6 +11113,174 @@
     "date": "2023-05-31",
     "lessons": [
       "3-transformer/positional-encoding"
+    ]
+  },
+  {
+    "id": "pytorch-sdpa",
+    "title": "PyTorch: scaled_dot_product_attention",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The function that real code calls. The page prints an equivalent version in Python: find the root, the mask and the softmax. Read the note about what True means in a mask.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "3-transformer/scaling-and-the-causal-mask"
+    ]
+  },
+  {
+    "id": "karpathy-min-char-rnn",
+    "title": "Karpathy: min-char-rnn.py",
+    "url": "https://gist.github.com/karpathy/d4dee566867f8291f086",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A character RNN with its backward pass and sampling in one short NumPy file. After this lesson you can read every line. Written for Python 2.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/rnns-and-lstms"
+    ]
+  },
+  {
+    "id": "olah-understanding-lstms",
+    "title": "Olah: Understanding LSTM Networks",
+    "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The best-known drawings of the LSTM, gate by gate, with the cell state as a conveyor belt.",
+    "date": "2015-08-27",
+    "lessons": [
+      "2-language-models/rnns-and-lstms"
+    ]
+  },
+  {
+    "id": "karpathy-rnn-effectiveness",
+    "title": "Karpathy: The Unreasonable Effectiveness of Recurrent Neural Networks",
+    "url": "https://karpathy.github.io/2015/05/21/rnn-effectiveness/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "What larger character models wrote, from Shakespeare to C code, and single cells that track things such as being inside a quote.",
+    "date": "2015-05-21",
+    "lessons": [
+      "2-language-models/rnns-and-lstms"
+    ]
+  },
+  {
+    "id": "bahdanau-attention-2014",
+    "title": "Bahdanau, Cho and Bengio: Neural Machine Translation by Jointly Learning to Align and Translate",
+    "url": "https://arxiv.org/abs/1409.0473",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Names the fixed-length state as the bottleneck and adds attention to an RNN. Figure 2 shows quality by sentence length.",
+    "date": "2014-09-01",
+    "lessons": [
+      "2-language-models/rnns-and-lstms"
+    ]
+  },
+  {
+    "id": "sutskever-seq2seq-2014",
+    "title": "Sutskever, Vinyals and Le: Sequence to Sequence Learning with Neural Networks",
+    "url": "https://arxiv.org/abs/1409.3215",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Translation with two LSTMs and one fixed state between them. Section 3.3 is the reversing trick from Experiment 2.",
+    "date": "2014-09-10",
+    "lessons": [
+      "2-language-models/rnns-and-lstms"
+    ]
+  },
+  {
+    "id": "mteb-paper-2022",
+    "title": "Muennighoff et al.: MTEB, Massive Text Embedding Benchmark",
+    "url": "https://arxiv.org/abs/2210.07316",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What stands behind the scoreboard: the kinds of task, the datasets, and the finding that no model led on all of them.",
+    "date": "2022-10-13",
+    "lessons": [
+      "9-rag/choosing-an-embedding-model"
+    ]
+  },
+  {
+    "id": "nomic-embed-v15-card",
+    "title": "nomic-embed-text-v1.5 model card",
+    "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A full recipe on one page: the prefixes, the step before cutting, and a table of scores for five vector sizes.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/choosing-an-embedding-model"
+    ]
+  },
+  {
+    "id": "e5-small-v2-card",
+    "title": "e5-small-v2 model card",
+    "url": "https://huggingface.co/intfloat/e5-small-v2",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Its short FAQ answers the two questions of this lesson: do I need the prefix, and why are all the cosines so high.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/choosing-an-embedding-model"
+    ]
+  },
+  {
+    "id": "su-roformer-2021",
+    "title": "Su et al.: RoFormer, Enhanced Transformer with Rotary Position Embedding",
+    "url": "https://arxiv.org/abs/2104.09864",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that introduced RoPE. Read section 3.1 for the goal in one formula and 3.2.2 for the matrix of many small turns.",
+    "date": "2021-04-20",
+    "lessons": [
+      "3-transformer/rope"
+    ]
+  },
+  {
+    "id": "eleutherai-rotary-2021",
+    "title": "EleutherAI: Rotary Embeddings, A Relative Revolution",
+    "url": "https://blog.eleuther.ai/rotary-embeddings/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A second explanation of RoPE, with the derivation, code and their own experiments. It shows why the method spread.",
+    "date": "2021-04-20",
+    "lessons": [
+      "3-transformer/rope"
+    ]
+  },
+  {
+    "id": "chen-position-interpolation-2023",
+    "title": "Chen et al.: Extending Context Window of Large Language Models via Positional Interpolation",
+    "url": "https://arxiv.org/abs/2306.15595",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What to do when the text is longer than in training: squeeze the positions and not stretch the model. The abstract and Figure 1 are enough for the idea.",
+    "date": "2023-06-27",
+    "lessons": [
+      "3-transformer/rope"
+    ]
+  },
+  {
+    "id": "clark-what-does-bert-look-at",
+    "title": "Clark et al.: What Does BERT Look At? An Analysis of BERT's Attention",
+    "url": "https://arxiv.org/abs/1906.04341",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Pictures of real heads, and a test of what each one finds. Some follow grammar, others mostly look at a separator.",
+    "date": "2019-06",
+    "lessons": [
+      "3-transformer/multi-head-attention"
+    ]
+  },
+  {
+    "id": "michel-sixteen-heads",
+    "title": "Michel, Levy and Neubig: Are Sixteen Heads Really Better than One?",
+    "url": "https://arxiv.org/abs/1905.10650",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "They remove heads from finished models and measure what is lost. Often it is little.",
+    "date": "2019-05",
+    "lessons": [
+      "3-transformer/multi-head-attention"
     ]
   }
 ]
