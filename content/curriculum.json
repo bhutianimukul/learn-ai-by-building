@@ -2230,9 +2230,17 @@
         {
           "id": "10-agents/mcp-3-a-real-server",
           "title": "MCP 3: a real server with the SDK",
-          "build": "Tools, resources and prompts over stdio",
-          "status": "planned",
-          "moving": true
+          "build": "A server with a tool, a resource and a prompt, in the style of the official Python SDK. You write the part that turns a function into a tool definition, register all three kinds, and decide which errors the model may read.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "json-schema",
+            "tool-calling-basics",
+            "python-classes-dunder"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-4-inspect-and-connect",

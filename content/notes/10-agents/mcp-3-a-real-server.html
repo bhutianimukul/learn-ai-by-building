@@ -1,0 +1,30 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of MCP 3: ask who decides. The model decides on a tool, the app on a resource, the user on a prompt. The SDK reads the function: the name becomes the tool's name, the docstring the description, the type hints the schema, and no default means required. So a rename breaks clients: after service became svc, 1 of 3 old requests worked, the resource. Errors: raise ToolError and the model reads why; on a crash only the log gets the reason; never return an error, because isError stays false. An address with braces is a template and is listed under templates. In a stdio server, never print.">
+  <text x="20" y="42" font-size="30">Ask: who decides?</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 262 54"/>
+
+  <text x="20" y="98" font-size="20">the model</text>  <text x="150" y="98" font-size="20">tool</text>      <text x="264" y="98" font-size="17">last_deploy(service)</text>
+  <text x="20" y="130" font-size="20">the app</text>   <text x="150" y="130" font-size="20">resource</text>  <text x="264" y="130" font-size="17">runbook://{service}</text>
+  <text x="20" y="162" font-size="20">the user</text>  <text x="150" y="162" font-size="20">prompt</text>    <text x="264" y="162" font-size="17">"start an incident"</text>
+
+  <text x="20" y="214" font-size="21">The SDK reads your function</text>
+  <text x="38" y="244" font-size="18">its name</text>       <path class="ink" d="M150 238 L190 238 M181 232 L191 238 L181 244"/> <text x="204" y="244" font-size="18">the tool's name</text>
+  <text x="38" y="270" font-size="18">docstring</text>      <path class="ink" d="M150 264 L190 264 M181 258 L191 264 L181 270"/> <text x="204" y="270" font-size="18">description, for the model</text>
+  <text x="38" y="296" font-size="18">type hints</text>     <path class="ink" d="M150 290 L190 290 M181 284 L191 290 L181 296"/> <text x="204" y="296" font-size="18">inputSchema</text>
+  <text x="38" y="322" font-size="18">no default</text>     <path class="ink" d="M150 316 L190 316 M181 310 L191 316 L181 322"/> <text x="204" y="322" font-size="18">required</text>
+
+  <text x="20" y="374" font-size="21">So a rename is a breaking change</text>
+  <text x="38" y="402" font-size="17">service became svc: 1 of 3 old requests worked</text>
+  <text x="38" y="426" font-size="15" class="soft">the resource. its address holds no parameter name</text>
+
+  <text x="20" y="478" font-size="21">A tool fails. Who should know why?</text>
+  <text x="38" y="508" font-size="18">raise ToolError("try …")</text>  <text x="282" y="508" font-size="18">the model</text>
+  <text x="38" y="536" font-size="18">a crash</text>       <text x="282" y="536" font-size="18">only my log</text>
+  <text x="38" y="564" font-size="18">return "Error: …"</text>          <text x="282" y="564" font-size="18">isError: false!</text>
+  <path class="ink no" d="M34 559 L186 552"/>
+  <text x="38" y="590" font-size="15" class="soft">ask: could a smarter model have avoided this?</text>
+
+  <text x="20" y="640" font-size="19">address with { }: look under templates</text>
+  <text x="20" y="668" font-size="19">stdio server: log, never print</text>
+  <text x="20" y="696" font-size="19">FastMCP in a tutorial = version 1. now MCPServer</text>
+  <text x="20" y="736" font-size="15" class="soft">our cells ran MiniServer. the SDK code was read, not run.</text>
+</svg>
