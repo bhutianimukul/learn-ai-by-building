@@ -3015,9 +3015,16 @@
         {
           "id": "12-production/a-containerised-api",
           "title": "Ship 1: a containerised API",
-          "build": "A FastAPI service with a Dockerfile, built and run in GitHub Actions",
-          "status": "planned",
-          "moving": false
+          "build": "The parts of an AI service that a demo leaves out: a status for every failure, a health check that answers while the model thinks, a stop that finishes replies, and an image without your key in it.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "api-request",
+            "api-key-safety"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/streaming-and-background-jobs",

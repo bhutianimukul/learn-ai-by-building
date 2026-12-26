@@ -6917,7 +6917,7 @@
     "url": "https://arxiv.org/abs/2608.06503",
     "kind": "paper",
     "cost": "free",
-    "adds": "The second test, continuing the run: the same moment continued with and without compression, and what goes wrong when compression repeats.",
+    "adds": "The second test, continuing the run: one compression judged by two continuations from the same state, and what goes wrong when compression repeats.",
     "date": "2026-08-06",
     "lessons": [
       "10-agents/compaction-what-it-forgot"

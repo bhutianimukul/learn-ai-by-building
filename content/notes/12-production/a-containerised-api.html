@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of a containerised API. Statuses: 422 the caller fixes it, 502 the model failed, 504 the model was too slow, and never show the vendor's error. A blocking client inside async def stops the whole server: live waited 1.0 seconds, with await 0.0. Live says no: restart. Ready says no: no traffic. Neither asks the model: during an outage of 120 seconds that gave 9 restarts and 51 lost requests. SIGTERM: not ready, finish replies, leave. The grace period is longer than the longest reply; docker stop gives 10 seconds. Use the square bracket form of CMD. Copy the package list first and the code last: 1 second instead of 61. A deleted key stays in its layer.">
+  <text x="20" y="42" font-size="30">A box that behaves well</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 326 54"/>
+
+  <text x="20" y="96" font-size="21">Every failure has a status</text>
+  <text x="38" y="124" font-size="17">422 your request   502 model failed   504 too slow</text>
+  <text x="38" y="148" font-size="16" class="soft">the vendor's own error goes to the log, not to the user</text>
+
+  <text x="20" y="194" font-size="21">async def + ordinary client</text>
+  <path class="ink no" d="M14 189 L276 181"/>
+  <text x="38" y="222" font-size="17">5 questions × 0.2 s: /live waits 1.0 s</text>
+  <text x="38" y="248" font-size="17">with await: 0.0 s</text>
+  <text x="38" y="272" font-size="16" class="soft">or plain def: a thread each, 40 at a time</text>
+
+  <text x="20" y="318" font-size="21">Two questions from outside</text>
+  <text x="38" y="346" font-size="18">/live: no</text>
+  <path class="ink" d="M118 340 L140 340 M132 334 L142 340 L132 346"/>
+  <text x="152" y="346" font-size="18">restart me</text>
+  <text x="38" y="374" font-size="18">/ready: no</text>
+  <path class="ink" d="M130 368 L152 368 M144 362 L154 368 L144 374"/>
+  <text x="164" y="374" font-size="18">no traffic for now</text>
+  <text x="38" y="402" font-size="17">neither asks the model</text>
+  <path class="ink hl" d="M36 409 Q120 415 208 408"/>
+  <text x="38" y="430" font-size="16" class="soft">an outage of 120 s: 9 restarts, 51 users lost for nothing</text>
+
+  <text x="20" y="476" font-size="21">Closing time</text>
+  <text x="38" y="504" font-size="17">SIGTERM: not ready, finish replies, leave</text>
+  <text x="38" y="530" font-size="17">grace period > longest reply</text>
+  <path class="ink hl" d="M36 537 Q140 543 254 536"/>
+  <text x="38" y="558" font-size="16" class="soft">docker stop: 10 s. a reply of 14 s is cut</text>
+  <text x="38" y="580" font-size="16" class="soft">CMD ["uvicorn", …]: brackets, or SIGTERM never arrives</text>
+
+  <text x="20" y="626" font-size="21">Package list, install, then code</text>
+  <text x="38" y="654" font-size="17">one changed line: 1 s, not 61 s</text>
+  <text x="38" y="676" font-size="16" class="soft">seconds are our assumption, the rule is Docker's</text>
+
+  <text x="20" y="720" font-size="20">COPY .env … RUN rm .env</text>
+  <path class="ink no" d="M14 715 L262 708"/>
+  <text x="38" y="746" font-size="16">the key is still in layer 2. replace it,</text>
+  <text x="38" y="768" font-size="16">and give the new one when the container starts</text>
+</svg>
