@@ -2350,9 +2350,16 @@
         {
           "id": "10-agents/mcp-4-inspect-and-connect",
           "title": "MCP 4: Inspector, Claude Code and Codex",
-          "build": "Test the server with MCP Inspector, then connect it to both coding agents",
-          "status": "planned",
-          "moving": true
+          "build": "A test that names the first broken step between your start command and the model, and the configuration that connects one server to Claude Code and to Codex without writing a secret down.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "json-schema",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-5-remote",

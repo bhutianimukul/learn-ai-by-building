@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of MCP 4. Climb from below: start, connect, list, call, and only then the model. The first four need no model. Same command, other place: the agent has its own folder and variables, so give the full path and name the secret. Claude Code: dollar and braces in env. Codex: env_vars. One name in two scopes: local, then project, then user; the first wins as a whole. Exit codes of the Inspector: 0 good, 3 login, 4 not reachable, 5 the server said no, 14 never started. The Inspector says hello the old way by default; for a new-only server use protocol-era modern.">
+  <text x="20" y="42" font-size="30">Climb from below</text>
+  <path class="ink hl" d="M18 52 C90 58 180 48 248 54"/>
+
+  <text x="20" y="94" font-size="19">1 start</text>    <text x="140" y="94" font-size="17">the program is found and lives</text>
+  <text x="20" y="122" font-size="19">2 connect</text> <text x="140" y="122" font-size="17">its first line is a message</text>
+  <text x="20" y="150" font-size="19">3 list</text>    <text x="140" y="150" font-size="17">the tool is there</text>
+  <text x="20" y="178" font-size="19">4 call</text>    <text x="140" y="178" font-size="17">no error, isError false</text>
+  <path class="ink" d="M18 190 L440 190"/>
+  <text x="20" y="214" font-size="19">5 model</text>   <text x="140" y="214" font-size="17">only now: names, descriptions</text>
+
+  <text x="20" y="264" font-size="21">Same command, other place</text>
+  <text x="38" y="292" font-size="18">python3 server.py</text>
+  <path class="ink no" d="M34 287 L184 280"/>
+  <text x="38" y="318" font-size="18">python3 /full/path/server.py</text>
+  <text x="38" y="342" font-size="15" class="soft">the agent has its own folder and its own variables</text>
+
+  <text x="20" y="390" font-size="21">Name the secret, never write it</text>
+  <text x="38" y="418" font-size="17">Claude Code</text> <text x="160" y="418" font-size="17">"env": {"T": "${T}"}</text>
+  <text x="38" y="444" font-size="17">Codex</text>       <text x="160" y="444" font-size="17">env_vars = ["T"]</text>
+  <text x="38" y="468" font-size="15" class="soft">misspelled? it starts, and the first call fails</text>
+
+  <text x="20" y="516" font-size="21">One name, two scopes (Claude Code)</text>
+  <text x="38" y="544" font-size="18">local, then project, then user</text>
+  <text x="38" y="568" font-size="15" class="soft">the first wins as a whole. nothing is merged</text>
+
+  <text x="20" y="616" font-size="21">Inspector exit codes</text>
+  <text x="38" y="644" font-size="17">0 good    3 login    4 not reachable</text>
+  <text x="38" y="668" font-size="17">5 the server said no    14 never started</text>
+  <text x="20" y="704" font-size="17">new-only server? --protocol-era modern</text>
+  <text x="20" y="744" font-size="15" class="soft">our cells ran a toy computer. the real tools were read, not run.</text>
+</svg>
