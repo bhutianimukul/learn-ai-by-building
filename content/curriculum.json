@@ -3075,9 +3075,16 @@
         {
           "id": "12-production/a-model-gateway",
           "title": "Survive 3: a model gateway",
-          "build": "One internal endpoint for all providers with keys, budgets, logging and routing",
-          "status": "planned",
-          "moving": true
+          "build": "One internal endpoint in front of two vendors. It checks the caller's key, picks a model, holds money, calls the vendor with its own key, and writes one log line for every request.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "api-key-safety",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/budgets-and-graceful-failure",

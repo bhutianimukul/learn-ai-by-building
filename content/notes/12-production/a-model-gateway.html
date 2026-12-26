@@ -1,0 +1,45 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of a model gateway. One internal service between all your code and all vendors. The doors in order: who are you, may you use this, is there money, who can answer, call with our key, settle and log. A refusal is logged too. The service's key stops at the gateway and the vendor's key starts there. Callers ask for a job such as quick, never for a model id, and the log names the model that answered. One noisy team took chat from 20 answers a minute to 4; a limit per key gave back 19. Anthropic's input tokens exclude the cached part and OpenAI's include it: the same request was logged at 0.002 and 0.042 dollars, and the truth was 0.004. Uptime multiplies: 0.999 times 0.9999 is 48 minutes down a month instead of 4.">
+  <text x="20" y="42" font-size="30">One door to every model</text>
+  <path class="ink hl" d="M18 52 C110 58 230 48 330 54"/>
+
+  <text x="20" y="94" font-size="19">12 services</text>
+  <path class="ink" d="M122 88 L176 88 M166 81 L178 88 L166 95"/>
+  <text x="188" y="94" font-size="21">gateway</text>
+  <path class="ink" d="M270 88 L324 88 M314 81 L326 88 L314 95"/>
+  <text x="336" y="94" font-size="19">all vendors</text>
+  <text x="96" y="118" font-size="15" class="soft">their own key</text>
+  <text x="262" y="118" font-size="15" class="soft">the vendor's key</text>
+  <text x="20" y="146" font-size="17">one key leaks: block 1, not 12. never log a key or a prompt</text>
+
+  <text x="20" y="194" font-size="21">The doors, in order</text>
+  <text x="38" y="222" font-size="18">1 who are you?</text>
+  <text x="250" y="222" font-size="16" class="soft">401. say nothing more</text>
+  <text x="38" y="248" font-size="18">2 may you use this?</text>
+  <text x="250" y="248" font-size="16" class="soft">403</text>
+  <text x="38" y="274" font-size="18">3 is there money?</text>
+  <text x="250" y="274" font-size="16" class="soft">hold the worst case</text>
+  <text x="38" y="300" font-size="18">4 who can answer?</text>
+  <text x="250" y="300" font-size="16" class="soft">503: next. 400: stop</text>
+  <text x="38" y="326" font-size="18">5 call · 6 settle, log</text>
+  <text x="250" y="326" font-size="16" class="soft">on EVERY path</text>
+  <path class="ink hl" d="M248 334 Q300 339 352 333"/>
+
+  <text x="20" y="378" font-size="21">Ask for a job, log the model</text>
+  <text x="38" y="406" font-size="18">asked: quick. used: gpt-6-luna</text>
+  <text x="38" y="432" font-size="16" class="soft">a new model behind the name is a release</text>
+
+  <text x="20" y="482" font-size="20">input_tokens means the same everywhere</text>
+  <path class="ink no" d="M14 477 L368 470"/>
+  <text x="38" y="512" font-size="17">Anthropic: without the cached part</text>
+  <text x="38" y="538" font-size="17">OpenAI: the total, cached part inside</text>
+  <text x="38" y="564" font-size="16" class="soft">one request: logged $0.002 and $0.042. true: $0.004</text>
+
+  <text x="20" y="612" font-size="21">One noisy team</text>
+  <text x="38" y="640" font-size="17">no rule: chat gets 4 of 20 a minute</text>
+  <text x="38" y="666" font-size="17">batch held to 40: chat gets 19 of 20</text>
+
+  <text x="20" y="714" font-size="21">Now it can fail for everybody</text>
+  <text x="38" y="742" font-size="18">0.999 × 0.9999: 48 min a month, not 4</text>
+  <path class="ink hl" d="M36 750 Q180 756 338 749"/>
+  <text x="38" y="774" font-size="16" class="soft">two copies. a cached key table. pinned versions</text>
+</svg>

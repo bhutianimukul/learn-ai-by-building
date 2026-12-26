@@ -742,6 +742,20 @@
     }
   },
   {
+    "date": "2026-03-24",
+    "title": "Two LiteLLM releases stole credentials",
+    "what": "PyPI versions 1.82.7 and 1.82.8 carried a credential stealer.",
+    "why": "A gateway holds every vendor key. Pin versions.",
+    "solidity": "Shipped",
+    "lessons": [
+      "12-production/a-model-gateway"
+    ],
+    "source": {
+      "title": "LiteLLM security update",
+      "url": "https://docs.litellm.ai/blog/security-update-march-2026"
+    }
+  },
+  {
     "date": "2026-03-06",
     "title": "Karpathy's autoresearch: an agent that edits and tests training code",
     "what": "An agent changes one training file, trains for five minutes, checks validation loss and keeps or discards the change.",
