@@ -276,9 +276,16 @@
         {
           "id": "1-neural-networks/entropy-and-cross-entropy",
           "title": "Entropy and cross-entropy",
-          "build": "Surprise in bits; cross-entropy as the loss; KL divergence",
-          "status": "planned",
-          "moving": false
+          "build": "Surprise in bits, then its average, cross-entropy, which is the loss a language model is trained on. Then perplexity, and KL divergence as the part of the loss that training can remove.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "probability-distribution-basics",
+            "next-token-prediction"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/derivatives-by-nudging",
