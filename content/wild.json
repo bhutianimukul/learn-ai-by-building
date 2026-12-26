@@ -886,7 +886,8 @@
       "hallucination"
     ],
     "lessons": [
-      "8-building/prompting-long-documents"
+      "8-building/prompting-long-documents",
+      "9-rag/citations"
     ],
     "problem": "Endex builds an agent that does financial research for firms. Its answers have to point at the passages they rest on, and those references were produced by instructions in the prompt.",
     "built": "They moved the references out of the prompt and into Anthropic's Citations feature, where the API itself returns the quoted passage and where it sits in the document. Anthropic's announcement describes the older way in general: \"developers relied on complex prompts that instruct Claude to include source information, often resulting in inconsistent performance\".",

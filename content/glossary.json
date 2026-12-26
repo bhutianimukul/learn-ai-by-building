@@ -7,6 +7,14 @@
     "lesson": "8-building/prompting-clear-instructions~remove-one-line-at-a-time"
   },
   {
+    "id": "abstention",
+    "term": "Abstaining",
+    "short": "Refusing to answer on purpose, because the system does not have what it needs for an answer.",
+    "example": "On 18 held-out handbook questions a threshold on the search score refused 9: 8 rightly, because the answer was not in the prompt, and 1 wrongly.",
+    "loose": "Sometimes counted as a success whatever the question was. Ask how many of the refused questions could have been answered.",
+    "lesson": "9-rag/saying-i-dont-know~the-idea"
+  },
+  {
     "id": "access-control-list",
     "term": "Access control list (ACL)",
     "short": "The list, kept with a document, of who may read it.",
@@ -414,6 +422,13 @@
     "example": "6 of the last 12 calls failed, so the breaker opens. For 30 seconds every question goes straight to the backup, then one is sent as a probe.",
     "loose": "The words come from electricity, so closed is the healthy state.",
     "lesson": "12-production/fallbacks-and-outages~step-3-the-breaker"
+  },
+  {
+    "id": "citation-precision",
+    "term": "Citation precision and recall",
+    "short": "Precision: of all citations, the share that supports its sentence. Recall: of all sentences, the share that is fully supported by its citations.",
+    "example": "Four sentences, three with a citation, one of those three holds: precision 1/3, recall 1/4.",
+    "lesson": "9-rag/citations~two-numbers-for-a-whole-system"
   },
   {
     "id": "citations",

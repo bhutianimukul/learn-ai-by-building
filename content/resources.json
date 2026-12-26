@@ -2509,7 +2509,8 @@
     "adds": "How to have the API return the exact passage behind each part of an answer, with its position in the document. Read the short comparison with asking for quotes in the prompt.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/prompting-long-documents"
+      "8-building/prompting-long-documents",
+      "9-rag/citations"
     ]
   },
   {
@@ -4242,7 +4243,9 @@
     "adds": "Short, with example prompts: permission to say that the answer is missing, quotes first, and checking claims against sources.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "9-rag/rag-from-scratch"
+      "9-rag/rag-from-scratch",
+      "9-rag/citations",
+      "9-rag/saying-i-dont-know"
     ]
   },
   {
@@ -4992,7 +4995,8 @@
     "adds": "Splits RAG errors by whether the prompt held enough to answer, and shows what large and small models do in each case. ICLR 2025.",
     "date": "2024-11-09, revised 2025-04-23",
     "lessons": [
-      "9-rag/retrieval-or-generation"
+      "9-rag/retrieval-or-generation",
+      "9-rag/saying-i-dont-know"
     ]
   },
   {
@@ -5029,6 +5033,54 @@
     "date": "2023-05-23, revised 2023-10-11",
     "lessons": [
       "9-rag/faithfulness"
+    ]
+  },
+  {
+    "id": "liu-verifiability-2023",
+    "title": "Liu, Zhang and Liang: Evaluating Verifiability in Generative Search Engines",
+    "url": "https://arxiv.org/abs/2304.09848",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "People checked the citations of four search engines that write answers. Read how citation precision and recall are defined, and how fluent answers scored.",
+    "date": "2023-04-19",
+    "lessons": [
+      "9-rag/citations"
+    ]
+  },
+  {
+    "id": "gao-alce-2023",
+    "title": "Gao et al.: Enabling Large Language Models to Generate Text with Citations",
+    "url": "https://arxiv.org/abs/2305.14627",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A benchmark (ALCE) that checks citations automatically and compares the result with people's judgement.",
+    "date": "2023-05-24",
+    "lessons": [
+      "9-rag/citations"
+    ]
+  },
+  {
+    "id": "squad2-2018",
+    "title": "Rajpurkar, Jia and Liang: Know What You Don't Know (SQuAD 2.0)",
+    "url": "https://arxiv.org/abs/1806.03822",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to write questions without an answer that look as if they had one, and what they did to strong systems.",
+    "date": "2018-06-11",
+    "lessons": [
+      "9-rag/saying-i-dont-know"
+    ]
+  },
+  {
+    "id": "lucene-scores-as-percentages",
+    "title": "Apache Lucene wiki: Scores As Percentages",
+    "url": "https://cwiki.apache.org/confluence/display/LUCENE/ScoresAsPercentages",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One short page on why a search score cannot be compared between two questions.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/saying-i-dont-know"
     ]
   }
 ]

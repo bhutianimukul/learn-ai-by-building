@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of orchestrator and workers. A model splits the job for this question, so check the plan in code: no such page, same page twice, too many. Run workers together, with a time limit each and return_exceptions set to True, so every task ends as facts or an error. Merge by a rule, keep conflicts with source and date, and name what is missing. Time is lead plus slowest worker plus writer: 9 seconds against 18. Tokens in: 887 against 358 for one call.">
+  <text x="20" y="42" font-size="29">A model splits. Code checks.</text>
+  <path class="ink hl" d="M18 52 C120 58 270 48 386 54"/>
+
+  <text x="196" y="96" font-size="20">lead</text>
+  <path class="ink" d="M204 104 L92 134 M212 106 L204 134 M224 104 L322 134"/>
+  <text x="56" y="156" font-size="18">worker</text>
+  <text x="176" y="156" font-size="18">worker</text>
+  <text x="300" y="156" font-size="18">worker</text>
+  <path class="ink" d="M92 164 L198 194 M204 164 L212 192 M322 164 L230 194"/>
+  <text x="190" y="216" font-size="20">writer</text>
+  <text x="20" y="246" font-size="16" class="soft">always the same parts? then no lead: plain parallel calls</text>
+
+  <text x="20" y="290" font-size="21">1 the plan is input</text>
+  <text x="38" y="316" font-size="17">same page twice, no such page, too many: drop,</text>
+  <text x="38" y="338" font-size="17">and keep the reason. 6 tasks became 4</text>
+
+  <text x="20" y="380" font-size="21">2 every task ends: facts or an error</text>
+  <text x="38" y="406" font-size="17">wait_for + gather(…, return_exceptions=True)</text>
+  <path class="ink hl" d="M150 413 Q260 420 376 412"/>
+  <text x="38" y="434" font-size="17">by default: 1 fails, 0 results, all 4 are billed</text>
+
+  <text x="20" y="476" font-size="21">3 merge by a rule</text>
+  <text x="38" y="502" font-size="17">claim = fact, value, source, date</text>
+  <text x="38" y="528" font-size="17">shared[fact] = value</text>
+  <path class="ink no" d="M32 523 L194 517"/>
+  <text x="206" y="528" font-size="16" class="soft">2 TB or 4 TB: whoever is last</text>
+  <text x="38" y="554" font-size="17">newest wins, the conflict is reported</text>
+  <text x="38" y="578" font-size="17">and so is every topic without an answer</text>
+
+  <text x="20" y="622" font-size="21">The bill</text>
+  <text x="38" y="650" font-size="18">time = lead + slowest + writer</text>
+  <path class="ink hl" d="M36 657 Q150 664 272 656"/>
+  <text x="38" y="682" font-size="17">2 + 5 + 2 = 9 s. one after another: 18 s</text>
+  <text x="38" y="706" font-size="17">tokens in: 887. one call: 358</text>
+
+  <text x="20" y="750" font-size="16" class="soft">stand-ins, made-up pages. tokens / 4, seconds are ours.</text>
+</svg>

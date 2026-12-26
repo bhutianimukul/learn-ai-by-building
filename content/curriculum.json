@@ -2110,9 +2110,16 @@
         {
           "id": "10-agents/pattern-orchestrator",
           "title": "Patterns 5: orchestrator and workers",
-          "build": "A lead agent that splits a task, runs workers and merges results",
-          "status": "planned",
-          "moving": false
+          "build": "A lead that splits a question, code that checks its plan, workers that read pages at the same time, one that fails, and a merge that keeps a disagreement in sight. Then the bill in tokens and in seconds.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "system-prompt",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/multi-agent-handoffs",
