@@ -1758,9 +1758,16 @@
         {
           "id": "9-rag/keeping-an-index-in-sync",
           "title": "Keeping an index in sync",
-          "build": "Content hashes and an incremental upsert job that handles edits and deletions",
-          "status": "planned",
-          "moving": false
+          "build": "A nightly job that compares fingerprints, embeds only what changed, removes what is gone, survives a crash at any point, and an audit that proves it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/chunking",

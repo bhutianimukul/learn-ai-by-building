@@ -78,7 +78,7 @@ One project that grows: question answering over your own documents.
 - [ ] `tables-scans-and-ocr` **(m) Getting data in 2: tables, scans, OCR and vision models** — build: compare OCR and a vision model on a scanned table and score cell accuracy · source: Docling and vendor PDF docs
 - [ ] `web-pages` **Getting data in 3: web pages** — build: HTML to clean main text; boilerplate removal; respecting robots.txt · source: trafilatura docs
 - [ ] `cleaning-and-metadata` **Getting data in 4: cleaning and metadata** — build: dedupe, normalise and attach source, date and section to every chunk · source: Chip Huyen, AI Engineering (2025)
-- [ ] `keeping-an-index-in-sync` **Keeping an index in sync** — build: content hashes and an incremental upsert job that handles edits and deletions · source: LlamaIndex ingestion pipeline docs
+- [x] `keeping-an-index-in-sync` **Keeping an index in sync** — build: content hashes and an incremental upsert job that handles edits and deletions · source: LlamaIndex ingestion pipeline docs
 - [x] `chunking` **Chunking** — build: fixed, sentence, recursive and structure-aware chunkers; change the size and watch the answer change · source: Chroma, Evaluating Chunking Strategies (2024)
 - [x] `rag-from-scratch` **RAG from scratch** — build: load, chunk, embed, retrieve, assemble the prompt and answer, in about 80 lines · source: Lewis et al., RAG (2020)
 - [x] `citations` **Citations** — build: answers that quote their chunk ids, and a checker that every citation exists and supports the sentence · source: Anthropic citations docs

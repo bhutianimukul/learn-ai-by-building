@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of keeping an index in sync. The index is a copy. Two fingerprints per chunk: text with model, and metadata. New text: embed. Same text, new fields: patch. Gone: delete. Tonight 3 embeddings, 7 patches, 3 deletions instead of 91 embeddings. Write the row first and the note second: after a crash at each of 13 writes, row first left no damage, note first left one lasting error every time. Updated-since never sees deletions. Half a list would delete 54 of 92 chunks, so use a brake. Audit the index against the source, not the notes. New model: a second index, catch up, audit, compare, switch.">
+  <text x="20" y="42" font-size="30">The index is a copy</text>
+  <path class="ink hl" d="M18 52 C90 58 200 48 272 54"/>
+
+  <text x="20" y="94" font-size="20">two fingerprints per chunk</text>
+  <text x="38" y="122" font-size="17">text + model</text>
+  <path class="ink" d="M150 116 L180 116 M170 109 L182 116 L170 123"/>
+  <text x="192" y="122" font-size="17">moved: embed, write the row</text>
+  <text x="38" y="148" font-size="17">metadata</text>
+  <path class="ink" d="M150 142 L180 142 M170 135 L182 142 L170 149"/>
+  <text x="192" y="148" font-size="17">moved: patch, keep the vector</text>
+  <text x="38" y="174" font-size="17">note, no source</text>
+  <path class="ink" d="M168 168 L180 168 M172 161 L182 168 L172 175"/>
+  <text x="192" y="174" font-size="17">delete the row</text>
+  <text x="38" y="200" font-size="16" class="soft">tonight: 3 + 7 + 3 writes, 3 embeddings instead of 91</text>
+
+  <text x="20" y="246" font-size="20">a note is a receipt</text>
+  <text x="38" y="274" font-size="18">note, then row</text>
+  <path class="ink no" d="M32 269 L160 262"/>
+  <text x="192" y="274" font-size="16" class="soft">13 crashes: 13 lasting errors</text>
+  <text x="38" y="302" font-size="18">row, then note</text>
+  <path class="ink hl" d="M36 310 Q96 315 156 309"/>
+  <text x="192" y="302" font-size="16" class="soft">13 crashes: 0. work is only repeated</text>
+  <text x="38" y="334" font-size="16" class="soft">all runs green, and still wrong: only an audit sees it</text>
+
+  <text x="20" y="380" font-size="20">deletions are silent</text>
+  <text x="38" y="408" font-size="18">"what was updated since yesterday?"</text>
+  <path class="ink no" d="M32 403 L316 396"/>
+  <text x="38" y="432" font-size="16" class="soft">a deleted page was not updated. its rows stay as orphans.</text>
+  <text x="38" y="458" font-size="17">full list against the notes</text>
+  <path class="ink hl" d="M36 466 Q130 471 234 465"/>
+  <text x="38" y="488" font-size="16" class="soft">but 10 of 25 pages listed = 54 of 92 chunks deleted: a brake</text>
+
+  <text x="20" y="534" font-size="20">audit: index against source</text>
+  <text x="38" y="562" font-size="17">missing · stale · orphans, target 0 0 0</text>
+  <text x="38" y="586" font-size="16" class="soft">do not ask the notes. they say what the job believes.</text>
+
+  <text x="20" y="632" font-size="20">a new embedding model</text>
+  <text x="38" y="660" font-size="17">never two models in one index</text>
+  <text x="38" y="684" font-size="16" class="soft">stand-ins: 12 of 30 alone, 2 when mixed up, no error</text>
+  <text x="38" y="710" font-size="17">build beside · catch up · audit · compare · switch</text>
+  <path class="ink hl" d="M36 718 Q210 724 402 717"/>
+
+  <text x="20" y="758" font-size="16" class="soft">small and cheap? rebuild everything and skip all this.</text>
+  <text x="20" y="782" font-size="16" class="soft">92 invented chunks, no model was run.</text>
+</svg>
