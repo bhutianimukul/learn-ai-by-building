@@ -116,7 +116,7 @@ One project that grows: question answering over your own documents.
 - [x] `tool-design-inputs-and-errors` **Tools 2: inputs, outputs and error messages** — build: schemas that prevent mistakes, small results, and errors that tell the model what to do next · source: Anthropic, Writing effective tools for agents (2025)
 - [x] `react` **ReAct: reason, act, observe** — build: the ReAct trace format by hand, and why native tool calling replaced the text format · source: Yao et al., ReAct (2022)
 - [x] `pattern-chaining-and-routing` **Patterns 1: chaining and routing** — build: a prompt chain with a gate, and a router that sends easy and hard requests to different prompts · source: Anthropic, Building effective agents (2024)
-- [ ] `pattern-parallel-and-voting` **Patterns 2: parallel calls and voting** — build: sectioning and voting, with cost and latency measured · source: Anthropic, Building effective agents (2024)
+- [x] `pattern-parallel-and-voting` **Patterns 2: parallel calls and voting** — build: sectioning and voting, with cost and latency measured · source: Anthropic, Building effective agents (2024)
 - [x] `pattern-reflection` **Patterns 3: reflection and evaluator-optimizer** — build: a generate, critique, revise loop and a test of when it helps · source: Andrew Ng, Agentic AI course (2025)
 - [ ] `pattern-planning` **Patterns 4: planning** — build: plan first, then execute, with re-planning on failure · source: Berkeley LLM Agents MOOC
 - [x] `pattern-orchestrator` **Patterns 5: orchestrator and workers** — build: a lead agent that splits a task, runs workers and merges results · source: Anthropic, How we built our multi-agent research system (2025)

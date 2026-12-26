@@ -2150,9 +2150,15 @@
         {
           "id": "10-agents/pattern-parallel-and-voting",
           "title": "Patterns 2: parallel calls and voting",
-          "build": "Sectioning and voting, with cost and latency measured",
-          "status": "planned",
-          "moving": false
+          "build": "A release of 40 commits labelled by 40 calls at the same time. Then a vote of three prompts on every commit, scored against the best of the three, and a rule that sends a split vote to a person.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "temperature"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/pattern-reflection",

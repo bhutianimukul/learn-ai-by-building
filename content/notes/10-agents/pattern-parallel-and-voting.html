@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 772" style="max-width:34rem" role="img" aria-label="Summary of parallel calls and voting. Sectioning puts different work together, voting compares the same work. Time is the slowest call, cost is the sum: 44 seconds become 3.8 for the same 40 calls. Three prompts alone got 30, 33 and 36 of 40 right, and their vote got 34 for 2.6 times the tokens. All three wrong was expected 0.2 times and happened 3 times. Agreement is the useful part: 28 of 30 unanimous labels were right and 10 went to a person. One greedy prompt asked three times never splits. Seven voters got 28.">
+  <text x="20" y="42" font-size="29">Same time, or same question?</text>
+  <path class="ink hl" d="M18 52 C120 58 270 48 386 54"/>
+
+  <text x="20" y="96" font-size="21">sectioning</text>
+  <text x="150" y="96" font-size="18">different work, put together</text>
+  <text x="20" y="128" font-size="21">voting</text>
+  <text x="150" y="128" font-size="18">the same work, compared</text>
+
+  <text x="20" y="176" font-size="20">time = the slowest call. cost = the sum</text>
+  <text x="38" y="204" font-size="17">40 calls: 44.0 s one by one, 3.8 s together</text>
+  <text x="38" y="228" font-size="16" class="soft">only if no call needs the output of another</text>
+
+  <text x="20" y="278" font-size="21">Three prompts, 40 commits</text>
+  <text x="38" y="306" font-size="18">alone: 30, 33, 36 right</text>
+  <text x="38" y="332" font-size="18">their vote: 34, for 2.6 × the tokens</text>
+  <path class="ink hl" d="M36 339 Q170 346 316 338"/>
+  <text x="38" y="364" font-size="17">compare with the BEST voter, not the average</text>
+
+  <text x="20" y="412" font-size="20">more voters are always better</text>
+  <path class="ink no" d="M14 407 L278 400"/>
+  <text x="38" y="440" font-size="17">with four weak ones added: 28 right</text>
+  <text x="38" y="464" font-size="17">all three wrong: 0.2 expected, 3 found</text>
+  <text x="38" y="488" font-size="16" class="soft">a vote removes only mistakes that are not shared</text>
+
+  <text x="20" y="538" font-size="21">The agreement is worth more</text>
+  <text x="38" y="566" font-size="18">all agree (30): 28 right</text>
+  <path class="ink" d="M236 560 L262 560 M254 554 L264 560 L254 566"/>
+  <text x="272" y="566" font-size="18">accept</text>
+  <text x="38" y="594" font-size="18">split (10)</text>
+  <path class="ink" d="M236 588 L262 588 M254 582 L264 588 L254 594"/>
+  <text x="272" y="594" font-size="18">a person looks</text>
+  <text x="38" y="622" font-size="17">one greedy prompt, 3 votes: never a split</text>
+
+  <text x="20" y="670" font-size="20">Votes needed is a dial (docs, 10 commits)</text>
+  <text x="38" y="698" font-size="17">1 of 3: 10 caught, 1 false alarm</text>
+  <text x="38" y="722" font-size="17">3 of 3: 5 caught, 0 false alarms</text>
+
+  <text x="20" y="758" font-size="16" class="soft">labels: recorded, a small model. seconds: our setting.</text>
+</svg>
