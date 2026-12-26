@@ -2840,9 +2840,15 @@
         {
           "id": "12-production/cicd-canary-and-rollback",
           "title": "Ship 4: CI/CD, canary release and rollback",
-          "build": "A pipeline that runs evals, ships to 5% and rolls back on a bad metric",
-          "status": "planned",
-          "moving": false
+          "build": "A release that ships itself. It gives a new prompt to 5 users in 100, compares them with everybody else in the same hours, and then goes on, waits, or takes the change back without asking a person. You also measure how often it is wrong.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/measuring-latency",

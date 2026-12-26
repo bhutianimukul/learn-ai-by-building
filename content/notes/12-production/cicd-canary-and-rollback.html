@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of CI/CD, canary release and rollback. The pipeline is tests, eval gate, 5 percent, 25, 50, everybody. Compare with the users who still have the old version, in the same hours. Three verdicts from the range of the change: all below zero, roll back; all above minus 5 points, go on; otherwise wait. A drop of 10 points needs 126 judged answers, 4.2 hours at 5 percent; 2 points need 69 hours. Compared with the hours before, 85 of 100 harmless releases are rolled back; with the same hours, 4. A 1 percent canary answers 309 questions before a quiet drop is found, a 5 percent canary 366, but it takes 12.9 hours instead of 3.1. Looking every hour rolls back 17 of 100 harmless releases; with 3 standard errors, none.">
+  <text x="20" y="42" font-size="30">Ship it to a few first</text>
+  <path class="ink hl" d="M18 52 C110 58 220 48 312 54"/>
+
+  <text x="20" y="92" font-size="18">tests → eval gate → 5% → 25% → 50% → all</text>
+  <text x="20" y="116" font-size="16" class="soft">the way back: set the share to 0. try it once</text>
+
+  <text x="20" y="160" font-size="21">Compare with whom?</text>
+  <text x="38" y="188" font-size="18">the hours before</text>
+  <path class="ink no" d="M32 183 L170 177"/>
+  <text x="200" y="188" font-size="16" class="soft">85 of 100 harmless ones taken back</text>
+  <text x="38" y="216" font-size="18">old version, same hours</text>
+  <text x="240" y="216" font-size="16" class="soft">4 of 100</text>
+  <text x="38" y="240" font-size="16" class="soft">never the total: 5% of 70 hides in 90 → 89</text>
+
+  <text x="20" y="286" font-size="21">Three verdicts, from the range</text>
+  <path class="ink" d="M150 298 L150 392 M210 298 L210 392" stroke-dasharray="5 5"/>
+  <text x="138" y="410" font-size="15">−5</text>
+  <text x="206" y="410" font-size="15">0</text>
+  <path class="ink no" d="M70 318 L194 318"/>
+  <text x="290" y="324" font-size="18">roll back</text>
+  <path class="ink" d="M124 348 L250 348"/>
+  <text x="290" y="354" font-size="18">wait</text>
+  <path class="ink hl" d="M164 378 L262 378"/>
+  <text x="290" y="384" font-size="18">go on</text>
+  <text x="38" y="434" font-size="16" class="soft">errors have their own rule: 40 questions are enough</text>
+
+  <text x="20" y="478" font-size="21">How long? Count answers, not hours</text>
+  <text x="38" y="504" font-size="17">n = 2.8² × q(1 − q) / drop²</text>
+  <text x="38" y="530" font-size="17">10 points: 126 answers, 4.2 h at 5%</text>
+  <text x="38" y="554" font-size="17">2 points: 2,070 answers, 69 h</text>
+  <text x="38" y="578" font-size="16" class="soft">faster: more users, or judge every canary answer</text>
+
+  <text x="20" y="622" font-size="21">1% is not safer from a quiet drop</text>
+  <text x="38" y="648" font-size="17">questions hit: 309 at 1%, 366 at 5%</text>
+  <text x="38" y="672" font-size="17">hours: 12.9 against 3.1</text>
+
+  <text x="20" y="716" font-size="21">Looking every hour</text>
+  <text x="38" y="742" font-size="17">17 of 100 harmless ones rolled back</text>
+  <text x="38" y="766" font-size="17">3 standard errors to go back: 0 of 100</text>
+  <text x="20" y="792" font-size="15" class="soft">all numbers: a simulation with invented settings</text>
+</svg>

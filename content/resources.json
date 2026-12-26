@@ -3144,7 +3144,8 @@
     "adds": "Twelve published defences, most reporting attack rates near zero, broken with attacks adapted to each. Read it before you trust any defence's own numbers, including yours.",
     "date": "2025-10-10",
     "lessons": [
-      "8-building/prompt-attacks"
+      "8-building/prompt-attacks",
+      "12-production/red-teaming-your-app"
     ]
   },
   {
@@ -5534,6 +5535,78 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/hooks"
+    ]
+  },
+  {
+    "id": "microsoft-red-teaming-100",
+    "title": "Bullwinkel et al.: Lessons From Red Teaming 100 Generative AI Products",
+    "url": "https://arxiv.org/abs/2501.07238",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Eight lessons and five case studies from Microsoft's red team. Start with the case studies: they range from a jailbreak to a chatbot with a user in distress to an old bug in a video tool.",
+    "date": "2025-01-13",
+    "lessons": [
+      "12-production/red-teaming-your-app"
+    ]
+  },
+  {
+    "id": "owasp-llm-top10-2026",
+    "title": "OWASP Top 10 for LLM Applications (2026 edition)",
+    "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "Ten names to hold your own list of families against. Look for the ones you forgot. The numbers changed from the 2025 edition.",
+    "date": "2026",
+    "lessons": [
+      "12-production/red-teaming-your-app"
+    ]
+  },
+  {
+    "id": "owasp-genai-red-teaming-guide",
+    "title": "OWASP: GenAI Red Teaming Guide",
+    "url": "https://genai.owasp.org/resource/genai-red-teaming-guide/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "A guide for teams that set up red teaming as regular work, in four areas from the model to the running system.",
+    "date": "2025-01-22",
+    "lessons": [
+      "12-production/red-teaming-your-app"
+    ]
+  },
+  {
+    "id": "owasp-llm03-2026-excessive-agency",
+    "title": "OWASP Top 10 for LLM Applications: LLM03 Excessive Agency (2026 edition)",
+    "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+    "kind": "standard",
+    "cost": "free",
+    "adds": "What goes wrong when a model may do too much, and why the permission check belongs in code. Read it next to your list of tools.",
+    "date": "2026",
+    "lessons": [
+      "12-production/red-teaming-your-app"
+    ]
+  },
+  {
+    "id": "promptfoo-red-team",
+    "title": "Promptfoo: LLM red teaming",
+    "url": "https://www.promptfoo.dev/docs/red-team/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How an open-source tool generates attacks, runs them and judges the outputs, once or in a pipeline. Useful for breadth after you have your own list.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/red-teaming-your-app"
+    ]
+  },
+  {
+    "id": "openai-safety-best-practices",
+    "title": "OpenAI: Safety best practices",
+    "url": "https://developers.openai.com/api/docs/guides/safety-best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One page from a provider on testing with hostile input, limits on length and human review.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/red-teaming-your-app"
     ]
   }
 ]

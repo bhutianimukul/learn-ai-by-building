@@ -2434,6 +2434,14 @@
     "lesson": "8-building/testing-code-that-calls-a-model~step-3-record-once-replay-forever"
   },
   {
+    "id": "red-teaming",
+    "term": "Red teaming",
+    "short": "Attacking your own system on purpose, with permission, to find what it can be made to do before someone else does.",
+    "example": "Logged in as one customer, ask the assistant for another customer's order, and look at whether the address comes back.",
+    "loose": "Also used for running a fixed list of attack prompts against a model. That gives a rate on a list. Looking for new ways in is the other half.",
+    "lesson": "12-production/red-teaming-your-app~the-idea"
+  },
+  {
     "id": "reference-solution",
     "term": "Reference solution",
     "short": "A known way to solve an eval task that passes all its checks. It proves that the task can be solved and that the checks are set up correctly.",
