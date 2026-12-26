@@ -252,6 +252,20 @@
     }
   },
   {
+    "date": "2026-12-10",
+    "title": "Codex CLI 0.176.0 lists skills by name only",
+    "what": "The list of skills that the model reads holds names and locations. Descriptions are left out by default; a setting brings them back.",
+    "why": "A skill whose name does not say its task may never be picked.",
+    "solidity": "Shipped",
+    "lessons": [
+      "10-agents/skills"
+    ],
+    "source": {
+      "title": "OpenAI: Codex 0.176.0 release notes",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "pgvector reaches 1.0",
     "what": "The first 1.0 release enables iterative index scans by default for HNSW and changes the default IVFFlat probe count.",

@@ -139,7 +139,7 @@ One project that grows: question answering over your own documents.
 - [ ] `compaction-what-it-forgot` **(m) Compaction 2: test what it forgot** — build: plant ten facts, compact, and quiz the agent · source: this lesson's own measurements
 - [ ] `compaction-alternatives` **(m) Compaction 3: the alternatives** — build: dropping old tool results, notes in files and subagents, compared on the same long task · source: Anthropic context editing and memory tool docs
 - [x] `memory` **(m) Memory** — build: a file-based memory the agent reads and writes across sessions · source: Claude memory tool docs
-- [ ] `skills` **(m) Skills** — build: a skill folder with instructions and a script, loaded only when relevant · source: Anthropic Agent Skills docs
+- [x] `skills` **(m) Skills** — build: a skill folder with instructions and a script, loaded only when relevant · source: Anthropic Agent Skills docs
 - [ ] `hooks` **(m) Hooks** — build: before-tool and after-tool hooks that block, log and format · source: Claude Code hooks docs
 - [x] `subagents` **(m) Subagents** — build: a child agent with its own context that returns only a summary; measure the context saved · source: Claude Code subagents docs
 - [x] `checkpoints-and-resuming` **Long-running 1: checkpoints and resuming** — build: save state after every step and resume a killed run · source: LangGraph persistence docs

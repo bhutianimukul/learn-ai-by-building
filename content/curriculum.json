@@ -2376,9 +2376,17 @@
         {
           "id": "10-agents/skills",
           "title": "Skills",
-          "build": "A skill folder with instructions and a script, loaded only when relevant",
-          "status": "planned",
-          "moving": true
+          "build": "A skill loader. It keeps one line per skill in the window, hands over the full instructions when the model asks, and counts what that saves. Then one bad description switches a skill off without any error.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "system-prompt",
+            "context-window"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/hooks",
