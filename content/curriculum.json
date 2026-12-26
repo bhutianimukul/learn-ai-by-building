@@ -783,9 +783,18 @@
         {
           "id": "3-transformer/attention-the-idea",
           "title": "Attention: every token looks at the others",
-          "build": "Weighted averages of earlier tokens, three ways, ending with the matrix trick",
-          "status": "planned",
-          "moving": false
+          "build": "Every word of a sentence collects from the words before it, three ways with one result. A loop, a matrix product, and scores with softmax. The last version is the frame that every GPT uses.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "softmax",
+            "numpy-matmul",
+            "embedding",
+            "next-token-prediction"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/self-attention",

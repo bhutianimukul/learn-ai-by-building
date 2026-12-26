@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of Attention, the idea: each word takes a weighted sum of the vectors of the words so far. Three ways give the same numbers: a loop, a table of shares times the table of vectors, and scores with minus infinity for the future, softmax, and the same product. The scores 0, 0, 3, 1 give the shares 0.04, 0.04, 0.81, 0.11. Hide with minus infinity, not with 0. In a long text small scores drown. Test: change one word, and no earlier output may move.">
+  <text x="20" y="42" font-size="30">Every word looks back</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 306 54"/>
+  <text x="20" y="84" font-size="18" class="soft">and takes a part of each vector. parts add up to 1.</text>
+
+  <text x="20" y="130" font-size="21">three ways, same numbers</text>
+  <text x="38" y="162" font-size="18">1. loop: average the rows 0 to t</text>
+  <text x="38" y="190" font-size="18">2. table of shares @ table of vectors</text>
+  <text x="38" y="218" font-size="18">3. scores → −∞ for later → softmax → @</text>
+  <text x="38" y="242" font-size="16" class="soft">only version 3 has something to learn: the scores</text>
+
+  <text x="20" y="292" font-size="21">slept, by hand</text>
+  <text x="38" y="324" font-size="18">words    the    tired    cat    slept</text>
+  <text x="38" y="350" font-size="18">scores    0       0        3       1</text>
+  <text x="38" y="376" font-size="18">exp        1       1      20.1    2.7</text>
+  <text x="38" y="402" font-size="18">shares  .04    .04     .81     .11</text>
+  <path class="ink hl" d="M36 410 Q160 417 292 409"/>
+  <text x="38" y="438" font-size="18">collects [1.62, 0.92, 0.08]</text>
+  <text x="38" y="462" font-size="16" class="soft">plain average: [0.5, 0.5, 0.5], a blur</text>
+
+  <text x="20" y="510" font-size="21">hidden word: score 0</text>
+  <path class="ink no" d="M14 505 L214 498"/>
+  <text x="38" y="538" font-size="18">exp(0) = 1. use −∞: exp(−∞) = 0</text>
+  <text x="38" y="562" font-size="16" class="soft">with 0, the first of 4 words gives 75% to the future</text>
+
+  <text x="20" y="608" font-size="21">long text</text>
+  <text x="38" y="636" font-size="18">score 3 among 1,000 words: 2%.  score 7: 52%</text>
+  <text x="38" y="660" font-size="16" class="soft">half the share needs log(n − 1) points</text>
+
+  <text x="20" y="704" font-size="19">leak test: change a word. only it and later ones move.</text>
+  <text x="20" y="740" font-size="16" class="soft">all numbers invented by hand. next: who computes the scores?</text>
+</svg>
