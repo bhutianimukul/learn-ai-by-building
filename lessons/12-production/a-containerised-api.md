@@ -561,6 +561,8 @@ This is the FastAPI version of steps 1 and 2. **We have not run it.** It follows
 ```python
 MODEL_ID = os.environ["MODEL_ID"]             # no default: a missing setting stops the start, not a request
 SERVICE_KEY = os.environ["SERVICE_KEY"]       # what our own callers send. Not the key of the model
+if len(SERVICE_KEY) < 16:                      # an empty key would let in every caller who sends none
+    raise SystemExit("SERVICE_KEY is too short.")
 FAKE = os.environ.get("FAKE_MODEL") == "yes"  # for the smoke test. No key, no bill
 client = None if FAKE else AsyncAnthropic(api_key=os.environ["ANTHROPIC_API_KEY"], timeout=25, max_retries=0)
 
@@ -630,17 +632,17 @@ steps:
     run: docker build -t "$IMAGE" .
   - name: Start it with the pretend model
     run: |
-      docker run -d --name api -p 127.0.0.1:8000:8000 -e MODEL_ID=pretend -e FAKE_MODEL=yes -e SERVICE_KEY=test "$IMAGE"
+      docker run -d --name api -p 127.0.0.1:8000:8000 -e MODEL_ID=pretend -e FAKE_MODEL=yes -e SERVICE_KEY=only-for-this-test "$IMAGE"
       for i in $(seq 30); do curl -fs localhost:8000/ready && exit 0; sleep 1; done
       docker logs api; exit 1
   - name: One good question, one bad, one stranger
     run: |
       test "$($ASK -H x-service-key:wrong -o /dev/null -w '%{http_code}' -d '{"question":"Hello?"}')" = 401
-      test "$($ASK -H x-service-key:test -o /dev/null -w '%{http_code}' -d '{"question":"May I return it?"}')" = 200
-      test "$($ASK -H x-service-key:test -o /dev/null -w '%{http_code}' -d '{"question":""}')" = 422
+      test "$($ASK -H x-service-key:only-for-this-test -o /dev/null -w '%{http_code}' -d '{"question":"May I return it?"}')" = 200
+      test "$($ASK -H x-service-key:only-for-this-test -o /dev/null -w '%{http_code}' -d '{"question":""}')" = 422
   - name: Stop it in the middle of a reply
     run: |
-      $ASK -H x-service-key:test -d '{"question":"May I return it?"}' > reply.json &
+      $ASK -H x-service-key:only-for-this-test -d '{"question":"May I return it?"}' > reply.json &
       sleep 1
       docker stop -t 40 api
       wait

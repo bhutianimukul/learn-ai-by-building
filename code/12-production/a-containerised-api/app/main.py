@@ -12,6 +12,8 @@ from pydantic import BaseModel, Field
 
 MODEL_ID = os.environ["MODEL_ID"]                      # no default: a missing setting stops the start, not a request
 SERVICE_KEY = os.environ["SERVICE_KEY"]                # what our own callers send. Not the key of the model
+if len(SERVICE_KEY) < 16:                      # an empty key would let in every caller who sends none
+    raise SystemExit("SERVICE_KEY is too short.")
 FAKE = os.environ.get("FAKE_MODEL") == "yes"           # for the smoke test. No key, no bill
 # A missing key must stop the start too: the client alone would not complain until the first question
 client = None if FAKE else AsyncAnthropic(api_key=os.environ["ANTHROPIC_API_KEY"], timeout=25, max_retries=0)
