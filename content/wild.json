@@ -2041,5 +2041,31 @@
       "type": "paper"
     },
     "as_of": "reported in August 2013"
+  },
+  {
+    "id": "linkedin-ticket-graph",
+    "company": "LinkedIn",
+    "industry": "Professional network",
+    "country": "USA",
+    "topics": [
+      "knowledge graph",
+      "RAG",
+      "customer support"
+    ],
+    "lessons": [
+      "9-rag/graphrag"
+    ],
+    "problem": "LinkedIn's customer service answers new issues with the help of old tickets. The authors say that ordinary RAG treats these tickets \"as plain text, ignoring the crucial intra-issue structure and inter-issue relations\".",
+    "built": "Each ticket becomes a small tree with its sections, such as summary, priority and steps to reproduce. Rules read the predefined fields, and a model reads the rest. Tickets are joined by the links already recorded in them, and by similar titles. A question finds tickets first, and a model then writes a graph query for the wanted section.",
+    "happened": "In their offline test the method beat text search \"by 77.6% in MRR\", a score for how high the right ticket stands. They also report that it was used in the customer service team for about six months and \"has reduced the median per-issue resolution time by 28.6%\" (2024).",
+    "surprise": "If the graph query fails, the system falls back to ordinary text search. And much of the graph was not extracted from prose at all: it was already in the ticket's fields and links.",
+    "turn": "Your tickets have the fields product, customer and \"duplicate of\", and a long free text. Which facts would you take from the fields, and for which would you pay a model?",
+    "source": {
+      "title": "Retrieval-Augmented Generation with Knowledge Graphs for Customer Service Question Answering",
+      "url": "https://arxiv.org/abs/2404.17723",
+      "date": "2024-05-06",
+      "type": "paper by the company's engineers"
+    },
+    "as_of": "reported in 2024"
   }
 ]

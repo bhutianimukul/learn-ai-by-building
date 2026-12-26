@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 748" style="max-width:34rem" role="img" aria-label="Summary of pgvector. One row holds text, team, words and vector, and one statement searches them. Operators: cosine distance, inner product times minus one, straight-line distance; smallest first. An index serves a query only with the matching operator class, a bare distance, ascending, and a LIMIT; otherwise the rows are right and slow. Inner product needs vectors of length 1: one long vector came first for 10 of 30 questions. plainto_tsquery means AND: only 8 of 30 questions had a row, so hybrid equalled meaning alone. One vector per page above 948 numbers: 8.19 GB for a million rows. NULL vectors are never found.">
+  <text x="20" y="42" font-size="29">One row. One statement.</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 330 54"/>
+  <text x="20" y="84" font-size="17">text + team + words + vector, one transaction</text>
+  <text x="20" y="108" font-size="16" class="soft">take a right away with DELETE: the next search obeys</text>
+
+  <text x="20" y="152" font-size="21">Smallest first</text>
+  <text x="38" y="180" font-size="17">&lt;=&gt;   cosine distance      vector_cosine_ops</text>
+  <text x="38" y="204" font-size="17">&lt;#&gt;   inner product × −1   vector_ip_ops</text>
+  <text x="38" y="228" font-size="17">&lt;-&gt;   straight line        vector_l2_ops</text>
+
+  <text x="20" y="272" font-size="21">An index serves a query only if</text>
+  <text x="38" y="300" font-size="17">same operator, bare distance, ascending, LIMIT</text>
+  <text x="38" y="328" font-size="17">ORDER BY 1 - (a &lt;=&gt; b) DESC</text>
+  <path class="ink no" d="M32 324 L274 317"/>
+  <text x="38" y="352" font-size="16" class="soft">right rows, full scan, no warning. look with EXPLAIN</text>
+
+  <text x="20" y="396" font-size="21">&lt;#&gt; needs vectors of length 1</text>
+  <text x="38" y="422" font-size="17">one vector three times too long:</text>
+  <text x="38" y="444" font-size="17">first for 10 of 30 questions, right 23 → 17</text>
+
+  <text x="20" y="488" font-size="21">plainto_tsquery means AND</text>
+  <text x="38" y="514" font-size="17">8 of 30 questions had any row</text>
+  <text x="38" y="536" font-size="17">so "hybrid" scored like meaning alone</text>
+  <path class="ink hl" d="M36 545 Q160 551 318 544"/>
+
+  <text x="20" y="588" font-size="21">Pages of 8,192 bytes</text>
+  <text x="38" y="614" font-size="17">more than 948 numbers: one vector per page</text>
+  <text x="38" y="636" font-size="17">a million rows: 8.19 GB. halfvec(1536): 4.10 GB</text>
+
+  <text x="20" y="678" font-size="18">the vector column is yours: NULL is never found</text>
+  <text x="20" y="712" font-size="16" class="soft">rows: computed with SQLite and a stand-in, not Postgres.</text>
+  <text x="20" y="734" font-size="16" class="soft">index rules: README of pgvector 1.0.0. sizes: our arithmetic.</text>
+</svg>

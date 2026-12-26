@@ -897,6 +897,13 @@
     "lesson": "1-neural-networks/linear-regression~break-it"
   },
   {
+    "id": "graph-community",
+    "term": "Community (in a graph)",
+    "short": "A group of names with many links among themselves and few to the rest. GraphRAG summarises each group in advance, to answer questions about a whole collection.",
+    "example": "Our 12 notes fall into three groups, one for each maker of parts.",
+    "lesson": "9-rag/graphrag~questions-about-everything-communities"
+  },
+  {
     "id": "compaction",
     "term": "Compaction",
     "short": "Replacing the older part of a conversation with a summary written by a model, so that the conversation fits the context window again. The gist stays and details are lost.",
@@ -1503,6 +1510,20 @@
     "short": "A text entails a claim when a reader who believes the text must also accept the claim.",
     "example": "\"Everyone has 28 days of leave\" entails \"You have 28 days of leave\", and does not entail \"You can take them in one go\".",
     "lesson": "9-rag/faithfulness~three-kinds-of-verifier"
+  },
+  {
+    "id": "entity-extraction",
+    "term": "Entity and relation extraction",
+    "short": "Reading a text and writing down the things it names (entities: places, parts, companies) and how they are linked. Today a language model usually does it, one request per chunk.",
+    "example": "From \"The L-9 latch is made by Corvin Metals\": L-9 latch, made by, Corvin Metals.",
+    "lesson": "9-rag/graphrag~what-a-model-is-asked-to-write"
+  },
+  {
+    "id": "entity-resolution",
+    "term": "Entity resolution",
+    "short": "Deciding which different spellings mean the same thing, and giving them one name.",
+    "example": "\"Corvin Metals\" and \"Corvin Metals Ltd\" are one company. Left apart, a chain of facts breaks there.",
+    "lesson": "9-rag/graphrag~step-1-facts-become-a-graph"
   },
   {
     "id": "entropy",
@@ -2481,6 +2502,13 @@
     "example": "A model with a cutoff of June, asked in December for the newest version of a library, names the newest one in its training text.",
     "loose": "Vendors may give two dates: one for when knowledge is reliable and one for the last data used at all.",
     "lesson": "0-start/training-vs-inference~the-file-in-between"
+  },
+  {
+    "id": "knowledge-graph",
+    "term": "Knowledge graph",
+    "short": "Facts stored as links between names: subject, relation, object. In RAG each fact also keeps the chunk it came from.",
+    "example": "Mill Lane --visit about--> L-9 latch, from note v2.",
+    "lesson": "9-rag/graphrag~the-idea"
   },
   {
     "id": "kv-cache",

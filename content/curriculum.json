@@ -1915,9 +1915,16 @@
         {
           "id": "9-rag/pgvector",
           "title": "pgvector: vectors in Postgres",
-          "build": "Tables, an HNSW index, a hybrid SQL query, in a Colab notebook",
-          "status": "planned",
-          "moving": true
+          "build": "The SQL of a search system in one database. Nearest rows, a permission filter from another table, a check whether an index can serve a query, and a hybrid query that joins meaning and words.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "embedding",
+            "cosine-similarity"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/a-dedicated-vector-database",

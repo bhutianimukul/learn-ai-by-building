@@ -10182,5 +10182,53 @@
     "lessons": [
       "9-rag/parent-child-chunks"
     ]
+  },
+  {
+    "id": "graphrag-paper",
+    "title": "Edge et al.: From Local to Global, a GraphRAG Approach to Query-Focused Summarization",
+    "url": "https://arxiv.org/abs/2404.16130",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The full method: extraction prompts, levels of communities, and how partial answers are combined. Read section 3 and the prompts in the appendix.",
+    "date": "2025-02-19",
+    "lessons": [
+      "9-rag/graphrag"
+    ]
+  },
+  {
+    "id": "linkedin-kg-rag-paper",
+    "title": "Xu et al. (LinkedIn): Retrieval-Augmented Generation with Knowledge Graphs for Customer Service Question Answering",
+    "url": "https://arxiv.org/abs/2404.17723",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A graph built from support tickets that already have fields and links, used in production. Short, and close to what a company would build.",
+    "date": "2024-05-06",
+    "lessons": [
+      "9-rag/graphrag"
+    ]
+  },
+  {
+    "id": "rag-vs-graphrag",
+    "title": "Han et al.: RAG vs. GraphRAG, A Systematic Evaluation and Key Insights",
+    "url": "https://arxiv.org/abs/2502.11371",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A comparison by people who did not build either method: which questions each one wins, and how much of the answers the extracted graphs miss.",
+    "date": "2026-11-07",
+    "lessons": [
+      "9-rag/graphrag"
+    ]
+  },
+  {
+    "id": "microsoft-graphrag-repo",
+    "title": "Microsoft: GraphRAG repository",
+    "url": "https://github.com/microsoft/graphrag",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The best-known implementation, with its prompts. Read the warning at the top first: the project is largely in maintenance mode.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/graphrag"
+    ]
   }
 ]
