@@ -317,9 +317,18 @@
         {
           "id": "1-neural-networks/a-neuron",
           "title": "A neuron",
-          "build": "Weights, bias and an activation, trained to act as AND and OR; why XOR fails",
-          "status": "planned",
-          "moving": false
+          "build": "One neuron in plain Python. It multiplies, adds and squashes. You train it to act as AND and as OR by nudging its three numbers, and then you meet the rule it can never learn.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "dot-product",
+            "weights",
+            "training-vs-inference",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/an-mlp",

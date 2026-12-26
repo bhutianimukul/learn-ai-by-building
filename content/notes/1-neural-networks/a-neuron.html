@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of A neuron. Output equals activation of inputs times weights plus bias. Weights set direction, bias sets the threshold, sigmoid squashes to 0 to 1. Training: nudge each number to find the slope, then new equals old minus rate times slope. AND learned 5.48, 5.48, minus 8.31. OR learned 6.18, 6.18, minus 2.84. One neuron is one straight line, so XOR gets at most 3 of 4, and training ends at 0.5 with loss 0.25. Adding x1 times x2 fixes it. In a transformer the hidden units of the feed-forward part are neurons.">
+  <text x="20" y="42" font-size="30">A neuron</text>
+  <path class="ink hl" d="M18 52 C60 58 100 48 140 54"/>
+
+  <text x="20" y="96" font-size="22">output = squash( x · w + b )</text>
+  <text x="38" y="128" font-size="17">w  how much each input counts, and which way</text>
+  <text x="38" y="152" font-size="17">b  how hard it is to say yes</text>
+  <text x="38" y="176" font-size="17">sigmoid  any number to 0…1.  score 0 gives 0.5</text>
+
+  <text x="20" y="222" font-size="22">Training: new = old − rate × slope</text>
+  <path class="ink hl" d="M148 230 Q250 238 352 229"/>
+  <text x="38" y="256" font-size="17">slope: nudge the number both ways, watch the loss</text>
+  <text x="38" y="280" font-size="17">loss: the average squared miss. 0.25 = knows nothing</text>
+  <text x="38" y="310" font-size="18">AND   5.48   5.48   −8.31</text>
+  <text x="38" y="334" font-size="18">OR     6.18   6.18   −2.84</text>
+  <text x="270" y="322" font-size="16" class="soft">same code, other answers</text>
+
+  <text x="20" y="384" font-size="22">One neuron = one straight line</text>
+  <g class="ink"><circle cx="60" cy="490" r="8"/><circle cx="140" cy="410" r="8"/></g>
+  <g style="fill:var(--ink)"><circle cx="60" cy="410" r="8"/><circle cx="140" cy="490" r="8"/></g>
+  <path class="ink no" d="M36 432 L118 512"/>
+  <text x="180" y="424" font-size="19">XOR: best setting 3 of 4</text>
+  <text x="180" y="450" font-size="17">training ends at 0.5 everywhere</text>
+  <text x="180" y="476" font-size="17">not "did not learn it"</text>
+  <text x="180" y="500" font-size="17">but "cannot say it"</text>
+
+  <text x="20" y="552" font-size="20">way out: a better input, x₁ × x₂</text>
+  <text x="38" y="578" font-size="17" class="soft">or let hidden neurons make it. that is an MLP</text>
+
+  <text x="20" y="620" font-size="20">very sure and wrong = hardly any slope</text>
+  <text x="38" y="646" font-size="17" class="soft">OR from b = −12: after 1,000 steps b = −11.98</text>
+
+  <text x="20" y="690" font-size="20">In a transformer: the feed-forward part</text>
+  <text x="38" y="716" font-size="17">SmolLM2-135M: 1,536 × 30 = 46,080 of them</text>
+  <text x="38" y="740" font-size="17" class="soft">each reads one token's 576 numbers</text>
+</svg>
