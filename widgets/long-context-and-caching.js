@@ -280,7 +280,7 @@ function sixQuestions(input) {
         data: { usage: { library: `${whole(size)} tokens, ${s.warm ? 'read' : 'written'}`, cost: money(s.cost) }, average: money(s.average) },
         ask: k === asked ? { q: `The next question comes ${minutes(s.gap)} after the last one. The lifetime is ${lifetime === 5 ? '5 minutes' : '1 hour'}. What happens to the library?`, choices: ['it is read', 'it is written again'], accept: s.warm ? 'it is read' : 'it is written again', reveal: s.warm ? 'The cache was still alive.' : 'The cache had expired, so everything is written again, at the write price.' } : undefined,
       })),
-      { caption: `After six questions: ${money(seen[5].average)} on average, against ${money(search)} for a search.`,
+      { caption: `After six questions: ${money(seen[5].average)} per million questions. Search: ${money(search)}.`,
         why: 'The first write still weighs a lot after only six questions. The map shows the average in the long run.', render: draw(5), data: { usage: seen.map((s) => (s.warm ? 'read' : 'written')), average: money(seen[5].average) } },
     ],
   };
