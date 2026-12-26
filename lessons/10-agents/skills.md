@@ -130,7 +130,7 @@ So the line has two jobs. It must be short, because everybody pays for it. And i
   <path class="ink no" d="M8 29 L222 24"/>
   <text x="12" y="80" font-size="20">what it does + WHEN to use it</text>
   <path class="ink hl" d="M10 89 Q140 96 284 88"/>
-  <text x="12" y="116" font-size="17" class="soft">in the words your team really types: outage, write-up, postmortem</text>
+  <text x="12" y="116" font-size="17" class="soft">in your team's own words: outage, postmortem</text>
 </svg>
 </figure>
 

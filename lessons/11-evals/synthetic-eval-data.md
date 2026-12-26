@@ -83,7 +83,7 @@ The player walks your batch through the line, with your decisions in it. It asks
   <text x="14" y="184" font-size="21">4 review</text><text x="130" y="184" font-size="16" class="soft">a person</text>
   <path class="ink" d="M34 42 V60 M28 53 L34 62 L40 53 M34 92 V110 M28 103 L34 112 L40 103 M34 142 V160 M28 153 L34 162 L40 153"/>
   <path class="ink hl" d="M204 178 C262 170 262 50 172 30 M184 26 L170 29 L179 41"/>
-  <text x="150" y="226" font-size="17">the holes go round again</text>
+  <text x="112" y="226" font-size="17">the holes go round again</text>
 </svg>
 </figure>
 
