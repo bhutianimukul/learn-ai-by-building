@@ -1,0 +1,31 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of Gradient descent: each weight moves against its slope, by the slope times the learning rate. On three replies a rate of 0.001 is too small, 0.1 is right and 0.19 blows up; the edge is 2 divided by the sharpest curvature, 0.180. One reading of 64 replies: one exact step reaches 3.983, eight rough steps 0.331. Four times the batch halves the error. Shuffle, lower the rate at the end, and weigh parts of a batch by their size.">
+  <text x="20" y="42" font-size="30">w = w - rate * slope</text>
+  <path class="ink hl" d="M18 52 C110 58 220 49 316 54"/>
+  <text x="38" y="80" font-size="17" class="soft">slope negative: w goes up. every weight, every step</text>
+
+  <text x="20" y="126" font-size="22">The rate, after 20 steps from 27.67</text>
+  <text x="38" y="156" font-size="19">0.001</text><text x="120" y="156" font-size="19">17.7</text><text x="220" y="156" font-size="19">too small, looks fine</text>
+  <text x="38" y="184" font-size="19">0.1</text><text x="120" y="184" font-size="19">0.0005</text><text x="220" y="184" font-size="19">right</text>
+  <text x="38" y="212" font-size="19">0.19</text><text x="120" y="212" font-size="19">1,653</text><text x="220" y="212" font-size="19">jumps up the walls</text>
+  <text x="38" y="242" font-size="17">edge = 2 ÷ sharpest curvature = 0.180</text>
+  <path class="ink hl" d="M36 250 Q180 256 330 249"/>
+  <text x="38" y="272" font-size="16" class="soft">narrow valley: creeps. centre the input: 56 steps become 5</text>
+
+  <text x="20" y="320" font-size="22">64 replies, read once, rate 0.05</text>
+  <text x="38" y="350" font-size="19">batch 64:  1 step</text><text x="270" y="350" font-size="19">3.983</text>
+  <text x="38" y="378" font-size="19">batch 8:  8 steps</text><text x="270" y="378" font-size="19">0.331</text>
+  <text x="38" y="406" font-size="19">batch 1:  64 steps</text><text x="270" y="406" font-size="19">0.676</text>
+  <path class="ink hl" d="M264 384 Q290 389 322 383"/>
+  <text x="38" y="434" font-size="16" class="soft">lowest possible: 0.301</text>
+  <text x="38" y="462" font-size="18">batch × 4: error of the slope ÷ 2, cost × 4</text>
+
+  <text x="20" y="512" font-size="22">Three habits</text>
+  <text x="38" y="542" font-size="18">shuffle: the weights keep what came last</text>
+  <text x="38" y="570" font-size="18">flat but noisy? cut the rate, then look again</text>
+  <text x="38" y="598" font-size="18">batch in parts: slope × size, add, ÷ total</text>
+  <text x="38" y="624" font-size="18">average of averages</text>
+  <path class="ink no" d="M34 619 L190 614"/>
+
+  <text x="20" y="672" font-size="16" class="soft">real runs: the same loop with AdamW,</text>
+  <text x="20" y="694" font-size="16" class="soft">a rate that rises, holds and falls, and huge batches</text>
+</svg>

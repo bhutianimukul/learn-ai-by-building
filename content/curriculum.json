@@ -376,9 +376,16 @@
         {
           "id": "1-neural-networks/gradient-descent",
           "title": "Gradient descent",
-          "build": "The update rule; a learning rate that is too small, right and too large; SGD and mini-batches",
-          "status": "planned",
-          "moving": false
+          "build": "The loop that trains every neural network. You write the update rule for two weights, try a learning rate that is too small, right and too large, and then train on small shuffled batches.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "weights",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/overfitting-and-splits",
