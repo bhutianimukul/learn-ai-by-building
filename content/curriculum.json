@@ -1800,9 +1800,16 @@
         {
           "id": "9-rag/saying-i-dont-know",
           "title": "Saying \"I don't know\"",
-          "build": "A relevance threshold and an abstain instruction; measure answered-wrong against refused-right",
-          "status": "planned",
-          "moving": false
+          "build": "Two gates that refuse a question, a rule in the prompt and a threshold on the search score, and a count of both mistakes they make.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "system-prompt",
+            "expected-value"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/hybrid-search",

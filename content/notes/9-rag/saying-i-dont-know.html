@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of Saying I don't know. Four outcomes: answered right, answered wrong, refused rightly, refused wrongly. Three gates: a threshold on the search score, a rule in the prompt, a check of the answer. On 18 held-out questions: no gate 8 right and 10 wrong; the rule 2 right, 0 wrong and 7 refused wrongly; the threshold 7 right, 2 wrong and 1 refused wrongly. Choose the threshold on practice questions with a price for a wrong answer and confirm it once on held-out ones. A score says that words fit, not that the answer is there, and it grows with the length of the question.">
+  <text x="20" y="42" font-size="30">"I don't know" has a price</text>
+  <path class="ink hl" d="M18 52 C110 58 230 48 352 54"/>
+
+  <text x="20" y="92" font-size="20">two good outcomes, two mistakes</text>
+  <text x="38" y="122" font-size="18">answered right</text>
+  <text x="240" y="122" font-size="18">refused rightly</text>
+  <text x="38" y="152" font-size="18">answered wrong</text>
+  <text x="240" y="152" font-size="18">refused wrongly</text>
+  <path class="ink hl" d="M36 160 Q100 165 162 159 M238 160 Q300 165 366 159"/>
+  <text x="38" y="184" font-size="16" class="soft">always report both, and out of how many</text>
+
+  <text x="20" y="230" font-size="20">three places for a gate</text>
+  <text x="38" y="260" font-size="18">1  best search score below a threshold</text>
+  <text x="38" y="288" font-size="18">2  a rule in the prompt, one fixed sentence</text>
+  <text x="38" y="316" font-size="18">3  check the answer against the documents</text>
+
+  <text x="20" y="364" font-size="20">18 held-out questions, a small model</text>
+  <text x="196" y="392" font-size="16" class="soft">right</text>
+  <text x="256" y="392" font-size="16" class="soft">wrong</text>
+  <text x="322" y="392" font-size="16" class="soft">refused wrongly</text>
+  <text x="38" y="420" font-size="18">no gate</text>
+  <text x="206" y="420" font-size="18">8</text><text x="266" y="420" font-size="18">10</text><text x="362" y="420" font-size="18">0</text>
+  <text x="38" y="448" font-size="18">the rule</text>
+  <text x="206" y="448" font-size="18">2</text><text x="270" y="448" font-size="18">0</text><text x="362" y="448" font-size="18">7</text>
+  <text x="38" y="476" font-size="18">threshold</text>
+  <text x="206" y="476" font-size="18">7</text><text x="270" y="476" font-size="18">2</text><text x="362" y="476" font-size="18">1</text>
+  <text x="38" y="504" font-size="18">1 and 3 together</text>
+  <text x="206" y="504" font-size="18">6</text><text x="270" y="504" font-size="18">1</text><text x="362" y="504" font-size="18">2</text>
+
+  <text x="20" y="552" font-size="20">choose the threshold with a price</text>
+  <text x="38" y="582" font-size="17">price × answered wrong + refused wrongly</text>
+  <text x="38" y="608" font-size="17">on practice questions. then once on held-out ones</text>
+  <text x="38" y="632" font-size="16" class="soft">price 3: it answers only 3 of 18</text>
+
+  <text x="20" y="680" font-size="19">high score, so the answer is there</text>
+  <path class="ink no" d="M16 675 L306 668"/>
+  <text x="20" y="710" font-size="17">the words fit. one fact can still be missing</text>
+  <text x="20" y="738" font-size="17" class="soft">BM25 also grows when the user writes more</text>
+</svg>
