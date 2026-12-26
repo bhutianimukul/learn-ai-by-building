@@ -253,7 +253,7 @@ One project that grows: question answering over your own documents.
 - [x] `gradient-descent` **Gradient descent** — build: the update rule; a learning rate that is too small, right and too large; SGD and mini-batches · source: Goodfellow ch. 8
 - [x] `overfitting-and-splits` **Overfitting, and train/validation/test splits** — build: fit noise on purpose, then catch it with a held-out set · source: Goodfellow ch. 5
 - [x] `weight-initialisation` **Weight initialisation** — build: watch activations die or explode by layer, then fix them with Xavier and Kaiming · source: He et al. (2015); Karpathy, makemore part 3
-- [ ] `regularisation-and-dropout` **Dropout and weight decay** — build: both from scratch, and their effect on the train/validation gap · source: Srivastava et al., Dropout (2014)
+- [x] `regularisation-and-dropout` **Dropout and weight decay** — build: both from scratch, and their effect on the train/validation gap · source: Srivastava et al., Dropout (2014)
 - [ ] `learning-rate-schedules` **Learning-rate schedules** — build: warmup and cosine decay; a learning-rate finder · source: Loshchilov and Hutter, SGDR (2016)
 - [ ] `gradient-clipping` **Gradient clipping** — build: an exploding gradient and the one line that contains it · source: Pascanu et al. (2013)
 - [ ] `pytorch-tensors-and-shapes` **PyTorch 1: tensors and shapes** — build: the NumPy lessons again in PyTorch; view, reshape, broadcasting bugs (Colab) · source: PyTorch docs

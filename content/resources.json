@@ -10110,7 +10110,8 @@
     "date": "2nd edition, 12th printing 2017",
     "lessons": [
       "1-neural-networks/linear-regression",
-      "1-neural-networks/logistic-regression"
+      "1-neural-networks/logistic-regression",
+      "1-neural-networks/decision-trees"
     ]
   },
   {
@@ -10411,6 +10412,30 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/tree-retrieval"
+    ]
+  },
+  {
+    "id": "sklearn-decision-trees",
+    "title": "scikit-learn 1.10 user guide: Decision Trees",
+    "url": "https://scikit-learn.org/stable/modules/tree.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "An honest list of what trees are good and bad at, practical starting values, and pruning by a price per leaf, which this lesson only names.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/decision-trees"
+    ]
+  },
+  {
+    "id": "sklearn-permutation-importance",
+    "title": "scikit-learn 1.10 user guide: Permutation feature importance",
+    "url": "https://scikit-learn.org/stable/modules/permutation_importance.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The shuffle test for which column matters, and why the importance built into trees flatters columns with many values.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/decision-trees"
     ]
   }
 ]

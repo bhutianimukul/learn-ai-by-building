@@ -1239,6 +1239,13 @@
     "lesson": "9-rag/retrieval-or-generation~the-four-gates-and-what-they-leave-out"
   },
   {
+    "id": "decision-tree",
+    "term": "Decision tree",
+    "short": "A model made of yes/no questions about single columns, like nested ifs. A program finds the questions in labelled data. The end of each branch answers with the average or share of the training rows that arrived there.",
+    "example": "Longer than 300 words? More than 3,050 tokens attached? Then 89% of such calls were rejected.",
+    "lesson": "1-neural-networks/decision-trees~the-idea"
+  },
+  {
     "id": "query-decomposition",
     "term": "Decomposition (of a query)",
     "short": "Splitting a question into parts and searching each part by itself. Every part must make sense alone.",
@@ -1954,6 +1961,13 @@
     "lesson": "0-start/follow-an-ai-conversation~bits-per-weight-measured-from-a-file"
   },
   {
+    "id": "gini-impurity",
+    "term": "Gini impurity",
+    "short": "A measure of how mixed a group is: the chance that two members drawn at random, with the first put back, have different labels. 0 for a pure group.",
+    "example": "With 3 of 4 calls rejected it is 2 × 0.75 × 0.25 = 0.375.",
+    "lesson": "1-neural-networks/decision-trees~entropy-or-gini"
+  },
+  {
     "id": "glob",
     "term": "Glob",
     "short": "A pattern for file names, in which * stands for any characters inside one folder and ** for any number of folders.",
@@ -2040,6 +2054,13 @@
     "short": "A precise description of every text that is allowed, in a form a program can follow one character at a time. A JSON Schema is compiled into one before constrained decoding starts.",
     "example": "The grammar for {\"urgent\": true or false} accepts {\"urgent\": t and rejects {\"urgent\": y.",
     "lesson": "8-building/structured-output~the-grammar-as-a-state-machine"
+  },
+  {
+    "id": "greedy-algorithm",
+    "term": "Greedy algorithm",
+    "short": "A search that takes the best-looking step each time and never goes back. Fast, but it misses solutions whose first step looks useless.",
+    "example": "A decision tree picks the best single question now, without checking which pair of questions would be best.",
+    "lesson": "1-neural-networks/decision-trees~greedy-then-repeat"
   },
   {
     "id": "greedy-decoding",
@@ -2349,6 +2370,13 @@
     "lesson": "0-start/training-vs-inference~life-two-inference-reads-them"
   },
   {
+    "id": "information-gain",
+    "term": "Information gain",
+    "short": "How much uncertainty a question removes, in bits: the entropy of a group before the question, minus the entropy of its parts after it, weighted by their sizes.",
+    "example": "Half of eight calls are rejected: 1 bit. A question gives groups with 2 of 2 and 2 of 6 rejected. 0.689 bits remain, so the gain is 0.311.",
+    "lesson": "1-neural-networks/decision-trees~which-question-first"
+  },
+  {
     "id": "infrastructure-as-code",
     "term": "Infrastructure as code",
     "short": "Machines, networks and services described in files. A tool compares the files with what exists and makes the changes.",
@@ -2648,6 +2676,13 @@
     "short": "A value that was not computed from others: it has no parents. Inputs and weights are leaves.",
     "example": "In pred = w * x + b, the leaves are w, x and b.",
     "lesson": "1-neural-networks/backprop-build-micrograd-1~the-idea"
+  },
+  {
+    "id": "tree-leaf",
+    "term": "Leaf (of a decision tree)",
+    "short": "The end of a branch, where no question is left. It answers with the share, or the average, of its training rows.",
+    "example": "A leaf with 65 training calls, 58 of them rejected, answers 89%.",
+    "lesson": "1-neural-networks/decision-trees~a-tree-cuts-the-table-into-boxes"
   },
   {
     "id": "label-bias",
@@ -4003,6 +4038,13 @@
     "lesson": "8-building/streaming~proxies-that-buffer"
   },
   {
+    "id": "tree-pruning",
+    "term": "Pruning (a decision tree)",
+    "short": "Growing a tree too far on purpose and then replacing branches by plain leaves when they do not help, for example on kept-aside data.",
+    "example": "A tree with 47 leaves is cut back to 3, and its score on new calls rises from 82.8% to 90.0%.",
+    "lesson": "1-neural-networks/decision-trees~exercise-cut-the-tree-back"
+  },
+  {
     "id": "pseudonymisation",
     "term": "Pseudonymisation",
     "short": "Replacing what identifies a person with a tag, while somebody keeps the table that leads back.",
@@ -4078,6 +4120,13 @@
     "example": "A support bot that looks up three help-centre articles before answering.",
     "loose": "Used for any system that has documents somewhere. Ask what is searched and how often the right passage is found.",
     "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
+  },
+  {
+    "id": "random-forest",
+    "term": "Random forest",
+    "short": "Many decision trees, each grown on a random draw of the rows and usually a random choice of columns, whose answers are averaged.",
+    "example": "Fifty full trees get 81.1% each on average, and 87.8% together.",
+    "lesson": "1-neural-networks/decision-trees~trees-are-nervous-and-why-averaging-helps"
   },
   {
     "id": "rank",

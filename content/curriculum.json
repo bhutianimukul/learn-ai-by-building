@@ -418,9 +418,16 @@
         {
           "id": "1-neural-networks/regularisation-and-dropout",
           "title": "Dropout and weight decay",
-          "build": "Both from scratch, and their effect on the train/validation gap",
-          "status": "planned",
-          "moving": false
+          "build": "Weight decay and dropout from scratch, one line each, fitted to a network that memorises its data. You measure what each does to the gap between training and validation loss.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "neuron",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/learning-rate-schedules",
