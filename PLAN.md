@@ -62,7 +62,7 @@ One project that grows: question answering over your own documents.
 
 - [x] `keyword-search-bm25` **Keyword search: build BM25** — build: an inverted index and BM25 scoring from scratch over a small document set · source: Robertson and Zaragoza, The Probabilistic Relevance Framework (2009)
 - [x] `semantic-search` **Semantic search with embeddings** — build: embed documents and a query, rank by cosine similarity in NumPy · source: Sentence-BERT (2019)
-- [ ] `keyword-vs-semantic` **Keyword against semantic, side by side** — build: one query box, two result lists; find five queries where each side wins · source: BEIR benchmark (2021)
+- [x] `keyword-vs-semantic` **Keyword against semantic, side by side** — build: one query box, two result lists; find five queries where each side wins · source: BEIR benchmark (2021)
 - [ ] `choosing-an-embedding-model` **(m) Choosing an embedding model** — build: score three embedding models on your own 30 query-document pairs; dimensions, Matryoshka truncation, cost · source: MTEB leaderboard; Matryoshka Representation Learning (2022)
 - [x] `brute-force-search` **Vector search by brute force** — build: exact k-nearest-neighbour in NumPy, timed at 1k and 100k vectors, and worked out for 1M · source: FAISS wiki
 - [x] `hnsw-1-the-graph` **HNSW 1: a graph you can walk** — build: a single-layer navigable graph with greedy search · source: Malkov and Yashunin, HNSW (2016)

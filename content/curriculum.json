@@ -1692,9 +1692,17 @@
         {
           "id": "9-rag/keyword-vs-semantic",
           "title": "Keyword against semantic, side by side",
-          "build": "One query box, two result lists; find five queries where each side wins",
-          "status": "planned",
-          "moving": false
+          "build": "Run both searches on the same questions, record who wins each one, find out why, and test how far the count can be trusted.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "embedding",
+            "cosine-similarity",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/choosing-an-embedding-model",
