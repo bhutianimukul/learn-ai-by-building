@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of System design, a multi-tenant AI gateway. List what the customers share, and decide what happens when one takes too much. The vendor's limit: max-min fair share, the smallest wish first. With 600 places and a large customer who wants 2,000, the others are served 26 percent without a rule, 85 percent with equal caps, 100 percent with the fair share. Share tokens too, not only requests. Cache key: the customer from the key, the data version, model, instructions and question. Budget: each copy takes a slice of 80 cents and goes on for 210 requests without the database. A crash takes down 40 of 40 when all share 8 workers, 10 with four groups, 2 with mixed pairs. 99.2 percent answered can hide a customer who is fully down.">
+  <text x="20" y="42" font-size="29">A gateway for 40 customers</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 372 54"/>
+
+  <text x="20" y="90" font-size="19">List what they share. For each thing:</text>
+  <text x="20" y="114" font-size="19">what if one of them takes too much?</text>
+
+  <text x="20" y="158" font-size="21">The vendor's limit: smallest wish first</text>
+  <text x="38" y="184" font-size="17">600 places. the large one wants 2,000</text>
+  <text x="38" y="210" font-size="17">no rule</text>
+  <text x="170" y="210" font-size="17">others get 26%</text>
+  <text x="38" y="234" font-size="17">equal caps</text>
+  <text x="170" y="234" font-size="17">85%, and 330 places empty</text>
+  <text x="38" y="258" font-size="17">fair share</text>
+  <text x="170" y="258" font-size="17">100%, and none empty</text>
+  <path class="ink hl" d="M34 266 Q170 272 322 265"/>
+  <text x="38" y="288" font-size="16" class="soft">share tokens as well: 30 requests can be 3,000,000</text>
+
+  <text x="20" y="332" font-size="21">Old answers: who is in the key?</text>
+  <text x="38" y="358" font-size="17">customer + data version + model</text>
+  <text x="38" y="380" font-size="17">+ instructions + question</text>
+  <text x="38" y="404" font-size="16" class="soft">the customer comes from the login key, not the request</text>
+
+  <text x="20" y="448" font-size="21">Money: take a slice, spend it</text>
+  <text x="38" y="474" font-size="17">3 copies, one budget: exactly $50</text>
+  <text x="38" y="498" font-size="17">database down: 210 more requests of 1 cent</text>
+
+  <text x="20" y="542" font-size="21">One request crashes workers</text>
+  <text x="38" y="568" font-size="17">all share 8 workers</text>
+  <text x="250" y="568" font-size="17">40 of 40 down</text>
+  <text x="38" y="592" font-size="17">four groups</text>
+  <text x="250" y="592" font-size="17">10</text>
+  <text x="38" y="616" font-size="17">mixed pairs, 28 of them</text>
+  <text x="250" y="616" font-size="17">2</text>
+  <text x="38" y="640" font-size="16" class="soft">10 were allowed, so groups are enough</text>
+
+  <text x="20" y="684" font-size="21">99.2% answered, one customer dead</text>
+  <text x="38" y="710" font-size="17">4 of 500 requests. measure each customer</text>
+
+  <text x="20" y="750" font-size="17">slow vendor: 8 s → 40 s, 2 copies → 5</text>
+  <text x="20" y="782" font-size="15" class="soft">an invented company, and numbers of ours</text>
+</svg>

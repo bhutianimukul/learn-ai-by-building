@@ -3641,9 +3641,16 @@
         {
           "id": "12-production/system-design-production",
           "title": "System design: a multi-tenant AI gateway",
-          "build": "Your design, then a scoring guide",
-          "status": "planned",
-          "moving": false
+          "build": "Your own design for one gateway that serves 40 customers, on one page. Then the parts that keep the customers apart: a fair share of the vendor's limit, a cache key that cannot leak, a budget that survives a broken database, and a layout in which a crash stays small. At the end you score your page.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "rate-limits",
+            "api-key-safety"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/project-assistant-in-production",
