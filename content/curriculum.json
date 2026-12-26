@@ -3570,9 +3570,13 @@
         {
           "id": "12-production/working-on-an-ai-team",
           "title": "Working on an AI team",
-          "build": "The roles, the project lifecycle, why AI projects fail, and a weekly rhythm built around error analysis",
-          "status": "planned",
-          "moving": false
+          "build": "A planner for a small AI team. It finds the work that nobody owns, says which stage a project is really in, picks the next fix, and runs twelve simulated weeks with and without a weekly reading day.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/the-ai-engineer-interview",
