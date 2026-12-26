@@ -2756,9 +2756,16 @@
         {
           "id": "10-agents/the-framework-landscape",
           "title": "The framework landscape",
-          "build": "The same 20-line agent in two more frameworks and a dated comparison table of the rest, with how to judge a new one in an hour",
-          "status": "planned",
-          "moving": true
+          "build": "A one-hour test for any agent framework. You put a recording model inside two of them, read what they send in your name, check what happens at the step limit, and turn real release dates into warnings.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/system-design-agents",
