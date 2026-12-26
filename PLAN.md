@@ -326,7 +326,7 @@ One project that grows: question answering over your own documents.
 
 ## 5 · Training — `5-training`
 
-- [ ] `look-at-the-data` **Dataset engineering 1: look at the data by hand** — build: sample, read and tag 100 rows; write down what is wrong · source: Chip Huyen, AI Engineering ch. 8 (2025)
+- [x] `look-at-the-data` **Dataset engineering 1: look at the data by hand** — build: sample, read and tag 100 rows; write down what is wrong · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [x] `dedupe-clean-filter` **Dataset engineering 2: remove duplicates, clean, filter** — build: exact and near-duplicate detection with MinHash, and quality filters · source: Stanford CS336 data lectures
 - [ ] `format-and-coverage` **Dataset engineering 3: format and check coverage** — build: a coverage table over topics and lengths, and the gaps it shows · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [ ] `test-set-leakage` **Dataset engineering 4: do not leak the test set** — build: find leakage between splits and measure how much it inflates the score · source: Chip Huyen, AI Engineering ch. 8 (2025)

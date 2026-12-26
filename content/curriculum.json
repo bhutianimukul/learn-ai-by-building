@@ -1116,9 +1116,16 @@
         {
           "id": "5-training/look-at-the-data",
           "title": "Dataset engineering 1: look at the data by hand",
-          "build": "Sample, read and tag 100 rows; write down what is wrong",
-          "status": "planned",
-          "moving": false
+          "build": "A reading session over 100 training rows. Numbers that say where to look, a fair sample, tags in your own words, and a table that turns tags into decisions.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "training-vs-inference",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/dedupe-clean-filter",

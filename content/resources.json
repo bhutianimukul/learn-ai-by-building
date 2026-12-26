@@ -11490,10 +11490,11 @@
     "url": "https://arxiv.org/abs/2305.11206",
     "kind": "paper",
     "cost": "free",
-    "adds": "A 65-billion-weight model fine-tuned on only 1,000 chosen rows. We read the abstract.",
+    "adds": "A 65-billion-weight model fine-tuned on only 1,000 chosen rows. Section 2 shows how they were drawn by topic, section 5 tests variety against amount.",
     "date": "2023-05-18",
     "lessons": [
-      "5-training/look-at-the-data"
+      "5-training/look-at-the-data",
+      "5-training/format-and-coverage"
     ]
   },
   {
@@ -11550,10 +11551,11 @@
     "url": "https://github.com/chiphuyen/aie-book/blob/main/chapter-summaries.md",
     "kind": "book",
     "cost": "free",
-    "adds": "A page or less for each chapter. Chapter 7 is about fine-tuning and starts with whether to do it at all. The book itself is paid.",
+    "adds": "A page or less for each chapter. Chapter 7 is about fine-tuning and starts with whether to do it at all. Chapter 8 is about datasets. The book itself is paid.",
     "date": "2025",
     "lessons": [
-      "5-training/should-you-fine-tune"
+      "5-training/should-you-fine-tune",
+      "5-training/format-and-coverage"
     ]
   },
   {
@@ -11831,6 +11833,42 @@
     "date": "2024-02-26",
     "lessons": [
       "6-post-training/policy-gradients"
+    ]
+  },
+  {
+    "id": "longwriter-paper",
+    "title": "Bai et al.: LongWriter, Unleashing 10,000+ Word Generation from Long Context LLMs",
+    "url": "https://arxiv.org/abs/2408.07055",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 2 trains one model on rows of three maximum lengths and shows that its output stops at about the same places.",
+    "date": "2024-08-13",
+    "lessons": [
+      "5-training/format-and-coverage"
+    ]
+  },
+  {
+    "id": "openai-finetuning-best-practices",
+    "title": "OpenAI: Fine-tuning best practices",
+    "url": "https://developers.openai.com/api/docs/guides/fine-tuning-best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A short checklist for training rows: balance, agreement, one format. The service itself was shut down for self-serve use on 15 December 2026.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/format-and-coverage"
+    ]
+  },
+  {
+    "id": "trl-dataset-formats",
+    "title": "Hugging Face TRL: Dataset formats and types",
+    "url": "https://huggingface.co/docs/trl/dataset_formats",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every row shape that a widely used training library accepts, with an example of each.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/format-and-coverage"
     ]
   }
 ]

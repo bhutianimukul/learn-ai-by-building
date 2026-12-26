@@ -1286,6 +1286,13 @@
     "lesson": "1-neural-networks/dimensionality-reduction~step-1-centre-then-the-covariance-table"
   },
   {
+    "id": "data-coverage",
+    "term": "Coverage (of a dataset)",
+    "short": "How well the rows spread over the cases a model will meet. Seen in a table, for example topic by length, laid next to what users really ask.",
+    "example": "100 rows about a bike hire service, none about lost things, although 7 of 50 riders ask about them.",
+    "lesson": "5-training/format-and-coverage~the-idea"
+  },
+  {
     "id": "coverage",
     "term": "Coverage (of an interval)",
     "short": "The share of repetitions in which an interval really contains the true value. A 95% interval should reach 95%.",
@@ -2847,6 +2854,13 @@
     "lesson": "10-agents/mcp-2-messages-by-hand~the-idea"
   },
   {
+    "id": "jsonl",
+    "term": "JSONL",
+    "short": "A text file with one complete JSON object on each line, so that a program can read it row by row. The usual container for training rows.",
+    "example": "{\"messages\": [{\"role\": \"user\", \"content\": \"Any gears?\"}, {\"role\": \"assistant\", \"content\": \"Three.\"}]}",
+    "lesson": "5-training/format-and-coverage~step-1-one-shape-and-a-checker"
+  },
+  {
     "id": "k-means",
     "term": "K-means",
     "short": "A method that sorts vectors into k groups. It repeats two steps: give each vector to its nearest centre, then move each centre to the average of its vectors.",
@@ -2947,7 +2961,7 @@
     "term": "KV cache",
     "short": "The working notes a model keeps for every token it has read or written, so that it does not compute them again for the next token.",
     "example": "A conversation of 8,000 tokens takes far more of this memory than one of 500, so fewer such conversations fit on a GPU at once.",
-    "lesson": "12-production/gpu-serving-and-autoscaling~a-real-gpu-has-no-16-seats"
+    "lesson": "7-inference/kv-cache~the-idea"
   },
   {
     "id": "release-label",
