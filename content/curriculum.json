@@ -3104,9 +3104,16 @@
         {
           "id": "11-evals/system-design-evals",
           "title": "System design: an eval pipeline",
-          "build": "Your design, then a scoring guide",
-          "status": "planned",
-          "moving": false
+          "build": "Your own design for an eval pipeline, on one page. Then the parts that decide whether it works: a place for every check, the number of live answers to judge, the cheapest pipeline that keeps seven limits, and a rule for which two scores may be compared. At the end you score your page.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/project-assistant-eval-suite",

@@ -184,7 +184,7 @@ One project that grows: question answering over your own documents.
 - [x] `public-benchmarks` **(m) Public benchmarks: what they measure** — build: run five items from three benchmarks by hand and read what a score means · source: SWE-bench; METR time-horizon reports
 - [x] `arenas-and-elo` **(m) Arenas and Elo** — build: Elo from pairwise votes, by hand, and what an arena rank can and cannot tell you · source: Chiang et al., Chatbot Arena (2024)
 - [x] `why-benchmarks-break` **(m) Why benchmarks saturate and leak** — build: test a model for memorised benchmark items · source: SWE-bench Verified (2024) and later analyses
-- [ ] `system-design-evals` **System design: an eval pipeline** — build: your design, then a scoring guide · source: this module
+- [x] `system-design-evals` **System design: an eval pipeline** — build: your design, then a scoring guide · source: this module
 - [x] `project-assistant-eval-suite` **Project: the assistant gets an eval suite** — build: the portfolio service, version 3: error analysis, checks, a validated judge and a CI gate · source: this module
 
 ## 12 · Running AI in production — `12-production`
