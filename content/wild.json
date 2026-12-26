@@ -2094,5 +2094,31 @@
       "type": "company blog"
     },
     "as_of": "reported in 2022"
+  },
+  {
+    "id": "stitch-fix-bandits",
+    "company": "Stitch Fix",
+    "industry": "Retail",
+    "country": "USA",
+    "topics": [
+      "bandits",
+      "experiments",
+      "rewards"
+    ],
+    "lessons": [
+      "6-post-training/rl-rewards-and-policies"
+    ],
+    "problem": "The company tests versions of its pages and recommendation algorithms on one platform. An A/B test sends a fixed share of the traffic to the worse version until the test ends. And the number it cares about, what a client is worth over their lifetime, takes far too long to observe.",
+    "built": "Bandits as a standard feature of the same platform: traffic moves towards the versions that do better. For the slow number, a model that predicts lifetime value from early signs, such as order value and feedback on the delivery, and that prediction is the reward.",
+    "happened": "The post explains the design and gives no result in numbers. It says that several of its data scientists prefer Thompson sampling, another way to explore, to epsilon-greedy.",
+    "surprise": "The post states the price openly: with a bandit \"it can be much harder to estimate confidence intervals and control error rates\" than with an A/B test. Our reading: a predicted reward is also a stand-in number, so the prediction itself has to be checked.",
+    "turn": "You want to send less traffic to bad versions while a test runs, but the result you care about arrives months later. What do you pay the learner for, and how would you notice that it is the wrong thing?",
+    "source": {
+      "title": "Multi-Armed Bandits and the Stitch Fix Experimentation Platform",
+      "url": "https://multithreaded.stitchfix.com/blog/2020/08/05/bandits/",
+      "date": "2020-08-05",
+      "type": "company blog"
+    },
+    "as_of": "described in 2020"
   }
 ]

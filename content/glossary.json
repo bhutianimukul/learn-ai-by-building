@@ -62,6 +62,14 @@
     "lesson": "1-neural-networks/metrics-precision-recall~the-idea"
   },
   {
+    "id": "rl-action",
+    "term": "Action (in reinforcement learning)",
+    "short": "One of the things the learner can do. In a language model, the next token, or a whole answer.",
+    "example": "Show the style `steps`, `short` or `example`.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
+  },
+  {
     "id": "activation-function",
     "term": "Activation function",
     "short": "A function that bends, placed between two matrices. Without one, all the matrices of a network melt into a single matrix.",
@@ -429,6 +437,14 @@
     "example": "29 cuts from day 28 to day 56, each scored on the next 14 days.",
     "loose": "Also called rolling-origin evaluation or time series cross-validation.",
     "lesson": "1-neural-networks/time-series~step-4-many-cuts-not-one"
+  },
+  {
+    "id": "bandit",
+    "term": "Bandit (multi-armed bandit)",
+    "short": "The simplest reinforcement learning problem: one choice, repeated, with an unknown average reward for each option. Named after the slot machine.",
+    "example": "Which of three answer styles to show the next user.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
   },
   {
     "id": "barge-in",
@@ -1754,6 +1770,14 @@
     "lesson": "0-start/training-vs-inference~the-words-of-a-training-loop"
   },
   {
+    "id": "epsilon-greedy",
+    "term": "Epsilon-greedy",
+    "short": "A simple policy: with a small probability, epsilon, take any action at random. Otherwise take the best-looking one.",
+    "example": "With epsilon 0.1 and three actions, the best-looking one is taken about 93 times in 100.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
+  },
+  {
     "id": "error-analysis",
     "term": "Error analysis",
     "short": "Reading real outputs one by one and writing down how each one fails, before you decide what to measure.",
@@ -1854,6 +1878,14 @@
     "short": "A gradient that suddenly becomes huge, because many local slopes a little above 1 are multiplied on the way back. One step with it can ruin a run.",
     "example": "1.1 multiplied fifty times is 117. In the lesson's model one gradient had size 174.6, where 0.13 was typical.",
     "lesson": "1-neural-networks/gradient-clipping~the-idea"
+  },
+  {
+    "id": "exploration",
+    "term": "Exploring and exploiting",
+    "short": "Exploiting takes what looks best now. Exploring tries something else to learn about it. A learner that only exploits can stay on a poor choice for ever.",
+    "example": "Without exploring, 41 of 100 runs settled on the best style. With 1 exploring pick in 10, 93 did.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
   },
   {
     "id": "exponential-backoff",
@@ -4166,6 +4198,14 @@
     "lesson": "10-agents/tool-design-inputs-and-errors~the-idea"
   },
   {
+    "id": "policy",
+    "term": "Policy (in reinforcement learning)",
+    "short": "The rule that chooses the action. It can be a few lines of code, a table, or a neural network that gives each action a probability.",
+    "example": "\"Take the highest average, but explore 1 time in 10.\"",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
+  },
+  {
     "id": "polling",
     "term": "Polling",
     "short": "Asking again and again whether something is finished, because nobody will call you.",
@@ -4257,6 +4297,13 @@
     "short": "Removing rows that do not qualify before or during the search, so that they never compete for a place in the results.",
     "example": "Documents that Omar may not read are skipped before they are scored, so Omar's own letter comes first.",
     "lesson": "9-rag/access-control~the-idea"
+  },
+  {
+    "id": "pre-norm",
+    "term": "Pre-norm and post-norm",
+    "short": "Where the normalisation of a transformer block sits. Pre-norm: x + part(norm(x)), at the entrance of the part. Post-norm: norm(x + part(x)), on the main road.",
+    "example": "The 2017 transformer used post-norm. GPT-2 and Llama 3 use pre-norm, with one more norm before the output.",
+    "lesson": "3-transformer/residuals-and-layernorm~the-price-and-the-small-function"
   },
   {
     "id": "pre-tokenization",
@@ -4807,6 +4854,14 @@
     "lesson": "8-building/prompting-clear-instructions~step-3-compare-two-versions"
   },
   {
+    "id": "regret",
+    "term": "Regret",
+    "short": "The reward missed while learning, compared with always taking the best action.",
+    "example": "The best style would bring 325 thumbs up from 500 users. A rule that got 307 has a regret of 18.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~regret-the-bill-for-learning"
+  },
+  {
     "id": "regular-expression",
     "term": "Regular expression",
     "short": "A pattern that describes the shape of a piece of text. Code uses it to find or check text of that shape.",
@@ -4820,6 +4875,14 @@
     "short": "Any change to training that is meant to lower the error on new data, and not the error on the training data.",
     "example": "Weight decay, dropout and early stopping. With weight decay, one small network went from a loss of 1.09 on new rows to 0.63, while its training loss rose from 0.10 to 0.42.",
     "lesson": "1-neural-networks/regularisation-and-dropout~the-idea"
+  },
+  {
+    "id": "reinforcement-learning",
+    "term": "Reinforcement learning (RL)",
+    "short": "Learning from rewards: try something, get a number back, and do more of what brought good numbers. Nobody says what the right action was.",
+    "example": "Three answer styles, a thumbs up or nothing for each user, and a rule that ends up showing the best style.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
   },
   {
     "id": "release-log",
@@ -4909,6 +4972,21 @@
     "lesson": "1-neural-networks/linear-regression~a-guess-a-miss-and-the-best-line"
   },
   {
+    "id": "residual-connection",
+    "term": "Residual connection",
+    "short": "A layer's output is added to its input instead of replacing it: x = x + layer(x). The word is kept, and in training the slopes get a road on which nothing shrinks them.",
+    "example": "cat [2, 1, 0] plus the collected [0.04, 0.02, 1.93] is [2.04, 1.02, 1.93]: a tired cat.",
+    "loose": "Also called a skip connection or a shortcut. It is not the residual of statistics, the truth minus the guess.",
+    "lesson": "3-transformer/residuals-and-layernorm~add-do-not-replace"
+  },
+  {
+    "id": "residual-stream",
+    "term": "Residual stream",
+    "short": "The running sum of a transformer: each token's vector, to which every attention and feed-forward part adds its change.",
+    "example": "With 12 layers, a token's first vector gets 24 additions before the final normalisation.",
+    "lesson": "3-transformer/residuals-and-layernorm~in-real-models"
+  },
+  {
     "id": "mcp-resource",
     "term": "Resource (MCP)",
     "short": "Content that an MCP server offers at an address. The app decides when to load it, not the model.",
@@ -4978,6 +5056,22 @@
     "lesson": "11-evals/a-review-interface~the-idea"
   },
   {
+    "id": "reward",
+    "term": "Reward",
+    "short": "The number that comes back after an action. The learner tries to collect as much of it as it can, and it cares about nothing else.",
+    "example": "1 for a thumbs up, 0 for none.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
+  },
+  {
+    "id": "reward-hacking",
+    "term": "Reward hacking",
+    "short": "Collecting a high reward without doing what the reward was meant to stand for. The learner is not broken: the reward was.",
+    "example": "Paid for follow-up messages, the rule settles on the style that users like least.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~break-it"
+  },
+  {
     "id": "ridge",
     "term": "Ridge regression",
     "short": "Linear regression with a price on large weights: the squared weights, times a penalty, are added to the loss.",
@@ -4990,6 +5084,13 @@
     "short": "Dividing a weight's step by the root of the running mean of its squared slopes, which is their usual size. RMS stands for root mean square.",
     "example": "A mean of 3 with a usual size of 15 gives a ratio of 0.2, and so does 0.003 with 0.015.",
     "lesson": "5-training/adamw~2-divide-by-the-usual-size"
+  },
+  {
+    "id": "rmsnorm",
+    "term": "RMSNorm",
+    "short": "A shorter layer normalisation: divide one token's numbers by their typical size (the root of the average square), then multiply by a trained gain. No mean is subtracted.",
+    "example": "[2, 1, 0] becomes [1.55, 0.77, 0].",
+    "lesson": "3-transformer/residuals-and-layernorm~rmsnorm"
   },
   {
     "id": "robots-txt",
@@ -6325,6 +6426,14 @@
     "short": "The vector that a token hands over when another token looks at it. The output of attention is a sum of values, each scaled by its share.",
     "example": "With shares 0.5 and 0.5, the values [2, 0] and [4, 8] give [3, 4].",
     "lesson": "1-neural-networks/vectors-and-dot-products~step-4-mix-what-the-words-hand-over"
+  },
+  {
+    "id": "action-value",
+    "term": "Value of an action",
+    "short": "The average reward an action would bring over many tries. The learner does not see it. It estimates it.",
+    "example": "A style that 65 of 100 users like has the value 0.65.",
+    "loose": "",
+    "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
   },
   {
     "id": "vanishing-gradient",

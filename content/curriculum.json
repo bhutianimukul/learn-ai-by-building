@@ -753,9 +753,18 @@
         {
           "id": "2-language-models/mlp-language-model",
           "title": "An MLP language model",
-          "build": "Predict the next character from the last three through an embedding and a hidden layer",
-          "status": "planned",
-          "moving": false
+          "build": "A small network that reads the last three letters through an embedding table and a hidden layer, and beats every count table on names it has never seen.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "softmax",
+            "neuron",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/perplexity",

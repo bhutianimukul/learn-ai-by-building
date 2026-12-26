@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 700" style="max-width:34rem" role="img" aria-label="Summary of An MLP language model. Three letters each fetch a row of 3 numbers from one table. The 9 numbers go through 16 neurons with tanh and give 20 scores, then softmax. 560 numbers in all. The slope at the output is p minus y, and it runs back into the table. Held-out loss: best table one back 1.972, two back 1.864, three back 2.079, network 1.778. On contexts never seen: table 2.996, network 0.912. Without tanh 1.925: no and. Sorted letters 2.135: the order is lost. Check slopes by nudging. Try more than one random start.">
+  <text x="20" y="42" font-size="25">Contexts that share what they learn</text>
+  <path class="ink hl" d="M18 52 C130 58 300 48 424 54"/>
+
+  <text x="20" y="96" font-size="21">m o s</text>
+  <path class="ink" d="M80 90 L104 90 M96 83 L106 90 L96 97"/>
+  <text x="114" y="96" font-size="19">3 rows of one table</text>
+  <path class="ink" d="M282 90 L306 90 M298 83 L308 90 L298 97"/>
+  <text x="316" y="96" font-size="19">9 numbers</text>
+  <path class="ink" d="M80 126 L104 126 M96 119 L106 126 L96 133"/>
+  <text x="114" y="132" font-size="19">16 neurons, tanh</text>
+  <path class="ink" d="M262 126 L286 126 M278 119 L288 126 L278 133"/>
+  <text x="296" y="132" font-size="19">20 scores, softmax</text>
+  <text x="20" y="162" font-size="16" class="soft">60 + 160 + 340 = 560 numbers. a 3-back table: 160,000 cells</text>
+
+  <text x="20" y="206" font-size="20">train: blame = p − y, sent back</text>
+  <text x="38" y="232" font-size="17">through O, tanh (× 1 − h²), H, and into the rows</text>
+  <path class="ink hl" d="M18 240 Q200 248 400 239"/>
+
+  <text x="20" y="286" font-size="20">loss on new names</text>
+  <text x="38" y="314" font-size="18">best table, 1 back</text><text x="270" y="314" font-size="18">1.972</text>
+  <text x="38" y="340" font-size="18">best table, 2 back</text><text x="270" y="340" font-size="18">1.864</text>
+  <text x="38" y="366" font-size="18">best table, 3 back</text><text x="270" y="366" font-size="18">2.079</text>
+  <text x="38" y="392" font-size="18">network, one pass</text><text x="270" y="392" font-size="18">1.778</text>
+  <path class="ink hl" d="M264 398 Q290 403 322 397"/>
+  <text x="38" y="416" font-size="16" class="soft">four other random starts: 1.819 to 1.833</text>
+
+  <text x="20" y="460" font-size="20">letters it never saw in a row, like mos</text>
+  <text x="38" y="486" font-size="18">table 2.996 (knows nothing)   network 0.912</text>
+
+  <text x="20" y="530" font-size="20">no tanh: 1.925</text>
+  <text x="190" y="530" font-size="16" class="soft">it can add, but not say “and”</text>
+  <text x="20" y="560" font-size="20">letters sorted: 2.135</text>
+  <text x="222" y="560" font-size="16" class="soft">the place carried the order</text>
+
+  <text x="20" y="606" font-size="20">at work</text>
+  <text x="38" y="632" font-size="17">give the baseline its best settings</text>
+  <text x="38" y="656" font-size="17">check hand-written slopes by nudging</text>
+  <text x="38" y="680" font-size="17">more than one random start before you claim a win</text>
+</svg>

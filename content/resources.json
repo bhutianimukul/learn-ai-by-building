@@ -11041,7 +11041,8 @@
     "adds": "Why normalising along the row suits sequences. The abstract gives all the reasons.",
     "date": "2016-07-21",
     "lessons": [
-      "2-language-models/batchnorm-and-activations"
+      "2-language-models/batchnorm-and-activations",
+      "3-transformer/residuals-and-layernorm"
     ]
   },
   {
@@ -11307,6 +11308,80 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "5-training/adamw"
+    ]
+  },
+  {
+    "id": "he-resnet-2015",
+    "title": "He et al.: Deep Residual Learning for Image Recognition",
+    "url": "https://arxiv.org/abs/1512.03385",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind the plus. Figure 1 shows a 56-layer network that is worse than a 20-layer one on its own training data. Read sections 1 and 3.1.",
+    "date": "2015-12-10",
+    "lessons": [
+      "3-transformer/residuals-and-layernorm"
+    ]
+  },
+  {
+    "id": "xiong-prenorm-2020",
+    "title": "Xiong et al.: On Layer Normalization in the Transformer Architecture",
+    "url": "https://arxiv.org/abs/2002.04745",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Pre-norm against post-norm, with a drawing of both blocks in Figure 1 and slope sizes measured at the start of training.",
+    "date": "2020-02-12",
+    "lessons": [
+      "3-transformer/residuals-and-layernorm"
+    ]
+  },
+  {
+    "id": "zhang-rmsnorm-2019",
+    "title": "Zhang and Sennrich: Root Mean Square Layer Normalization",
+    "url": "https://arxiv.org/abs/1910.07467",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Which half of layer norm does the work? A short paper with one simple idea and many measurements.",
+    "date": "2019-10-16",
+    "lessons": [
+      "3-transformer/residuals-and-layernorm"
+    ]
+  },
+  {
+    "id": "karpathy-nanogpt-block",
+    "title": "Karpathy: nanoGPT, model.py (the classes LayerNorm, MLP and Block)",
+    "url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A whole GPT block in under 40 lines of PyTorch: the norm, the feed-forward part and the two lines with a plus.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "3-transformer/residuals-and-layernorm",
+      "3-transformer/the-mlp-block"
+    ]
+  },
+  {
+    "id": "sutton-barto-rl-book",
+    "title": "Sutton and Barto: Reinforcement Learning, An Introduction (second edition)",
+    "url": "http://incompleteideas.net/book/the-book-2nd.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The standard textbook, free as a PDF from the authors. Chapter 2 is the bandit. Chapters 3 and 6 are the grid, discounting and Q-learning.",
+    "date": "2018",
+    "lessons": [
+      "6-post-training/rl-rewards-and-policies",
+      "6-post-training/rl-a-small-game"
+    ]
+  },
+  {
+    "id": "stitch-fix-bandits-post",
+    "title": "Stitch Fix: Multi-Armed Bandits and the Stitch Fix Experimentation Platform",
+    "url": "https://multithreaded.stitchfix.com/blog/2020/08/05/bandits/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "How a company put bandits next to A/B tests in one platform, with the trade-offs and a different way to explore, Thompson sampling.",
+    "date": "2020-08-05",
+    "lessons": [
+      "6-post-training/rl-rewards-and-policies"
     ]
   }
 ]
