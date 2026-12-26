@@ -2622,9 +2622,15 @@
         {
           "id": "11-evals/synthetic-eval-data",
           "title": "Synthetic test inputs",
-          "build": "Generate inputs along dimensions, and review them before trusting them",
-          "status": "planned",
-          "moving": false
+          "build": "A small production line for test inputs. A plan of 18 rows in which every pair of values meets, one request per row for a model to write from, three code checks, and a review that corrects labels and shows which rows to ask for again.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/code-checks-first",
