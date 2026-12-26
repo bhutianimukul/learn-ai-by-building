@@ -2971,9 +2971,16 @@
         {
           "id": "12-production/build-or-buy",
           "title": "Design 3: build or buy, API or self-hosted",
-          "build": "A break-even calculator between an API and a rented GPU",
-          "status": "planned",
-          "moving": true
+          "build": "A break-even calculator between an API and a rented GPU. It uses today's prices and one measured speed, and shows how idle hours, a spare machine, people and a promise of speed move the answer, often to \"never\".",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "token-pricing",
+            "open-weights"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/a-containerised-api",

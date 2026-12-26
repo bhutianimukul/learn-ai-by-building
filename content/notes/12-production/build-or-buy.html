@@ -1,0 +1,44 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Design 3, build or buy. An API bills what you use, a GPU bills the time you have it. Ask two questions: which model, asked of an eval, and who runs it, asked of the calculator. One H100 at 4.39 dollars an hour answers 86,141 requests of 8,000 tokens in and 1,000 out a day at 50 tokens a second for each user. Break-even with flat traffic and nothing else to pay: 68 percent load against Fireworks with the same model, never against DeepInfra, 5 percent against a large closed model. With a peak of three, a spare and people, only the large closed model is matched, from 12,208 requests a day. At 100 tokens a second for each user, renting never beats Fireworks. Count input and output tokens. Night jobs can fill a machine. Prices of 26 December 2026.">
+  <text x="20" y="42" font-size="29">An API, or your own GPU?</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 348 54"/>
+
+  <text x="20" y="90" font-size="19">API: pay what you use.</text>
+  <text x="20" y="114" font-size="19">GPU: pay the time you have it.</text>
+
+  <text x="20" y="158" font-size="21">Two questions, in this order</text>
+  <text x="38" y="184" font-size="17">1 is an open model good enough? → eval</text>
+  <text x="38" y="208" font-size="17">2 who runs it? → break-even</text>
+  <text x="38" y="232" font-size="16" class="soft">always add the row "same open model, per token"</text>
+
+  <text x="20" y="276" font-size="21">One H100, $4.39 an hour</text>
+  <text x="38" y="302" font-size="17">8,973 tokens/s, in AND out</text>
+  <text x="38" y="326" font-size="17">÷ 9,000 per request = 86,141 a day</text>
+  <text x="38" y="350" font-size="16" class="soft">if each user gets 50 tokens/s, and it never rests</text>
+
+  <text x="20" y="394" font-size="21">Break-even load</text>
+  <text x="222" y="394" font-size="15" class="soft">dream</text>
+  <text x="330" y="394" font-size="15" class="soft">for real</text>
+  <text x="38" y="420" font-size="17">same model, host 1</text>
+  <text x="222" y="420" font-size="17">68%</text>
+  <text x="330" y="420" font-size="17">never</text>
+  <text x="38" y="446" font-size="17">same model, host 2</text>
+  <text x="222" y="446" font-size="17">never</text>
+  <text x="330" y="446" font-size="17">never</text>
+  <text x="38" y="472" font-size="17">large closed model</text>
+  <text x="222" y="472" font-size="17">5%</text>
+  <text x="330" y="472" font-size="17">12,208 a day</text>
+  <path class="ink hl" d="M326 480 Q376 485 430 479"/>
+  <text x="38" y="496" font-size="15" class="soft">for real: peak 3 × average, one spare, $3,200 of people</text>
+
+  <text x="20" y="540" font-size="21">Faster for each user, fewer in total</text>
+  <text x="38" y="566" font-size="17">50/s → 8,973   100/s → 5,863</text>
+  <text x="38" y="590" font-size="17">at 100/s even host 1 always wins</text>
+
+  <text x="20" y="634" font-size="21">Your own machine can be right</text>
+  <text x="38" y="660" font-size="17">data that truly may not leave, no connection,</text>
+  <text x="38" y="684" font-size="17">own weights, night jobs that fill it</text>
+
+  <text x="20" y="728" font-size="19">needed speed = GPU price ÷ API price</text>
+  <text x="38" y="752" font-size="16" class="soft">per request, ÷ load. a pass mark for the load test</text>
+  <text x="20" y="790" font-size="15" class="soft">prices of 26 Dec 2026, speed by InferenceX, rest guessed</text>
+</svg>

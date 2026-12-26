@@ -191,7 +191,7 @@ One project that grows: question answering over your own documents.
 
 - [x] `ai-system-design` **Design 1: requirements and data flow** — build: a one-page design for the assistant: users, flows, failure modes · source: Chip Huyen, AI Engineering ch. 10 (2025)
 - [x] `estimating-cost-and-latency` **Design 2: estimate cost and latency before building** — build: a back-of-envelope calculator from requests, tokens and model prices · source: vendor pricing pages
-- [ ] `build-or-buy` **(m) Design 3: build or buy, API or self-hosted** — build: a break-even calculator between an API and a rented GPU · source: vLLM docs; cloud GPU pricing
+- [x] `build-or-buy` **(m) Design 3: build or buy, API or self-hosted** — build: a break-even calculator between an API and a rented GPU · source: vLLM docs; cloud GPU pricing
 - [ ] `a-containerised-api` **Ship 1: a containerised API** — build: a FastAPI service with a Dockerfile, built and run in GitHub Actions · source: FastAPI docs; Docker docs
 - [ ] `streaming-and-background-jobs` **Ship 2: streaming and background jobs** — build: a streaming endpoint and a queue with a worker for long tasks · source: FastAPI docs
 - [x] `versioning-prompts-and-models` **Ship 3: prompt and model versioning** — build: pin model ids, version prompts, and log both on every request · source: vendor model deprecation pages

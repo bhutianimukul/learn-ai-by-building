@@ -150,6 +150,13 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "asgi",
+    "term": "ASGI",
+    "short": "The agreed way in which a Python web server hands a request to an async app: one function that gets the request's details, a way to receive and a way to send.",
+    "example": "Uvicorn is a server that speaks it. A FastAPI app is an app that speaks it.",
+    "lesson": "12-production/a-containerised-api~what-runs-on-this-page"
+  },
+  {
     "id": "assert",
     "term": "assert",
     "short": "A line that states something that must be true. If it is false, the program stops and shows the message.",
@@ -796,6 +803,13 @@
     "lesson": "8-building/project-text-to-sql"
   },
   {
+    "id": "dead-letter-queue",
+    "term": "Dead-letter queue",
+    "short": "A separate place for jobs that failed too many times, so that a person can look at them and they no longer block the others.",
+    "example": "A document that crashes every worker goes there after three tries.",
+    "lesson": "12-production/streaming-and-background-jobs~failing-again-and-again"
+  },
+  {
     "id": "deadline",
     "term": "Deadline",
     "short": "The time allowed for a whole operation: every attempt and every wait between them.",
@@ -882,6 +896,13 @@
     "example": "counts = {'cat': 2, 'mat': 1}. counts['cat'] is 2, and counts.get('dog', 0) is 0.",
     "loose": "Other languages call it a map, a hash map or an associative array.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "image-digest",
+    "term": "Digest (of an image)",
+    "short": "A fingerprint computed from the bytes of an image. Other bytes give another digest, so it can mean only one image.",
+    "example": "The tag api:1.4 can be moved to a new build. sha256:9f2c… cannot.",
+    "lesson": "12-production/a-containerised-api~a-tag-moves-a-digest-does-not"
   },
   {
     "id": "dimension",
@@ -1337,6 +1358,13 @@
     "lesson": "0-start/training-vs-inference~in-real-models"
   },
   {
+    "id": "grace-period",
+    "term": "Grace period",
+    "short": "The time a program gets between the request to stop (SIGTERM) and being killed (SIGKILL).",
+    "example": "docker stop waits 10 seconds. A reply that still needs 14 is cut off.",
+    "lesson": "12-production/a-containerised-api~the-idea"
+  },
+  {
     "id": "gradual-rollout",
     "term": "Gradual rollout",
     "short": "Giving a new version to a small share of users first, and raising the share while you watch the results.",
@@ -1428,6 +1456,13 @@
     "lesson": "0-start/agent-loop-in-40-lines~in-real-models"
   },
   {
+    "id": "heartbeat",
+    "term": "Heartbeat",
+    "short": "A short, regular sign that a process is still working. Here it extends the lease of a job.",
+    "example": "Every 10 seconds: still here, give me 30 more.",
+    "lesson": "12-production/streaming-and-background-jobs~the-idea"
+  },
+  {
     "id": "held-out-set",
     "term": "Held-out set",
     "short": "Inputs you keep aside and never look at while you edit a prompt. You score the final prompt on them once, to see whether the gain holds on inputs it was not tuned on.",
@@ -1507,6 +1542,13 @@
     "short": "Safe to repeat: running the operation again with the same request has no further effect.",
     "example": "Looking up an order is idempotent. Charging a card is not, unless the tool remembers which requests it has already done.",
     "lesson": "0-start/agent-loop-in-40-lines~side-effects-and-running-twice"
+  },
+  {
+    "id": "container-image",
+    "term": "Image (container)",
+    "short": "A read-only package with a program, everything it needs and its start command. A running copy of it is a container.",
+    "example": "Three containers of one support API are three running copies of the same image.",
+    "lesson": "12-production/a-containerised-api~the-idea"
   },
   {
     "id": "immutable",
@@ -1596,6 +1638,13 @@
     "example": "Full jitter with a ceiling of 4 seconds: each client waits a random time from 0 to 4 seconds.",
     "loose": "Kinds differ: full jitter is anywhere under the ceiling; the vendors' Python SDKs use 75% to 100% of it.",
     "lesson": "8-building/errors-and-retries~play"
+  },
+  {
+    "id": "job-queue",
+    "term": "Job queue",
+    "short": "A list of work that is stored outside the process that asked for it, so the work survives when that process ends.",
+    "example": "A table with one row per report: waiting, running, done or failed.",
+    "lesson": "12-production/streaming-and-background-jobs~the-idea"
   },
   {
     "id": "json-mode",
@@ -1695,6 +1744,14 @@
     "lesson": "8-building/choosing-a-model~the-idea"
   },
   {
+    "id": "image-layer",
+    "term": "Layer (of an image)",
+    "short": "An archive with the files that one build step added or changed. An image is a stack of layers, and a layer is never changed afterwards.",
+    "example": "A key copied in step 2 and deleted in step 3 is still in layer 2.",
+    "loose": "Nothing to do with the layers of a neural network.",
+    "lesson": "12-production/a-containerised-api~the-idea"
+  },
+  {
     "id": "leaderboard",
     "term": "Leaderboard",
     "short": "A public ranking of models, usually by their average score on a fixed set of tests chosen by someone else.",
@@ -1716,6 +1773,13 @@
     "example": "With w = 0, an error of −6, x = 2 and a learning rate of 0.1, the step moves w by 0.1 × 6 × 2 = 1.2.",
     "loose": "“The loss exploded” usually means the learning rate was too high.",
     "lesson": "0-start/training-vs-inference~why-a-step-can-be-too-big"
+  },
+  {
+    "id": "lease",
+    "term": "Lease",
+    "short": "The right to work on a job for a limited time. When the time is up and was not extended, someone else may take the job.",
+    "example": "A lease of 30 seconds: a worker that dies at second 15 blocks the job until second 30.",
+    "lesson": "12-production/streaming-and-background-jobs~the-idea"
   },
   {
     "id": "least-privilege",
@@ -3862,6 +3926,13 @@
     "short": "A confidence interval for a pass rate: every true rate that would make your result an ordinary one. It works on small sets and at 0% or 100%.",
     "example": "20 of 20 gives 84% to 100%, where simpler methods give no width at all.",
     "lesson": "11-evals/sample-size-and-confidence~the-idea"
+  },
+  {
+    "id": "worker",
+    "term": "Worker",
+    "short": "A process that takes a job from a queue, does it, stores the result and takes the next one.",
+    "example": "Two workers and reports of 60 seconds: two reports a minute.",
+    "lesson": "12-production/streaming-and-background-jobs~the-idea"
   },
   {
     "id": "workflow",

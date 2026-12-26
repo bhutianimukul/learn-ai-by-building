@@ -2707,7 +2707,8 @@
     "adds": "The format itself: the grammar, the line-by-line parsing rules, and the notes on proxies and keep-alive comments. Short and readable.",
     "date": "last updated 2026-12-21",
     "lessons": [
-      "8-building/streaming"
+      "8-building/streaming",
+      "12-production/streaming-and-background-jobs"
     ]
   },
   {
@@ -5463,7 +5464,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/mcp-3-a-real-server",
-      "10-agents/mcp-6-a-useful-one"
+      "10-agents/mcp-6-a-useful-one",
+      "10-agents/mcp-9-when-not-to"
     ]
   },
   {
@@ -5524,7 +5526,8 @@
     "adds": "When each part of a skill enters the window, with a table of token costs, and what to check before you use a skill from outside.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/skills"
+      "10-agents/skills",
+      "10-agents/mcp-9-when-not-to"
     ]
   },
   {
@@ -6463,7 +6466,8 @@
     "adds": "How to offer many MCP tools as files of code that the model reads when it needs them, and how data can pass without the model seeing it.",
     "date": "2025-11-04",
     "lessons": [
-      "10-agents/code-as-action"
+      "10-agents/code-as-action",
+      "10-agents/mcp-9-when-not-to"
     ]
   },
   {
@@ -6668,6 +6672,114 @@
     "date": "2024-05-01",
     "lessons": [
       "8-building/project-summarising"
+    ]
+  },
+  {
+    "id": "fastapi-docker",
+    "title": "FastAPI: FastAPI in Containers",
+    "url": "https://fastapi.tiangolo.com/deployment/docker/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A Dockerfile explained line by line, why the start command needs square brackets, and when to run one process per container.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/a-containerised-api"
+    ]
+  },
+  {
+    "id": "docker-build-secrets",
+    "title": "Docker: Build secrets",
+    "url": "https://docs.docker.com/build/building/secrets/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to use a key during a build without leaving it in a layer.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/a-containerised-api"
+    ]
+  },
+  {
+    "id": "kubernetes-probes",
+    "title": "Kubernetes: Liveness, Readiness, and Startup Probes",
+    "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One short page: what each check decides, and the warning about restarts that spread.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/a-containerised-api"
+    ]
+  },
+  {
+    "id": "uvicorn-server-behavior",
+    "title": "Uvicorn: Server Behavior",
+    "url": "https://uvicorn.dev/server-behavior/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What the server does with slow clients, too many requests and a stop signal, including the seconds in which it still accepts requests.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/a-containerised-api"
+    ]
+  },
+  {
+    "id": "fastapi-sse",
+    "title": "FastAPI: Server-Sent Events",
+    "url": "https://fastapi.tiangolo.com/tutorial/server-sent-events/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The built-in way to stream events, with names, numbers and resuming after a lost connection.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/streaming-and-background-jobs"
+    ]
+  },
+  {
+    "id": "sqs-visibility-timeout",
+    "title": "Amazon SQS: Visibility timeout",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The lease of this lesson in a service that many teams use, with advice on heartbeats and on jobs that keep failing.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/streaming-and-background-jobs"
+    ]
+  },
+  {
+    "id": "openai-background-mode",
+    "title": "OpenAI: Background mode",
+    "url": "https://developers.openai.com/api/docs/guides/background",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A vendor that runs the long job for you: start, ask for the status, cancel, and resume a stream that dropped.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/streaming-and-background-jobs"
+    ]
+  },
+  {
+    "id": "claude-code-features-overview",
+    "title": "Claude Code docs: Extend Claude Code",
+    "url": "https://code.claude.com/docs/en/features-overview",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One page that compares skills, MCP, hooks and subagents in one app: what each is for, when it loads and what it costs in the window. Start with the table of context costs.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-9-when-not-to"
+    ]
+  },
+  {
+    "id": "playwright-cli-readme",
+    "title": "Microsoft: Playwright CLI",
+    "url": "https://github.com/microsoft/playwright-cli",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A real tool that exists as a command with skills and as an MCP server. The README says when its makers would take which. It gives no measurements.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/mcp-9-when-not-to"
     ]
   }
 ]
