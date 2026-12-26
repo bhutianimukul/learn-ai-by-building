@@ -705,9 +705,16 @@
         {
           "id": "2-language-models/tokenizers-in-practice",
           "title": "Tokenizers in practice",
-          "build": "Special tokens, regex pre-splitting, decoding errors; compare real tokenizers on the same text",
-          "status": "planned",
-          "moving": true
+          "build": "The three parts around the merges of a real tokenizer (the split pattern, special tokens, a safe stream decoder), run on four published vocabularies.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "bytes-and-unicode",
+            "chat-template"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "2-language-models/wordpiece-unigram-and-normalisation",

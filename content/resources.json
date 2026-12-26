@@ -10735,7 +10735,8 @@
     "adds": "One Python file with the whole line of models that starts here, from the bigram table to a small Transformer, all trained on a list of names.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "2-language-models/bigram-model"
+      "2-language-models/bigram-model",
+      "2-language-models/mlp-language-model"
     ]
   },
   {
@@ -11050,6 +11051,42 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "2-language-models/batchnorm-and-activations"
+    ]
+  },
+  {
+    "id": "bengio-2003-neural-lm",
+    "title": "Bengio, Ducharme, Vincent and Jauvin: A Neural Probabilistic Language Model",
+    "url": "https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind this lesson. Section 1.1 explains in one page why shared word features help with sentences never seen. Equation 1 is your forward function.",
+    "date": "2003-02",
+    "lessons": [
+      "2-language-models/mlp-language-model"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-2-video",
+    "title": "Karpathy: Building makemore Part 2: MLP",
+    "url": "https://www.youtube.com/watch?v=TCH_1BHY58I",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The same model in PyTorch, trained on real first names.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/mlp-language-model"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-2-notebook",
+    "title": "Karpathy: makemore part 2 notebook",
+    "url": "https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part2_mlp.ipynb",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The code of the video with its saved outputs: 11,897 numbers, a loss of 2.126 on the training names and 2.170 on the names kept for checking, and 20 names it wrote.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/mlp-language-model"
     ]
   }
 ]

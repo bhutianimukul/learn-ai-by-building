@@ -1266,6 +1266,13 @@
     "lesson": "8-building/project-classification-at-scale~where-the-training-step-comes-from"
   },
   {
+    "id": "curse-of-dimensionality",
+    "term": "Curse of dimensionality",
+    "short": "With every extra thing you look at, the number of possible combinations multiplies, and your examples do not. Most combinations are then never seen.",
+    "example": "With 20 symbols there are 400 possible two-letter contexts and 8,000 three-letter ones. 5,663 examples filled 677 of the 8,000.",
+    "lesson": "2-language-models/mlp-language-model~why-a-long-table-fails"
+  },
+  {
     "id": "pagination-cursor",
     "term": "Cursor (paging)",
     "short": "A marker for where you stopped reading a list, such as the id of the last row. The next page starts after it, so new rows at the front do not move anything.",
@@ -5668,6 +5675,13 @@
     "short": "A taint is a \"keep off\" sign on a Kubernetes machine. Only pods with the matching toleration may be placed there.",
     "example": "GPU machines carry the taint nvidia.com/gpu, so that ordinary web pods do not fill them.",
     "lesson": "12-production/kubernetes-for-model-servers~the-idea"
+  },
+  {
+    "id": "tanh",
+    "term": "Tanh",
+    "short": "An activation function that squeezes any number into the range from −1 to 1. Around 0 it is nearly a straight line, far out it is flat.",
+    "example": "tanh(0) is 0, tanh(1) is about 0.76 and tanh(5) is about 0.9999.",
+    "lesson": "2-language-models/mlp-language-model~three-moves"
   },
   {
     "id": "teds",

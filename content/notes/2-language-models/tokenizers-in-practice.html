@@ -1,0 +1,29 @@
+<svg viewBox="0 0 480 716" style="max-width:34rem" role="img" aria-label="Summary of Tokenizers in practice. The bugs are around the merges. Split pattern: 1234567 is 123 45 67 for GPT-2, 123 456 7 for GPT-4o and seven digits for SmolLM2. Markers: tiktoken raises an error, Hugging Face makes a control token, user text needs neither. Encode template and user text apart, then join the ids. Streams: hold unfinished bytes. A space belongs to the next word, so never end a prompt with one.">
+  <text x="20" y="42" font-size="29">The bugs are around the merges</text>
+  <path class="ink hl" d="M18 52 C140 58 280 48 416 54"/>
+
+  <text x="20" y="98" font-size="21">1  the split pattern: 1234567</text>
+  <text x="44" y="128" font-size="18">GPT-2</text><text x="150" y="128" font-size="18">123 | 45 | 67</text>
+  <text x="44" y="154" font-size="18">GPT-4o</text><text x="150" y="154" font-size="18">123 | 456 | 7</text>
+  <text x="44" y="180" font-size="18">SmolLM2</text><text x="150" y="180" font-size="18">1 | 2 | 3 | 4 | 5 | 6 | 7</text>
+
+  <text x="20" y="232" font-size="21">2  a marker typed by a user</text>
+  <text x="44" y="262" font-size="18">tiktoken</text><text x="190" y="262" font-size="18">raises an error</text>
+  <text x="44" y="288" font-size="18">Transformers</text><text x="190" y="288" font-size="18">makes it a control token</text>
+  <text x="44" y="314" font-size="18">you want</text><text x="190" y="314" font-size="18">plain letters</text>
+  <path class="ink hl" d="M188 322 Q240 329 296 320"/>
+  <text x="44" y="350" font-size="18">join the text, then encode</text>
+  <path class="ink no" d="M38 345 L252 338"/>
+  <text x="44" y="378" font-size="18">encode apart, then join the ids</text>
+  <text x="44" y="402" font-size="16" class="soft">joined first: 3 messages opened. apart: 2</text>
+
+  <text x="20" y="454" font-size="21">3  ids back to text</text>
+  <text x="44" y="484" font-size="18">f0 9f 8f</text><text x="150" y="484" font-size="18">wait: 3 bytes of 4</text>
+  <text x="44" y="510" font-size="18">bd</text><text x="150" y="510" font-size="18">now show the character</text>
+  <text x="44" y="536" font-size="16" class="soft">Python: codecs.getincrementaldecoder("utf-8")</text>
+
+  <text x="20" y="588" font-size="21">spaces belong to the next word</text>
+  <text x="44" y="618" font-size="17">"The price is" + " ₹999."  →  6 tokens</text>
+  <text x="44" y="644" font-size="17">"The price is " + "₹999."  →  7 tokens</text>
+  <text x="20" y="692" font-size="17" class="soft">keep 20 strings and their ids as a test</text>
+</svg>
