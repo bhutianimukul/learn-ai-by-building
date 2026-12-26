@@ -3513,9 +3513,15 @@
         {
           "id": "12-production/licences-and-regulation",
           "title": "Protect 4: model and data licences; rules in India, the EU and the US",
-          "build": "A compliance checklist for the assistant",
-          "status": "planned",
-          "moving": true
+          "build": "A compliance checklist for a help chat. It reads the licence of every part, finds the rules that reach the app, and says what is done, what is open and how many days are left for the rest.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "open-weights"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/incident-drill",

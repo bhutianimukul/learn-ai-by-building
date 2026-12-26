@@ -1217,7 +1217,8 @@
     ],
     "lessons": [
       "8-building/images-and-files",
-      "8-building/project-document-extraction"
+      "8-building/project-document-extraction",
+      "8-building/system-design-building"
     ],
     "problem": "Turning French healthcare documents, such as invoices and prescriptions, into structured data. Many arrive as scans or phone photos. An earlier post in the same series says the pipeline had reached “70% automation on French insurance documents”.",
     "built": "Their pipeline first transcribes each document to text with OCR, then asks a language model to extract the fields. They tried the other inputs too: “Then we experimented with sending only the document image to the LLM, skipping the transcription entirely.” What they kept: “The current best approach combines both: the OCR Markdown transcription and the document image together.” The reply is checked in code: “The LLM’s output is parsed and validated against a Pydantic schema that defines exactly which fields are expected and what types they should be.”",

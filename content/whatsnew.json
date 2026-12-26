@@ -267,6 +267,20 @@
     }
   },
   {
+    "date": "2026-12-09",
+    "title": "NIST drafts version 2.0 of its AI risk framework",
+    "what": "The draft is called SI RMF 2.0. Comments are open until 8 February 2027.",
+    "why": "Checklists built on version 1.0 may need new names.",
+    "solidity": "Draft",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ],
+    "source": {
+      "title": "NIST, AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "pgvector reaches 1.0",
     "what": "The first 1.0 release enables iterative index scans by default for HNSW and changes the default IVFFlat probe count.",

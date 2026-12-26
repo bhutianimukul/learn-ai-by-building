@@ -1085,7 +1085,8 @@
     "adds": "The paper that introduced top-p. Table 1 compares greedy, beam search, top-k and nucleus sampling against human text on GPT-2 Large. Sections 3.1 to 3.3 define all three settings in a page.",
     "date": "2019-04-22",
     "lessons": [
-      "0-start/sampling"
+      "0-start/sampling",
+      "12-production/the-ai-engineer-interview"
     ]
   },
   {
@@ -1191,7 +1192,8 @@
       "12-production/build-or-buy",
       "8-building/project-summarising",
       "9-rag/rag-or-not",
-      "9-rag/long-context-and-caching"
+      "9-rag/long-context-and-caching",
+      "8-building/system-design-building"
     ]
   },
   {
@@ -1968,7 +1970,8 @@
     "adds": "Chapter 1 has a section on evaluating a use case before building it. The link is the free table of contents. The book is not free.",
     "date": "2025",
     "lessons": [
-      "8-building/when-not-to-use-an-llm"
+      "8-building/when-not-to-use-an-llm",
+      "12-production/working-on-an-ai-team"
     ]
   },
   {
@@ -2076,7 +2079,8 @@
     "adds": "Five causes of failure drawn from interviews with 65 practitioners. Read it for the causes. Its “more than 80 percent” is borrowed from another article, not measured in the report, and projects that only prompted a pretrained model were out of scope.",
     "date": "2024-08-13",
     "lessons": [
-      "8-building/is-this-worth-building"
+      "8-building/is-this-worth-building",
+      "12-production/working-on-an-ai-team"
     ]
   },
   {
@@ -3282,7 +3286,8 @@
       "11-evals/error-analysis-name-and-count",
       "8-building/project-document-extraction",
       "11-evals/a-review-interface",
-      "11-evals/project-assistant-eval-suite"
+      "11-evals/project-assistant-eval-suite",
+      "12-production/working-on-an-ai-team"
     ]
   },
   {
@@ -3408,7 +3413,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "8-building/images-and-files",
-      "8-building/project-document-extraction"
+      "8-building/project-document-extraction",
+      "8-building/system-design-building"
     ]
   },
   {
@@ -3481,7 +3487,8 @@
     "date": "2026-03-23",
     "lessons": [
       "8-building/images-and-files",
-      "8-building/project-document-extraction"
+      "8-building/project-document-extraction",
+      "8-building/system-design-building"
     ]
   },
   {
@@ -5863,7 +5870,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/batching-for-cost",
-      "8-building/project-classification-at-scale"
+      "8-building/project-classification-at-scale",
+      "8-building/system-design-building"
     ]
   },
   {
@@ -8265,6 +8273,138 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/kubernetes-for-model-servers"
+    ]
+  },
+  {
+    "id": "huyen-genai-pitfalls",
+    "title": "Chip Huyen: Common pitfalls when building generative AI applications",
+    "url": "https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Six mistakes seen in several teams, each with cases. Read number 4 on early success and number 5 on daily human evaluation.",
+    "date": "2025-01-16",
+    "lessons": [
+      "12-production/working-on-an-ai-team"
+    ]
+  },
+  {
+    "id": "applied-llms-year",
+    "title": "Yan, Bischof, Frye, Husain, Liu, Shankar: What We've Learned From A Year of Building with LLMs",
+    "url": "https://applied-llms.org/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Advice from six practitioners. Section 2.4 is about teams: which role is needed when, and why a domain expert is needed all the time. Some of the model advice is from 2024 and has aged.",
+    "date": "2024-06-08",
+    "lessons": [
+      "12-production/working-on-an-ai-team"
+    ]
+  },
+  {
+    "id": "fsdl-2022-teams",
+    "title": "The Full Stack: ML Teams and Project Management (Deep Learning Course 2022, Lecture 8)",
+    "url": "https://fullstackdeeplearning.com/course/2022/lecture-8-teams-and-pm/",
+    "kind": "course",
+    "cost": "free",
+    "adds": "Roles, five shapes of an organisation, and why plans for machine learning slip. Written before most teams used ready-made language models.",
+    "date": "2022-09-26",
+    "lessons": [
+      "12-production/working-on-an-ai-team"
+    ]
+  },
+  {
+    "id": "vaswani-attention-2017",
+    "title": "Vaswani et al.: Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that introduced the transformer. For an interview read section 3.2: the formula, the reason for the square root and where the mask goes. It fits on two pages.",
+    "date": "2017-06-12",
+    "lessons": [
+      "12-production/the-ai-engineer-interview"
+    ]
+  },
+  {
+    "id": "openai-interview-guide",
+    "title": "OpenAI: Interview guide",
+    "url": "https://openai.com/interview-guide/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One company's own description of its hiring process, with what it says it looks for in engineering interviews and its rule about AI tools.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/the-ai-engineer-interview"
+    ]
+  },
+  {
+    "id": "anthropic-candidate-ai-guidance",
+    "title": "Anthropic: Guidance on candidates' AI usage",
+    "url": "https://www.anthropic.com/candidate-ai-guidance",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "When a candidate may use a model and when not, stage by stage. Useful as a list of what to ask any other company.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/the-ai-engineer-interview"
+    ]
+  },
+  {
+    "id": "anthropic-ai-resistant-evaluations",
+    "title": "Anthropic: Designing AI-resistant technical evaluations",
+    "url": "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations",
+    "kind": "post",
+    "cost": "free",
+    "adds": "How one team rebuilt a take-home test each time a new model solved it. Shows what an interviewer wants a test to measure.",
+    "date": "2026-01-21",
+    "lessons": [
+      "12-production/the-ai-engineer-interview"
+    ]
+  },
+  {
+    "id": "a2a-spec-1-0-1",
+    "title": "A2A specification, release 1.0.1",
+    "url": "https://github.com/a2aproject/A2A/blob/v1.0.1/docs/specification.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Read sections 3 (operations, retries, versions) and 6 (worked exchanges) after this lesson. Section 13 is a good security checklist for any job API.",
+    "date": "2026-05-28",
+    "lessons": [
+      "10-agents/agent-to-agent-protocols"
+    ]
+  },
+  {
+    "id": "a2a-and-mcp",
+    "title": "A2A and MCP: detailed comparison",
+    "url": "https://github.com/a2aproject/A2A/blob/v1.0.1/docs/topics/a2a-and-mcp.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The A2A project's own view of where each protocol belongs, with a car repair shop as the example. Two pages.",
+    "date": "2026-05-28",
+    "lessons": [
+      "10-agents/agent-to-agent-protocols"
+    ]
+  },
+  {
+    "id": "a2a-python-sdk",
+    "title": "A2A Python SDK, release 1.4.1",
+    "url": "https://github.com/a2aproject/a2a-python/tree/v1.4.1",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The official library, with a table of supported versions and bindings and a small example server and client. This site did not run it.",
+    "date": "2026-12-08",
+    "lessons": [
+      "10-agents/agent-to-agent-protocols"
+    ]
+  },
+  {
+    "id": "mcp-tasks-extension",
+    "title": "MCP: Tasks extension",
+    "url": "https://modelcontextprotocol.io/extensions/tasks/overview",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a tool call can now return a task id, with states and questions back. Read it before you say that only A2A can run long.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/agent-to-agent-protocols"
     ]
   }
 ]

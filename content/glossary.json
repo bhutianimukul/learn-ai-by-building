@@ -16,6 +16,14 @@
     "lesson": "11-evals/online-evals-and-ab-tests~the-idea"
   },
   {
+    "id": "a2a",
+    "term": "A2A (Agent2Agent)",
+    "short": "An open protocol for giving a task to an agent that runs somewhere else, often at another company, and for following that task to its end.",
+    "example": "A shop's agent sends \"Move order 4417 to Friday\" to a courier's agent. It gets a task with an id, answers one question, and later reads the new delivery slot.",
+    "loose": "",
+    "lesson": "10-agents/agent-to-agent-protocols~the-idea"
+  },
+  {
     "id": "ablation",
     "term": "Ablation",
     "short": "Removing one part of a system, such as one line of a prompt, and measuring again to see what that part was doing.",
@@ -76,6 +84,14 @@
     "lesson": "0-start/agent-loop-in-40-lines~the-idea"
   },
   {
+    "id": "agent-card",
+    "term": "Agent Card",
+    "short": "A JSON page in which an A2A agent says who it is, what it can do, where to reach it and how to log in. It is a claim by its author, not a proof.",
+    "example": "https://agent.example.com/.well-known/agent-card.json lists the skill \"Move a delivery\" and an address for JSON-RPC, version 1.0.",
+    "loose": "",
+    "lesson": "10-agents/agent-to-agent-protocols~step-1-read-the-card"
+  },
+  {
     "id": "agent-framework",
     "term": "Agent framework",
     "short": "Any library that runs an agent's loop for you. Small ones run your tools. Large ones arrive with prompts, tools and memory of their own.",
@@ -113,6 +129,14 @@
     "example": "The first search finds that Harbour Street is served from West. The second searches for the West depot.",
     "loose": "Some people use it only for grep over files, others for any search tool a model can call.",
     "lesson": "9-rag/agentic-search~the-idea"
+  },
+  {
+    "id": "ai-engineer",
+    "term": "AI engineer",
+    "short": "Somebody who builds products on models that others trained: prompts, search, tools, evals and the code around them.",
+    "example": "An ML engineer might train a model that spots spam. An AI engineer sends the message to a ready-made model, checks the reply and measures how often it is right.",
+    "loose": "The title means different things in different companies. Read the tasks, not the title.",
+    "lesson": "12-production/working-on-an-ai-team~the-roles-by-their-work"
   },
   {
     "id": "alias",
@@ -187,6 +211,14 @@
     "example": "np.array([[1, 2, 3], [4, 5, 6]]) is an array with 2 rows and 3 columns.",
     "loose": "PyTorch calls the same thing a tensor. People also say vector for one axis and matrix for two.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "artifact",
+    "term": "Artifact (A2A)",
+    "short": "The result of a task in A2A: text, a file or data. Messages are the talk around it.",
+    "example": "{\"order\": \"4417\", \"day\": \"friday\", \"slot\": \"08:00-12:00\"} in the artifact of a completed task.",
+    "loose": "In other places the word means any file that a program or an agent produces.",
+    "lesson": "10-agents/agent-to-agent-protocols~the-idea"
   },
   {
     "id": "asgi",
@@ -1104,6 +1136,13 @@
     "short": "An attack in which a web page changes the address behind its own name to your computer, so that your browser lets its script talk to a local server.",
     "example": "evil.example first points to the attacker and then to 127.0.0.1. The Origin header still says evil.example.",
     "lesson": "10-agents/mcp-5-remote~why-a-web-page-is-a-danger-to-a-server-on-your-laptop"
+  },
+  {
+    "id": "domain-expert",
+    "term": "Domain expert",
+    "short": "The person who knows the subject well enough to say whether an output is right: a nurse, a lawyer, a mechanic. On an AI team they decide what \"good\" means.",
+    "example": "In a bike shop the mechanic sees that an answer about brakes is dangerous. The engineer sees a fluent answer.",
+    "lesson": "12-production/working-on-an-ai-team~the-idea"
   },
   {
     "id": "dot-product",
@@ -2793,6 +2832,14 @@
     "short": "Shaping something so that it is hard to use wrongly. A word from Japanese manufacturing. For a tool: arguments that leave few ways to make a mistake.",
     "example": "A tool that accepts only absolute file paths cannot be given a relative one by mistake.",
     "lesson": "10-agents/tool-design-inputs-and-errors~the-idea"
+  },
+  {
+    "id": "polling",
+    "term": "Polling",
+    "short": "Asking again and again whether something is finished, because nobody will call you.",
+    "example": "A task takes 47.5 minutes. Asking every 5 seconds makes 570 requests. Waits that double up to 5 minutes make 17.",
+    "loose": "",
+    "lesson": "10-agents/agent-to-agent-protocols~three-ways-to-hear-back"
   },
   {
     "id": "judgement-pool",
@@ -4485,6 +4532,14 @@
     "short": "The slow first requests after a start, which pay for things that happen once: opening connections, loading a model, filling a cache.",
     "example": "120 simulated requests, the first 20 slower by 4 s: p95 is 10.24 s with them and 8.12 s without.",
     "lesson": "12-production/measuring-latency~step-3-a-report-you-can-trust"
+  },
+  {
+    "id": "webhook",
+    "term": "Webhook",
+    "short": "An address of yours that another system calls when something happens. You do not have to ask, but you have to run a server and check who is calling.",
+    "example": "The courier's agent sends a POST to your address when the task is completed. It may send the same event twice.",
+    "loose": "",
+    "lesson": "10-agents/agent-to-agent-protocols~three-ways-to-hear-back"
   },
   {
     "id": "weights",
