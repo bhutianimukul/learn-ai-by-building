@@ -3408,9 +3408,13 @@
         {
           "id": "12-production/bias-and-fairness",
           "title": "Protect 3b: bias and fairness",
-          "build": "Measure a classifier's error rates across groups and see why the fairness definitions cannot all hold at once",
-          "status": "planned",
-          "moving": false
+          "build": "A fairness report for a classifier. It measures the errors for each group, searches for limits that satisfy three definitions of fair, and shows with one line of arithmetic why no limit satisfies them all.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/licences-and-regulation",

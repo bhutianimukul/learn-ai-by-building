@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 772" style="max-width:34rem" role="img" aria-label="Summary of Bias and fairness. Right for whom: split every error rate by group, with counts. Three definitions: same share flagged, same error rates, same meaning of a flag. With one limit of 50, honest people are held in 6.8 percent of cases in West and 25.2 percent in East. The rule: honest but flagged equals base over one minus base, times one minus right over right, times one minus missed. If base rates differ and there are mistakes, not all can hold. Deleting the group column leaves proxies. Labels record who was checked. Choose which error to protect and write down why.">
+  <text x="20" y="42" font-size="29">Right for WHOM?</text>
+  <path class="ink hl" d="M18 52 C90 58 170 48 250 54"/>
+
+  <text x="20" y="96" font-size="20">Three meanings of "fair"</text>
+  <text x="38" y="126" font-size="18">of ALL: same share flagged</text>
+  <text x="38" y="152" font-size="18">of the HONEST: same share hit (and same misses)</text>
+  <text x="38" y="178" font-size="18">of the FLAGGED: same share truly false</text>
+
+  <text x="20" y="224" font-size="20">One limit (50), honest scores, two regions</text>
+  <text x="38" y="252" font-size="17">honest but flagged     6.8%  /  25.2%</text>
+  <text x="38" y="276" font-size="17">false but missed       57.0%  /  25.2%</text>
+  <text x="38" y="300" font-size="17">right when flagged     61.4%  /  66.4%</text>
+  <path class="ink hl" d="M36 259 Q170 265 316 258"/>
+
+  <text x="20" y="348" font-size="20">Why not all three</text>
+  <text x="38" y="378" font-size="18">hit = b/(1−b) × (1−r)/r × (1−missed)</text>
+  <path class="ink hl" d="M80 386 Q108 391 138 385"/>
+  <text x="38" y="402" font-size="16" class="soft">b is the group's base rate. no model can change it</text>
+  <text x="38" y="426" font-size="16" class="soft">exits: b is equal, or no honest person is ever flagged</text>
+
+  <text x="20" y="474" font-size="20">"we deleted the column, so we are fair"</text>
+  <path class="ink no" d="M14 469 L388 461"/>
+  <text x="38" y="502" font-size="17">gap 27.6 → 21.7 points: the depot gives it away</text>
+  <text x="38" y="526" font-size="16" class="soft">keep the group for measuring, apart from the model</text>
+
+  <text x="20" y="572" font-size="20">Labels remember who was checked</text>
+  <text x="38" y="600" font-size="17">truth 30% / 30%, checks 200 / 600</text>
+  <text x="38" y="624" font-size="17">data says 60 / 180. for ever</text>
+  <text x="38" y="646" font-size="16" class="soft">way out: a small random sample in every group</text>
+
+  <text x="20" y="692" font-size="20">Choose which error hurts most. Say why.</text>
+  <path class="ink hl" d="M18 700 Q200 707 420 699"/>
+  <text x="20" y="730" font-size="16" class="soft">counts beside every rate. small group: "too few to say"</text>
+  <text x="20" y="754" font-size="16" class="soft">the shop is invented, and no model scored it.</text>
+</svg>
