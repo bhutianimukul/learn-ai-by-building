@@ -343,7 +343,7 @@ One project that grows: question answering over your own documents.
 - [ ] `sft` **Supervised fine-tuning** — build: fine-tune a small model on instruction pairs (Colab) · source: Ouyang et al., InstructGPT (2022)
 - [ ] `fine-tune-an-encoder` **Fine-tune an encoder: classification, token tagging and extractive answers** — build: fine-tune a small BERT-style model for three task shapes and compare with prompting a large model (Colab) · source: Hugging Face LLM Course ch. 3 and 7
 - [ ] `chat-templates-and-special-tokens` **Chat templates and special tokens** — build: render a conversation with three templates and see a mismatched template break a model · source: Hugging Face chat templates docs
-- [ ] `should-you-fine-tune` **Should you fine-tune at all?** — build: a decision checklist run on three scenarios · source: Chip Huyen, AI Engineering ch. 7 (2025)
+- [x] `should-you-fine-tune` **Should you fine-tune at all?** — build: a decision checklist run on three scenarios · source: Chip Huyen, AI Engineering ch. 7 (2025)
 - [x] `lora` **LoRA** — build: a low-rank adapter on a linear layer from scratch; count trainable parameters · source: Hu et al., LoRA (2021)
 - [ ] `qlora` **QLoRA** — build: fine-tune a 4-bit model with adapters (Colab) · source: Dettmers et al., QLoRA (2023)
 - [ ] `adapters-beyond-lora` **Other ways to adapt a model: freezing, soft prompts, merging** — build: freeze layers, train a soft prompt and merge two fine-tunes; compare with LoRA · source: Lester et al., Prompt Tuning (2021); Chip Huyen, AI Engineering ch. 7 (2025)

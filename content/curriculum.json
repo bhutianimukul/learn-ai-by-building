@@ -1256,9 +1256,16 @@
         {
           "id": "5-training/should-you-fine-tune",
           "title": "Should you fine-tune at all?",
-          "build": "A decision checklist run on three scenarios",
-          "status": "planned",
-          "moving": false
+          "build": "A decision checklist, written as code and run on three jobs. It sorts failures by what repairs them, counts the bill, and names the next thing to do.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "training-vs-inference",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/lora",
