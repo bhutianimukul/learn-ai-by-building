@@ -1542,5 +1542,32 @@
       "type": "company announcement"
     },
     "as_of": "reported in 2025"
+  },
+  {
+    "id": "zenml-judge-90-percent-caught-none",
+    "company": "ZenML",
+    "industry": "Developer tools",
+    "country": "Not stated in the post",
+    "topics": [
+      "LLM as judge",
+      "evals",
+      "agents",
+      "false alarms"
+    ],
+    "lessons": [
+      "11-evals/does-the-judge-agree"
+    ],
+    "problem": "Their demo agent handles card disputes for a fictional bank. Sometimes it tells the customer that a specialist has taken over the case when nobody has. A judge should find such replies. They labelled 59 replies, and 4 of them had this fault.",
+    "turn": "Your first judge agrees with your labels on 53 of 59 replies. Do you put it to work, or what do you look at first?",
+    "built": "They split the result into bad replies caught and good replies passed. The first judge had caught 0 of 4 and passed 53 of 55. They then wrote a longer rubric. It caught 2 of 4, and it also failed 28 good replies.",
+    "happened": "They sorted the false alarms and found all 28 in one group: no handover had happened and none was claimed. The third prompt has a small table that says which verdict each combination gets. It caught 3 of 4 and passed 54 of 55.",
+    "surprise": "89.8% agreement, and not one fault found. More instructions first made the judge worse. They add that four faults are too few, and write: “Neither judge is ready to decide which replies people can skip.”",
+    "source": {
+      "title": "How to calibrate an LLM judge for production agents",
+      "url": "https://www.zenml.io/evals/llm-judge-calibration",
+      "date": "2026-12-18",
+      "type": "company blog"
+    },
+    "as_of": "reported in December 2026"
   }
 ]

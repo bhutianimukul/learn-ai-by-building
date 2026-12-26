@@ -2857,9 +2857,16 @@
         {
           "id": "12-production/routing-cheap-and-strong",
           "title": "Save 1: routing between cheap and strong models",
-          "build": "A router with an escalation rule, scored on quality kept and money saved",
-          "status": "planned",
-          "moving": false
+          "build": "A router that picks a model from a guess, and an escalation rule that asks the strong model when a cheap answer fails a check. Both are scored on the quality they keep and the money they save, and compared with a coin.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "token-pricing",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/prompt-and-semantic-caching",

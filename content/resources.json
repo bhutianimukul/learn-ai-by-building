@@ -1768,7 +1768,8 @@
       "8-building/choosing-a-model",
       "8-building/is-this-worth-building",
       "8-building/testing-code-that-calls-a-model",
-      "8-building/first-eval"
+      "8-building/first-eval",
+      "11-evals/llm-as-judge"
     ]
   },
   {
@@ -3191,7 +3192,9 @@
       "11-evals/error-analysis-name-and-count",
       "11-evals/golden-datasets",
       "11-evals/code-checks-first",
-      "9-rag/retrieval-or-generation"
+      "9-rag/retrieval-or-generation",
+      "11-evals/llm-as-judge",
+      "11-evals/does-the-judge-agree"
     ]
   },
   {
@@ -3236,7 +3239,9 @@
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/error-analysis-name-and-count",
       "11-evals/golden-datasets",
-      "11-evals/code-checks-first"
+      "11-evals/code-checks-first",
+      "11-evals/llm-as-judge",
+      "11-evals/does-the-judge-agree"
     ]
   },
   {
@@ -3255,7 +3260,8 @@
       "10-agents/workflow-or-agent",
       "11-evals/repeated-runs",
       "11-evals/agent-evals-final-result",
-      "11-evals/agent-evals-path-and-tools"
+      "11-evals/agent-evals-path-and-tools",
+      "11-evals/llm-as-judge"
     ]
   },
   {
@@ -3545,7 +3551,8 @@
     "date": "2024-04-18",
     "lessons": [
       "11-evals/error-analysis-read-the-outputs",
-      "11-evals/error-analysis-name-and-count"
+      "11-evals/error-analysis-name-and-count",
+      "11-evals/does-the-judge-agree"
     ]
   },
   {
@@ -4463,7 +4470,9 @@
     "adds": "Its section on the dataset is where the features, scenarios and personas of this lesson come from, with example tables and prompts for writing test inputs. The rest is about building a judge, which is a later lesson.",
     "date": "2024-10-29, last modified 2026-09-01",
     "lessons": [
-      "11-evals/golden-datasets"
+      "11-evals/golden-datasets",
+      "11-evals/llm-as-judge",
+      "11-evals/does-the-judge-agree"
     ]
   },
   {
@@ -5081,6 +5090,54 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/saying-i-dont-know"
+    ]
+  },
+  {
+    "id": "zheng-judging-llm-as-a-judge",
+    "title": "Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that made the method known. Read section 3 for the ways a judge goes wrong, order, length and maths among them, each with a small test you can repeat. The models are from 2023.",
+    "date": "2023-06-09, revised 2023-12-24",
+    "lessons": [
+      "11-evals/llm-as-judge"
+    ]
+  },
+  {
+    "id": "zenml-judge-calibration",
+    "title": "ZenML: How to calibrate an LLM judge for production agents",
+    "url": "https://www.zenml.io/evals/llm-judge-calibration",
+    "kind": "article",
+    "cost": "free",
+    "adds": "One judge through three prompts, with all counts, the prompts themselves and the false alarms sorted by cause. It uses the company's own tool. The method needs none.",
+    "date": "2026-12-18",
+    "lessons": [
+      "11-evals/does-the-judge-agree"
+    ]
+  },
+  {
+    "id": "judgy-package",
+    "title": "judgy: correct a pass rate for the errors of a judge",
+    "url": "https://github.com/ai-evals-course/judgy",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The correction of step 4 with a bootstrap range, in one short file. It counts a pass as positive, so its true positive rate is this lesson's clear rate.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/does-the-judge-agree"
+    ]
+  },
+  {
+    "id": "sklearn-cohen-kappa",
+    "title": "scikit-learn: cohen_kappa_score",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A tested kappa to check yours against, with weights for scales that have more than two steps.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/does-the-judge-agree"
     ]
   }
 ]

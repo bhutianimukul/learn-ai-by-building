@@ -204,7 +204,7 @@ One project that grows: question answering over your own documents.
 - [x] `fallbacks-and-outages` **Survive 2: provider outages and fallbacks** — build: a fallback chain with a circuit breaker; switch a provider off and watch the route change · source: provider status-page postmortems
 - [ ] `a-model-gateway` **(m) Survive 3: a model gateway** — build: one internal endpoint for all providers with keys, budgets, logging and routing · source: LiteLLM docs
 - [ ] `budgets-and-graceful-failure` **Survive 4: budgets and graceful failure** — build: per-user and per-feature budgets, and what the product does when they run out · source: Chip Huyen, AI Engineering ch. 10 (2025)
-- [ ] `routing-cheap-and-strong` **Save 1: routing between cheap and strong models** — build: a router with an escalation rule, scored on quality kept and money saved · source: Ong et al., RouteLLM (2024)
+- [x] `routing-cheap-and-strong` **Save 1: routing between cheap and strong models** — build: a router with an escalation rule, scored on quality kept and money saved · source: Ong et al., RouteLLM (2024)
 - [x] `prompt-and-semantic-caching` **(m) Save 2: prompt caching and semantic caching** — build: order a prompt for cache hits; a semantic cache with a threshold and its false-hit rate · source: Anthropic and OpenAI prompt caching docs
 - [ ] `batching-for-cost` **Save 3: batching** — build: move offline work to a batch API and compute the saving · source: vendor batch API docs
 - [x] `traces` **Observe 1: traces** — build: OpenTelemetry spans for a request through retrieval, model and tools · source: OpenTelemetry GenAI semantic conventions

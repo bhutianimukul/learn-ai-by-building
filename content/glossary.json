@@ -453,6 +453,14 @@
     "lesson": "8-building/when-not-to-use-an-llm~the-idea"
   },
   {
+    "id": "clear-rate",
+    "term": "Clear rate (true negative rate)",
+    "short": "Of the good outputs, the share that a judge leaves alone. The rest are false alarms.",
+    "example": "A judge that passes 9 of the 10 replies a person would send has a clear rate of 90%.",
+    "loose": "Books say specificity or true negative rate. Tools that count a pass as positive call the same number the true positive rate, so check.",
+    "lesson": "11-evals/does-the-judge-agree~the-idea"
+  },
+  {
     "id": "closed-model",
     "term": "Closed model",
     "short": "A model whose weights are not published. You reach it through an API or an app, from its maker or a cloud partner.",
@@ -1463,6 +1471,14 @@
     "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
   },
   {
+    "id": "llm-judge",
+    "term": "LLM judge",
+    "short": "A second call to a model that reads an output and gives a verdict on it, such as pass or fail. It is a guess until you have compared it with a person's labels.",
+    "example": "Asked “is this reply good?”, a small model passed 29 of 29 replies. A person would not have sent 19 of them.",
+    "loose": "Also called LLM-as-a-judge, a model-based grader or an autograder.",
+    "lesson": "11-evals/llm-as-judge~the-idea"
+  },
+  {
     "id": "logit-bias",
     "term": "Logit bias",
     "short": "A number you add to chosen tokens' scores before sampling, to make those tokens more likely, less likely or impossible.",
@@ -2017,6 +2033,13 @@
     "lesson": "9-rag/access-control~the-idea"
   },
   {
+    "id": "precision-of-an-alarm",
+    "term": "Precision (of a check)",
+    "short": "Of the outputs a check or judge flags, the share that really are bad. It falls when bad outputs become rare, even if the check stays the same.",
+    "example": "A judge that catches 80% and clears 90%: with 5% bad replies, 30% of its flags are real. With 1%, 7% are.",
+    "lesson": "11-evals/does-the-judge-agree~when-failures-are-rare"
+  },
+  {
     "id": "precision-at-k",
     "term": "Precision@k",
     "short": "The share of the first k results that is relevant. The divisor is k, not the number of relevant documents.",
@@ -2416,6 +2439,13 @@
     "example": "\"Why was my card charged twice?\" goes to the billing prompt. \"Checkout is down\" goes to the incident prompt.",
     "loose": "Also used for picking a cheap or a strong model for each request.",
     "lesson": "10-agents/pattern-chaining-and-routing~the-idea"
+  },
+  {
+    "id": "rubric",
+    "term": "Rubric",
+    "short": "The written rule that says what pass and fail mean for one kind of output. Two people who use it should reach the same verdict.",
+    "example": "“Fail if the reply states a price, condition, date, phone number, code or promise that is not in the facts.”",
+    "lesson": "11-evals/llm-as-judge~the-idea"
   },
   {
     "id": "sampler",
