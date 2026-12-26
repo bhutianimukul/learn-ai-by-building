@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 716" style="max-width:34rem" role="img" aria-label="Summary of Learning-rate schedules. A schedule is a function from step to rate: a short warmup, a peak, a cosine down to a floor. Large steps travel, small steps settle. Results: best constant rate 0.051, the plan 0.026. A finder raises the rate until the loss blows up: that is the ceiling, 0.091 here; stay clearly below. Peak 0.1: 7 of 12 runs explode without warmup, 2 of 12 with it. A plan of the wrong length: 500 steps gives 0.081, 8,000 gives 0.067, the right 2,000 gives 0.026.">
+  <text x="20" y="42" font-size="29">Travel first, settle later</text>
+  <path class="ink hl" d="M18 52 C120 58 240 48 340 54"/>
+  <text x="20" y="86" font-size="18">a schedule: step in, learning rate out</text>
+
+  <path class="ink" d="M40 104 L40 224 L444 224"/>
+  <path class="ink hl" d="M42 222 L84 122 Q144 122 224 162 Q320 216 436 218"/>
+  <text x="96" y="120" font-size="17">peak</text>
+  <text x="232" y="156" font-size="17">cosine: slow, fast, slow</text>
+  <text x="34" y="248" font-size="17">warmup</text>
+  <text x="396" y="248" font-size="17">floor</text>
+
+  <text x="20" y="292" font-size="19">up:    peak × (step + 1) / warmup</text>
+  <text x="20" y="320" font-size="19">down:  ½ × (1 + cos(π × progress))</text>
+  <text x="38" y="344" font-size="16" class="soft">1 at the start, ½ in the middle, 0 at the end</text>
+
+  <text x="20" y="390" font-size="20">error after the same 2,000 steps</text>
+  <text x="38" y="418" font-size="18">best constant rate</text><text x="230" y="418" font-size="18">0.051</text>
+  <text x="38" y="444" font-size="18">up to 0.06, then down</text><text x="230" y="444" font-size="18">0.026</text>
+  <path class="ink hl" d="M226 451 Q252 456 280 450"/>
+
+  <text x="20" y="490" font-size="20">finder: raise the rate until it blows up</text>
+  <text x="38" y="516" font-size="17">that is the ceiling (0.091), not the best rate</text>
+
+  <text x="20" y="560" font-size="20">warmup buys a higher peak</text>
+  <text x="38" y="586" font-size="17">peak 0.1: 7 of 12 explode, with warmup 2 of 12</text>
+  <text x="38" y="610" font-size="17">peak 0.06: no difference</text>
+
+  <text x="20" y="654" font-size="20">plan length ≠ run length</text>
+  <path class="ink no" d="M14 649 L246 643"/>
+  <text x="38" y="680" font-size="17">planned 500: 0.081.  8,000: 0.067.  2,000: 0.026</text>
+  <text x="20" y="706" font-size="16" class="soft">made-up data, a real network of 73 numbers</text>
+</svg>

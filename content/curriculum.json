@@ -432,9 +432,16 @@
         {
           "id": "1-neural-networks/learning-rate-schedules",
           "title": "Learning-rate schedules",
-          "build": "Warmup and cosine decay; a learning-rate finder",
-          "status": "planned",
-          "moving": false
+          "build": "Warmup and cosine decay as one small function, a race against constant rates on a real network, and a learning-rate finder that locates the ceiling in one short run.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "neuron",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/gradient-clipping",
