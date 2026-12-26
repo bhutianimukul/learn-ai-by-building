@@ -1,0 +1,9 @@
+{
+ "about": "Lesson 9-rag/rag-or-not, run 1 of 3. The 30 questions of code/_lib/handbook.py. rag: the prompts of rag-answers.json again, for tokens and time. agent/1: the model writes search words. grep/1: the model writes a pattern. Prompts in code/_lib/rag_or_not_jobs.py, scoring fixed before the run in research/lessons/9-rag--rag-or-not.md. The embedder is there because agent searches by embedding, and because it makes the recorder keep the time of each reply.",
+ "build": ["code/_lib/rag_or_not_jobs.py", "1"],
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 80,
+ "embedder": { "model": "Xenova/all-MiniLM-L6-v2", "revision": "751bff37182d3f1213fa05d7196b954e230abad9", "dtype": "q8" }
+}

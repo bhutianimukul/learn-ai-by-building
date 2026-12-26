@@ -1,0 +1,9 @@
+{
+ "about": "Lesson 9-rag/rag-or-not, run 2 of 3. Needs recordings/rag-or-not-1.out.json, the unchanged result of run 1. agent/2 and grep/2: the documents of the first search, and the model answers or asks for one more search. long: all 25 documents in the prompt. rag: 5 prompts of run 1 again, to compare the machines.",
+ "build": ["code/_lib/rag_or_not_jobs.py", "2"],
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "revision": "31b70e2e869a7173562077fd711b654946d38674",
+ "dtype": "q4f16",
+ "max_new_tokens": 80,
+ "embedder": { "model": "Xenova/all-MiniLM-L6-v2", "revision": "751bff37182d3f1213fa05d7196b954e230abad9", "dtype": "q8" }
+}
