@@ -874,9 +874,17 @@
         {
           "id": "3-transformer/rope",
           "title": "Position 2: RoPE",
-          "build": "Rotate query and key pairs by position and verify the score depends only on distance",
-          "status": "planned",
-          "moving": false
+          "build": "Turn every query and every key by its position, like the hand of a clock. Then move the whole text by 100 places and see that no score changes: only the distance counts.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax",
+            "numpy-matmul"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/residuals-and-layernorm",

@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of RoPE. Turn each query and each key by its position times a speed. The dot product is length times length times fit, and the fit depends only on the angle between the arrows. So the score depends only on the distance. Example: slept at 3 and cat at 2, one hour apart, score 3 times 0.87 is 2.6, and the same 100 places later. Queries and keys are turned, values are not, in every layer, without parameters. Many pairs have many speeds. Mistakes: only the query turned, new tokens starting at position 0, wrong layout of pairs, wrong base.">
+  <text x="20" y="42" font-size="30">RoPE: turn, do not add</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 306 54"/>
+  <text x="20" y="84" font-size="18" class="soft">position goes in, only distance comes out</text>
+
+  <text x="20" y="128" font-size="20">score = length × length × fit</text>
+  <text x="38" y="156" font-size="18">hours apart   0      1      2      3      6</text>
+  <text x="38" y="182" font-size="18">fit                 1    .87    .5     0    −1</text>
+
+  <circle class="ink" cx="110" cy="272" r="64"/>
+  <path class="ink hl" d="M110 272 L110 234"/>
+  <path class="ink" d="M110 272 L139 222"/>
+  <text x="92" y="236" font-size="17">q</text>
+  <text x="146" y="232" font-size="17">k</text>
+  <text x="200" y="240" font-size="18">slept at 3, cat at 2</text>
+  <text x="200" y="268" font-size="18">1 hour apart: 3 × .87 = 2.6</text>
+  <text x="200" y="302" font-size="18">at 103 and 102: 2.6</text>
+  <path class="ink hl" d="M198 311 Q280 317 362 309"/>
+
+  <text x="20" y="382" font-size="19">[x, y]  →  [x·c − y·s,  x·s + y·c]</text>
+  <text x="38" y="408" font-size="17" class="soft">c = cos, s = sin of position × speed</text>
+
+  <text x="20" y="454" font-size="20">64 numbers = 32 pairs, 32 speeds</text>
+  <text x="38" y="482" font-size="18">pair i: 1 / base^(2i/d) per word</text>
+  <text x="38" y="508" font-size="17" class="soft">larger base: far words fit better</text>
+
+  <text x="20" y="554" font-size="20">q and k, in every layer, 0 parameters</text>
+  <text x="20" y="586" font-size="20">values turned</text>
+  <path class="ink no" d="M14 581 L146 574"/>
+
+  <text x="20" y="632" font-size="20">only q turned</text>
+  <path class="ink no" d="M14 627 L144 620"/>
+  <text x="180" y="632" font-size="18">score depends on the page</text>
+  <text x="20" y="664" font-size="20">new token at 0</text>
+  <path class="ink no" d="M14 659 L150 652"/>
+  <text x="180" y="664" font-size="18">all distances wrong, no error</text>
+
+  <text x="20" y="710" font-size="19">must match: base, layout of pairs, counting</text>
+  <text x="38" y="736" font-size="17" class="soft">wrong layout still passes the shift test</text>
+  <text x="20" y="776" font-size="16" class="soft">works for any position ≠ trained for any length</text>
+</svg>
