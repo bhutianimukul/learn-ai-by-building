@@ -1617,9 +1617,16 @@
         {
           "id": "8-building/ux-correction-and-undo",
           "title": "Design: correction, waiting and undo",
-          "build": "A streaming answer with stop, edit, regenerate, undo and a waiting state that tells the truth",
-          "status": "planned",
-          "moving": false
+          "build": "The state behind a streaming answer with stop, edit, regenerate and undo, and a waiting line that says only what the page knows.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "streaming-events",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "8-building/system-design-building",
