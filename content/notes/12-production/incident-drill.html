@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 748" style="max-width:34rem" role="img" aria-label="Summary of Break it on purpose. Five steps: when did it start, who has it, what differs in one trace, undo it and see whether the signal comes back, write it down. A cause holds almost all of the change and the rest hold almost none. A version with 70 percent of the failures and 70 percent of the traffic is not a cause. Incident A: a new prompt broke the cache, cost per token times 2.65. Incident B: the search found nothing, 200 bad answers and no error. Incident C: 3 tries of 3 seconds against a limit of 8. A postmortem has impact in numbers, trigger and cause apart, no blame, and actions with one owner and a date.">
+  <text x="20" y="42" font-size="29">A suspect is not a cause</text>
+  <path class="ink hl" d="M18 52 C110 58 230 48 322 54"/>
+
+  <text x="20" y="92" font-size="19">1 when did it START? (not: when noticed)</text>
+  <text x="20" y="120" font-size="19">2 who has it? split by every field</text>
+  <text x="20" y="148" font-size="19">3 one affected trace beside a usual one</text>
+  <text x="20" y="176" font-size="19">4 undo it. does the signal come back?</text>
+  <path class="ink hl" d="M18 184 Q160 191 334 183"/>
+  <text x="20" y="208" font-size="19">5 write it down</text>
+  <text x="38" y="232" font-size="16" class="soft">users hurt now + a safe undo exists: undo first</text>
+
+  <text x="20" y="278" font-size="20">its part = what it did − what it usually does</text>
+  <text x="38" y="306" font-size="18">cause: ~100% here, ~0% in the rest</text>
+  <text x="38" y="332" font-size="18">70% of failures, 70% of traffic: a cause</text>
+  <path class="ink no" d="M310 327 L370 321"/>
+  <text x="38" y="354" font-size="16" class="soft">rolled it back: 158 failures before, 158 after</text>
+
+  <text x="20" y="400" font-size="20">Three incidents</text>
+  <text x="38" y="428" font-size="17">A cost: new prompt, 0 cached tokens, $/token × 2.65</text>
+  <text x="38" y="454" font-size="17">B quality: 0 passages. 200 bad answers, 0 errors</text>
+  <text x="38" y="480" font-size="17">C outage: 3 tries × 3 s = 9 s, the limit is 8 s</text>
+  <text x="38" y="504" font-size="16" class="soft">C: slow orders were the trigger, the retries the cause</text>
+  <text x="38" y="526" font-size="16" class="soft">C: during the outage the bill FELL ($3.27 to $2.13)</text>
+
+  <text x="20" y="572" font-size="20">cost = requests × calls × tokens × $/token</text>
+  <text x="38" y="596" font-size="16" class="soft">divide after by before. the big factor names the fault</text>
+
+  <text x="20" y="642" font-size="20">The postmortem</text>
+  <text x="38" y="668" font-size="17">impact in numbers. true start. trigger ≠ cause.</text>
+  <text x="38" y="692" font-size="17">no blame. each action: ONE owner and a date.</text>
+  <path class="ink hl" d="M36 700 Q180 706 344 699"/>
+  <text x="20" y="732" font-size="16" class="soft">simulated service, our numbers. no model was run.</text>
+</svg>

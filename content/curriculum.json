@@ -3407,9 +3407,13 @@
         {
           "id": "12-production/incident-drill",
           "title": "Break it on purpose",
-          "build": "Diagnose a broken service (cost spike, quality drop or outage) from its traces and write the postmortem",
-          "status": "planned",
-          "moving": false
+          "build": "A drill. One service breaks in three ways: a cost spike, a quality drop and an outage. You find each cause from the traces, test it with a fix, and write the postmortem.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/working-on-an-ai-team",

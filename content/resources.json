@@ -1189,7 +1189,8 @@
       "12-production/batching-for-cost",
       "8-building/project-classification-at-scale",
       "12-production/build-or-buy",
-      "8-building/project-summarising"
+      "8-building/project-summarising",
+      "9-rag/rag-or-not"
     ]
   },
   {
@@ -1257,7 +1258,8 @@
       "0-start/tokens-and-cost",
       "12-production/cost-per-successful-task",
       "12-production/prompt-and-semantic-caching",
-      "10-agents/context-engineering-trimming"
+      "10-agents/context-engineering-trimming",
+      "9-rag/rag-or-not"
     ]
   },
   {
@@ -1408,7 +1410,8 @@
     "date": "2023-07-06",
     "lessons": [
       "0-start/context-window-and-limits",
-      "8-building/prompting-long-documents"
+      "8-building/prompting-long-documents",
+      "9-rag/rag-or-not"
     ]
   },
   {
@@ -3910,7 +3913,8 @@
       "9-rag/hybrid-search",
       "9-rag/chunking",
       "9-rag/rag-from-scratch",
-      "9-rag/reranking"
+      "9-rag/reranking",
+      "9-rag/rag-or-not"
     ]
   },
   {
@@ -7611,7 +7615,7 @@
     "url": "https://arxiv.org/abs/2304.02819",
     "kind": "paper",
     "cost": "free",
-    "adds": "A short, readable measurement of one error rate, split by first language.",
+    "adds": "A measurement of one error rate, split by first language.",
     "date": "2023-04-06",
     "lessons": [
       "12-production/bias-and-fairness"
@@ -7627,6 +7631,18 @@
     "date": "2023-12-06",
     "lessons": [
       "12-production/bias-and-fairness"
+    ]
+  },
+  {
+    "id": "rag-or-long-context-paper",
+    "title": "Li and others: Retrieval Augmented Generation or Long-Context LLMs?",
+    "url": "https://arxiv.org/abs/2407.16833",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "RAG and long context compared on public datasets with three large models of 2024, and Self-Route: answer with RAG, and send everything only when the model says the passages are not enough.",
+    "date": "2024-07-23",
+    "lessons": [
+      "9-rag/rag-or-not"
     ]
   }
 ]
