@@ -604,10 +604,15 @@ def in_order_stack(out):
                 todo.append((parent, False))
     return order
 
-total = Value(0.0)
+total, chain = Value(0.0), []
 for i in range(5000):
     total = total + 1.0
-print("Values in order:", len(in_order_stack(total)))
+    chain.append(total)
+try:
+    print("Values in order:", len(in_order_stack(total)))
+finally:
+    for v in chain:                       # unlink them: Python in a browser can crash
+        v.parents = ()                    # when it frees a chain this deep in one go
 </script>
 <script type="text/x-python" data-part="solution">
 def in_order_stack(out):
@@ -624,10 +629,15 @@ def in_order_stack(out):
                 todo.append((parent, False))
     return order
 
-total = Value(0.0)
+total, chain = Value(0.0), []
 for i in range(5000):
     total = total + 1.0
-print("Values in order:", len(in_order_stack(total)))
+    chain.append(total)
+try:
+    print("Values in order:", len(in_order_stack(total)))
+finally:
+    for v in chain:                       # unlink them: Python in a browser can crash
+        v.parents = ()                    # when it frees a chain this deep in one go
 </script>
 <script type="text/x-python" data-part="check">
 _x = Value(3.0)
