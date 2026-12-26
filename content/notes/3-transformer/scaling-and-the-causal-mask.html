@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of scaling and the causal mask. A score adds d products, so its size is root d. Large scores make softmax pick one winner, whose slope is zero. Divide by root d. Without the division three of ten queries learned, with it ten of ten. Hide later words with minus infinity before softmax. Without the mask a head predicts coin flips in training with a loss of 0.007, and fails while writing with 2.066. The honest loss is 0.693.">
+  <text x="20" y="42" font-size="30">Divide, then hide</text>
+  <path class="ink hl" d="M18 52 C90 58 170 48 236 54"/>
+  <text x="20" y="84" font-size="18" class="soft">two lines. without them nothing crashes.</text>
+
+  <text x="20" y="130" font-size="20">scores → ÷ √d → −∞ → softmax → @ V</text>
+  <path class="ink hl" d="M88 139 Q140 146 214 138"/>
+
+  <text x="20" y="184" font-size="21">÷ √d</text>
+  <text x="38" y="214" font-size="18">score = d products added: size √d</text>
+  <text x="38" y="240" font-size="18">d = 64: size 8.   d = 1,024: size 32</text>
+  <text x="38" y="270" font-size="18">0, 0, 3, 1       share .81    slope .154</text>
+  <text x="38" y="296" font-size="18">0, 0, 24, 8     share 1.0    slope .0000001</text>
+  <text x="38" y="326" font-size="18">slope = share × (1 − share)</text>
+  <text x="38" y="356" font-size="18">learned: 3 of 10 without, 10 of 10 with</text>
+
+  <text x="20" y="408" font-size="21">causal mask</text>
+  <text x="38" y="438" font-size="18">every position is trained at the same time,</text>
+  <text x="38" y="462" font-size="18">and its answer stands in the input</text>
+  <text x="180" y="500" font-size="17" class="soft">training</text>
+  <text x="300" y="500" font-size="17" class="soft">writing</text>
+  <text x="38" y="528" font-size="18">coins, no mask</text>
+  <text x="186" y="528" font-size="18">0.007</text>
+  <text x="304" y="528" font-size="18">2.066</text>
+  <path class="ink no" d="M296 523 L358 517"/>
+  <text x="38" y="556" font-size="18">coins, mask</text>
+  <text x="186" y="556" font-size="18">0.693</text>
+  <text x="304" y="556" font-size="18">0.693</text>
+
+  <text x="20" y="606" font-size="20">0 after softmax</text>
+  <path class="ink no" d="M14 601 L156 595"/>
+  <text x="180" y="606" font-size="18">−∞ before softmax</text>
+  <text x="38" y="636" font-size="17" class="soft">a row with nothing visible gives nan</text>
+
+  <text x="20" y="682" font-size="19">too good in training? change the last token.</text>
+  <text x="20" y="708" font-size="19">no earlier output may move.</text>
+</svg>

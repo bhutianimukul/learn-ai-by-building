@@ -861,9 +861,17 @@
         {
           "id": "3-transformer/scaling-and-the-causal-mask",
           "title": "Scaling by √d and the causal mask",
-          "build": "Remove each and watch what breaks",
-          "status": "planned",
-          "moving": false
+          "build": "The complete attention formula. Then you take out the division, and a head stops learning. You take out the mask, and a head learns to predict coin flips.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/multi-head-attention",
