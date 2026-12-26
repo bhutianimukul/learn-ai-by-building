@@ -443,14 +443,21 @@ async function newPage({ app, isCurrent }) {
 }
 
 async function coveragePage({ app, isCurrent }) {
-  const [list, all] = [await coverage(), await titles()];
+  const [raw, all] = [await coverage(), await titles()];
   if (!isCurrent()) return;
+  // The file says what was planned; what is live decides the status. `where` can name several lessons, split by commas.
+  const places = (w) => [w || []].flat().flatMap((x) => x.split(/,\s*/));
+  const list = raw.map((r) => {
+    const known = places(r.where).map((x) => all.get(lessonOf(x))).filter(Boolean);
+    const live = known.filter((l) => l.status === 'written').length;
+    return r.status !== 'planned' || !live ? r : { ...r, status: live === known.length ? 'covered' : 'partly covered' };
+  });
   app.replaceChildren(filterable({
     title: 'Coverage', lead: 'What this site covers, plans to cover, and leaves out.', none: list.length ? 'Nothing matches.' : 'The coverage list is not written yet.',
-    fields: [{ label: 'Status', options: ['covered', 'planned', 'left out'] }],
+    fields: [{ label: 'Status', options: ['covered', 'partly covered', 'planned', 'left out'] }],
     draw: ([status]) => {
       const rows = list.filter((r) => is(status, r.status));
-      const where = (w) => (w ? join([w].flat().map((x) => (all.has(lessonOf(x)) ? lessonA(all.get(lessonOf(x))) : x))) : '');
+      const where = (w) => (w ? join(places(w).map((x) => (all.has(lessonOf(x)) ? lessonA(all.get(lessonOf(x))) : x))) : '');
       return rows.length ? [h('p', { class: 'muted small' }, `${rows.length} topics`), h('div', { class: 'table-wrap', tabindex: 0, role: 'region', 'aria-label': 'Coverage' }, h('table', {},
         h('thead', {}, h('tr', {}, ['Topic', 'Status', 'Where', 'Reason', 'From'].map((x) => h('th', { scope: 'col' }, x)))),
         h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, r.topic), h('td', {}, r.status), h('td', {}, where(r.where)), h('td', {}, r.reason || ''), h('td', {}, r.from || ''))))))] : [];
