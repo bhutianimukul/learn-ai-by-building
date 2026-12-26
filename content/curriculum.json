@@ -3771,9 +3771,17 @@
         {
           "id": "13-inside-claude-codex/claude-code-against-codex",
           "title": "Claude Code against Codex CLI",
-          "build": "The same three tasks in both, with traces side by side",
-          "status": "planned",
-          "moving": true
+          "build": "A scorer for two coding agents. It reads both products' event streams, gives their token counts one meaning, grades the code with tests the agent never saw, and says when the result is too small to name a winner.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "fake-replay-eval",
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/other-harnesses",

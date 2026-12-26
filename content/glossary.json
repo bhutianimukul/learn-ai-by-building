@@ -54,6 +54,13 @@
     "lesson": "10-agents/mcp-7-security~the-idea"
   },
   {
+    "id": "activation-function",
+    "term": "Activation function",
+    "short": "A function that bends, placed between two matrices. Without one, all the matrices of a network melt into a single matrix.",
+    "example": "With ReLU between them, two tiny layers can compute the absolute value. Without it they cannot.",
+    "lesson": "1-neural-networks/matrices~break-it"
+  },
+  {
     "id": "active-parameters",
     "term": "Active parameters",
     "short": "The parameters a mixture of experts model actually uses for one token. They set the work per token, not the memory.",
@@ -441,6 +448,14 @@
     "short": "A model used so that each text gets its own embedding, without seeing the other text. Documents can be embedded in advance, which makes search cheap.",
     "example": "25 documents and 1,000 questions need 1,025 readings.",
     "lesson": "9-rag/semantic-search~the-price-of-reading-the-document-first"
+  },
+  {
+    "id": "bias",
+    "term": "Bias (in a layer)",
+    "short": "One trained number per output that is added after the matrix. It lets a layer give something other than zero for an input of zeros.",
+    "example": "The result [5, 1] with the bias [0, 10] becomes [5, 11].",
+    "loose": "Not the same word as bias in the sense of unfairness, or of an estimate that is off on average.",
+    "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
   },
   {
     "id": "binomial-distribution",
@@ -1989,6 +2004,13 @@
     "lesson": "0-start/agent-loop-in-40-lines~side-effects-and-running-twice"
   },
   {
+    "id": "identity-matrix",
+    "term": "Identity matrix",
+    "short": "The matrix that changes nothing: 1 on the diagonal, 0 elsewhere.",
+    "example": "[[1, 0], [0, 1]] sends [3, 1] to [3, 1].",
+    "lesson": "1-neural-networks/matrices~harder-exercises"
+  },
+  {
     "id": "container-image",
     "term": "Image (container)",
     "short": "A read-only package with a program, everything it needs and its start command. A running copy of it is a container.",
@@ -2052,6 +2074,13 @@
     "short": "Machines, networks and services described in files. A tool compares the files with what exists and makes the changes.",
     "example": "A file says that the GPU pool has at most 3 machines. Somebody sets 5 by hand, and the next run sets 3 again.",
     "lesson": "12-production/kubernetes-for-model-servers~infrastructure-as-code"
+  },
+  {
+    "id": "ingestion",
+    "term": "Ingestion",
+    "short": "Everything between the source documents and a searchable index: reading, cutting, embedding, storing, and noticing changes and deletions.",
+    "example": "The wiki has 25 pages today and one new text. Ingestion makes one call of the embedding model and builds a new index of 25 pages.",
+    "lesson": "9-rag/project-document-assistant~the-idea"
   },
   {
     "id": "input-drift",
@@ -2164,6 +2193,13 @@
     "lesson": "10-agents/sandboxing~what-stands-between-the-box-and-the-machine"
   },
   {
+    "id": "key",
+    "term": "Key (attention)",
+    "short": "The vector that says what a token offers. Queries of other tokens are scored against it.",
+    "example": "The key [0, 0, 0] scores 0 with every query.",
+    "lesson": "1-neural-networks/vectors-and-dot-products~a-question-and-its-answers"
+  },
+  {
     "id": "keyword-argument",
     "term": "Keyword argument",
     "short": "An argument passed by its name instead of its position.",
@@ -2246,6 +2282,14 @@
     "lesson": "8-building/project-voice-assistant~the-idea"
   },
   {
+    "id": "layer",
+    "term": "Layer",
+    "short": "One step of a neural network: a function with its own trained numbers, which turns vectors into vectors for the next step.",
+    "example": "A layer with a matrix of shape (2, 3) turns 3 numbers into 2.",
+    "loose": "In a transformer, people also call a whole block (attention plus feed-forward) a layer.",
+    "lesson": "1-neural-networks/matrices~code-along"
+  },
+  {
     "id": "image-layer",
     "term": "Layer (of an image)",
     "short": "An archive with the files that one build step added or changed. An image is a stack of layers, and a layer is never changed afterwards.",
@@ -2306,6 +2350,22 @@
     "lesson": "12-production/prompt-injection-and-tool-poisoning~in-real-models"
   },
   {
+    "id": "linear",
+    "term": "Linear",
+    "short": "A function for which adding or scaling before it gives the same result as adding or scaling after it. Exactly the functions that a matrix can do.",
+    "example": "Doubling is linear. Adding 10 is not, since it sends 0 to 10.",
+    "loose": "In everyday speech, anything that grows in a straight line, also with an offset.",
+    "lesson": "1-neural-networks/matrices~what-a-matrix-cannot-do"
+  },
+  {
+    "id": "linear-layer",
+    "term": "Linear layer",
+    "short": "A layer that multiplies by a matrix and adds a bias. nn.Linear in PyTorch. Every row of the input goes through it alone.",
+    "example": "From 768 to 3,072 numbers it holds 2,359,296 weights and 3,072 biases.",
+    "loose": "With a bias it is, strictly, affine and not linear.",
+    "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
+  },
+  {
     "id": "littles-law",
     "term": "Little's law",
     "short": "The average number of requests in progress equals how many arrive per second times how many seconds each one stays.",
@@ -2363,6 +2423,13 @@
     "short": "A small classifier that gives each input feature, for example a word, one weight per category, adds the weights up and turns the sums into shares with softmax. The weights are learned from labelled examples.",
     "example": "The word \"refund\" gets a high weight for billing, so a message with it leans towards billing.",
     "lesson": "8-building/project-classification-at-scale~the-idea"
+  },
+  {
+    "id": "logit",
+    "term": "Logit",
+    "short": "A model's raw score for one possible token, before softmax turns the scores into probabilities. It can be any number, also a negative one.",
+    "example": "In nanoGPT each logit is the dot product of the final vector with one stored vector for that token.",
+    "lesson": "1-neural-networks/vectors-and-dot-products~in-real-models"
   },
   {
     "id": "logit-bias",
@@ -2436,6 +2503,13 @@
     "short": "The part of a hook's settings that says for which tools it runs, by name or pattern.",
     "example": "write_file runs the hook for one tool. * runs it for all of them.",
     "lesson": "10-agents/hooks~step-2-the-two-fixed-points"
+  },
+  {
+    "id": "matrix",
+    "term": "Matrix",
+    "short": "A grid of numbers with rows and columns. It acts as a function: a vector goes in, and each row's dot product with it gives one number of the result.",
+    "example": "[[2, 0], [0, 1]] sends [3, 1] to [6, 1].",
+    "lesson": "1-neural-networks/matrices~a-grid-you-can-call"
   },
   {
     "id": "matrix-multiplication",
@@ -2767,6 +2841,13 @@
     "example": "A scan of an invoice is pixels. OCR turns the pixels of 214.50 into the six characters, and can get one wrong.",
     "loose": "Classic OCR is a separate program that outputs text. A model that reads images does the recognising as part of answering.",
     "lesson": "8-building/images-and-files~a-pdf-is-two-inputs"
+  },
+  {
+    "id": "one-hot",
+    "term": "One-hot vector",
+    "short": "A vector with a single 1 and zeros everywhere else. Multiplied with a table, it picks out one row.",
+    "example": "[0, 0, 1, 0] picks row 2, counted from 0.",
+    "lesson": "1-neural-networks/matrices~a-lookup-is-a-product"
   },
   {
     "id": "online-eval",
@@ -3262,6 +3343,14 @@
     "lesson": "10-agents/skills~the-idea"
   },
   {
+    "id": "projection",
+    "term": "Projection",
+    "short": "The shadow of one vector on the direction of another: how far the first reaches along the second. It is the dot product divided by the length of the second.",
+    "example": "[2, 4] reaches 4 along the direction of [4, 3], since 20 / 5 = 4.",
+    "loose": "In model code a projection is often just a linear layer that changes the size of a vector.",
+    "lesson": "1-neural-networks/vectors-and-dot-products~why-multiply-and-add-means-agree"
+  },
+  {
     "id": "prompt",
     "term": "Prompt",
     "short": "The text you give a model to continue. The model sees it as tokens.",
@@ -3414,6 +3503,14 @@
     "lesson": "0-start/follow-an-ai-conversation~the-idea"
   },
   {
+    "id": "query",
+    "term": "Query (attention)",
+    "short": "The vector that says what a token looks for. Its dot product with another token's key is the score between the two.",
+    "example": "Query [2, 1, -1] and key [2, 1, 0] give the score 5.",
+    "loose": "In search, the query is the user's question.",
+    "lesson": "1-neural-networks/vectors-and-dot-products~a-question-and-its-answers"
+  },
+  {
     "id": "query-rewriting",
     "term": "Query rewriting",
     "short": "Letting a model change the user's question before the search. What is searched is then the model's text, with the words it added and without the ones it lost.",
@@ -3450,6 +3547,14 @@
     "example": "A support bot that looks up three help-centre articles before answering.",
     "loose": "Used for any system that has documents somewhere. Ask what is searched and how often the right passage is found.",
     "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
+  },
+  {
+    "id": "rank",
+    "term": "Rank (of a matrix)",
+    "short": "The number of independent directions that a matrix can reach. A low rank means that everything passes through a narrow middle.",
+    "example": "A (768, 8) matrix times an (8, 768) matrix has a rank of at most 8.",
+    "loose": "In search, rank is a position in a list of results. In tensor libraries it can mean the number of axes.",
+    "lesson": "1-neural-networks/matrices~thin-matrices-and-why-lora-works-on-so-few-numbers"
   },
   {
     "id": "rank-spread",
@@ -3662,6 +3767,13 @@
     "example": "For “How do we go back to the previous version?” the rollback page is a 2 (answers it) and the deploy page a 1 (helps).",
     "loose": "People also say relevance for the score a search gives. That is the system's guess, not a judgement.",
     "lesson": "9-rag/retrieval-metrics~the-idea"
+  },
+  {
+    "id": "relu",
+    "term": "ReLU",
+    "short": "An activation function: negative numbers become 0, all others stay. Short for rectified linear unit.",
+    "example": "[3, -3] becomes [3, 0].",
+    "lesson": "1-neural-networks/matrices~break-it"
   },
   {
     "id": "repetition-penalty",
@@ -4692,6 +4804,13 @@
     "lesson": "10-agents/checkpoints-and-resuming~step-4-a-key-that-survives-the-restart"
   },
   {
+    "id": "transpose",
+    "term": "Transpose",
+    "short": "The same grid with rows and columns swapped. Written with a raised T, and .T in NumPy.",
+    "example": "[[1, 2], [3, 4]] becomes [[1, 3], [2, 4]]. The shape (2, 3) becomes (3, 2).",
+    "lesson": "1-neural-networks/matrices~how-it-looks-in-a-paper"
+  },
+  {
     "id": "trial",
     "term": "Trial",
     "short": "One attempt at one task in an eval. Several trials per task show how much the result varies.",
@@ -4816,6 +4935,13 @@
     "example": "For {\"category\": \"suspension\", …} the validator answers: category must be one of billing, bug, account, shipping.",
     "loose": "A validator checks shape. Whether the values are true to the input is a different question, and needs an eval.",
     "lesson": "8-building/structured-output~step-4-count-the-recording"
+  },
+  {
+    "id": "value",
+    "term": "Value (attention)",
+    "short": "The vector that a token hands over when another token looks at it. The output of attention is a sum of values, each scaled by its share.",
+    "example": "With shares 0.5 and 0.5, the values [2, 0] and [4, 8] give [3, 4].",
+    "lesson": "1-neural-networks/vectors-and-dot-products~step-4-mix-what-the-words-hand-over"
   },
   {
     "id": "variance",

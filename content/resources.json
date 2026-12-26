@@ -978,7 +978,8 @@
     "adds": "27 minutes, animated. The chapters at 12:27 (Word embeddings) and 18:25 (Embeddings beyond words) draw vectors as directions and show the dot product as a measure of agreement.",
     "date": "2024-04-01",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "1-neural-networks/vectors-and-dot-products"
     ]
   },
   {
@@ -4079,7 +4080,8 @@
     "adds": "Two pages, and the source of k = 60. Table 1 shows how little the choice of k mattered when 30 rankings were joined.",
     "date": "2009-07",
     "lessons": [
-      "9-rag/hybrid-search"
+      "9-rag/hybrid-search",
+      "9-rag/project-document-assistant"
     ]
   },
   {
@@ -4900,7 +4902,8 @@
     "adds": "A real product's version of the whole lesson. Read \"Permission freshness\" for how late a removed permission can arrive.",
     "date": "2026-12-17",
     "lessons": [
-      "9-rag/access-control"
+      "9-rag/access-control",
+      "9-rag/system-design-rag"
     ]
   },
   {
@@ -6086,7 +6089,8 @@
     "date": "2026-02-19",
     "lessons": [
       "9-rag/stale-documents",
-      "9-rag/keeping-an-index-in-sync"
+      "9-rag/keeping-an-index-in-sync",
+      "9-rag/system-design-rag"
     ]
   },
   {
@@ -6135,7 +6139,8 @@
     "date": "2026-12-26",
     "lessons": [
       "9-rag/keeping-an-index-in-sync",
-      "9-rag/updates-and-deletes"
+      "9-rag/updates-and-deletes",
+      "9-rag/project-document-assistant"
     ]
   },
   {
@@ -8371,7 +8376,8 @@
     "adds": "The paper that introduced the transformer. For an interview read section 3.2: the formula, the reason for the square root and where the mask goes. It fits on two pages.",
     "date": "2017-06-12",
     "lessons": [
-      "12-production/the-ai-engineer-interview"
+      "12-production/the-ai-engineer-interview",
+      "1-neural-networks/vectors-and-dot-products"
     ]
   },
   {
@@ -9270,6 +9276,79 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/product-quantization"
+    ]
+  },
+  {
+    "id": "dropbox-dash-rag-2025",
+    "title": "Dropbox: Building Dash, how RAG and AI agents help us meet the needs of businesses",
+    "url": "https://dropbox.tech/machine-learning/building-dash-rag-multi-step-ai-agents-business-users",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The parts of a real search over company documents and why they were chosen: words first, cutting at question time, reranking, and two ways to hear about changes.",
+    "date": "2025-04-24",
+    "lessons": [
+      "9-rag/project-document-assistant",
+      "9-rag/system-design-rag"
+    ]
+  },
+  {
+    "id": "qdrant-capacity-planning",
+    "title": "Qdrant: Capacity planning",
+    "url": "https://qdrant.tech/documentation/guides/capacity-planning/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The formula of step 1 with the parts we left out: stored fields, indexes, and when to keep vectors on disk.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/system-design-rag"
+    ]
+  },
+  {
+    "id": "3b1b-dot-products",
+    "title": "3Blue1Brown: Dot products and duality",
+    "url": "https://www.3blue1brown.com/lessons/dot-products",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The shadow picture, animated, with a second explanation of why it equals multiply-and-add. It reaches the idea that a vector is itself a small function, which the next lesson uses.",
+    "date": "2016-08-24",
+    "lessons": [
+      "1-neural-networks/vectors-and-dot-products"
+    ]
+  },
+  {
+    "id": "3b1b-linear-transformations",
+    "title": "3Blue1Brown: Linear transformations and matrices",
+    "url": "https://www.3blue1brown.com/lessons/linear-transformations",
+    "kind": "video",
+    "cost": "free",
+    "adds": "The column reading in motion: the whole grid moves, and the two unit arrows tell you where everything goes. Watch it after Play.",
+    "date": "2016-08-07",
+    "lessons": [
+      "1-neural-networks/matrices"
+    ]
+  },
+  {
+    "id": "3b1b-matrix-multiplication",
+    "title": "3Blue1Brown: Matrix multiplication as composition",
+    "url": "https://www.3blue1brown.com/lessons/matrix-multiplication",
+    "kind": "video",
+    "cost": "free",
+    "adds": "Why the product is one move after another, with a proof without arithmetic that the brackets do not matter.",
+    "date": "2016-08-08",
+    "lessons": [
+      "1-neural-networks/matrices"
+    ]
+  },
+  {
+    "id": "pytorch-nn-linear",
+    "title": "PyTorch 2.16 docs: torch.nn.Linear",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.Linear.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Your Step 4 as the class that real models use. One short page: check the formula and the shape of the weight against your own code.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/matrices"
     ]
   }
 ]

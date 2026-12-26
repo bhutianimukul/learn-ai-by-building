@@ -1903,5 +1903,33 @@
       "type": "company blog"
     },
     "as_of": "reported in 2026"
+  },
+  {
+    "id": "dropbox-dash-rag-retrieval",
+    "company": "Dropbox",
+    "industry": "File storage and workplace search",
+    "country": "USA",
+    "topics": [
+      "RAG",
+      "enterprise search",
+      "reranking",
+      "data freshness",
+      "latency"
+    ],
+    "lessons": [
+      "9-rag/system-design-rag"
+    ],
+    "problem": "Dash answers questions from the documents that a business keeps in many places. They write that \"information is often scattered across multiple applications and formats\", and that a search must be quick, good and up to date at the same time.",
+    "turn": "The documents live in many applications of other companies, and they change all day. You may cut and embed them before anybody asks, or at the moment of the question. Which do you choose, and how do you hear about changes?",
+    "built": "They describe \"a traditional information retrieval (IR) approach combined with on-the-fly chunking and reranking\". The documents are found first and cut afterwards: \"Documents are chunked at query time to ensure we're pulling only the relevant sections.\" For freshness they use \"both periodic data syncs and the implementation of webhooks whenever appropriate\".",
+    "happened": "They report: \"we stayed under 1–2 seconds for over 95% of our queries\". The post gives no number for the quality of the search.",
+    "surprise": "The cutting happens after the question, and not when a document arrives. They say that the combination keeps costs in check \"while avoiding the pitfalls of purely semantic or purely lexical retrieval\".",
+    "source": {
+      "title": "Building Dash: how RAG and AI agents help us meet the needs of businesses",
+      "url": "https://dropbox.tech/machine-learning/building-dash-rag-multi-step-ai-agents-business-users",
+      "date": "2025-04-24",
+      "type": "engineering blog"
+    },
+    "as_of": "described in April 2025"
   }
 ]

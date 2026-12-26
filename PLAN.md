@@ -233,7 +233,7 @@ One project that grows: question answering over your own documents.
 - [x] `tools-of-a-coding-agent` **(m) The tools of a coding agent** — build: compare the tool lists and edit formats of both agents · source: openai/codex repository; Claude Code docs
 - [x] `compaction-in-claude-code-and-codex` **(m) Compaction in both** — build: trigger compaction in each and compare what survives · source: openai/codex repository; Claude Code docs
 - [x] `sandbox-and-approvals-compared` **(m) Sandboxes and approvals compared** — build: a table of what each allows by default, verified by trying · source: both docs
-- [ ] `claude-code-against-codex` **(m) Claude Code against Codex CLI** — build: the same three tasks in both, with traces side by side · source: both docs
+- [x] `claude-code-against-codex` **(m) Claude Code against Codex CLI** — build: the same three tasks in both, with traces side by side · source: both docs
 - [ ] `other-harnesses` **(m) Other harnesses: Google's command-line agent and open-source agents** — build: run the same task in one more harness and map its loop, tools and context handling onto what you built · source: each project's repository and docs
 - [x] `what-is-documented-and-what-is-not` **(m) What is documented, inferred and not public** — build: an evidence table for ten common claims about closed models · source: vendor docs and system cards
 
