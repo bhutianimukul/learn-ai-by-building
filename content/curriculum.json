@@ -2822,9 +2822,18 @@
         {
           "id": "10-agents/capstone-coding-agent",
           "title": "Capstone: a coding agent that fixes a failing test",
-          "build": "Read, search, edit and run tools, your own MCP server and your own compaction",
-          "status": "planned",
-          "moving": false
+          "build": "A small coding agent, put together from this module's parts. It reads, searches, edits and runs tests through your own MCP server, keeps going in a small window with your own compaction, and is graded by tests that it cannot change.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "context-window",
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/project-assistant-gets-an-agent",
