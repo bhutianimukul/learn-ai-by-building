@@ -825,6 +825,13 @@
     "lesson": "11-evals/does-the-judge-agree~the-idea"
   },
   {
+    "id": "closed-form",
+    "term": "Closed form",
+    "short": "A formula that gives the answer directly, in a fixed number of operations, without a loop that comes closer step by step.",
+    "example": "The best line has one. The best weights of a neural network do not.",
+    "lesson": "1-neural-networks/linear-regression~two-roads-to-the-same-place"
+  },
+  {
     "id": "closed-load-test",
     "term": "Closed load test",
     "short": "A load test with a fixed number of users. Each waits for its answer before it sends again, so the load falls when the service slows down.",
@@ -867,6 +874,13 @@
     "short": "The time from ordering a new copy of a service until it can answer its first request.",
     "example": "A new GPU pod fetches a 20 GB image, loads the weights and prepares the model. One company measured 15 minutes and 21 seconds for this, and 5 minutes and 50 seconds after some work.",
     "lesson": "12-production/gpu-serving-and-autoscaling~the-idea"
+  },
+  {
+    "id": "collinearity",
+    "term": "Collinearity",
+    "short": "Input columns that can be predicted from each other. The data then fixes only their joint effect, and noise decides how it is split into weights.",
+    "example": "Tokens written and characters written: the weights became 15.8 and −3.6.",
+    "lesson": "1-neural-networks/linear-regression~break-it"
   },
   {
     "id": "compaction",
@@ -1587,6 +1601,13 @@
     "lesson": "8-building/errors-and-retries~the-idea"
   },
   {
+    "id": "extrapolation",
+    "term": "Extrapolation",
+    "short": "Using a model outside the range of the data it was fitted on. Nothing in the fit says whether the pattern goes on there.",
+    "example": "A line through a calm day said a disk had 52 hours left. It had 6.",
+    "lesson": "1-neural-networks/linear-regression~break-it"
+  },
+  {
     "id": "f-string",
     "term": "f-string",
     "short": "A string with an f in front. Anything inside curly brackets is worked out and put into the text, with an optional format after a colon.",
@@ -1704,6 +1725,14 @@
     "short": "A join that repeats a row once for every row it matches, so that adding up the row's value counts it several times.",
     "example": "One refund of 500 joined to an order with two games becomes two rows and adds 1000.",
     "lesson": "8-building/project-text-to-sql"
+  },
+  {
+    "id": "feature",
+    "term": "Feature",
+    "short": "One input column of a model: a number that describes the example.",
+    "example": "Tokens read and tokens written are two features of a model call.",
+    "loose": "In interpretability, a feature is a pattern that a network has learned inside. In product work, it is something the software can do.",
+    "lesson": "1-neural-networks/linear-regression~several-inputs"
   },
   {
     "id": "few-shot-prompting",
@@ -2264,6 +2293,13 @@
     "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {
+    "id": "intercept",
+    "term": "Intercept",
+    "short": "The constant part of a linear model: its guess when every input is 0. In a neural network it is called the bias.",
+    "example": "In 50 + 3 × hour the intercept is 50.",
+    "lesson": "1-neural-networks/linear-regression~a-guess-a-miss-and-the-best-line"
+  },
+  {
     "id": "graph-interrupt",
     "term": "Interrupt (in a graph)",
     "short": "A pause that a node asks for. The node stops, its question is saved beside the checkpoint, and the node starts again from its first line when the answer comes.",
@@ -2581,6 +2617,14 @@
     "example": "From 768 to 3,072 numbers it holds 2,359,296 weights and 3,072 biases.",
     "loose": "With a bias it is, strictly, affine and not linear.",
     "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
+  },
+  {
+    "id": "linear-regression",
+    "term": "Linear regression",
+    "short": "A model that predicts a number as a weighted sum of its inputs plus a constant. The best weights have the lowest mean squared error and can be found by a formula.",
+    "example": "seconds = 0.5 + 0.1 × thousands read + 1.5 × hundreds written.",
+    "loose": "Not related to a regression in software, something that used to work.",
+    "lesson": "1-neural-networks/linear-regression~the-idea"
   },
   {
     "id": "linearly-separable",
@@ -3102,6 +3146,13 @@
     "short": "A customer whose load makes the service slow or unavailable for the others who share it.",
     "example": "One customer sends 2,000 requests in a minute where 600 fit. Without a rule only 26% of the others' requests get through.",
     "lesson": "12-production/system-design-production~the-idea"
+  },
+  {
+    "id": "normal-equations",
+    "term": "Normal equations",
+    "short": "The set of equations, one per weight, that say \"every slope of the squared loss is zero\". Solving them gives the best weights of a linear regression.",
+    "example": "Three weights give three equations with three unknowns.",
+    "lesson": "1-neural-networks/linear-regression~step-3-the-formula-for-many-inputs"
   },
   {
     "id": "normalise",
@@ -4175,6 +4226,14 @@
     "lesson": "9-rag/a-dedicated-vector-database~the-idea"
   },
   {
+    "id": "residual",
+    "term": "Residual",
+    "short": "The truth minus the model's guess, for one example. What the model could not explain.",
+    "example": "The truth is 51 and the line says 50: the residual is 1.",
+    "loose": "In a transformer, residual names something else: the shortcut that adds a layer's input to its output.",
+    "lesson": "1-neural-networks/linear-regression~a-guess-a-miss-and-the-best-line"
+  },
+  {
     "id": "mcp-resource",
     "term": "Resource (MCP)",
     "short": "Content that an MCP server offers at an address. The app decides when to load it, not the model.",
@@ -4244,6 +4303,13 @@
     "lesson": "11-evals/a-review-interface~the-idea"
   },
   {
+    "id": "ridge",
+    "term": "Ridge regression",
+    "short": "Linear regression with a price on large weights: the squared weights, times a penalty, are added to the loss.",
+    "example": "A penalty of 1 turned the weights 15.8 and −3.6 into 0.10 and 0.35.",
+    "lesson": "1-neural-networks/linear-regression~exercise-put-a-price-on-large-weights"
+  },
+  {
     "id": "robots-txt",
     "term": "robots.txt",
     "short": "A text file on a site that tells crawlers which paths to leave alone. A request, not a lock.",
@@ -4301,6 +4367,13 @@
     "short": "The written rule that says what pass and fail mean for one kind of output. Two people who use it should reach the same verdict.",
     "example": "“Fail if the reply states a price, condition, date, phone number, code or promise that is not in the facts.”",
     "lesson": "11-evals/llm-as-judge~the-idea"
+  },
+  {
+    "id": "r-squared",
+    "term": "R² (R squared)",
+    "short": "The share of the squared error that a model removes, compared with always answering the average. 1 is perfect, 0 is no better, below 0 is worse.",
+    "example": "Squared misses of 40 against 8 for the average give 1 − 40/8 = −4.",
+    "lesson": "1-neural-networks/linear-regression~exercise-better-than-the-lazy-model"
   },
   {
     "id": "sample-ratio-mismatch",
@@ -4752,6 +4825,13 @@
     "short": "How far a measured share usually lands from the true one, because of which examples happened to be in the sample. For a share p measured on n examples it is √(p × (1 − p) ÷ n).",
     "example": "A feature truly right 80% of the time, measured on 64 examples: the standard error is 5 points, so results between 70% and 90% are ordinary.",
     "lesson": "8-building/is-this-worth-building~where-the-wobble-rule-comes-from"
+  },
+  {
+    "id": "standardise",
+    "term": "Standardise",
+    "short": "Bring a column to a common size: subtract its average, then divide by its typical distance from the average. The same two numbers must be used when serving.",
+    "example": "A column with average 10 and typical distance 5 turns 20 into 2.",
+    "lesson": "1-neural-networks/linear-regression~scale-the-inputs-before-you-walk"
   },
   {
     "id": "state-of-the-art",

@@ -1996,7 +1996,9 @@
     "date": "2025-08-25",
     "lessons": [
       "8-building/when-not-to-use-an-llm",
-      "12-production/ai-system-design"
+      "12-production/ai-system-design",
+      "1-neural-networks/linear-regression",
+      "1-neural-networks/logistic-regression"
     ]
   },
   {
@@ -10068,6 +10070,44 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/cleaning-and-metadata"
+    ]
+  },
+  {
+    "id": "prometheus-query-functions",
+    "title": "Prometheus: Query functions",
+    "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The entries for predict_linear and deriv: this lesson's line, fitted inside a monitoring system at every evaluation.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/linear-regression"
+    ]
+  },
+  {
+    "id": "sklearn-linear-models",
+    "title": "scikit-learn 1.10 user guide: Linear Models",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Least squares, ridge and logistic regression as you would use them at work, with the loss of each written out and a table of solvers.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/linear-regression",
+      "1-neural-networks/logistic-regression"
+    ]
+  },
+  {
+    "id": "elements-of-statistical-learning",
+    "title": "Hastie, Tibshirani and Friedman: The Elements of Statistical Learning",
+    "url": "https://hastie.su.domains/ElemStatLearn/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The reference textbook of classical machine learning, with a PDF offered on the authors' page. Heavy on notation: use it after you have the code in your hands.",
+    "date": "2nd edition, 12th printing 2017",
+    "lessons": [
+      "1-neural-networks/linear-regression",
+      "1-neural-networks/logistic-regression"
     ]
   }
 ]

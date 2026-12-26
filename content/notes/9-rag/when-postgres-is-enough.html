@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 716" style="max-width:34rem" role="img" aria-label="Summary of When plain Postgres is enough. Count the rows one search compares, for the largest customer. Three gates: can everything be scanned within 0.1 seconds and half the cores; does the index fit in half the memory; does the halfvec index fit. After three times no, one server is too small. Seconds are rows times numbers over 384 over the rate; busy cores are searches per second times seconds. The rate of one million is an assumption: a factor of four changed none of five verdicts. A shared index found about 2 of 10 for a customer with 2,000 of 20 million rows. A second store drifts: 300 rows in a month.">
+  <text x="20" y="42" font-size="28">Which number decides?</text>
+  <path class="ink hl" d="M18 52 C100 58 200 48 308 54"/>
+
+  <text x="20" y="92" font-size="21">Rows that ONE search compares</text>
+  <text x="38" y="120" font-size="17">20 million in the table, 10,000 per customer:</text>
+  <text x="38" y="142" font-size="17">0.02 s, one core. no vector index</text>
+  <text x="38" y="166" font-size="16" class="soft">ask for the largest customer, never the average</text>
+
+  <text x="20" y="212" font-size="21">Three gates. Stop at the first yes</text>
+  <text x="38" y="240" font-size="17">1  scan it all?       0.1 s, half of the cores</text>
+  <text x="38" y="264" font-size="17">2  index fits?        half of the memory</text>
+  <text x="38" y="288" font-size="17">3  halfvec fits?      half of the memory</text>
+  <text x="38" y="312" font-size="17">no, no, no: more than one server</text>
+  <path class="ink hl" d="M36 321 Q150 327 284 320"/>
+
+  <text x="20" y="364" font-size="21">The sums</text>
+  <text x="38" y="392" font-size="17">seconds = rows × numbers/384 ÷ rate</text>
+  <text x="38" y="416" font-size="17">busy cores = searches per second × seconds</text>
+  <text x="38" y="440" font-size="16" class="soft">rate 1,000,000: assumed, not measured. time your own</text>
+
+  <text x="20" y="484" font-size="21">How wrong may it be?</text>
+  <text x="38" y="512" font-size="17">rate × 4 or ÷ 4: 0 of 5 verdicts change</text>
+  <text x="38" y="536" font-size="16" class="soft">a small factor flips it? then measure first</text>
+
+  <text x="20" y="580" font-size="20">one big index for all customers</text>
+  <path class="ink no" d="M14 575 L292 568"/>
+  <text x="38" y="606" font-size="17">2,000 of 20 million rows: about 2 of 10 found</text>
+
+  <text x="20" y="650" font-size="21">A second store is a second system</text>
+  <text x="38" y="676" font-size="17">10 failed writes a day: 300 wrong rows in 30 days</text>
+  <text x="38" y="700" font-size="16" class="soft">outbox, and a nightly comparison</text>
+</svg>

@@ -1929,9 +1929,16 @@
         {
           "id": "9-rag/when-postgres-is-enough",
           "title": "When plain Postgres is enough",
-          "build": "A sizing calculator from vector count, dimension, queries per second and filter needs to a recommendation",
-          "status": "planned",
-          "moving": false
+          "build": "A sizing calculator. From the number of vectors, their length, the searches per second and the filter, it says whether an exact scan will do, whether an index fits in memory, or whether one server is too small.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "embedding",
+            "model-size-and-memory"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/parsing-pdfs",

@@ -73,7 +73,7 @@ One project that grows: question answering over your own documents.
 - [x] `updates-and-deletes` **Updates and deletes** — build: tombstones and rebuilds in your HNSW; measure recall drift after churn · source: pgvector README; Qdrant docs
 - [ ] `pgvector` **(m) pgvector: vectors in Postgres** — build: tables, an HNSW index, a hybrid SQL query, in a Colab notebook · source: pgvector README
 - [ ] `a-dedicated-vector-database` **(m) A dedicated database: Qdrant** — build: the same data and queries in Qdrant; collections, payloads, quantization · source: Qdrant docs
-- [ ] `when-postgres-is-enough` **When plain Postgres is enough** — build: a sizing calculator from vector count, dimension, queries per second and filter needs to a recommendation · source: Notion (2026) and Yelp (2026) engineering posts
+- [x] `when-postgres-is-enough` **When plain Postgres is enough** — build: a sizing calculator from vector count, dimension, queries per second and filter needs to a recommendation · source: Notion (2026) and Yelp (2026) engineering posts
 - [x] `parsing-pdfs` **Getting data in 1: PDFs** — build: extract text from a real PDF and see what layout, columns and headers do to it · source: pypdf and PyMuPDF docs
 - [x] `tables-scans-and-ocr` **(m) Getting data in 2: tables, scans, OCR and vision models** — build: compare OCR and a vision model on a scanned table and score cell accuracy · source: Docling and vendor PDF docs
 - [ ] `web-pages` **Getting data in 3: web pages** — build: HTML to clean main text; boilerplate removal; respecting robots.txt · source: trafilatura docs
