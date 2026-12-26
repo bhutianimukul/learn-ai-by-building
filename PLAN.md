@@ -287,7 +287,7 @@ One project that grows: question answering over your own documents.
 - [x] `perplexity` **Perplexity** — build: the model's average surprise, computed by hand for a tiny example and then for your models · source: Jurafsky and Martin, Speech and Language Processing ch. 3
 - [x] `batchnorm-and-activations` **Activations, gradients and normalisation** — build: read activation histograms to diagnose a sick network · source: Karpathy, makemore part 3 (2022)
 - [x] `rnns-and-lstms` **RNNs and LSTMs, and the problem attention solved** — build: a character RNN in NumPy; watch the gradient vanish over distance · source: Hochreiter and Schmidhuber (1997); Bahdanau et al. (2014)
-- [ ] `project-name-generator` **Project: a name generator with your tokenizer** — build: tokenizer, model, sampling and a perplexity report in one folder · source: this module
+- [x] `project-name-generator` **Project: a name generator with your tokenizer** — build: tokenizer, model, sampling and a perplexity report in one folder · source: this module
 
 ## 3 · The transformer — `3-transformer`
 

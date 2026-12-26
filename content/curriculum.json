@@ -813,9 +813,17 @@
         {
           "id": "2-language-models/project-name-generator",
           "title": "Project: a name generator with your tokenizer",
-          "build": "Tokenizer, model, sampling and a perplexity report in one folder",
-          "status": "planned",
-          "moving": false
+          "build": "Your own tokenizer, a small network over its tokens, a writer with a temperature and a report, saved in one folder that refuses to open when its parts do not belong together.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "token",
+            "generate-loop",
+            "temperature"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         }
       ]
     },
