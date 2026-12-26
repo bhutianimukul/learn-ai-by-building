@@ -2235,9 +2235,16 @@
         {
           "id": "9-rag/multimodal-documents",
           "title": "Better RAG 8: multimodal documents",
-          "build": "Retrieve page images directly and compare with OCR-then-text",
-          "status": "planned",
-          "moving": true
+          "build": "A search over pictures of pages that never reads a letter. Cut each page into patches, give each patch a vector, score with MaxSim, and compare it with OCR and text on the same 14 questions.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "vectors",
+            "dot-product"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/retrieval-metrics",

@@ -627,6 +627,17 @@
     }
   },
   {
+    "date": "2026-08-24",
+    "title": "colpali-engine is deprecated",
+    "what": "Its README now recommends Sentence Transformers for new projects and production. Version 6 of that library has a MultiVectorEncoder. The old package stays available.",
+    "why": "Older ColPali tutorials still import the old package.",
+    "solidity": "Shipped",
+    "lessons": [
+      "9-rag/multimodal-documents"
+    ],
+    "source": "https://github.com/illuin-tech/colpali"
+  },
+  {
     "date": "2026-08-19",
     "title": "Anthropic's Files API is out of beta",
     "what": "Uploading a file once and pointing to it by file_id from later requests no longer needs a beta header on the Claude API. Files stay until you delete them or they reach an expiry you set at upload.",
