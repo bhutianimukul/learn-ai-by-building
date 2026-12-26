@@ -127,7 +127,7 @@ A reply says "Call us on 021 415 5555." The facts hold no phone number. Which of
   <text x="110" y="34" font-size="17">every reply, free, the same verdict each time</text>
   <path class="ink hl" d="M10 42 Q220 50 430 41"/>
   <text x="12" y="88" font-size="20">a judge</text>
-  <text x="110" y="88" font-size="17">what code cannot see. paid, and it can be wrong</text>
+  <text x="110" y="88" font-size="16">what code cannot see. paid, and it can be wrong</text>
   <text x="12" y="140" font-size="20">a person</text>
   <text x="110" y="140" font-size="17">a sample, and every disagreement</text>
   <path class="ink" d="M28 46 L28 66 M22 58 L28 68 L34 58 M28 98 L28 118 M22 110 L28 120 L34 110"/>

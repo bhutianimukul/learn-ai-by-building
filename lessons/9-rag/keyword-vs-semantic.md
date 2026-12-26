@@ -84,7 +84,7 @@ The first row is [[vocabulary mismatch|vocabulary-mismatch]]: the page says "fre
   <text x="12" y="112" font-size="21">meaning</text>
   <text x="110" y="112" font-size="18">the whole question becomes one point</text>
   <path class="ink hl" d="M108 120 Q250 127 396 119"/>
-  <text x="110" y="140" font-size="17" class="soft">other words still land nearby. one word can drown</text>
+  <text x="110" y="140" font-size="16" class="soft">other words still land nearby. one word can drown</text>
 </svg>
 </figure>
 

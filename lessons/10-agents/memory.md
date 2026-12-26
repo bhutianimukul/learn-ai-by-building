@@ -430,7 +430,7 @@ Look at the note once more. It says `read before: ticket BILL-204`. The model di
   <path class="ink hl" d="M170 45 Q196 51 222 44"/>
   <path class="ink" d="M226 30 L290 30 M280 23 L292 30 L280 37"/>
   <text x="302" y="36" font-size="18">27th: restart</text>
-  <text x="16" y="92" font-size="17" class="soft">a list is gone in an hour. a note stays until someone deletes it.</text>
+  <text x="16" y="92" font-size="16.5" class="soft">a list is gone in an hour. a note stays until someone deletes it.</text>
   <text x="16" y="122" font-size="17" class="soft">so be stricter about writing than about reading.</text>
 </svg>
 </figure>

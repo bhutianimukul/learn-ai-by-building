@@ -497,7 +497,7 @@ The *topic* does move it. If the model guesses the wrong topic, the whole search
   <circle class="ink hl" cx="310" cy="50" r="30"/>
   <circle class="ink" cx="310" cy="154" r="30"/>
   <text x="350" y="46" font-size="18">right pieces</text>
-  <text x="350" y="68" font-size="16" class="soft">false address: ok</text>
+  <text x="350" y="68" font-size="14.5" class="soft">false address: ok</text>
   <text x="350" y="150" font-size="18">wrong pieces</text>
   <text x="350" y="172" font-size="16" class="soft">false topic: lost</text>
   <text x="12" y="198" font-size="16" class="soft">HyDE moves the search to where answers live</text>

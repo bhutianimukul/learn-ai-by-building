@@ -319,7 +319,7 @@ The KL divergence is 0 for a perfect model, 0.25 bits for `EVEN` and 0.875 for `
   <text x="80" y="65" font-size="20">entropy</text>
   <text x="318" y="65" font-size="20">KL</text>
   <text x="40" y="104" font-size="17" class="soft">the world's. it stays.</text>
-  <text x="262" y="104" font-size="17" class="soft">the model's. train it away.</text>
+  <text x="262" y="104" font-size="15" class="soft">the model's. train it away.</text>
   <text x="16" y="26" font-size="17">loss = cross-entropy</text>
   <text x="16" y="138" font-size="16" class="soft">so a perfect model does not have loss 0.</text>
 </svg>

@@ -106,7 +106,7 @@ In this lesson: each row of the matrix is dotted with the vector. A matrix with 
   <text x="208" y="68" font-size="19">one number out</text>
   <path class="ink" d="M54 110 L54 140 M47 131 L54 142 L61 131"/>
   <text x="30" y="166" font-size="19">a column: where [1, 0] lands</text>
-  <text x="30" y="204" font-size="18" class="soft">rows tell you what it computes. columns tell you what it does.</text>
+  <text x="30" y="204" font-size="15" class="soft">rows tell you what it computes. columns tell you what it does.</text>
 </svg>
 </figure>
 

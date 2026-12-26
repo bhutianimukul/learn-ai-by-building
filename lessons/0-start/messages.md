@@ -134,7 +134,7 @@ In this lesson: one reply is one run of that loop over the whole list. When the 
   <text x="400" y="186" font-size="19">u3</text>
 
   <text x="10" y="240" font-size="17">each request contains the one before it</text>
-  <text x="330" y="240" font-size="15" class="soft">u = you, a = model</text>
+  <text x="330" y="240" font-size="12" class="soft">u = you, a = model</text>
 </svg>
 </figure>
 

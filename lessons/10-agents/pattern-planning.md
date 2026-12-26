@@ -581,7 +581,7 @@ In the full office the better order saves two actions: a lunch that is ordered a
   <path class="ink" d="M58 32 L88 32 M78 25 L90 32 L78 39"/>
   <text x="100" y="38" font-size="19">what may fail</text>
   <path class="ink" d="M222 32 L252 32 M242 25 L254 32 L242 39"/>
-  <text x="264" y="38" font-size="19">what cannot be undone</text>
+  <text x="264" y="38" font-size="17.5">what cannot be undone</text>
   <path class="ink hl" d="M262 47 Q350 54 440 46"/>
 </svg>
 </figure>

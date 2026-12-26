@@ -80,7 +80,7 @@ The prices work the same way, with your own traffic. The decoder reads only comm
   <text x="170" y="106" font-size="18">A = active:</text>
   <text x="170" y="128" font-size="18">3 billion used</text>
   <text x="170" y="150" font-size="18">per token</text>
-  <text x="14" y="216" font-size="17" class="soft">B = billion · M = million · K = thousand</text>
+  <text x="14" y="216" font-size="16" class="soft">B = billion · M = million · K = thousand</text>
 </svg>
 </figure>
 
