@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of decision trees. A tree is nested ifs found in data, and a leaf answers with its share of training calls. The next question is the one with the largest information gain: entropy before minus the size-weighted entropy after. Depth 2 gets 90 percent on new calls, and a tree without a limit 82.8 percent. Limits are a depth, a smallest leaf, pruning, or averaging many trees. A greedy search misses a rule of exactly one of two. Trees ignore units, but need a staircase for a slanted border and cannot continue a trend. Summed gain flatters an id column; shuffle a column on new data instead.">
+  <text x="20" y="42" font-size="30">Nested ifs, found in data</text>
+  <path class="ink hl" d="M20 54 C100 60 220 50 330 56"/>
+
+  <text x="20" y="98" font-size="19">length ≤ 3?</text>
+  <path class="ink" d="M122 92 L160 92 M150 85 L162 92 L150 99"/>
+  <text x="170" y="98" font-size="17">yes: 9% rejected</text>
+  <path class="ink" d="M60 106 L60 126 M53 116 L60 128 L67 116"/>
+  <text x="20" y="150" font-size="19">attached ≤ 3.05?</text>
+  <path class="ink" d="M168 144 L206 144 M196 137 L208 144 L196 151"/>
+  <text x="216" y="150" font-size="17">yes: 17%   no: 89%</text>
+  <text x="38" y="176" font-size="16" class="soft">a leaf answers with the share of its training calls</text>
+
+  <text x="20" y="224" font-size="21">Next question: the largest gain</text>
+  <text x="38" y="252" font-size="17">entropy before − weighted entropy after</text>
+  <text x="38" y="276" font-size="16" class="soft">weigh by group size, or one lonely call wins</text>
+
+  <text x="20" y="324" font-size="21">It learns by heart if you let it</text>
+  <text x="38" y="352" font-size="17">depth 2: own 89.5%, new 90.0%</text>
+  <text x="38" y="378" font-size="17">no limit: own 100%, new 82.8%</text>
+  <path class="ink no" d="M36 372 L262 372"/>
+  <text x="38" y="404" font-size="16" class="soft">limit the depth or the leaf, prune, or average many</text>
+
+  <text x="20" y="452" font-size="21">Greedy: one question at a time</text>
+  <text x="38" y="480" font-size="17">“exactly one of two”: every first gain is 0</text>
+  <text x="38" y="504" font-size="16" class="soft">so it stops. add the column yourself, or prune later</text>
+
+  <text x="20" y="552" font-size="21">Only the order of a column counts</text>
+  <text x="38" y="580" font-size="17">units and outliers: no matter</text>
+  <text x="38" y="604" font-size="17">slanted border: 15 leaves of staircase</text>
+  <text x="38" y="628" font-size="17">beyond the data: a flat answer</text>
+
+  <text x="20" y="676" font-size="21">Which column matters?</text>
+  <text x="38" y="704" font-size="17">summed gain gave a random id 17.8%</text>
+  <text x="38" y="728" font-size="16" class="soft">shuffle a column on new calls and watch the score</text>
+  <text x="20" y="766" font-size="16" class="soft">all calls are made up. no language model was run.</text>
+</svg>

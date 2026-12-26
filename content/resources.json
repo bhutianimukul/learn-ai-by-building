@@ -9710,7 +9710,8 @@
     "lessons": [
       "1-neural-networks/gradient-descent",
       "1-neural-networks/regularisation-and-dropout",
-      "1-neural-networks/learning-rate-schedules"
+      "1-neural-networks/learning-rate-schedules",
+      "1-neural-networks/gradient-clipping"
     ]
   },
   {
@@ -10112,6 +10113,7 @@
       "1-neural-networks/linear-regression",
       "1-neural-networks/logistic-regression",
       "1-neural-networks/decision-trees",
+      "1-neural-networks/dimensionality-reduction",
       "1-neural-networks/gradient-boosting"
     ]
   },
@@ -10522,6 +10524,90 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "1-neural-networks/gradient-boosting"
+    ]
+  },
+  {
+    "id": "pascanu-difficulty-rnn",
+    "title": "Pascanu, Mikolov and Bengio: On the difficulty of training Recurrent Neural Networks",
+    "url": "https://arxiv.org/abs/1211.5063",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The source of clipping by norm. Figure 6 is the cliff you played with, and section 3.2 is the algorithm in three lines.",
+    "date": "2012-11-21",
+    "lessons": [
+      "1-neural-networks/gradient-clipping"
+    ]
+  },
+  {
+    "id": "pytorch-clip-grad-norm",
+    "title": "PyTorch: clip_grad_norm_",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.utils.clip_grad_norm_.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The function you will call in practice. It returns the norm from before the clip: log it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/gradient-clipping"
+    ]
+  },
+  {
+    "id": "palm-paper",
+    "title": "Chowdhery et al.: PaLM: Scaling Language Modeling with Pathways",
+    "url": "https://arxiv.org/abs/2204.02311",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 5.1 is half a page on loss spikes that clipping did not stop, and what the team did about them.",
+    "date": "2022-04",
+    "lessons": [
+      "1-neural-networks/gradient-clipping"
+    ]
+  },
+  {
+    "id": "colpali-2024",
+    "title": "Faysse et al.: ColPali, Efficient Document Retrieval with Vision Language Models",
+    "url": "https://arxiv.org/abs/2407.01449",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The method of this lesson with a trained model: scores, storage, speed, and maps of what each word matched.",
+    "date": "2024",
+    "lessons": [
+      "9-rag/multimodal-documents"
+    ]
+  },
+  {
+    "id": "colpali-readme-2026",
+    "title": "ColPali repository, README",
+    "url": "https://github.com/illuin-tech/colpali",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Says that the old library is deprecated and shows the replacement call in Sentence Transformers.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/multimodal-documents"
+    ]
+  },
+  {
+    "id": "irpapers-2026",
+    "title": "Shorten et al.: IRPAPERS",
+    "url": "https://arxiv.org/abs/2602.17687",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Text, images and both on the same 180 questions, with the misses that only one side has.",
+    "date": "2026-02-05",
+    "lessons": [
+      "9-rag/multimodal-documents"
+    ]
+  },
+  {
+    "id": "arxivdoc-2026",
+    "title": "Khalighinejad et al.: ArXivDoc",
+    "url": "https://arxiv.org/abs/2604.18508",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case against page images: in research papers, text wins even for questions about figures.",
+    "date": "2026",
+    "lessons": [
+      "9-rag/multimodal-documents"
     ]
   }
 ]

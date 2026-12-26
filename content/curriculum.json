@@ -545,9 +545,16 @@
         {
           "id": "1-neural-networks/decision-trees",
           "title": "Classical ML 4: decision trees",
-          "build": "A tree that splits on information gain",
-          "status": "planned",
-          "moving": false
+          "build": "A tree that chooses its own questions by information gain. You grow it, read it as nested ifs, and stop it before it learns single calls by heart.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "probability-distribution-basics",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "1-neural-networks/gradient-boosting",

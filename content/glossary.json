@@ -76,6 +76,13 @@
     "lesson": "0-start/follow-an-ai-conversation~five-quantities-and-a-licence"
   },
   {
+    "id": "adam-optimiser",
+    "term": "Adam",
+    "short": "An optimiser that divides each step by the usual size of that weight's slope. It keeps a running average of the slope and one of its square.",
+    "example": "If all slopes become a thousand times larger, Adam's steps stay the same. One spike, though, stays in its averages for thousands of steps.",
+    "lesson": "1-neural-networks/gradient-clipping~adam-already-divides-by-the-size-why-clip"
+  },
+  {
     "id": "result-adapter",
     "term": "Adapter",
     "short": "A small function that hides the differences between libraries, so that the rest of your program sees one shape.",
@@ -919,6 +926,14 @@
     "lesson": "1-neural-networks/linear-regression~break-it"
   },
   {
+    "id": "colpali",
+    "term": "ColPali",
+    "short": "A model and paper from 2024 that search pictures of pages. A vision model gives each patch of the page a vector, and pages are ranked with MaxSim.",
+    "example": "A page becomes 1,030 vectors of 128 numbers, 257.5 KB.",
+    "loose": "Often used for the whole family of page-image models that came after it.",
+    "lesson": "9-rag/multimodal-documents~in-real-models"
+  },
+  {
     "id": "graph-community",
     "term": "Community (in a graph)",
     "short": "A group of names with many links among themselves and few to the rest. GraphRAG summarises each group in advance, to answer questions about a whole collection.",
@@ -1511,6 +1526,13 @@
     "lesson": "0-start/kinds-of-models~in-real-models"
   },
   {
+    "id": "eigenvalue",
+    "term": "Eigenvalue",
+    "short": "The factor by which a matrix stretches a direction that it does not turn. The largest one decides whether repeated multiplication grows or shrinks.",
+    "example": "Multiplying again and again by a matrix whose largest eigenvalue is 1.1 grows like 1.1, 1.21, 1.33 and so on.",
+    "lesson": "1-neural-networks/gradient-clipping~when-does-it-explode-the-condition"
+  },
+  {
     "id": "elementwise",
     "term": "Elementwise",
     "short": "An operation applied to every cell on its own, or to matching cells of two arrays.",
@@ -1699,6 +1721,13 @@
     "short": "A user tells you what they think of an answer, by a thumb, stars or a comment. Few do.",
     "example": "Thumbs down on a reply.",
     "lesson": "12-production/the-feedback-loop~the-idea"
+  },
+  {
+    "id": "exploding-gradient",
+    "term": "Exploding gradient",
+    "short": "A gradient that suddenly becomes huge, because many local slopes a little above 1 are multiplied on the way back. One step with it can ruin a run.",
+    "example": "1.1 multiplied fifty times is 117. In the lesson's model one gradient had size 174.6, where 0.13 was typical.",
+    "lesson": "1-neural-networks/gradient-clipping~the-idea"
   },
   {
     "id": "exponential-backoff",
@@ -2062,6 +2091,13 @@
     "short": "A test that compares the slopes an engine computes with slopes measured by nudging each input.",
     "example": "Subtraction with a planted wrong slope gives a gap of 2, and a correct engine gives nearly 0.",
     "lesson": "1-neural-networks/backprop-build-micrograd-2~step-4-a-test-you-can-trust"
+  },
+  {
+    "id": "gradient-clipping",
+    "term": "Gradient clipping",
+    "short": "A limit on the length of the gradient before each step. If its norm is over the limit, every slope is multiplied by limit ÷ norm, so the direction stays.",
+    "example": "Slopes 3 and 4 have the norm 5. With a limit of 1 they become 0.6 and 0.8.",
+    "lesson": "1-neural-networks/gradient-clipping~the-idea"
   },
   {
     "id": "gradient-descent",
@@ -2657,6 +2693,13 @@
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
   },
   {
+    "id": "late-interaction",
+    "term": "Late interaction",
+    "short": "A search where question and document are encoded separately, each into many vectors, and meet only at the score, vector by vector.",
+    "example": "Pages are prepared in advance, as with one vector each. The details are kept, because nothing is averaged.",
+    "lesson": "9-rag/multimodal-documents~the-idea"
+  },
+  {
     "id": "latency",
     "term": "Latency",
     "short": "How long one request takes, from sending it to having the whole answer.",
@@ -2995,6 +3038,13 @@
     "short": "A way to share a limit: serve the smallest wish first, and divide what is left among the rest.",
     "example": "24 places, wishes 2, 10 and 30: they get 2, 10 and 12.",
     "lesson": "12-production/system-design-production~step-1-share-the-limit"
+  },
+  {
+    "id": "maxsim",
+    "term": "MaxSim",
+    "short": "A score between a question and a page that both have many vectors. Each question vector takes its best match on the page, and these best scores are added.",
+    "example": "Three words with best scores 1.00, 1.00 and 0.57 give the page 2.57.",
+    "lesson": "9-rag/multimodal-documents~the-idea"
   },
   {
     "id": "mcp",
@@ -4319,6 +4369,13 @@
     "lesson": "8-building/testing-code-that-calls-a-model~step-3-record-once-replay-forever"
   },
   {
+    "id": "recurrent-network",
+    "term": "Recurrent network (RNN)",
+    "short": "A network that reads a sequence step by step and feeds its own last state back in, with the same weights at every step.",
+    "example": "x = w * sigmoid(x) + b, repeated 50 times, is the smallest one.",
+    "lesson": "1-neural-networks/gradient-clipping~the-idea"
+  },
+  {
     "id": "red-teaming",
     "term": "Red teaming",
     "short": "Attacking your own system on purpose, with permission, to find what it can be made to do before someone else does.",
@@ -5449,6 +5506,13 @@
     "short": "A server takes the caller's access token and sends the same token on to another service. The MCP specification forbids it.",
     "example": "The notes server forwards a stolen mail token, and the mail service sees a call from Ana that Ana never made.",
     "lesson": "10-agents/mcp-7-security~the-idea"
+  },
+  {
+    "id": "token-pooling",
+    "term": "Token pooling",
+    "short": "Merging similar vectors of one document into their average, so that fewer have to be stored.",
+    "example": "In the ColPali paper a third of the vectors kept 97.8% of the retrieval quality.",
+    "lesson": "9-rag/multimodal-documents~exercise-what-the-vectors-weigh"
   },
   {
     "id": "tokenizer",

@@ -266,7 +266,7 @@ One project that grows: question answering over your own documents.
 - [x] `linear-regression` **Classical ML 1: linear regression** — build: fit a line by gradient descent and by the closed form · source: Hastie et al., The Elements of Statistical Learning (2009)
 - [x] `logistic-regression` **Classical ML 2: logistic regression** — build: a classifier from scratch; the decision boundary · source: ESL (2009)
 - [x] `metrics-precision-recall` **Classical ML 3: precision, recall and the confusion matrix** — build: every metric from four counts; move the threshold; ROC and PR curves · source: scikit-learn metrics docs
-- [ ] `decision-trees` **Classical ML 4: decision trees** — build: a tree that splits on information gain · source: ESL (2009)
+- [x] `decision-trees` **Classical ML 4: decision trees** — build: a tree that splits on information gain · source: ESL (2009)
 - [ ] `gradient-boosting` **Classical ML 5: gradient boosting** — build: boosting from small trees; why it wins on tables · source: Chen and Guestrin, XGBoost (2016)
 - [ ] `clustering` **Classical ML 6: clustering** — build: k-means from scratch; choosing k · source: ESL (2009)
 - [ ] `dimensionality-reduction` **Classical ML 7: dimensionality reduction** — build: PCA from scratch; what t-SNE and UMAP plots can and cannot tell you · source: Wattenberg et al., How to Use t-SNE Effectively (2016)
