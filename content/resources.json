@@ -888,7 +888,9 @@
       "10-agents/compaction-build-it",
       "10-agents/capstone-coding-agent",
       "13-inside-claude-codex/one-prompt-end-to-end",
-      "13-inside-claude-codex/how-context-is-assembled"
+      "13-inside-claude-codex/how-context-is-assembled",
+      "13-inside-claude-codex/caching-in-the-loop",
+      "13-inside-claude-codex/tools-of-a-coding-agent"
     ]
   },
   {
@@ -904,7 +906,8 @@
       "0-start/project-tiny-assistant",
       "10-agents/capstone-coding-agent",
       "13-inside-claude-codex/one-prompt-end-to-end",
-      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex",
+      "13-inside-claude-codex/claude-code-against-codex"
     ]
   },
   {
@@ -1272,7 +1275,8 @@
       "12-production/prompt-and-semantic-caching",
       "10-agents/context-engineering-trimming",
       "9-rag/rag-or-not",
-      "9-rag/long-context-and-caching"
+      "9-rag/long-context-and-caching",
+      "13-inside-claude-codex/caching-in-the-loop"
     ]
   },
   {
@@ -1288,7 +1292,8 @@
       "12-production/cost-per-successful-task",
       "12-production/prompt-and-semantic-caching",
       "9-rag/long-context-and-caching",
-      "13-inside-claude-codex/what-is-documented-and-what-is-not"
+      "13-inside-claude-codex/what-is-documented-and-what-is-not",
+      "13-inside-claude-codex/caching-in-the-loop"
     ]
   },
   {
@@ -1905,7 +1910,8 @@
     "adds": "How a shipped agent shows its bill: a dollar figure computed from token counts at list price, and why usage climbs in a long session. Compare it with your ledger.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "13-inside-claude-codex/caching-in-the-loop"
     ]
   },
   {
@@ -1962,7 +1968,9 @@
       "9-rag/file-search-with-grep",
       "13-inside-claude-codex/one-prompt-end-to-end",
       "13-inside-claude-codex/how-context-is-assembled",
-      "13-inside-claude-codex/compaction-in-claude-code-and-codex"
+      "13-inside-claude-codex/compaction-in-claude-code-and-codex",
+      "13-inside-claude-codex/claude-code-against-codex",
+      "13-inside-claude-codex/other-harnesses"
     ]
   },
   {
@@ -5385,7 +5393,8 @@
     "adds": "What each search and read tool of a real coding agent accepts, returns and cuts. Compare it with the three you built.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "9-rag/file-search-with-grep"
+      "9-rag/file-search-with-grep",
+      "13-inside-claude-codex/tools-of-a-coding-agent"
     ]
   },
   {
@@ -8668,7 +8677,8 @@
     "adds": "How to run Codex from a script and get every event as a line of JSON. The sample in this lesson's exercise comes from here.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "13-inside-claude-codex/one-prompt-end-to-end"
+      "13-inside-claude-codex/one-prompt-end-to-end",
+      "13-inside-claude-codex/claude-code-against-codex"
     ]
   },
   {
@@ -8681,7 +8691,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "13-inside-claude-codex/one-prompt-end-to-end",
-      "13-inside-claude-codex/how-context-is-assembled"
+      "13-inside-claude-codex/how-context-is-assembled",
+      "13-inside-claude-codex/caching-in-the-loop"
     ]
   },
   {
@@ -8814,6 +8825,162 @@
     "date": "2026-11-16",
     "lessons": [
       "8-building/project-voice-assistant"
+    ]
+  },
+  {
+    "id": "claude-code-headless",
+    "title": "Claude Code docs: Run Claude Code programmatically",
+    "url": "https://code.claude.com/docs/en/headless",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to run Claude Code from a script, what bare mode leaves out and what it still reads, and how to get every event as a line of JSON.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/claude-code-against-codex"
+    ]
+  },
+  {
+    "id": "claude-agent-sdk-cost-tracking",
+    "title": "Claude Agent SDK docs: Track cost and usage",
+    "url": "https://code.claude.com/docs/en/agent-sdk/cost-tracking",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which usage field leaves out subagents, and why adding up assistant messages counts the same tokens twice. Read it before you compare token counts.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/claude-code-against-codex"
+    ]
+  },
+  {
+    "id": "mini-swe-agent-repo",
+    "title": "SWE-agent/mini-swe-agent on GitHub",
+    "url": "https://github.com/SWE-agent/mini-swe-agent",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The best first harness to read: an agent class of under 200 lines and one tool, bash. Start with agents/default.py.",
+    "date": "commit of 2026-12-18",
+    "lessons": [
+      "13-inside-claude-codex/other-harnesses"
+    ]
+  },
+  {
+    "id": "gemini-cli-repo",
+    "title": "google-gemini/gemini-cli on GitHub",
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A large harness in the open. Look for the compression service, the policy files and the loop detection.",
+    "date": "commit of 2026-12-24",
+    "lessons": [
+      "13-inside-claude-codex/other-harnesses"
+    ]
+  },
+  {
+    "id": "opencode-repo",
+    "title": "anomalyco/opencode on GitHub",
+    "url": "https://github.com/anomalyco/opencode",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A harness for many models. model-policy.ts shows how it picks the editing tools by the model's name.",
+    "date": "commit of 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/other-harnesses"
+    ]
+  },
+  {
+    "id": "aider-repo",
+    "title": "Aider-AI/aider on GitHub",
+    "url": "https://github.com/Aider-AI/aider",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The other design: you pick the files, and edits come back as text. Read editblock_coder.py and repomap.py.",
+    "date": "commit of 2026-05-22",
+    "lessons": [
+      "13-inside-claude-codex/other-harnesses"
+    ]
+  },
+  {
+    "id": "gemini-cli-to-antigravity",
+    "title": "Google: Transitioning Gemini CLI to Antigravity CLI",
+    "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Who can still use Gemini CLI, who had to move, and when.",
+    "date": "2026-05-19",
+    "lessons": [
+      "13-inside-claude-codex/other-harnesses"
+    ]
+  },
+  {
+    "id": "claude-code-caching-is-everything",
+    "title": "Claude Code team: Prompt caching is everything",
+    "url": "https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The people who build Claude Code say how they broke their own cache, and why plan mode is a pair of tools. Check its advice on switching models against today's prices.",
+    "date": "2026-04-30",
+    "lessons": [
+      "13-inside-claude-codex/caching-in-the-loop"
+    ]
+  },
+  {
+    "id": "codex-seek-sequence",
+    "title": "openai/codex: seek_sequence.rs",
+    "url": "https://github.com/openai/codex/blob/f8cc658d4616a071489aa0d2d67a04b57cb20412/codex-rs/apply-patch/src/seek_sequence.rs",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The four looks of step 3 in the original, about a hundred lines with tests. Read the tests first.",
+    "date": "commit of 2026-12-25",
+    "lessons": [
+      "13-inside-claude-codex/tools-of-a-coding-agent"
+    ]
+  },
+  {
+    "id": "codex-tool-plan",
+    "title": "openai/codex: spec_plan.rs",
+    "url": "https://github.com/openai/codex/blob/f8cc658d4616a071489aa0d2d67a04b57cb20412/codex-rs/core/src/tools/spec_plan.rs",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Where Codex decides which tools a session gets. Long. Search it for code_mode and update_plan.",
+    "date": "commit of 2026-12-25",
+    "lessons": [
+      "13-inside-claude-codex/tools-of-a-coding-agent"
+    ]
+  },
+  {
+    "id": "openai-apply-patch",
+    "title": "OpenAI: Apply patch",
+    "url": "https://developers.openai.com/api/docs/guides/tools-apply-patch",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same patch idea as a tool of the API: you get one operation for each file, apply it yourself and report back.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/tools-of-a-coding-agent"
+    ]
+  },
+  {
+    "id": "anthropic-text-editor-tool",
+    "title": "Anthropic: Text editor tool",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The exact replacement as a tool of the API, with the commands to view, replace and insert, and advice for the errors you send back.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/tools-of-a-coding-agent"
+    ]
+  },
+  {
+    "id": "claude-code-code-mode",
+    "title": "Claude Code docs: Code Mode",
+    "url": "https://code.claude.com/docs/en/code-mode",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How tool calls look when the model writes a program instead, how to switch it on, and what stays the same about permissions.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/tools-of-a-coding-agent"
     ]
   }
 ]

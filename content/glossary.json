@@ -540,6 +540,14 @@
     "lesson": "12-production/prompt-and-semantic-caching~step-2-what-a-run-costs"
   },
   {
+    "id": "cache-hit-rate",
+    "term": "Cache hit rate",
+    "short": "The share of the input tokens that a provider read from its prompt cache instead of processing them again.",
+    "example": "A session sends 331,800 tokens in ten requests and 286,600 of them are read from the cache: 86.4%.",
+    "loose": "It counts tokens, not money. Two sessions with the same rate can have different bills, because writing for an hour costs more than writing for five minutes.",
+    "lesson": "13-inside-claude-codex/caching-in-the-loop~step-2-ten-turns"
+  },
+  {
     "id": "calibration",
     "term": "Calibration",
     "short": "How well a model's stated confidence matches how often it is right. A calibrated model that says 0.9 is right about nine times in ten.",
@@ -1568,6 +1576,14 @@
     "short": "A second ending for a saved run: a copy of an earlier checkpoint with a changed value, from which the graph runs on. The old line stays.",
     "example": "The rule is changed from full to half before the amount was decided. The branch pays 30 euros where the first run paid 60.",
     "lesson": "10-agents/langgraph-checkpoints~the-idea"
+  },
+  {
+    "id": "freeform-tool",
+    "term": "Freeform tool",
+    "short": "A tool whose input is plain text instead of a JSON object. A grammar can fix the form of that text.",
+    "example": "Codex's apply_patch takes a patch as text, from *** Begin Patch to *** End Patch.",
+    "loose": "Free of JSON, not free of rules: with a grammar the text always has the right form. Whether it fits your file is still open.",
+    "lesson": "13-inside-claude-codex/tools-of-a-coding-agent~in-real-models"
   },
   {
     "id": "front-matter",
@@ -3504,6 +3520,13 @@
     "lesson": "12-production/gpu-serving-and-autoscaling~the-idea"
   },
   {
+    "id": "repository-map",
+    "term": "Repository map",
+    "short": "A short list of a project's files with their most important classes and functions, sent to the model in place of the full files.",
+    "example": "By default Aider gives its map one eighth of the window, but at least 1,024 and at most 4,096 tokens.",
+    "lesson": "13-inside-claude-codex/other-harnesses~four-kinds-of-context"
+  },
+  {
     "id": "request-id",
     "term": "Request ID",
     "short": "An identifier the vendor gives every API request, returned in a response header. It is what their support team can look up.",
@@ -4104,6 +4127,14 @@
     "short": "The field of a reply that says why the model stopped writing: it finished, it wants a tool, it hit the token limit, or it refused.",
     "example": "In this course's chat(): end, tool_use, max_tokens or refusal. An agent loop goes round again only on tool_use.",
     "lesson": "0-start/agent-loop-in-40-lines~step-1-one-call"
+  },
+  {
+    "id": "stop-word-agent",
+    "term": "Stop word (of an agent)",
+    "short": "A fixed text that a command must print to tell the harness that the work is done.",
+    "example": "mini-SWE-agent ends a run when the first line of a command's output is COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT.",
+    "loose": "Also called a sentinel. Not the same as a stop sequence, which ends one model reply.",
+    "lesson": "13-inside-claude-codex/other-harnesses~code-along"
   },
   {
     "id": "stratified-sample",

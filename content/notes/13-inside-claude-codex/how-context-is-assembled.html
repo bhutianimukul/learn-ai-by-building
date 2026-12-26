@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of How the context is assembled. A rule in a file is text in a user message. Order: tools and the vendor's instructions, project rules, facts about now, the conversation. Codex takes one file for each folder from the root down, the override first, with 32,768 bytes for all. Claude Code takes CLAUDE.md and CLAUDE.local.md in each folder, and AGENTS.md only without them. The closest file is read last and is lost first: a root file of 33,000 bytes leaves 0 bytes for payments. A rule that must hold belongs in code.">
+  <text x="20" y="42" font-size="29">Did the rule arrive at all?</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 376 54"/>
+
+  <text x="20" y="92" font-size="21">The front of the list</text>
+  <text x="38" y="120" font-size="17">tools + vendor's instructions</text>
+  <text x="300" y="120" font-size="16" class="soft">same for everyone</text>
+  <text x="38" y="146" font-size="17">home file, AGENTS.md / CLAUDE.md</text>
+  <text x="330" y="146" font-size="17">role: user</text>
+  <path class="ink hl" d="M328 153 Q370 157 412 152"/>
+  <text x="38" y="172" font-size="17">folder, shell</text>
+  <text x="38" y="198" font-size="17">your prompt, then the conversation</text>
+  <path class="ink" d="M24 110 L24 196 M18 186 L24 198 L30 186"/>
+
+  <text x="20" y="244" font-size="21">Codex: ONE file for each folder</text>
+  <text x="38" y="272" font-size="17">AGENTS.override.md, otherwise AGENTS.md</text>
+  <text x="38" y="296" font-size="17">root first. 32,768 bytes for all together</text>
+
+  <text x="20" y="342" font-size="21">Claude Code: BOTH in each folder</text>
+  <text x="38" y="370" font-size="17">CLAUDE.md, then CLAUDE.local.md</text>
+  <text x="38" y="394" font-size="17">AGENTS.md only if there is no CLAUDE file</text>
+  <text x="38" y="418" font-size="16" class="soft">one CLAUDE.local.md: the team's AGENTS.md is off</text>
+  <text x="38" y="438" font-size="16" class="soft">repair: a CLAUDE.md with @AGENTS.md</text>
+
+  <text x="20" y="484" font-size="21">Closest file: read last, lost first</text>
+  <path class="ink" d="M38 498 L340 498 L340 522 L38 522 Z"/>
+  <text x="130" y="516" font-size="16">root 33,000</text>
+  <path class="ink no" d="M352 498 L430 498 L430 522 L352 522 Z"/>
+  <text x="358" y="516" font-size="16">pay: 0</text>
+  <text x="38" y="548" font-size="16" class="soft">root 32,700: "Never log a card numb"</text>
+
+  <text x="20" y="594" font-size="21">Later text wins by position, not by code</text>
+  <text x="38" y="620" font-size="17">so write "use X, not Y" in the closer file</text>
+  <text x="38" y="644" font-size="17">must hold? hook, permission, CI</text>
+  <path class="ink hl" d="M36 651 Q160 656 288 650"/>
+
+  <text x="20" y="690" font-size="19">A rule changes: Codex appends a new version,</text>
+  <text x="20" y="714" font-size="19">Claude Code waits for /clear or /compact</text>
+  <text x="20" y="750" font-size="16" class="soft">Codex source of 25 Dec 2026, Claude Code docs of 26 Dec</text>
+</svg>

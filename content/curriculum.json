@@ -3683,9 +3683,18 @@
         {
           "id": "13-inside-claude-codex/how-context-is-assembled",
           "title": "How the context is assembled",
-          "build": "Reconstruct the request a coding agent sends: system prompt, tools, project instructions, history",
-          "status": "planned",
-          "moving": true
+          "build": "An assembler that turns a folder into the opening of a coding agent's first request, with the file rules of Codex and of Claude Code, and a list of what was left out and why.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "system-prompt",
+            "messages-list",
+            "context-window",
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/caching-in-the-loop",

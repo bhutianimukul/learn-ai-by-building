@@ -1877,5 +1877,31 @@
       "type": "engineering article"
     },
     "as_of": "2019-12-05"
+  },
+  {
+    "id": "claude-code-cache-incidents",
+    "company": "Anthropic",
+    "industry": "AI models",
+    "country": "USA",
+    "topics": [
+      "prompt caching",
+      "coding agents",
+      "monitoring"
+    ],
+    "lessons": [
+      "13-inside-claude-codex/caching-in-the-loop"
+    ],
+    "problem": "A coding agent sends its whole conversation with every request, so it depends on the prompt cache. The Claude Code team writes that its order of the prompt was \"surprisingly fragile\" and that they had broken it before: with an exact time in the system prompt, with tools in a changing order, and with changed parameters of a tool.",
+    "built": "Alerts on the share of tokens read from the cache. A drop is handled as an incident. Changes go into the next message and not into the prompt, and entering or leaving plan mode is itself a tool, so the list of tools stays the same.",
+    "happened": "The post gives no figures for the time before and after. It says that a few percentage points of cache misses can change cost and speed dramatically (April 2026).",
+    "surprise": "A broken cache gives no error and no wrong answer. Without an alert on this one number, the first sign is the bill.",
+    "turn": "Your own agent has been live for a month. Nobody watches its cache. Which number would you alert on, for each request or for each session, and what do you compare it with?",
+    "source": {
+      "title": "Lessons from building Claude Code: Prompt caching is everything",
+      "url": "https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything",
+      "date": "2026-04-30",
+      "type": "company blog"
+    },
+    "as_of": "reported in 2026"
   }
 ]
