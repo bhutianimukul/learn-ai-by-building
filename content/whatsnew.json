@@ -397,6 +397,20 @@
     }
   },
   {
+    "date": "2026-11-17",
+    "title": "OpenAI: cheaper background requests with a 2-hour or 8-hour window",
+    "what": "A background request costs 30% less with a 2-hour window and 40% less with an 8-hour window, on supported models, in public beta. New models launch without Flex processing.",
+    "why": "There is now a middle lane between a live call and an overnight batch. The windows are targets, not promises.",
+    "solidity": "Shipped",
+    "lessons": [
+      "12-production/batching-for-cost"
+    ],
+    "source": {
+      "title": "OpenAI API changelog",
+      "url": "https://developers.openai.com/api/docs/changelog"
+    }
+  },
+  {
     "date": "2026-11-13",
     "title": "llama.cpp reaches 1.0",
     "what": "The project adopted semantic versioning, with major version bumps for breaking C API or ABI changes.",

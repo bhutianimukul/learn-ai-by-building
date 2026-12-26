@@ -3049,9 +3049,15 @@
         {
           "id": "12-production/batching-for-cost",
           "title": "Save 3: batching",
-          "build": "Move offline work to a batch API and compute the saving",
-          "status": "planned",
-          "moving": false
+          "build": "A night job that sends 2,000 requests at half price, matches the answers by id, and still delivers by 08:00 when the vendor is slow.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/traces",
