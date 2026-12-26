@@ -219,9 +219,16 @@
         {
           "id": "1-neural-networks/vectors-and-dot-products",
           "title": "Vectors and dot products",
-          "build": "A vector as a list, length, and the dot product as \"how much do these agree\"",
-          "status": "planned",
-          "moving": false
+          "build": "The three things a model does with a vector, in plain Python. Add, scale and dot. Then one attention output for a four-word sentence, made of nothing else.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "vectors",
+            "dot-product"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/matrices",
