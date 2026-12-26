@@ -1321,9 +1321,15 @@
         {
           "id": "6-post-training/rl-rewards-and-policies",
           "title": "RL basics 1: rewards and policies",
-          "build": "A multi-armed bandit solved by trial",
-          "status": "planned",
-          "moving": false
+          "build": "A bandit solved by trial. Three answer styles, one hidden thumbs-up rate each, and a rule of a few lines that finds the best one from rewards alone, run over 100 seeds.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "expected-value"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "6-post-training/rl-a-small-game",

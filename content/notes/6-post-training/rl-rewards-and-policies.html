@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of RL basics 1. A reward rates what you did and never says what was right. Loop: the policy picks an action, a reward comes back, one average moves. Update: new equals old plus step times reward minus old. Never exploring: 41 of 100 runs settle on the best style. Epsilon 0.1: 93 of 100. The best single run came from never exploring, so report the spread. When the world changes, the plain average shows the new best to 37 percent, a fixed step to 80 percent. Rewarding follow-up messages: reward 0.561, liked answers fell from 0.626 to 0.381.">
+  <text x="20" y="42" font-size="29">Try. Get a number. Do more of it.</text>
+  <path class="ink hl" d="M18 52 C120 59 280 48 420 55"/>
+
+  <text x="20" y="92" font-size="20">a label says what was right.</text>
+  <text x="20" y="118" font-size="20">a reward only rates what you did.</text>
+
+  <text x="38" y="164" font-size="21">policy</text>
+  <path class="ink" d="M102 158 L132 158 M123 151 L134 158 L123 165"/>
+  <text x="144" y="164" font-size="21">action</text>
+  <path class="ink" d="M206 158 L236 158 M227 151 L238 158 L227 165"/>
+  <text x="248" y="164" font-size="21">reward</text>
+  <path class="ink" d="M314 158 L344 158 M335 151 L346 158 L335 165"/>
+  <text x="356" y="164" font-size="21">average</text>
+  <path class="ink" d="M390 172 C380 200 90 200 70 174 M66 186 L69 172 L81 180"/>
+
+  <text x="20" y="242" font-size="22">new = old + step × (reward − old)</text>
+  <path class="ink hl" d="M18 251 Q170 258 326 250"/>
+  <text x="38" y="276" font-size="17">step 1 ÷ count: the exact average, settles</text>
+  <text x="38" y="300" font-size="17">fixed step: old rewards fade, can follow a change</text>
+  <text x="38" y="324" font-size="16" class="soft">after a change, new best shown to: 37% against 80%</text>
+
+  <text x="20" y="372" font-size="21">Only ever take the best-looking?</text>
+  <path class="ink no" d="M16 366 L316 360"/>
+  <text x="38" y="400" font-size="18">first success wins for ever: right in 41 of 100 runs</text>
+  <text x="38" y="426" font-size="18">explore 1 time in 10 (epsilon 0.1): 93 of 100</text>
+  <text x="38" y="450" font-size="16" class="soft">price: 0.015 reward per user, for ever</text>
+
+  <text x="20" y="498" font-size="21">One seed is one dot</text>
+  <text x="38" y="526" font-size="18">never explore: 0.324 to 0.700, mean 0.527</text>
+  <text x="38" y="552" font-size="18">epsilon 0.1:   0.492 to 0.690, mean 0.614</text>
+  <text x="38" y="576" font-size="16" class="soft">the best single run came from the worse policy</text>
+
+  <text x="20" y="624" font-size="21">The reward is the specification</text>
+  <text x="38" y="652" font-size="18">paid for follow-ups: reward looks fine, 0.561</text>
+  <text x="38" y="678" font-size="18">answers users would like: 0.626 down to 0.381</text>
+  <text x="38" y="702" font-size="16" class="soft">watch a second number the learner is not paid for</text>
+
+  <text x="20" y="742" font-size="16" class="soft">simulated users, our rates: 0.50, 0.35, 0.65.</text>
+</svg>

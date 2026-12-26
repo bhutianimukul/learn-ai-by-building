@@ -6739,7 +6739,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/build-or-buy",
-      "12-production/gpu-serving-and-autoscaling"
+      "12-production/gpu-serving-and-autoscaling",
+      "7-inference/prefill-and-decode"
     ]
   },
   {
@@ -10082,7 +10083,8 @@
     "adds": "Exact and near-duplicate removal at the size of the web, with MinHash, and what it changes in the trained model.",
     "date": "2022",
     "lessons": [
-      "9-rag/cleaning-and-metadata"
+      "9-rag/cleaning-and-metadata",
+      "5-training/dedupe-clean-filter"
     ]
   },
   {
@@ -11570,6 +11572,90 @@
     "date": "2024-05-09",
     "lessons": [
       "5-training/should-you-fine-tune"
+    ]
+  },
+  {
+    "id": "scaling-book-gpus",
+    "title": "How to Scale Your Model: How to Think About GPUs",
+    "url": "https://jax-ml.github.io/scaling-book/gpus/",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Where the 990 and the 295 come from: what sits inside an H100, with worked questions. Long and technical.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/prefill-and-decode"
+    ]
+  },
+  {
+    "id": "splitwise-paper",
+    "title": "Patel et al.: Splitwise",
+    "url": "https://arxiv.org/abs/2311.18677",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Both phases measured, and the idea of giving each its own machines.",
+    "date": "2023",
+    "lessons": [
+      "7-inference/prefill-and-decode"
+    ]
+  },
+  {
+    "id": "distserve-paper",
+    "title": "Zhong et al.: DistServe",
+    "url": "https://arxiv.org/abs/2401.09670",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How prefill and decode disturb each other on one GPU, with one target number for each phase.",
+    "date": "2024",
+    "lessons": [
+      "7-inference/prefill-and-decode"
+    ]
+  },
+  {
+    "id": "fineweb-paper",
+    "title": "Penedo et al.: The FineWeb Datasets",
+    "url": "https://arxiv.org/abs/2406.17557",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Every choice in cleaning 15 trillion tokens of web text, each tested by training a model. Sections 3.4 to 3.6 cover copies and filters.",
+    "date": "2024-06-25, revised 2024-10-31",
+    "lessons": [
+      "5-training/dedupe-clean-filter"
+    ]
+  },
+  {
+    "id": "gopher-paper",
+    "title": "Rae et al.: Scaling Language Models, Methods, Analysis & Insights from Training Gopher",
+    "url": "https://arxiv.org/abs/2112.11446",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Appendix A lists the filter rules for web text that many later datasets started from.",
+    "date": "2021",
+    "lessons": [
+      "5-training/dedupe-clean-filter"
+    ]
+  },
+  {
+    "id": "datatrove-minhash",
+    "title": "Hugging Face: datatrove, minhash.py",
+    "url": "https://github.com/huggingface/datatrove/blob/main/src/datatrove/pipeline/dedup/minhash.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The same steps as this lesson, for files that do not fit on one machine: signatures, buckets, groups, filter.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/dedupe-clean-filter"
+    ]
+  },
+  {
+    "id": "cs336-course",
+    "title": "Stanford CS336: Language Modeling from Scratch",
+    "url": "https://cs336.stanford.edu/",
+    "kind": "course",
+    "cost": "free",
+    "adds": "Two lectures on data and an assignment that turns raw Common Crawl files into training data. We read the course page, not the lectures.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/dedupe-clean-filter"
     ]
   }
 ]

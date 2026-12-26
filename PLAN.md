@@ -355,7 +355,7 @@ One project that grows: question answering over your own documents.
 
 ## 6 · Post-training and reasoning (moving) — `6-post-training`
 
-- [ ] `rl-rewards-and-policies` **RL basics 1: rewards and policies** — build: a multi-armed bandit solved by trial · source: Sutton and Barto, Reinforcement Learning (2018)
+- [x] `rl-rewards-and-policies` **RL basics 1: rewards and policies** — build: a multi-armed bandit solved by trial · source: Sutton and Barto, Reinforcement Learning (2018)
 - [ ] `rl-a-small-game` **RL basics 2: a small game solved by code** — build: Q-learning on a grid world · source: Sutton and Barto (2018)
 - [ ] `policy-gradients` **RL basics 3: policy gradients** — build: REINFORCE on the bandit and the grid, with a baseline · source: Williams (1992); Sutton and Barto ch. 13
 - [ ] `rlhf` **(m) RLHF** — build: a reward model from pairwise preferences on toy text · source: Ouyang et al., InstructGPT (2022)
