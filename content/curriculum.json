@@ -2667,9 +2667,16 @@
         {
           "id": "10-agents/coding-agents-specs-and-tests",
           "title": "Coding agents at work 1: specs and tests as guard rails",
-          "build": "Write a spec and a failing test first, then let an agent implement",
-          "status": "planned",
-          "moving": true
+          "build": "A spec with numbered rules, cases that are red before any code exists, a loop that lets an implementer work until they are green, and a gate that checks the result with your copy of the tests.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/coding-agents-reviewing",
