@@ -488,7 +488,8 @@
     "adds": "The textbook chapter on what you built: counting, the Markov assumption, sampling, why the tables are sparse, smoothing and back-off. 26 pages. Its closing historical notes say in two sentences why neural models replaced n-grams.",
     "date": "2026-08-19",
     "lessons": [
-      "0-start/what-an-llm-is"
+      "0-start/what-an-llm-is",
+      "2-language-models/bigram-model"
     ]
   },
   {
@@ -500,7 +501,8 @@
     "adds": "The same arc as this lesson, with single characters as tokens and in PyTorch: counting bigrams in a Python dictionary (9:24), sampling from the model (24:02), then the same model as a neural network (1:02:57).",
     "date": "2022-09-07",
     "lessons": [
-      "0-start/what-an-llm-is"
+      "0-start/what-an-llm-is",
+      "2-language-models/bigram-model"
     ]
   },
   {
@@ -10085,7 +10087,9 @@
     "adds": "The entries for predict_linear and deriv: this lesson's line, fitted inside a monitoring system at every evaluation.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "1-neural-networks/linear-regression"
+      "1-neural-networks/linear-regression",
+      "1-neural-networks/time-series",
+      "1-neural-networks/anomaly-detection"
     ]
   },
   {
@@ -10114,7 +10118,8 @@
       "1-neural-networks/logistic-regression",
       "1-neural-networks/decision-trees",
       "1-neural-networks/dimensionality-reduction",
-      "1-neural-networks/gradient-boosting"
+      "1-neural-networks/gradient-boosting",
+      "1-neural-networks/clustering"
     ]
   },
   {
@@ -10608,6 +10613,210 @@
     "date": "2026",
     "lessons": [
       "9-rag/multimodal-documents"
+    ]
+  },
+  {
+    "id": "koren-matrix-factorization-2009",
+    "title": "Koren, Bell and Volinsky: Matrix Factorization Techniques for Recommender Systems",
+    "url": "https://datajobs.com/data-science-repo/Recommender-Systems-%5BNetflix%5D.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Eight readable pages by the team then leading the Netflix competition: the model you built, then ratings that change over time and clicks with different weights.",
+    "date": "August 2009",
+    "lessons": [
+      "1-neural-networks/recommendation-systems"
+    ]
+  },
+  {
+    "id": "google-recsys-course",
+    "title": "Google: Recommendation Systems course",
+    "url": "https://developers.google.com/machine-learning/recommendation",
+    "kind": "course",
+    "cost": "free",
+    "adds": "The whole pipeline in short pages: candidates, matrix factorisation, networks, retrieval, scoring and re-ranking.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/recommendation-systems"
+    ]
+  },
+  {
+    "id": "yi-two-tower-2019",
+    "title": "Yi et al.: Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations",
+    "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5716.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A two-tower model for YouTube, with the log correction from the last exercise and a way to estimate item frequency from a stream.",
+    "date": "2019",
+    "lessons": [
+      "1-neural-networks/recommendation-systems"
+    ]
+  },
+  {
+    "id": "youtube-recommendations-2016",
+    "title": "Covington, Adams and Sargin: Deep Neural Networks for YouTube Recommendations",
+    "url": "https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The two-stage design, candidates and then ranking, from a very large system. We read the abstract.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/recommendation-systems"
+    ]
+  },
+  {
+    "id": "langsmith-trace-langgraph",
+    "title": "LangChain: Trace LangGraph agents",
+    "url": "https://docs.langchain.com/langsmith/trace-with-langgraph",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The settings and a full example, with and without LangChain's own model classes.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langsmith-tracing"
+    ]
+  },
+  {
+    "id": "langsmith-concepts",
+    "title": "LangChain: LangSmith observability concepts",
+    "url": "https://docs.langchain.com/langsmith/observability-concepts",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Runs, traces, threads and trajectories on one page, with a table of when to use which.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langsmith-tracing"
+    ]
+  },
+  {
+    "id": "langsmith-run-format",
+    "title": "LangChain: Run data format",
+    "url": "https://docs.langchain.com/langsmith/run-data-format",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every field of a run, and how the dotted order is built. Needed when you export traces.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langsmith-tracing"
+    ]
+  },
+  {
+    "id": "langsmith-nest-traces",
+    "title": "LangChain: Troubleshoot trace nesting",
+    "url": "https://docs.langchain.com/langsmith/nest-traces",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What to do when a trace falls apart in threads or asyncio, with code for each case.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langsmith-tracing"
+    ]
+  },
+  {
+    "id": "karpathy-makemore-repo",
+    "title": "Karpathy: makemore",
+    "url": "https://github.com/karpathy/makemore",
+    "kind": "code",
+    "cost": "free",
+    "adds": "One Python file with the whole line of models that starts here, from the bigram table to a small Transformer, all trained on a list of names.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/bigram-model"
+    ]
+  },
+  {
+    "id": "fpp3-simple-methods",
+    "title": "Hyndman and Athanasopoulos: Some simple forecasting methods",
+    "url": "https://otexts.com/fpp3/simple-methods.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The mean, naive, seasonal naive and drift forecasts on one page, from the standard textbook. The whole book is free to read online.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/time-series"
+    ]
+  },
+  {
+    "id": "fpp3-time-series-cv",
+    "title": "Hyndman and Athanasopoulos: Time series cross-validation",
+    "url": "https://otexts.com/fpp3/tscv.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The rolling forecasting origin, drawn. The backtest of Step 4 in a picture.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/time-series"
+    ]
+  },
+  {
+    "id": "fpp3-forecast-accuracy",
+    "title": "Hyndman and Athanasopoulos: Evaluating point forecast accuracy",
+    "url": "https://otexts.com/fpp3/accuracy.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "MAE, percentage errors and what is wrong with them, and scaled errors, with formulas.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/time-series"
+    ]
+  },
+  {
+    "id": "sklearn-time-series-split",
+    "title": "scikit-learn: TimeSeriesSplit",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The backtest as a library class, with a gap between training and test days.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/time-series"
+    ]
+  },
+  {
+    "id": "n-beats-paper",
+    "title": "Oreshkin et al.: N-BEATS",
+    "url": "https://arxiv.org/abs/1905.10437",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A neural network for forecasting made of ordinary layers, compared with a statistical benchmark on public competition data.",
+    "date": "2019",
+    "lessons": [
+      "1-neural-networks/time-series"
+    ]
+  },
+  {
+    "id": "sklearn-clustering-guide",
+    "title": "scikit-learn: Clustering (user guide)",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Start with the picture at the top: a dozen methods on the same odd shapes. Then the table of what each one needs from you.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/clustering"
+    ]
+  },
+  {
+    "id": "arthur-kmeans-plus-plus",
+    "title": "Arthur and Vassilvitskii: k-means++: The Advantages of Careful Seeding",
+    "url": "https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The better first guess you built, with the proof of its bound. The method itself is four short lines in section 2.",
+    "date": "2007",
+    "lessons": [
+      "1-neural-networks/clustering"
+    ]
+  },
+  {
+    "id": "clio-paper",
+    "title": "Tamkin et al.: Clio: Privacy-Preserving Insights into Real-World AI Use",
+    "url": "https://arxiv.org/abs/2412.13678",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "K-means on the conversations of a large assistant, with open words about what the clusters are not. Appendix G has the pipeline and the prompts.",
+    "date": "2024-12-18",
+    "lessons": [
+      "1-neural-networks/clustering"
     ]
   }
 ]

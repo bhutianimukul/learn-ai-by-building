@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 700" style="max-width:34rem" role="img" aria-label="Summary of dimensionality reduction. PCA: centre, build the covariance table, multiply and cut until the direction settles, store the shadow. For every row, all squared equals kept squared plus lost squared. Five machines: spread 8 of 10, so 80 percent kept. The fleet: two directions keep 97.5 percent. Raw units keep 99.96 percent and give a worse map. The broken machine is 16th on the map and first in the part thrown away. In a t-SNE or UMAP map, trust who is near whom, not size, gap or axes.">
+  <text x="20" y="42" font-size="30">Fewer columns, most of the spread</text>
+  <path class="ink hl" d="M18 52 C130 58 300 48 440 54"/>
+
+  <text x="20" y="92" font-size="21">PCA, in four moves</text>
+  <text x="38" y="122" font-size="18">1  centre: value − average</text>
+  <text x="38" y="150" font-size="18">2  covariance: columns × columns, averaged</text>
+  <text x="38" y="178" font-size="18">3  guess, multiply, cut to length 1, repeat</text>
+  <text x="38" y="206" font-size="18">4  store the shadow: one dot product</text>
+
+  <text x="20" y="252" font-size="21">all² = kept² + lost²</text>
+  <path class="ink hl" d="M18 260 Q100 266 200 259"/>
+  <text x="38" y="288" font-size="17">most spread kept = least error made</text>
+  <text x="38" y="314" font-size="17">five machines: 8 of 10, so 80% with one number</text>
+  <text x="38" y="340" font-size="17">sixty machines: 97.5% with two of five</text>
+
+  <text x="20" y="386" font-size="21">Two traps</text>
+  <text x="38" y="416" font-size="17">raw units: 99.96% kept, and a worse map.</text>
+  <text x="38" y="440" font-size="16" class="soft">the biggest numbers win. standardise first.</text>
+  <text x="38" y="470" font-size="17">the broken machine: 16th on the map,</text>
+  <text x="38" y="494" font-size="17">1st in what was thrown away.</text>
+  <path class="ink hl" d="M36 502 Q140 508 236 501"/>
+
+  <text x="20" y="546" font-size="21">Reading a t-SNE or UMAP map</text>
+  <text x="38" y="576" font-size="17">who is near whom: mostly yes</text>
+  <text x="38" y="602" font-size="17">island size, gap, axes</text>
+  <path class="ink no" d="M34 598 L200 592"/>
+  <text x="38" y="628" font-size="16" class="soft">each point gets its own bell width, so size is gone.</text>
+
+  <text x="20" y="664" font-size="16" class="soft">all data here is made up. t-SNE and UMAP were not run.</text>
+  <text x="20" y="686" font-size="16" class="soft">fit on training rows, save the numbers, reuse them.</text>
+</svg>

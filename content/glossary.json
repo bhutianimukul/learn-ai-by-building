@@ -407,6 +407,14 @@
     "lesson": "1-neural-networks/backprop-build-micrograd-2~the-idea"
   },
   {
+    "id": "backtest",
+    "term": "Backtest",
+    "short": "A forecast method replayed on the past: stand on an old day, use only what was known then, score the days that followed, move on and repeat.",
+    "example": "29 cuts from day 28 to day 56, each scored on the next 14 days.",
+    "loose": "Also called rolling-origin evaluation or time series cross-validation.",
+    "lesson": "1-neural-networks/time-series~step-4-many-cuts-not-one"
+  },
+  {
     "id": "barge-in",
     "term": "Barge-in",
     "short": "A person starts talking while the assistant is still speaking. The assistant should stop at once.",
@@ -501,6 +509,13 @@
     "example": "The result [5, 1] with the bias [0, 10] becomes [5, 11].",
     "loose": "Not the same word as bias in the sense of unfairness, or of an estimate that is off on average.",
     "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
+  },
+  {
+    "id": "bigram",
+    "term": "Bigram",
+    "short": "Two symbols in a row. A bigram model predicts the next symbol from the last one only.",
+    "example": "The name nila, with a dot at both ends, holds five bigrams: .n, ni, il, la, a.",
+    "lesson": "2-language-models/bigram-model~a-name-is-a-handful-of-examples"
   },
   {
     "id": "binomial-distribution",
@@ -883,6 +898,13 @@
     "lesson": "0-start/kinds-of-models~open-and-closed"
   },
   {
+    "id": "clustering",
+    "term": "Clustering",
+    "short": "Sorting rows into groups by how near they are to each other, without any labels. A method such as k-means always returns groups, also when there are none.",
+    "example": "160 API accounts, sorted by calls per day and share at night, fall into four groups.",
+    "lesson": "1-neural-networks/clustering~the-idea"
+  },
+  {
     "id": "code-as-action",
     "term": "Code as action",
     "short": "A way to run an agent: the model writes a short program that calls the tools, and only what the program prints goes back to the model.",
@@ -910,6 +932,22 @@
     "short": "The time from ordering a new copy of a service until it can answer its first request.",
     "example": "A new GPU pod fetches a 20 GB image, loads the weights and prepares the model. One company measured 15 minutes and 21 seconds for this, and 5 minutes and 50 seconds after some work.",
     "lesson": "12-production/gpu-serving-and-autoscaling~the-idea"
+  },
+  {
+    "id": "user-cold-start",
+    "term": "Cold start (of a recommender)",
+    "short": "A new user or item has no history, so a model that learns from history has nothing to go on.",
+    "example": "Show popular items first, ask for a few ratings, then compute the user's numbers from those.",
+    "loose": "Not the cold start of a server, which is about waiting for a new copy to be ready.",
+    "lesson": "1-neural-networks/recommendation-systems~somebody-new"
+  },
+  {
+    "id": "collaborative-filtering",
+    "term": "Collaborative filtering",
+    "short": "Recommending from the behaviour of many users, without knowing what the items are.",
+    "example": "Whoever rates one film high also rates another high, so the two belong together.",
+    "loose": "",
+    "lesson": "1-neural-networks/recommendation-systems~predict"
   },
   {
     "id": "collapsed-tree",
@@ -1445,6 +1483,13 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "dotted-order",
+    "term": "Dotted order",
+    "short": "A text key for a step in a trace: start time and id of every step from the root down to it, joined with dots. Sorting by it gives the tree.",
+    "example": "000000Zr01.001410Zr08.001412Zr09 is step r09, inside r08, inside the root r01.",
+    "lesson": "10-agents/langsmith-tracing~step-2-a-list-becomes-a-tree"
+  },
+  {
     "id": "dropout",
     "term": "Dropout",
     "short": "During training, setting randomly chosen values inside the network to 0 and scaling up the rest. It is off when the network is used.",
@@ -1917,6 +1962,14 @@
     "example": "50,000 rows of 768 float32 numbers take 153.6 MB; as float64 they take 307.2 MB.",
     "loose": "Also called single precision. PyTorch's default; NumPy's default is float64.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "forecast-horizon",
+    "term": "Forecast horizon",
+    "short": "How far ahead a forecast must reach. A method that is good for one day may be poor for fourteen.",
+    "example": "Reserving machines for two weeks is a horizon of 14 days.",
+    "loose": "",
+    "lesson": "1-neural-networks/time-series~the-cut"
   },
   {
     "id": "run-fork",
@@ -2428,6 +2481,13 @@
     "lesson": "8-building/prompt-attacks~the-names-sorted"
   },
   {
+    "id": "inertia",
+    "term": "Inertia (k-means)",
+    "short": "The cost that k-means lowers: the squared distance of every row to its own centre, added up. It falls with more clusters, so it cannot choose their number.",
+    "example": "The values 1, 2, 9 and 10 with centres at 1.5 and 9.5 have an inertia of 4 × 0.25 = 1. With one centre at 5.5 it is 65.",
+    "lesson": "1-neural-networks/clustering~1-a-cost"
+  },
+  {
     "id": "inference",
     "term": "Inference",
     "short": "Using a trained model to get an output. The model's numbers are read and never changed.",
@@ -2564,6 +2624,13 @@
     "short": "A method that sorts vectors into k groups. It repeats two steps: give each vector to its nearest centre, then move each centre to the average of its vectors.",
     "example": "Notes at 1, 2, 9 and 10 with two centres end in the groups 1, 2 and 9, 10, with centres at 1.5 and 9.5.",
     "lesson": "9-rag/ivf~the-idea"
+  },
+  {
+    "id": "k-means-plus-plus",
+    "term": "K-means++",
+    "short": "A way to pick the starting centres of k-means: rows far from all centres picked so far get a higher chance, in proportion to their squared distance.",
+    "example": "In the lesson 35 of 50 random starts found the best result, and 45 of 50 with k-means++.",
+    "lesson": "1-neural-networks/clustering~exercise-a-better-first-guess"
   },
   {
     "id": "kaiming-initialisation",
@@ -2712,6 +2779,14 @@
     "short": "One limit for the whole wait, divided among the stages that cause it.",
     "example": "Of 1,500 ms to the first sound, 500 go to waiting for silence, 200 to speech to text and the rest to the model and the voice.",
     "lesson": "8-building/project-voice-assistant~the-idea"
+  },
+  {
+    "id": "latent-factor",
+    "term": "Latent factor",
+    "short": "One of the learned numbers that describe a user or an item. Latent means hidden: nobody chose what it stands for.",
+    "example": "One number per film came out positive for three films and negative for the other three.",
+    "loose": "",
+    "lesson": "1-neural-networks/recommendation-systems~the-idea"
   },
   {
     "id": "layer",
@@ -3025,6 +3100,14 @@
     "lesson": "1-neural-networks/matrices~a-grid-you-can-call"
   },
   {
+    "id": "matrix-factorisation",
+    "term": "Matrix factorisation",
+    "short": "Replacing a big, mostly empty table of users and items by a short list of numbers per user and per item, whose dot products give the cells.",
+    "example": "60 users and 40 films with two tastes and one habit each: 300 numbers in place of 2,400 cells.",
+    "loose": "",
+    "lesson": "1-neural-networks/recommendation-systems~the-idea"
+  },
+  {
     "id": "matrix-multiplication",
     "term": "Matrix multiplication",
     "short": "A @ B: the dot product of every row of A with every column of B, laid out as a grid. Shapes follow (n, k) @ (k, m) -> (n, m).",
@@ -3038,6 +3121,13 @@
     "short": "A way to share a limit: serve the smallest wish first, and divide what is left among the rest.",
     "example": "24 places, wishes 2, 10 and 30: they get 2, 10 and 12.",
     "lesson": "12-production/system-design-production~step-1-share-the-limit"
+  },
+  {
+    "id": "maximum-likelihood",
+    "term": "Maximum likelihood",
+    "short": "Choosing a model's numbers so that the training data becomes as probable as possible. For a count table that is count divided by total.",
+    "example": "After l came a once and i once, so the maximum likelihood answer is 50% for each.",
+    "lesson": "2-language-models/bigram-model~why-counting-is-already-the-best-answer"
   },
   {
     "id": "maxsim",
@@ -3089,6 +3179,14 @@
     "short": "The average: add the values and divide by how many there are. For grades of 1 and 0 it is the pass rate.",
     "example": "The mean of 1, 1, 1, 1, 0 is 4 ÷ 5 = 0.8.",
     "lesson": "11-evals/just-enough-statistics~the-idea"
+  },
+  {
+    "id": "mean-absolute-error",
+    "term": "Mean absolute error (MAE)",
+    "short": "The average size of the misses, without their sign. It is in the unit of the data.",
+    "example": "Misses of 15, 12, 11, 20, 16, 12 and 5 have an MAE of 13.",
+    "loose": "",
+    "lesson": "1-neural-networks/time-series~measure-the-miss"
   },
   {
     "id": "mean-pooling",
@@ -3299,6 +3397,14 @@
     "lesson": "8-building/choosing-a-model~how-the-small-classifier-learns"
   },
   {
+    "id": "naive-forecast",
+    "term": "Naive forecast",
+    "short": "Every coming value equals the last known one.",
+    "example": "Sunday had 218 thousand requests, so the forecast for every coming day is 218.",
+    "loose": "The name is not an insult: for one step ahead without a season it is hard to beat. Not related to naive Bayes.",
+    "lesson": "1-neural-networks/time-series~three-parts-of-a-series"
+  },
+  {
     "id": "tool-namespace",
     "term": "Namespace (tools)",
     "short": "A shared label for the tools of one service, so that similar tools from different systems can be told apart. It can be a prefix in the name or a named group around the tools.",
@@ -3340,6 +3446,14 @@
     "example": "One sentence about a door code placed 60% of the way into 100,000 tokens of essays, then the question: what is the door code?",
     "loose": "A high score on it is often read as “the model uses its whole window”. Harder versions, where the question shares almost no words with the fact or several facts are needed, score much lower.",
     "lesson": "8-building/prompting-long-documents~what-has-been-measured-since-2023"
+  },
+  {
+    "id": "negative-sampling",
+    "term": "Negative sampling",
+    "short": "Adding some items that a user did not touch as examples of \"no\", because clicks alone only ever say \"yes\".",
+    "example": "Two unseen films per click lifted the right order from 0.49 to 0.67.",
+    "loose": "",
+    "lesson": "1-neural-networks/recommendation-systems~break-it"
   },
   {
     "id": "neural-network",
@@ -3931,6 +4045,14 @@
     "short": "The share of the first k results that is relevant. The divisor is k, not the number of relevant documents.",
     "example": "One useful document in the first three: precision@3 is 0.33, even if it was the only useful one that exists.",
     "lesson": "9-rag/retrieval-metrics~precision-and-why-rag-people-talk-about-recall"
+  },
+  {
+    "id": "prediction-interval",
+    "term": "Prediction interval",
+    "short": "A low and a high number that should hold a future value with a chosen probability.",
+    "example": "Forecast 288, with the middle 80% of past misses from −9 to +6: between 279 and 294.",
+    "loose": "Not a confidence interval, which is about an average and not about one future value.",
+    "lesson": "1-neural-networks/time-series~exercise-a-range-instead-of-a-number"
   },
   {
     "id": "preference-pair",
@@ -4690,6 +4812,21 @@
     "lesson": "11-evals/llm-as-judge~the-idea"
   },
   {
+    "id": "langsmith-run",
+    "term": "Run (LangSmith)",
+    "short": "LangSmith's word for one recorded step: a model call, a tool call, a function. The same thing as a span.",
+    "example": "One refund ticket is one trace with 14 runs. The two attempts to pay are two runs with the same parent.",
+    "loose": "Elsewhere a run is one whole execution of an agent or a graph. LangSmith calls that a trace.",
+    "lesson": "10-agents/langsmith-tracing~the-idea"
+  },
+  {
+    "id": "run-type",
+    "term": "Run type",
+    "short": "The label that says what kind of step a run is, such as llm, tool, retriever or chain. The viewer uses it to decide what to show.",
+    "example": "A model call marked llm can show its tokens. The same call marked chain looks like any other function.",
+    "lesson": "10-agents/langsmith-tracing~the-idea"
+  },
+  {
     "id": "r-squared",
     "term": "R² (R squared)",
     "short": "The share of the squared error that a model removes, compared with always answering the average. 1 is perfect, 0 is no better, below 0 is worse.",
@@ -4790,6 +4927,22 @@
     "short": "The number of searches after which your code makes the model answer from what it has.",
     "example": "With a budget of 6, a search for a wifi password that is in no document ends after 6 tries.",
     "lesson": "9-rag/agentic-search~step-3-the-budget"
+  },
+  {
+    "id": "seasonal-naive",
+    "term": "Seasonal naive forecast",
+    "short": "Every coming value equals the last known value from the same point of the season, such as the same weekday.",
+    "example": "Last Monday had 254, so next Monday gets 254.",
+    "loose": "",
+    "lesson": "1-neural-networks/time-series~three-parts-of-a-series"
+  },
+  {
+    "id": "seasonality",
+    "term": "Seasonality",
+    "short": "A pattern in a time series that repeats with a fixed length.",
+    "example": "Quiet weekends: the pattern has a length of 7 days.",
+    "loose": "It has nothing to do with summer and winter unless the length is a year.",
+    "lesson": "1-neural-networks/time-series~three-parts-of-a-series"
   },
   {
     "id": "sectioning",
@@ -4993,6 +5146,13 @@
     "short": "A bad answer that leaves no sign: no error, no edit, no complaint, no second question.",
     "example": "\"Gift cards never expire, enjoy it.\" The customer is pleased, and it is wrong.",
     "lesson": "12-production/the-feedback-loop~the-idea"
+  },
+  {
+    "id": "silhouette",
+    "term": "Silhouette",
+    "short": "A score for clusters between −1 and 1. For each row: (distance to the next cluster − distance to its own) ÷ the larger of the two, then the average.",
+    "example": "Own cluster 1 away, next one 4 away: (4 − 1) / 4 = 0.75. Pure noise reached 0.41 in the lesson.",
+    "lesson": "1-neural-networks/clustering~4-a-score-that-can-go-down"
   },
   {
     "id": "simulated-user",
@@ -5440,6 +5600,14 @@
     "lesson": "11-evals/public-benchmarks~a-score-in-minutes-the-time-horizon"
   },
   {
+    "id": "time-series",
+    "term": "Time series",
+    "short": "Measurements of the same thing in the order of time. The order carries information, so rows must not be shuffled.",
+    "example": "Requests per day for twelve weeks: 208, 218, 212, 204 …",
+    "loose": "",
+    "lesson": "1-neural-networks/time-series"
+  },
+  {
     "id": "time-to-first-token",
     "term": "Time to first token (TTFT)",
     "short": "How long it takes from sending a request until the first piece of the reply arrives.",
@@ -5734,6 +5902,14 @@
     "example": "With a limit of 10, a job that needs 13 turns ends after 10 calls, and one last call without tools reports what was found.",
     "loose": "Also called max turns, max iterations or a step limit. It limits the number of calls, not their cost: later calls send a longer list.",
     "lesson": "10-agents/stopping-safely~the-idea"
+  },
+  {
+    "id": "two-tower-model",
+    "term": "Two-tower model",
+    "short": "Two networks, one for the user and one for the item, that each write a vector. The score is the dot product, so item vectors can wait in a search index.",
+    "example": "One run of the user tower and one index search give the candidates.",
+    "loose": "",
+    "lesson": "1-neural-networks/recommendation-systems~two-towers-in-outline"
   },
   {
     "id": "type-hint",

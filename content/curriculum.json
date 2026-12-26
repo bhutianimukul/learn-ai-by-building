@@ -580,9 +580,16 @@
         {
           "id": "1-neural-networks/dimensionality-reduction",
           "title": "Classical ML 7: dimensionality reduction",
-          "build": "PCA from scratch; what t-SNE and UMAP plots can and cannot tell you",
-          "status": "planned",
-          "moving": false
+          "build": "Principal component analysis (PCA) from scratch. You find the one direction that keeps the most, squeeze five columns into two, and catch the broken machine that the two-column map hides.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "dot-product",
+            "vectors"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/recommendation-systems",

@@ -269,7 +269,7 @@ One project that grows: question answering over your own documents.
 - [x] `decision-trees` **Classical ML 4: decision trees** — build: a tree that splits on information gain · source: ESL (2009)
 - [x] `gradient-boosting` **Classical ML 5: gradient boosting** — build: boosting from small trees; why it wins on tables · source: Chen and Guestrin, XGBoost (2016)
 - [ ] `clustering` **Classical ML 6: clustering** — build: k-means from scratch; choosing k · source: ESL (2009)
-- [ ] `dimensionality-reduction` **Classical ML 7: dimensionality reduction** — build: PCA from scratch; what t-SNE and UMAP plots can and cannot tell you · source: Wattenberg et al., How to Use t-SNE Effectively (2016)
+- [x] `dimensionality-reduction` **Classical ML 7: dimensionality reduction** — build: PCA from scratch; what t-SNE and UMAP plots can and cannot tell you · source: Wattenberg et al., How to Use t-SNE Effectively (2016)
 - [ ] `recommendation-systems` **Classical ML 8: recommendation systems** — build: matrix factorisation on a small ratings table; two-tower retrieval in outline · source: Koren et al., Matrix Factorization Techniques (2009)
 - [ ] `time-series` **Classical ML 9: time series** — build: a naive, a seasonal and a regression forecast, with a correct time-based split · source: Hyndman and Athanasopoulos, Forecasting: Principles and Practice
 - [ ] `anomaly-detection` **Classical ML 10: anomaly detection** — build: z-scores and an isolation forest on a metrics stream · source: Liu et al., Isolation Forest (2008)
