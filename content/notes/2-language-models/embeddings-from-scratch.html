@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of Embeddings and cosine similarity. An embedding is a row of a table that you look up. It is trained by asking which words stand near a word. Real pair: move the two rows together. Invented pair: move them apart. The step is rate times label minus probability. Tea and juice never meet but share their neighbours: cosine 0.990. Tea and glass stand together: 0.539. Hot and cold: 0.984, so close does not mean the same. Without invented pairs the model believes in pairs that never occur: 0.90 instead of 0.03. Two trainings give two spaces: cat with cat 0.388.">
+  <text x="20" y="42" font-size="29">An embedding is a trained row</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 396 54"/>
+  <text x="20" y="84" font-size="18">49 words × 8 numbers. random at first.</text>
+
+  <text x="20" y="130" font-size="20">the task: which words stand near this one?</text>
+  <text x="38" y="164" font-size="19">seen together</text>
+  <text x="200" y="164" font-size="19">1</text>
+  <path class="ink" d="M222 158 L250 158 M242 151 L252 158 L242 165"/>
+  <text x="262" y="164" font-size="19">rows move closer</text>
+  <text x="38" y="194" font-size="19">invented pair</text>
+  <text x="200" y="194" font-size="19">0</text>
+  <path class="ink" d="M222 188 L250 188 M242 181 L252 188 L242 195"/>
+  <text x="262" y="194" font-size="19">rows move apart</text>
+  <text x="38" y="232" font-size="19">step = rate × (label − probability)</text>
+  <path class="ink hl" d="M36 241 Q180 249 328 240"/>
+  <text x="38" y="264" font-size="16" class="soft">probability = sigmoid(row · row)</text>
+
+  <text x="20" y="314" font-size="20">same company, same place</text>
+  <text x="38" y="342" font-size="18">tea, juice: never meet</text><text x="280" y="342" font-size="18">0.990</text>
+  <text x="38" y="368" font-size="18">tea, glass: often meet</text><text x="280" y="368" font-size="18">0.539</text>
+  <text x="38" y="394" font-size="18">hot, cold: opposites!</text><text x="280" y="394" font-size="18">0.984</text>
+  <text x="38" y="420" font-size="17" class="soft">close = used the same way. not: means the same.</text>
+
+  <text x="20" y="468" font-size="20">no invented pairs: nobody ever says "no"</text>
+  <text x="38" y="496" font-size="17">belief in pairs that never occur: 0.03 → 0.90</text>
+
+  <text x="20" y="544" font-size="20">vectors of two trainings are comparable</text>
+  <path class="ink no" d="M14 539 L366 532"/>
+  <text x="38" y="572" font-size="17">cat of run 1 with cat of run 2: 0.388</text>
+  <text x="38" y="596" font-size="16" class="soft">new model: embed everything again</text>
+
+  <text x="20" y="644" font-size="20">rows of counts work here too</text>
+  <text x="38" y="672" font-size="17">49 numbers a word. trained: 8.</text>
+  <text x="20" y="712" font-size="16" class="soft">made-up text, 49 words. it shows the method, not English.</text>
+</svg>

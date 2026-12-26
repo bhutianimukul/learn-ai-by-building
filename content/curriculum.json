@@ -712,9 +712,16 @@
         {
           "id": "2-language-models/embeddings-from-scratch",
           "title": "Embeddings and cosine similarity",
-          "build": "A lookup table of vectors, trained so that similar words land close",
-          "status": "planned",
-          "moving": false
+          "build": "A table of word vectors that starts random and is trained, two rows at a time, until similar words lie close together.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "dot-product",
+            "cosine-similarity"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/mlp-language-model",

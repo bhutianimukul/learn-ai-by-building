@@ -1,0 +1,35 @@
+# Exam: Embeddings and cosine similarity
+
+Lessons the learner may read: `lessons/2-language-models/embeddings-from-scratch.md` and the catch-up cards `content/catchups/dot-product.md` and `content/catchups/cosine-similarity.md`. Nothing else.
+
+Pass mark: 10 of 12 right, and none wrong on questions 2, 4 and 9.
+
+## Questions
+
+1. **What is stored.** A table holds embeddings for 1,000 words with 16 numbers each. How many numbers are trained in this table? What does the number in column 3 of the row for `cat` mean? What does "look up an embedding" do?
+2. **Never together.** In a text `Monday` and `Tuesday` never appear in the same sentence. A colleague expects their vectors to be far apart. Explain what will happen, and why, with the lesson's own example and its two numbers.
+3. **Examples by hand.** Write all examples for the sentence `she drives the bus` with a window of 1.
+4. **One step by hand.** `v = [1, 0]`, `c = [0, 2]`, the pair is invented, the rate is 0.5. (a) What are the dot product and the probability? (b) How large is the step? (c) What are `v` and `c` afterwards? (d) Has the probability gone the right way?
+5. **A bug.** A teammate's `nudge` updates `v[k]` first and then moves `c[k]` along the new `v[k]`. How would you find this with one test?
+6. **Too good.** To save time a team trains only on real pairs. The model gives real pairs 0.98. (a) What did the lesson measure for pairs that never occur, with and without invented pairs? (b) Why did this happen? (c) What general lesson about tests does it hold?
+7. **Same request?** A support tool treats two messages as the same request when their cosine is above 0.9. A user writes "make it hot" and another "make it cold". What does the lesson's experiment warn of, with its number and its reason? What does closeness mean here?
+8. **After an upgrade.** You switch to a newly trained embedding model and embed only new documents with it. No error appears, and search gets much worse. Explain with the lesson's measurement, and give the repair and a safeguard.
+9. **The trap.** Using this lesson's text, what is King − Man + Woman closest to? And how good are these 8-number vectors for English search?
+10. **Counting instead.** (a) Could you find similar words in the lesson's text without any training? How, and with what result for `cat` and `dog`? (b) What does training add?
+11. **Which fakes?** Give the three ways of choosing invented partners that the lesson compares, and the one the paper settled on. How did it change the chance of drawing `the` and `waits`? Why are invented pairs used at all, and not a softmax?
+12. **Cumulative trace.** Follow the pair (`cat`, `sleeps`) from the sentence to the finished table and to the answer of "what is nearest to `cat`?". Name each step, what moves, what does not, and what happens in a big language model instead of this task.
+
+## Rubric
+
+1. 16,000. Column 3 means nothing on its own; only the position of a row relative to the others counts. Looking up means taking the word's row (the same as multiplying by a one-hot vector). A mention that training used a second table of the same size is a bonus.
+2. They will end up close, because they stand next to the same other words. The task asks for a word's neighbours, and equal answers need nearly equal rows. In the lesson `tea` and `juice` never meet and have 0.990; `tea` and `glass` stand together 21 times and have 0.539. Wrong if the answer says that words become similar by standing together.
+3. (she, drives), (drives, she), (drives, the), (the, drives), (the, bus), (bus, the): 6 examples.
+4. (a) Dot product 0, probability 0.5. (b) 0.5 × (0 − 0.5) = −0.25. (c) `v` = [1, 0] − 0.25 × [0, 2] = [1, −0.5]. `c` = [0, 2] − 0.25 × [1, 0] = [−0.25, 2]. (d) Yes: the dot product is −0.25 − 1 = −1.25, so the probability is below 0.5. All four parts are needed; the exact last probability (about 0.22) is not.
+5. Work one example by hand and compare, for example the lesson's: after one step `c` must be [1.1, −0.3]. The buggy version gives another `c` (about [1.14, −0.32]), while `v` is right. The fix is to keep the old value.
+6. (a) 0.90 on average without invented pairs (0.64 and 0.88 with two other starts), 0.03 with them. (b) Nothing ever told the model "no", so "yes" is the answer that lowers the loss everywhere. (c) A test of positive cases only cannot show this: include cases where the right answer is "no".
+7. `hot` and `cold` had a cosine of 0.984, because they have exactly the same neighbours in the text. Close means "can stand in the same place" or "used in the same way", not "says the same". So closeness alone must not decide that two requests agree; check opposites and negations separately. A careful answer notes that the lesson's number is from a tiny made-up text, and that the sentence model scored a negated sentence pair at about 0.70.
+8. Two trainings settle in two different spaces: `cat` of run 1 with `cat` of run 2 had 0.388, although inside each run `cat` and `dog` had 0.98 or more. Repair: embed all documents again with the new model. Safeguard: store the model's name and version with every vector and refuse to compare across them.
+9. Right: neither can be answered from the lesson. Its text has no king, queen, man or woman, and the lesson says that it cannot show this. The sentence about King and Queen is a result from earlier work that the paper recalls, not one from this lesson's text. On English search it says nothing: 49 words from 18 patterns, "far too small and too tidy to say anything about English". Wrong if a similarity or a quality is claimed.
+10. (a) Yes: for each word, count how often each of the 49 words stood near it, and compare those rows with cosine. `cat` and `dog` get 0.998, and every noun's nearest noun is in its group. (b) Size: 8 numbers for each word and not 49 (or 50,000 with a real vocabulary, nearly all 0). Squeezing also makes words share columns, which can link words that were never counted together.
+11. By frequency, all equal, and by frequency raised to the power 3/4, which the paper chose. `the` falls from 0.081 to 0.059 and `waits` rises from 0.011 to 0.014. A softmax needs a score for every word of the vocabulary for each example (50,000 dot products), one real and four invented pairs need 5.
+12. In order: the sentence `the cat sleeps outside` gives (cat, sleeps) because `sleeps` is within two places; take row `cat` of table 1 and row `sleeps` of table 2; dot product, sigmoid; label 1, step = rate × (1 − p); both rows move towards each other; four random partners from table 2 get label 0 and move apart from `cat`. All other rows stay. This is repeated for 12,000 examples, twice. Because `dog`, `cow` and `horse` have the same neighbours, their rows are moved to the same place. For the answer, take the cosine of row `cat` with every other row, leave out `cat`, sort: dog, cow, horse. In a language model there are no invented pairs: the table is the first layer and is moved by the slope of the next-token loss. Right needs two tables, both kinds of pair, and the ending in cosine.

@@ -282,7 +282,7 @@ One project that grows: question answering over your own documents.
 - [x] `tokenization-bpe` **Tokenization: build BPE** — build: a byte-pair-encoding tokenizer trained on your own text; compare English, Hindi, code and emoji · source: Sennrich et al. (2016); Karpathy, minbpe (2024)
 - [ ] `tokenizers-in-practice` **(m) Tokenizers in practice** — build: special tokens, regex pre-splitting, decoding errors; compare real tokenizers on the same text · source: tiktoken; Hugging Face tokenizers docs
 - [ ] `wordpiece-unigram-and-normalisation` **WordPiece, Unigram, normalisation and pre-tokenization** — build: the three subword algorithms on the same text, and what normalisation silently changes · source: Hugging Face LLM Course ch. 6; Kudo, Subword Regularization (2018)
-- [ ] `embeddings-from-scratch` **Embeddings and cosine similarity** — build: a lookup table of vectors, trained so that similar words land close · source: Mikolov et al., word2vec (2013)
+- [x] `embeddings-from-scratch` **Embeddings and cosine similarity** — build: a lookup table of vectors, trained so that similar words land close · source: Mikolov et al., word2vec (2013)
 - [ ] `mlp-language-model` **An MLP language model** — build: predict the next character from the last three through an embedding and a hidden layer · source: Bengio et al. (2003); Karpathy, makemore part 2
 - [ ] `perplexity` **Perplexity** — build: the model's average surprise, computed by hand for a tiny example and then for your models · source: Jurafsky and Martin, Speech and Language Processing ch. 3
 - [ ] `batchnorm-and-activations` **Activations, gradients and normalisation** — build: read activation histograms to diagnose a sick network · source: Karpathy, makemore part 3 (2022)
