@@ -1188,7 +1188,8 @@
       "12-production/routing-cheap-and-strong",
       "12-production/batching-for-cost",
       "8-building/project-classification-at-scale",
-      "12-production/build-or-buy"
+      "12-production/build-or-buy",
+      "8-building/project-summarising"
     ]
   },
   {
@@ -6619,6 +6620,54 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/build-or-buy"
+    ]
+  },
+  {
+    "id": "chang-booookscore",
+    "title": "Chang et al.: BooookScore: A systematic exploration of book-length summarization in the era of LLMs",
+    "url": "https://arxiv.org/abs/2310.00785",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Map-reduce against refine on 100 books, with 1,193 human annotations and the prompts in the appendix. Table 1 lists eight kinds of errors, and omissions are the most common.",
+    "date": "2024-04-13",
+    "lessons": [
+      "8-building/project-summarising"
+    ]
+  },
+  {
+    "id": "kim-fables",
+    "title": "Kim et al.: FABLES: Evaluating faithfulness and content selection in book-length summarization",
+    "url": "https://arxiv.org/abs/2404.01261",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "People who had read 26 books checked 3,158 claims of summaries against them. Section 5 sorts what summaries leave out, and the authors show how far model judges were from people.",
+    "date": "2024-09-30",
+    "lessons": [
+      "8-building/project-summarising"
+    ]
+  },
+  {
+    "id": "anthropic-legal-summarization",
+    "title": "Anthropic: Legal summarization",
+    "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A guide from the choice of details to extract to evaluation, with code for documents longer than the context window.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "8-building/project-summarising"
+    ]
+  },
+  {
+    "id": "google-cloud-long-document-summarization",
+    "title": "Google Cloud: Long document summarization with Workflows and Gemini models",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/long-document-summarization-with-workflows-and-gemini-models",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Map-reduce and refine drawn as cloud workflows, with the parallel and the one-after-another version side by side.",
+    "date": "2024-05-01",
+    "lessons": [
+      "8-building/project-summarising"
     ]
   }
 ]

@@ -1703,9 +1703,16 @@
         {
           "id": "9-rag/metadata-filtering",
           "title": "Metadata filtering",
-          "build": "Pre-filter, post-filter and filtered graph search, and the query where each breaks",
-          "status": "planned",
-          "moving": false
+          "build": "Filter before, after and during a graph search, find the query where each one breaks, and write the small rule that picks between them.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "vectors",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/updates-and-deletes",

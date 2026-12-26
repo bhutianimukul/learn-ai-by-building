@@ -1821,6 +1821,14 @@
     "lesson": "12-production/guardrails-and-personal-data~step-1-a-card-or-just-16-digits"
   },
   {
+    "id": "map-reduce-summarising",
+    "term": "Map-reduce (summarising)",
+    "short": "Summarise each part of a document in its own request, then ask for one summary of those summaries. The first requests can run side by side.",
+    "example": "Six parts need seven requests: six for the parts and one that joins them. The joining can lose facts that the six still had.",
+    "loose": "Papers also call it hierarchical merging, and Anthropic's guide calls it meta-summarization.",
+    "lesson": "8-building/project-summarising~the-idea"
+  },
+  {
     "id": "markov-assumption",
     "term": "Markov assumption",
     "short": "The decision to predict the next word from only the last few words, and to ignore everything before them.",
@@ -2788,6 +2796,14 @@
     "lesson": "12-production/quality-monitoring-and-drift~the-idea"
   },
   {
+    "id": "refine-summarising",
+    "term": "Refine (summarising)",
+    "short": "Go through a document part by part and rewrite one summary each time, so that it covers the next part as well. Each request waits for the one before.",
+    "example": "Six parts need six requests in a row. When the summary has reached its allowed length, later parts may not get in.",
+    "loose": "Papers also call it incremental updating.",
+    "lesson": "8-building/project-summarising~the-idea"
+  },
+  {
     "id": "reflection",
     "term": "Reflection (self-critique)",
     "short": "A model looks at its own output, says what is wrong, and writes it again.",
@@ -3379,6 +3395,13 @@
     "example": "{\"category\": \"billing\", \"order_id\": \"H5623\", \"urgent\": false} in place of the sentence \"This looks like a billing problem with order H5623.\"",
     "loose": "People use it both for the goal (a reply code can parse) and for the vendor feature that guarantees the shape of a finished reply, with documented exceptions. Ask which one is meant.",
     "lesson": "8-building/structured-output~the-idea"
+  },
+  {
+    "id": "stuff-summarising",
+    "term": "Stuff (summarising)",
+    "short": "Put the whole document into one request and ask for one summary. It works while the document fits the context window.",
+    "example": "A report of 1,070 words is about 1,400 tokens with the instructions, so one request is enough.",
+    "lesson": "8-building/project-summarising~the-idea"
   },
   {
     "id": "subagent",
