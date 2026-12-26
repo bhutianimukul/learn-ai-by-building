@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of activations, gradients and normalisation. Three sick histograms: collapsed, saturated, dead. Batch normalisation: score minus the batch mean, divided by the spread, times gain plus shift. Training uses this batch, serving uses stored averages. One row in training mode gives every input the same answer. A start that is too small stayed at loss 3.00 without normalisation and reached 2.73 with it. The first loss should be the logarithm of the number of options. Layer normalisation works along a row and needs no batch.">
+  <text x="20" y="42" font-size="28">Look inside, then normalise</text>
+  <path class="ink hl" d="M18 52 C120 58 240 48 360 54"/>
+
+  <text x="20" y="94" font-size="20">three sick histograms</text>
+  <text x="38" y="122" font-size="18">all at 0</text><text x="190" y="122" font-size="17">collapsed: no signal</text>
+  <text x="38" y="148" font-size="18">all at −1 and 1</text><text x="190" y="148" font-size="17">saturated: no slope</text>
+  <text x="38" y="174" font-size="18">0 for every row</text><text x="190" y="174" font-size="17">dead ReLU: no way back</text>
+
+  <text x="20" y="224" font-size="20">batch norm, one neuron over the batch</text>
+  <text x="38" y="254" font-size="19">(z − mean) / spread × gain + shift</text>
+  <path class="ink hl" d="M36 262 Q170 268 322 260"/>
+  <text x="38" y="284" font-size="17" class="soft">2, 4, 6, 8 → −1.34, −0.45, 0.45, 1.34</text>
+
+  <text x="20" y="334" font-size="20">two modes</text>
+  <text x="38" y="362" font-size="18">training: this batch, and take notes</text>
+  <text x="38" y="388" font-size="18">serving: the stored averages</text>
+  <text x="38" y="418" font-size="18">training mode with 1 row: all answers equal</text>
+  <path class="ink no" d="M34 426 L372 422"/>
+
+  <text x="20" y="470" font-size="20">start too small, 60 steps</text>
+  <text x="38" y="498" font-size="18">without: 3.00 → 3.00</text>
+  <text x="250" y="498" font-size="18">with: 2.73</text>
+  <text x="38" y="522" font-size="16" class="soft">a good start needed no help here</text>
+
+  <text x="20" y="570" font-size="20">free check: first loss ≈ ln(options)</text>
+  <text x="38" y="598" font-size="18">20 options: 3.00. Ours was 12.4 → last layer</text>
+
+  <text x="20" y="648" font-size="20">layer norm: along the row, not the column</text>
+  <text x="38" y="676" font-size="17">no batch, no stored averages, one mode</text>
+  <text x="38" y="702" font-size="17">that is why language models use it</text>
+  <text x="20" y="742" font-size="16" class="soft">why batch norm helps is disputed: smoother loss?</text>
+</svg>

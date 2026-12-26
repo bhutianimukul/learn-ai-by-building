@@ -83,6 +83,14 @@
     "lesson": "1-neural-networks/gradient-clipping~adam-already-divides-by-the-size-why-clip"
   },
   {
+    "id": "adamw",
+    "term": "AdamW",
+    "short": "Adam with weight decay applied on its own, outside the division by the usual slope size. So the decay means the same for every weight.",
+    "example": "w = w - rate * mean / usual_size - rate * decay * w. PyTorch's default decay is 0.01.",
+    "loose": "People say “Adam” for both. In PyTorch they are two classes, and their weight decay acts differently.",
+    "lesson": "5-training/adamw~4-decay-outside-the-division"
+  },
+  {
     "id": "result-adapter",
     "term": "Adapter",
     "short": "A small function that hides the differences between libraries, so that the rest of your program sees one shape.",
@@ -525,6 +533,14 @@
     "example": "The result [5, 1] with the bias [0, 10] becomes [5, 11].",
     "loose": "Not the same word as bias in the sense of unfairness, or of an estimate that is off on average.",
     "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
+  },
+  {
+    "id": "bias-correction",
+    "term": "Bias correction",
+    "short": "Dividing a running average by the share that has been filled so far, because it started at 0. It fades out after enough steps.",
+    "example": "After one slope of 2 the running mean is 0.2. Divided by 1 − 0.9 it is 2 again.",
+    "loose": "This has nothing to do with a bias weight or with unfair predictions.",
+    "lesson": "5-training/adamw~3-correct-the-empty-start"
   },
   {
     "id": "bigram",
@@ -3462,6 +3478,13 @@
     "lesson": "8-building/prompt-versioning~what-is-inside-the-id-and-what-cannot-be"
   },
   {
+    "id": "momentum",
+    "term": "Momentum",
+    "short": "Using a running mean of the slopes in place of today's slope. Slopes that flip cancel, slopes that agree stay.",
+    "example": "Forty slopes that alternate between +10 and −10 leave a mean of about −0.5. Forty slopes of 0.5 leave about 0.5.",
+    "lesson": "5-training/adamw~1-remember-the-direction"
+  },
+  {
     "id": "mrr",
     "term": "MRR (mean reciprocal rank)",
     "short": "One divided by the position of the first relevant document, averaged over all questions. Never found counts as 0.",
@@ -3777,6 +3800,20 @@
     "short": "The name in a Postgres index that says which comparison the index is built for. A query with another operator cannot use it.",
     "example": "An index with vector_cosine_ops serves <=> and not <->.",
     "lesson": "9-rag/pgvector~the-idea"
+  },
+  {
+    "id": "optimiser",
+    "term": "Optimiser",
+    "short": "The rule that turns the slopes of the loss into a change of the weights. Plain gradient descent is the simplest one.",
+    "example": "For slopes of 100 and 0.1 at a rate of 0.1, plain gradient descent moves by 10 and 0.01. Adam's first step moves both by 0.1.",
+    "lesson": "5-training/adamw~one-rate-cannot-fit-two-weights"
+  },
+  {
+    "id": "optimiser-state",
+    "term": "Optimiser state",
+    "short": "What the optimiser remembers between steps. For AdamW: two running averages per weight and a step counter. It belongs in every checkpoint.",
+    "example": "A toy run that was resumed without it went from a loss of 0.0012 to 0.45 in one step.",
+    "lesson": "5-training/adamw~break-it"
   },
   {
     "id": "orchestrator-workers",
@@ -4946,6 +4983,13 @@
     "short": "Linear regression with a price on large weights: the squared weights, times a penalty, are added to the loss.",
     "example": "A penalty of 1 turned the weights 15.8 and −3.6 into 0.10 and 0.35.",
     "lesson": "1-neural-networks/linear-regression~exercise-put-a-price-on-large-weights"
+  },
+  {
+    "id": "rms-scaling",
+    "term": "RMS scaling",
+    "short": "Dividing a weight's step by the root of the running mean of its squared slopes, which is their usual size. RMS stands for root mean square.",
+    "example": "A mean of 3 with a usual size of 15 gives a ratio of 0.2, and so does 0.003 with 0.015.",
+    "lesson": "5-training/adamw~2-divide-by-the-usual-size"
   },
   {
     "id": "robots-txt",

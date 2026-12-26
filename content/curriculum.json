@@ -767,9 +767,17 @@
         {
           "id": "2-language-models/batchnorm-and-activations",
           "title": "Activations, gradients and normalisation",
-          "build": "Read activation histograms to diagnose a sick network",
-          "status": "planned",
-          "moving": false
+          "build": "A health check that finds the sick layer in a deep network, and batch normalisation, the layer that keeps the numbers in range while the network trains.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "neuron",
+            "weights",
+            "softmax"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/rnns-and-lstms",

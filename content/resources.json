@@ -9735,7 +9735,8 @@
       "1-neural-networks/gradient-descent",
       "1-neural-networks/regularisation-and-dropout",
       "1-neural-networks/learning-rate-schedules",
-      "1-neural-networks/gradient-clipping"
+      "1-neural-networks/gradient-clipping",
+      "5-training/adamw"
     ]
   },
   {
@@ -10287,7 +10288,8 @@
     "adds": "Why weight decay and an L2 term are not the same with Adam. Read the first three pages and Algorithm 2.",
     "date": "2017",
     "lessons": [
-      "1-neural-networks/regularisation-and-dropout"
+      "1-neural-networks/regularisation-and-dropout",
+      "5-training/adamw"
     ]
   },
   {
@@ -11281,6 +11283,30 @@
     "date": "2019-05",
     "lessons": [
       "3-transformer/multi-head-attention"
+    ]
+  },
+  {
+    "id": "kingma-adam",
+    "title": "Kingma and Ba: Adam: A Method for Stochastic Optimization",
+    "url": "https://arxiv.org/abs/1412.6980",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where the two running averages and their correction come from. We read the abstract.",
+    "date": "2014",
+    "lessons": [
+      "5-training/adamw"
+    ]
+  },
+  {
+    "id": "pytorch-adamw",
+    "title": "PyTorch 2.16 documentation: AdamW",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same update as in this lesson, as a box of ten lines, with the default settings.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/adamw"
     ]
   }
 ]
