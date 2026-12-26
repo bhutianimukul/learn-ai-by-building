@@ -3086,9 +3086,16 @@
         {
           "id": "12-production/guardrails-and-personal-data",
           "title": "Protect 3: guardrails and personal data",
-          "build": "Input and output filters, PII redaction, and their false-positive cost",
-          "status": "planned",
-          "moving": false
+          "build": "A filter that finds personal data in a customer's message, masks it before the model and the log see it, puts it back for the customer, and checks the reply. Then two counts for it over 40 messages: what it missed, and what it masked by mistake.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "system-prompt",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/bias-and-fairness",

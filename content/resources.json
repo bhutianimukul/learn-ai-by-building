@@ -3152,6 +3152,7 @@
     "date": "2025-10-10",
     "lessons": [
       "8-building/prompt-attacks",
+      "12-production/red-teaming-your-app",
       "9-rag/injection-through-documents"
     ]
   },

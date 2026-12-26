@@ -1,0 +1,50 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of guardrails and personal data. A guardrail is a check in the request: before the model and after it. It can pass, mask, block or ask a person. Mask before the log, the trace and the model, keep the table in your code, put values back for the customer. Two counts: missed and wrongly masked. Three patterns caught 14 of 32 pieces with 1 wrong; names 0 of 10, addresses 0 of 3. A looser phone pattern gained 1 and masked 3 parcel and reference numbers. A list of names in any case masked 8 garden words. When attacks are rare most blocks hit honest people. Masked is not anonymous.">
+  <text x="20" y="42" font-size="29">Check before. Check after.</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 352 54"/>
+
+  <text x="20" y="92" font-size="19">message</text>
+  <path class="ink" d="M92 86 L112 86 M104 80 L114 86 L104 92"/>
+  <text x="120" y="92" font-size="19">mask</text>
+  <path class="ink" d="M166 86 L186 86 M178 80 L188 86 L178 92"/>
+  <text x="194" y="92" font-size="19">model</text>
+  <path class="ink" d="M246 86 L266 86 M258 80 L268 86 L258 92"/>
+  <text x="274" y="92" font-size="19">may it go?</text>
+  <path class="ink" d="M366 86 L386 86 M378 80 L388 86 L378 92"/>
+  <text x="394" y="92" font-size="19">restore</text>
+  <path class="ink" d="M140 100 L140 118 M133 110 L140 120 L147 110"/>
+  <text x="112" y="140" font-size="17">log, trace</text>
+  <text x="206" y="140" font-size="16" class="soft">after the mask, never before it</text>
+  <text x="20" y="168" font-size="16" class="soft">the table [EMAIL_1] = real value stays in your code</text>
+
+  <text x="20" y="214" font-size="20">Four actions</text>
+  <text x="38" y="242" font-size="18">pass · mask · block · ask a person</text>
+  <text x="38" y="266" font-size="16" class="soft">choose by what a mistake costs, per side of the model</text>
+
+  <text x="20" y="312" font-size="20">Two counts, never one</text>
+  <text x="38" y="342" font-size="18">missed: a leak</text>
+  <text x="250" y="342" font-size="18">wrong: a lost fact</text>
+  <path class="ink hl" d="M36 350 Q90 356 154 349"/>
+  <path class="ink hl" d="M248 350 Q320 356 394 349"/>
+  <text x="38" y="376" font-size="16" class="soft">mask everything: misses 0, and is useless</text>
+
+  <text x="20" y="422" font-size="20">Three patterns, 40 messages</text>
+  <text x="38" y="450" font-size="18">caught 14 of 32, wrong 1</text>
+  <text x="38" y="476" font-size="17">phone 7/9 · card 4/5 · e-mail 3/5</text>
+  <text x="38" y="502" font-size="17">name 0/10 · address 0/3</text>
+  <path class="ink hl" d="M36 510 Q130 516 214 509"/>
+  <text x="236" y="502" font-size="16" class="soft">no shape, no match</text>
+
+  <text x="20" y="548" font-size="20">Widening it</text>
+  <text x="38" y="576" font-size="17">any 7 digits: +1 caught, +3 wrong (parcels)</text>
+  <text x="38" y="602" font-size="17">names in any case: +9 caught, +8 wrong</text>
+  <text x="38" y="624" font-size="16" class="soft">basil, heather, ivy, will: your trade decides</text>
+
+  <text x="20" y="668" font-size="20">Rare attacks</text>
+  <text x="38" y="696" font-size="17">90% caught, 1% wrong, 20 in 10,000:</text>
+  <text x="38" y="720" font-size="17">18 attacks and 100 customers blocked</text>
+
+  <text x="20" y="760" font-size="17">masked is anonymous</text>
+  <path class="ink no" d="M14 755 L176 750"/>
+  <text x="192" y="760" font-size="16" class="soft">a way back exists: still personal</text>
+  <text x="20" y="786" font-size="16" class="soft">"found nothing" and "did not look" are two answers</text>
+</svg>
