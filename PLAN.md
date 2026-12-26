@@ -294,7 +294,7 @@ One project that grows: question answering over your own documents.
 - [x] `attention-the-idea` **Attention: every token looks at the others** — build: weighted averages of earlier tokens, three ways, ending with the matrix trick · source: Karpathy, Let's build GPT (2023)
 - [x] `self-attention` **Self-attention: queries, keys and values** — build: one attention head in NumPy with real numbers you can check · source: Vaswani et al., Attention Is All You Need (2017)
 - [x] `scaling-and-the-causal-mask` **Scaling by √d and the causal mask** — build: remove each and watch what breaks · source: Vaswani et al. (2017)
-- [ ] `multi-head-attention` **Multiple heads** — build: split, attend, concatenate; inspect what different heads look at · source: Vaswani et al. (2017)
+- [x] `multi-head-attention` **Multiple heads** — build: split, attend, concatenate; inspect what different heads look at · source: Vaswani et al. (2017)
 - [x] `positional-encoding` **Position 1: why order is invisible, and sinusoidal and learned positions** — build: shuffle the input and see the same output; then fix it · source: Vaswani et al. (2017)
 - [x] `rope` **Position 2: RoPE** — build: rotate query and key pairs by position and verify the score depends only on distance · source: Su et al., RoFormer (2021)
 - [ ] `residuals-and-layernorm` **Residual connections and normalisation** — build: stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm · source: He et al. (2015); Ba et al. (2016)

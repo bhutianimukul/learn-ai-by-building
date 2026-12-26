@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 750" style="max-width:34rem" role="img" aria-label="Summary of multiple heads. One head has one row of shares per word, so it cannot bring two words in full. Heads attend alone, their results are joined, and W_O mixes them back to the width of a word. Slept: head 1 collects 2.7 and 0.32, head 2 collects 0.2 and 3.4, joined four numbers, mixed 1.35, 0, 1.7. In code one large matrix is cut into heads: view as B, T, h, size, then transpose. Viewing as B, h, T, size gives each head only a part of the text. More heads are smaller heads with the same number of parameters.">
+  <text x="20" y="42" font-size="30">Several heads</text>
+  <path class="ink hl" d="M18 52 C80 58 150 48 202 54"/>
+  <text x="20" y="84" font-size="18" class="soft">several questions at the same time</text>
+
+  <text x="20" y="130" font-size="20">one head: shares add up to 1</text>
+  <text x="38" y="158" font-size="18">all of cat AND all of tired?</text>
+  <path class="ink no" d="M32 153 L252 146"/>
+  <text x="270" y="158" font-size="18">best: [2, 2]</text>
+
+  <text x="20" y="210" font-size="21">attend → join → mix with W_O</text>
+  <path class="ink hl" d="M18 219 Q140 226 286 217"/>
+  <text x="38" y="252" font-size="18">head 1, who?   slept → cat     [2.7, 0.32]</text>
+  <text x="38" y="280" font-size="18">head 2, how?   slept → tired   [0.2, 3.4]</text>
+  <text x="38" y="308" font-size="18">joined   [2.7, 0.32, 0.2, 3.4]</text>
+  <text x="38" y="336" font-size="18">mixed    [1.35, 0, 1.7]: 3 numbers again</text>
+
+  <text x="20" y="388" font-size="20">real code: multiply once, then cut</text>
+  <text x="38" y="418" font-size="18">view(B, T, h, size).transpose(1, 2)</text>
+  <text x="38" y="450" font-size="18">view(B, h, T, size)</text>
+  <path class="ink no" d="M32 445 L204 438"/>
+  <text x="222" y="450" font-size="17" class="soft">heads get parts of the text</text>
+  <text x="38" y="476" font-size="17" class="soft">same shape, no error. change a word: who notices?</text>
+
+  <text x="20" y="528" font-size="20">768 numbers, 12 heads → 64 each</text>
+  <text x="38" y="556" font-size="18">more heads = smaller heads</text>
+  <text x="38" y="582" font-size="18">parameters: the same. score tables: more</text>
+
+  <text x="20" y="634" font-size="20">trained: one head 8.58, two heads 0.04</text>
+  <text x="38" y="662" font-size="18">they share the work, nobody told them</text>
+  <text x="38" y="688" font-size="18">another seed: the jobs are swapped</text>
+
+  <text x="20" y="732" font-size="18" class="soft">head off, no change? try words that need it.</text>
+</svg>

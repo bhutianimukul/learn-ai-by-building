@@ -876,9 +876,17 @@
         {
           "id": "3-transformer/multi-head-attention",
           "title": "Multiple heads",
-          "build": "Split, attend, concatenate; inspect what different heads look at",
-          "status": "planned",
-          "moving": false
+          "build": "Two heads that ask two questions at the same time. You join what they collect, mix it back into one vector, and then get the same numbers from one large matrix, cut in two.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax",
+            "numpy-matmul"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/positional-encoding",
