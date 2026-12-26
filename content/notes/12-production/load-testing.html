@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of load testing. Add users step by step. Answers per second rise to 4 and go flat at 8 users: the knee. From there only the waiting grows, from 2.5 to 4.6 to 8.6 seconds. A closed test has users who wait and finds the knee. An open test sends at a fixed rate and shows what visitors see: at 4 a second, p95 is 6.6 seconds instead of 2.5. Plan with capacity, the highest rate that still meets the target: 3 a second. 20 divided by 3, rounded up, plus one spare is 8 servers. Flat answers with rising latency means the endpoint is full. Flat answers with flat latency means your test tool is full. One tiny prompt gave 20 a second instead of 4. Never test a service that is not yours.">
+  <text x="20" y="42" font-size="30">Push until it bends</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 282 54"/>
+
+  <path class="ink" d="M40 80 L40 232 L450 232"/>
+  <path class="ink" d="M42 228 L170 124 L440 122"/>
+  <path class="ink" d="M42 206 L170 204 L400 92"/>
+  <path class="ink hl" d="M170 96 L170 230"/>
+  <text x="144" y="86" font-size="20">knee</text>
+  <text x="262" y="112" font-size="17">4 answers / s</text>
+  <text x="300" y="174" font-size="17">waiting</text>
+  <text x="58" y="254" font-size="16" class="soft">1</text>
+  <text x="156" y="254" font-size="16" class="soft">8 users</text>
+  <text x="270" y="254" font-size="16" class="soft">16: 4.6 s</text>
+  <text x="372" y="254" font-size="16" class="soft">32: 8.6 s</text>
+
+  <text x="20" y="302" font-size="21">closed: users wait, then ask again</text>
+  <text x="38" y="328" font-size="16" class="soft">slows down with the server. finds the knee</text>
+  <text x="20" y="362" font-size="21">open: requests come at a fixed rate</text>
+  <text x="38" y="388" font-size="16" class="soft">what real visitors do. at 4 / s: p95 6.6 s, not 2.5</text>
+
+  <text x="20" y="436" font-size="21">Plan with capacity, not the knee</text>
+  <text x="38" y="466" font-size="18">highest rate that meets the target: 3 / s</text>
+  <text x="38" y="494" font-size="18">peak 20 / s: ceil(20 ÷ 3) + 1 spare = 8</text>
+  <path class="ink hl" d="M36 502 Q190 508 356 501"/>
+
+  <text x="20" y="550" font-size="21">Who is full?</text>
+  <text x="38" y="578" font-size="17">answers flat, latency UP: the endpoint</text>
+  <text x="38" y="604" font-size="17">answers flat, latency FLAT: your test tool</text>
+
+  <text x="20" y="652" font-size="20">test with "say hello"</text>
+  <path class="ink no" d="M14 647 L216 640"/>
+  <text x="38" y="678" font-size="16" class="soft">said 20 / s where the truth was 4. replay the real mix</text>
+  <text x="20" y="712" font-size="19">late answers are not answers: a long line helps nobody</text>
+
+  <text x="20" y="764" font-size="21">only ever load a service that is yours</text>
+  <path class="ink hl" d="M18 774 Q180 781 362 773"/>
+</svg>

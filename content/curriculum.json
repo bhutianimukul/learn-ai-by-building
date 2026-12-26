@@ -3033,9 +3033,16 @@
         {
           "id": "12-production/load-testing",
           "title": "Measure 3: load testing",
-          "build": "Ramp concurrency against a fake and a real endpoint and find the knee",
-          "status": "planned",
-          "moving": false
+          "build": "A load test that ramps users, finds the knee, then sends requests at a fixed rate and turns the result into a number of servers.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "latency-percentile",
+            "rate-limits"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/rate-limits-and-timeouts",
