@@ -712,9 +712,15 @@
         {
           "id": "2-language-models/wordpiece-unigram-and-normalisation",
           "title": "WordPiece, Unigram, normalisation and pre-tokenization",
-          "build": "The three subword algorithms on the same text, and what normalisation silently changes",
-          "status": "planned",
-          "moving": false
+          "build": "The other two ways to cut words into pieces, run on the same text as BPE, and the cleaning step that changes text before any of them sees it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "bytes-and-unicode"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/embeddings-from-scratch",

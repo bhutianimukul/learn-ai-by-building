@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of WordPiece, Unigram and normalisation. A tokenizer cleans, splits, then cuts. BPE merges the most frequent pair and replays its merges. WordPiece divides the pair count by the counts of the halves and cuts with the longest piece from the left. Unigram starts big, removes what is missed least, and cuts with the best total score. WordPiece turns a word with one unknown letter into UNK. Lower-casing and dropping marks makes résumé into resume and Hindi total into tomorrow. NFKC makes 2 to the power 5 into 25. NFC is safe.">
+  <text x="20" y="42" font-size="29">Clean, split, cut</text>
+  <path class="ink hl" d="M18 52 C80 58 160 48 236 54"/>
+  <text x="20" y="80" font-size="17" class="soft">what the first step drops, the model never sees</text>
+
+  <text x="20" y="126" font-size="21">BPE</text>
+  <text x="150" y="126" font-size="17">learn: the most frequent pair</text>
+  <text x="150" y="150" font-size="17">cut: replay the merges in order</text>
+
+  <text x="20" y="192" font-size="21">WordPiece</text>
+  <text x="150" y="192" font-size="17">learn: pair ÷ (left × right)</text>
+  <text x="150" y="216" font-size="17">cut: longest piece from the left</text>
+  <text x="150" y="240" font-size="16" class="soft">unhelpful → un ##hel ##pf ##ul</text>
+
+  <text x="20" y="282" font-size="21">Unigram</text>
+  <text x="150" y="282" font-size="17">learn: start big, drop the least missed</text>
+  <text x="150" y="306" font-size="17">cut: best total score</text>
+  <text x="150" y="330" font-size="16" class="soft">▁unhelpful → ▁un help ful  (−28.81)</text>
+
+  <text x="20" y="384" font-size="20">one unknown letter in WordPiece</text>
+  <text x="38" y="414" font-size="19">hugz → [UNK]</text>
+  <path class="ink hl" d="M104 422 Q130 428 160 421"/>
+  <text x="190" y="414" font-size="16" class="soft">the known letters are lost too</text>
+
+  <text x="20" y="466" font-size="20">"cleaning is harmless"</text>
+  <path class="ink no" d="M14 461 L226 454"/>
+  <text x="38" y="496" font-size="18">lower case, no marks:</text>
+  <text x="240" y="496" font-size="18">Résumé → resume</text>
+  <text x="240" y="522" font-size="16">कुल (total) → कल (tomorrow)</text>
+  <text x="38" y="550" font-size="18">NFKC:</text>
+  <text x="240" y="550" font-size="18">2⁵ → 25</text>
+
+  <text x="20" y="602" font-size="20">habits</text>
+  <text x="38" y="630" font-size="17">NFC everywhere. NFKC only on a copy for search.</text>
+  <text x="38" y="656" font-size="17">Print the pieces of 50 real strings per model.</text>
+  <text x="38" y="682" font-size="17">Test: 20 odd strings, the ids you expect.</text>
+</svg>
