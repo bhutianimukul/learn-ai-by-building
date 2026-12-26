@@ -2916,9 +2916,16 @@
         {
           "id": "12-production/migrating-to-a-new-model",
           "title": "Ship 3b: migrating to a new model",
-          "build": "A migration runbook: rerun evals, fix prompt regressions, canary, and what to do on a deprecation date",
-          "status": "planned",
-          "moving": true
+          "build": "A migration runbook as code. It finds what the new model refuses, shows which answers broke, repairs the prompt one edit at a time, and names the next step from the evidence and the days left.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "eval-basics",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/cicd-canary-and-rollback",

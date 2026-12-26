@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of migrating to a new model. Prompt and model are a pair. First save the old model's answers. Then repair the request, then the limits, then the behaviour. Same score of 90 of 120, but 19 cases fixed and 19 broken. Keep an edit only if it repairs something and breaks nothing: 90 became 115. With the old output limit of 400 the new model got 81. Do not change the judge on the same day. 20 percent cheaper per token was 8 to 26 percent dearer per request. Start the canary while there is still time to go back: 5 days plus 3 days before the end.">
+  <text x="20" y="42" font-size="30">Prompt + model = one pair</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 356 54"/>
+
+  <text x="20" y="92" font-size="21">1. Save the old answers. Today.</text>
+  <text x="38" y="118" font-size="16" class="soft">after the date: nothing to compare, no way back</text>
+
+  <text x="20" y="162" font-size="21">2. Repair in this order</text>
+  <text x="38" y="190" font-size="18">request</text><text x="150" y="190" font-size="16" class="soft">refused settings: an error, at once</text>
+  <text x="38" y="216" font-size="18">limits</text><text x="150" y="216" font-size="16" class="soft">more tokens: max_tokens 400 → 81 right</text>
+  <text x="38" y="242" font-size="18">behaviour</text><text x="150" y="242" font-size="16" class="soft">only an eval shows it</text>
+
+  <text x="20" y="288" font-size="21">3. Look at what broke</text>
+  <text x="38" y="320" font-size="24">90</text>
+  <path class="ink" d="M76 312 L170 312 M160 304 L172 312 L160 320"/>
+  <text x="182" y="320" font-size="24">90</text>
+  <text x="236" y="308" font-size="17">19 fixed</text>
+  <text x="236" y="332" font-size="17">19 broken</text>
+  <path class="ink hl" d="M234 339 Q270 344 312 338"/>
+
+  <text x="20" y="380" font-size="21">4. One edit at a time</text>
+  <text x="38" y="408" font-size="17">keep it if it repairs something, breaks nothing</text>
+  <text x="38" y="434" font-size="17">"ALWAYS offer a person"</text>
+  <path class="ink no" d="M34 429 L214 423"/>
+  <text x="38" y="460" font-size="17">"only if the customer asks, or no answer"</text>
+  <text x="38" y="486" font-size="17">90 → 115 of 120. check on cases never seen</text>
+
+  <text x="20" y="532" font-size="21">5. Canary, with a way back</text>
+  <path class="ink" d="M36 570 L430 570 M250 560 L250 580 M356 560 L356 580"/>
+  <path class="ink hl" d="M428 554 L428 586"/>
+  <text x="262" y="560" font-size="16">canary, 5 d</text>
+  <text x="364" y="560" font-size="16">3 d</text>
+  <text x="396" y="608" font-size="16">the end</text>
+  <text x="38" y="608" font-size="16" class="soft">later than that: a decision, not a release</text>
+
+  <text x="20" y="654" font-size="21">One ruler</text>
+  <text x="38" y="680" font-size="17">new model AND new judge: 101 → 104</text>
+  <text x="38" y="704" font-size="17">same judge: 101 → 118</text>
+
+  <text x="20" y="744" font-size="18">$ per token −20%. $ per request: +8% to +26%</text>
+  <text x="20" y="778" font-size="15" class="soft">models: stand-ins. prices and rules: 26 December 2026</text>
+</svg>
