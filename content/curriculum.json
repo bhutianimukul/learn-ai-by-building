@@ -980,9 +980,17 @@
         {
           "id": "3-transformer/encoders-and-bert",
           "title": "Encoders: BERT and masked language models",
-          "build": "Flip the mask to see both directions; fill in a blank; when an encoder still beats a GPT",
-          "status": "planned",
-          "moving": false
+          "build": "Flip the mask of an attention head so that it sees both directions, train it to fill blanks instead of guessing what comes next, and find out what it can and cannot do better than a GPT.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "softmax",
+            "token",
+            "training-vs-inference"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/encoder-decoder-and-beam-search",

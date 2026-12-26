@@ -302,7 +302,7 @@ One project that grows: question answering over your own documents.
 - [ ] `assembling-a-gpt` **Assembling a GPT** — build: embeddings, blocks and the output head as one forward pass, with a shape printed at every step · source: Radford et al., GPT-2 (2019); Karpathy, nanoGPT
 - [ ] `training-microgpt` **Training microgpt** — build: train your GPT on a small text in the browser and in Colab; read the loss curve · source: Karpathy, microgpt (2026)
 - [ ] `generating-text` **Generating text from your GPT** — build: the sampling loop with your tokenizer, temperature and top-p · source: Karpathy, Let's build GPT (2023)
-- [ ] `encoders-and-bert` **Encoders: BERT and masked language models** — build: flip the mask to see both directions; fill in a blank; when an encoder still beats a GPT · source: Devlin et al., BERT (2018)
+- [x] `encoders-and-bert` **Encoders: BERT and masked language models** — build: flip the mask to see both directions; fill in a blank; when an encoder still beats a GPT · source: Devlin et al., BERT (2018)
 - [ ] `encoder-decoder-and-beam-search` **Encoder-decoder, cross-attention and beam search** — build: add cross-attention to translate toy sequences; greedy against beam search · source: Vaswani et al. (2017); Sutskever et al. (2014)
 - [ ] `reading-attention-is-all-you-need-1` **Reading the paper 1: the model** — build: match sections 1 to 3 and each equation and figure to code you wrote · source: Vaswani et al. (2017)
 - [ ] `reading-attention-is-all-you-need-2` **Reading the paper 2: training, results, and what changed since** — build: a kept, changed, dropped table against a 2026 model · source: Vaswani et al. (2017); Raschka, LLM Architecture Gallery
