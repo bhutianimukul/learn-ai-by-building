@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of MCP 5. A remote server gets one POST per message, and there is no session. The door checks in order: Origin, 403; token, 401; header equals body, 400; scope, 403; then the tool runs, 200. The trail of a login: 401 with an address, the page there names the login server, the token is for this server only. A gateway reads the header and the server acts on the body, so compare them. Four copies with their own keys: 4 of 16 confirmations work. With one shared key: 16 of 16. Your server checks tokens and never issues them.">
+  <text x="20" y="42" font-size="30">One POST, every time new</text>
+  <path class="ink hl" d="M18 52 C100 58 250 48 348 54"/>
+  <text x="20" y="80" font-size="15" class="soft">no session: version, method and token come with each request</text>
+
+  <text x="20" y="124" font-size="21">At the door, in our order</text>
+  <text x="38" y="152" font-size="18">foreign web page? (Origin)</text> <text x="380" y="152" font-size="18">403</text>
+  <text x="38" y="180" font-size="18">good token, for me?</text>        <text x="380" y="180" font-size="18">401</text>
+  <text x="38" y="208" font-size="18">header = body?</text>             <text x="380" y="208" font-size="18">400</text>
+  <text x="38" y="236" font-size="18">scope for this tool?</text>       <text x="380" y="236" font-size="18">403</text>
+  <path class="ink" d="M36 248 L420 248"/>
+  <text x="38" y="272" font-size="18">run it</text>                     <text x="380" y="272" font-size="18">200</text>
+
+  <text x="20" y="322" font-size="21">The 401 shows the way</text>
+  <text x="38" y="350" font-size="18">401</text> <path class="ink" d="M78 344 L112 344 M103 338 L113 344 L103 350"/>
+  <text x="124" y="350" font-size="18">a page</text> <path class="ink" d="M184 344 L218 344 M209 338 L219 344 L209 350"/>
+  <text x="230" y="350" font-size="18">login server</text> <path class="ink" d="M330 344 L364 344 M355 338 L365 344 L355 350"/>
+  <text x="376" y="350" font-size="18">token</text>
+  <text x="38" y="376" font-size="15" class="soft">is the page about the server I called? if not, stop</text>
+  <text x="38" y="400" font-size="15" class="soft">the token is for this server only. I check it, I issue none</text>
+
+  <text x="20" y="450" font-size="21">Two readers, two truths</text>
+  <text x="38" y="478" font-size="18">gateway reads the header: last_deploy</text>
+  <text x="38" y="504" font-size="18">server acts on the body: restart</text>
+  <path class="ink no" d="M34 510 L286 494"/>
+  <text x="38" y="530" font-size="17">so the server compares. different? 400, -32020</text>
+
+  <text x="20" y="580" font-size="21">Four copies, one confirmation</text>
+  <text x="38" y="608" font-size="18">each its own key</text>   <text x="230" y="608" font-size="18">4 of 16 work</text>
+  <text x="38" y="636" font-size="18">one shared key</text>     <text x="230" y="636" font-size="18">16 of 16</text>
+  <text x="38" y="660" font-size="15" class="soft">"it works when I try again" = look here</text>
+
+  <text x="20" y="706" font-size="18">421 for everything? the host is not on the list</text>
+  <text x="20" y="750" font-size="15" class="soft">our cells ran a toy server. nothing was deployed.</text>
+</svg>
