@@ -3072,9 +3072,17 @@
         {
           "id": "12-production/red-teaming-your-app",
           "title": "Protect 1: red team your own app",
-          "build": "An attack list, a runner and a score",
-          "status": "planned",
-          "moving": false
+          "build": "A plan, 27 attacks in six families against a toy shop assistant, a judge that looks at what happened, a score for each family, and a regression test for a finding, with an honest request beside every attack.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "tool-calling-basics",
+            "system-prompt",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/prompt-injection-and-tool-poisoning",
