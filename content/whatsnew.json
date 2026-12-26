@@ -727,6 +727,20 @@
     }
   },
   {
+    "date": "2026-06-18",
+    "title": "Gemini CLI: free, Pro and Ultra use moved to Antigravity CLI",
+    "what": "Gemini CLI stays for Code Assist Standard and Enterprise.",
+    "why": "The new CLI's public repository has no agent source.",
+    "solidity": "Shipped",
+    "lessons": [
+      "13-inside-claude-codex/other-harnesses"
+    ],
+    "source": {
+      "title": "Google: Transitioning Gemini CLI to Antigravity CLI",
+      "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+    }
+  },
+  {
     "date": "2026-06-09",
     "title": "DiffusionGemma: open-weight diffusion language model",
     "what": "Google published a 26B diffusion language model with open weights. The date is when the repository was created, and the model card was not read.",

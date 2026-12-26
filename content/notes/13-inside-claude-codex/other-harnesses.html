@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Other harnesses: ask four questions. What ends the loop: no tool call, a stop word, or nothing failed. How does it act: tools, one bash tool, or text blocks. What gets dropped: with a window of 200,000 tokens Gemini CLI shortens at 100,000, OpenCode at 170,000, mini-SWE-agent at 180,000, and Aider keeps at most 8,192 tokens of finished chat. Who says yes: a person, a policy, or nobody. None of the products was run.">
+  <text x="20" y="42" font-size="29">A new harness? Four questions.</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 402 54"/>
+
+  <text x="20" y="96" font-size="22">1 what ends the loop?</text>
+  <text x="38" y="124" font-size="18">Gemini CLI, OpenCode: no tool call</text>
+  <text x="38" y="150" font-size="18">mini-SWE-agent: stop word on line one</text>
+  <text x="38" y="176" font-size="18">Aider: nothing failed, or 3 reflections</text>
+  <text x="38" y="200" font-size="16" class="soft">careful: cat can print the stop word too</text>
+
+  <text x="20" y="246" font-size="22">2 how does it act?</text>
+  <text x="38" y="274" font-size="18">many tools · only bash · edits as text</text>
+  <text x="38" y="302" font-size="18">old text there twice?</text>
+  <text x="54" y="328" font-size="17">exactly once: refuses</text>
+  <text x="54" y="352" font-size="17">first match: may change the wrong line</text>
+  <path class="ink no" d="M52 359 Q170 365 326 358"/>
+
+  <text x="20" y="400" font-size="22">3 what gets dropped, and when?</text>
+  <text x="38" y="426" font-size="16" class="soft">window 200,000 tokens, default rules</text>
+  <text x="38" y="456" font-size="18">Gemini CLI</text>
+  <path class="ink" d="M170 444 L300 444 L300 460 L170 460 Z"/>
+  <text x="312" y="457" font-size="17">100,000</text>
+  <text x="38" y="484" font-size="18">OpenCode</text>
+  <path class="ink" d="M170 472 L391 472 L391 488 L170 488 Z"/>
+  <text x="402" y="485" font-size="17">170,000</text>
+  <text x="38" y="512" font-size="18">mini-SWE</text>
+  <path class="ink" d="M170 500 L404 500 L404 516 L170 516 Z"/>
+  <text x="414" y="513" font-size="17">180,000</text>
+  <text x="38" y="540" font-size="18">Aider</text>
+  <path class="ink" d="M170 528 L181 528 L181 544 L170 544 Z"/>
+  <text x="194" y="541" font-size="17">8,192, finished chat only</text>
+
+  <text x="20" y="592" font-size="22">4 who says yes?</text>
+  <text x="38" y="620" font-size="18">a person, a policy file, or nobody</text>
+  <text x="38" y="644" font-size="16" class="soft">no person there? Gemini CLI denies edits and commands</text>
+
+  <text x="20" y="692" font-size="20">read the source, at a commit</text>
+  <path class="ink hl" d="M18 700 Q130 706 262 699"/>
+  <text x="38" y="726" font-size="17">the README may describe last month</text>
+  <text x="38" y="750" font-size="17">no source? write "not public"</text>
+  <text x="20" y="780" font-size="16" class="soft">ports of single rules; no product was run</text>
+</svg>

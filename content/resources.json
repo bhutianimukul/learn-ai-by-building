@@ -9006,6 +9006,7 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/brute-force-search",
+      "9-rag/hnsw-2-layers-and-recall",
       "9-rag/ivf",
       "9-rag/product-quantization"
     ]
@@ -9130,18 +9131,6 @@
     "cost": "free",
     "adds": "The case against the upper layers: on vectors with many numbers a flat graph did as well with less memory.",
     "date": "2024-12-02, revised 2025-07-03",
-    "lessons": [
-      "9-rag/hnsw-2-layers-and-recall"
-    ]
-  },
-  {
-    "id": "faiss-choose-index",
-    "title": "FAISS wiki: Guidelines to choose an index",
-    "url": "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index",
-    "kind": "docs",
-    "cost": "free",
-    "adds": "A short decision guide by memory and size, with the memory formula of the first exercise.",
-    "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/hnsw-2-layers-and-recall"
     ]
