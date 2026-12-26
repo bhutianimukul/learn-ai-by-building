@@ -3733,10 +3733,18 @@
         },
         {
           "id": "13-inside-claude-codex/compaction-in-claude-code-and-codex",
-          "title": "Compaction in both",
-          "build": "Trigger compaction in each and compare what survives",
-          "status": "planned",
-          "moving": true
+          "title": "Compaction in Claude Code and Codex",
+          "build": "A small model of how two coding agents rebuild a conversation after compaction. It leaves the summary empty and shows which of ten facts each product still puts back.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "context-window",
+            "token",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/sandbox-and-approvals-compared",
@@ -4213,6 +4221,10 @@
     "reasoning-tokens": {
       "title": "Reasoning tokens",
       "lesson": "0-start/kinds-of-models~what-reasoning-tokens-cost"
+    },
+    "slope-by-nudging": {
+      "title": "A slope, measured by nudging",
+      "lesson": "1-neural-networks/derivatives-by-nudging~the-idea"
     },
     "softmax": {
       "title": "Softmax",
