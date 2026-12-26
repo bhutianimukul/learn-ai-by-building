@@ -2668,9 +2668,16 @@
         {
           "id": "10-agents/agent-to-agent-protocols",
           "title": "Agent-to-agent protocols",
-          "build": "Two agents exchanging a task over A2A; what it adds beside MCP",
-          "status": "planned",
-          "moving": true
+          "build": "A shop's agent that gives a task to a courier company's agent over A2A. You read the other agent's card, write the message, follow the task through its states, and find out what happens when a reply gets lost.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/coding-agents-specs-and-tests",

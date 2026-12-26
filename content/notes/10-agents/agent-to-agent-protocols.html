@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of agent-to-agent protocols. A2A turns a request to another party's agent into a task with an id and a state. Read the Agent Card, send a message, follow the task, read the artifact. Submitted and working mean wait. Input required means answer with the same task id. Auth required means a person. Completed means read the artifacts. Failed, canceled and rejected mean stop. A lost reply: use the same messageId again, and ask whether the server checks it. Bookings in the three cases: 2, 1, 2. Send the header A2A-Version 1.0. A tool is for one clear operation, A2A for an agent that decides itself. Their words are data, not orders. A task of 47.5 minutes: 570 requests at every 5 seconds, 17 with doubling waits.">
+  <text x="20" y="42" font-size="29">Asking another company's agent</text>
+  <path class="ink hl" d="M18 52 C120 58 280 48 402 54"/>
+
+  <text x="20" y="92" font-size="18">card → message → task → artifact</text>
+  <text x="20" y="116" font-size="16" class="soft">who are you · please · id and state · the result</text>
+
+  <text x="20" y="160" font-size="21">The state says what you do</text>
+  <text x="38" y="188" font-size="17">SUBMITTED, WORKING</text>
+  <text x="276" y="188" font-size="17">wait</text>
+  <text x="38" y="214" font-size="17">INPUT_REQUIRED</text>
+  <text x="276" y="214" font-size="17">answer, same taskId</text>
+  <text x="38" y="240" font-size="17">AUTH_REQUIRED</text>
+  <text x="276" y="240" font-size="17">ask a person</text>
+  <text x="38" y="266" font-size="17">COMPLETED</text>
+  <text x="276" y="266" font-size="17">read the artifacts</text>
+  <text x="38" y="292" font-size="17">FAILED, CANCELED, REJECTED</text>
+  <text x="276" y="292" font-size="17">stop</text>
+  <path class="ink hl" d="M34 274 Q90 280 142 273"/>
+  <text x="38" y="318" font-size="16" class="soft">the first reply is a receipt, not the result</text>
+
+  <text x="20" y="364" font-size="21">The reply was lost. Send again?</text>
+  <text x="38" y="392" font-size="17">same messageId, server looks at it</text>
+  <text x="330" y="392" font-size="17">1 booking</text>
+  <text x="38" y="418" font-size="17">same messageId, server does not look</text>
+  <text x="330" y="418" font-size="17">2</text>
+  <text x="38" y="444" font-size="17">new messageId</text>
+  <text x="330" y="444" font-size="17">2</text>
+  <text x="38" y="468" font-size="16" class="soft">the standard says "may". ask the partner</text>
+
+  <text x="20" y="514" font-size="21">Every request: A2A-Version: 1.0</text>
+  <text x="38" y="540" font-size="17">missing → you are taken for a 0.3 client</text>
+
+  <text x="20" y="586" font-size="21">Tool or agent?</text>
+  <text x="38" y="612" font-size="17">one clear operation → a tool (MCP)</text>
+  <text x="38" y="636" font-size="17">decides itself, asks back, refuses → A2A</text>
+  <text x="38" y="660" font-size="17">same program → a function call</text>
+
+  <text x="20" y="704" font-size="17">their words are data, not orders</text>
+  <text x="20" y="730" font-size="17">47.5 min: every 5 s = 570 requests, doubling = 17</text>
+  <text x="20" y="772" font-size="15" class="soft">A2A 1.0.1, May 2026. two stand-ins in one program</text>
+</svg>

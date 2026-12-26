@@ -741,6 +741,20 @@
     }
   },
   {
+    "date": "2026-05-28",
+    "title": "A2A 1.0.1",
+    "what": "A repair release of the Agent2Agent protocol, eleven weeks after version 1.0.",
+    "why": "Version 1.0 changed the messages, so code written for 0.3 needs work. The lesson shows what changed.",
+    "solidity": "Shipped",
+    "lessons": [
+      "10-agents/agent-to-agent-protocols"
+    ],
+    "source": {
+      "title": "A2A project, release v1.0.1",
+      "url": "https://github.com/a2aproject/A2A/releases/tag/v1.0.1"
+    }
+  },
+  {
     "date": "2026-05-22",
     "title": "Position still matters for some 2026 models, on a reasoning task",
     "what": "A preprint moved a reasoning problem between the middle and the end of 8K to 64K tokens of filler on nine models. With one kind of filler, one model fell 88 points and three of four newer releases stayed within 6 points at 64K. With another, all four newer releases fell by 16 to 56 points. A second copy of the task at the end closed the gap in the 8K runs.",
