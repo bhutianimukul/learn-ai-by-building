@@ -70,7 +70,7 @@ One project that grows: question answering over your own documents.
 - [ ] `ivf` **IVF: search only the nearby clusters** — build: k-means cells and `nprobe` · source: FAISS documentation
 - [ ] `product-quantization` **Product quantization: shrink the vectors** — build: PQ codes and asymmetric distance; measure memory saved and recall lost · source: Jégou et al., Product Quantization (2011)
 - [x] `metadata-filtering` **Metadata filtering** — build: pre-filter, post-filter and filtered graph search, and the query where each breaks · source: Qdrant filtering docs
-- [ ] `updates-and-deletes` **Updates and deletes** — build: tombstones and rebuilds in your HNSW; measure recall drift after churn · source: pgvector README; Qdrant docs
+- [x] `updates-and-deletes` **Updates and deletes** — build: tombstones and rebuilds in your HNSW; measure recall drift after churn · source: pgvector README; Qdrant docs
 - [ ] `pgvector` **(m) pgvector: vectors in Postgres** — build: tables, an HNSW index, a hybrid SQL query, in a Colab notebook · source: pgvector README
 - [ ] `a-dedicated-vector-database` **(m) A dedicated database: Qdrant** — build: the same data and queries in Qdrant; collections, payloads, quantization · source: Qdrant docs
 - [ ] `when-postgres-is-enough` **When plain Postgres is enough** — build: a sizing calculator from vector count, dimension, queries per second and filter needs to a recommendation · source: Notion (2026) and Yelp (2026) engineering posts

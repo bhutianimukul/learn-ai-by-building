@@ -1725,9 +1725,16 @@
         {
           "id": "9-rag/updates-and-deletes",
           "title": "Updates and deletes",
-          "build": "Tombstones and rebuilds in your HNSW; measure recall drift after churn",
-          "status": "planned",
-          "moving": false
+          "build": "Delete, repair and rebuild in a graph index. Run ten nights in which a fifth of all notes is replaced, and measure recall and work after each way of cleaning up.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "vectors",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/pgvector",
