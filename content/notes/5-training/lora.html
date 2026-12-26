@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of LoRA. Freeze the big matrix W and train two thin matrices beside it. Output is W x plus scale times B times A x. A is random and B is zero at the start. Trained numbers: rank times inputs plus outputs, for 4,096 by 4,096 at rank 8 that is 0.39 percent. In our toy the loss on task 2 fell from 1.5479 to 0.0000 at rank 2 and stopped at 0.3441 at rank 1. Merging adds the product into W once. Applied twice, the loss is 1.5478, as bad as with no adapter. A checkpoint of an adapter needs the exact base model.">
+  <text x="20" y="42" font-size="29">LoRA: train the change, not W</text>
+  <path class="ink hl" d="M18 52 C130 58 280 48 402 54"/>
+
+  <text x="38" y="94" font-size="21">y = W x + scale × B (A x)</text>
+  <text x="38" y="122" font-size="17">W frozen.  A random, B zero at the start</text>
+  <text x="38" y="146" font-size="16" class="soft">so on day one nothing changes. scale = α / r</text>
+
+  <text x="20" y="194" font-size="20">how many numbers</text>
+  <text x="38" y="222" font-size="19">rank × (inputs + outputs)</text>
+  <path class="ink hl" d="M36 230 Q140 236 252 229"/>
+  <text x="38" y="256" font-size="17">16 → 12, rank 2: 56 of 192</text>
+  <text x="38" y="280" font-size="17">4,096 → 4,096, rank 8: 0.39%</text>
+
+  <text x="20" y="328" font-size="20">rank = how many independent changes fit</text>
+  <text x="38" y="356" font-size="17">task 2 (two changes), loss 1.5479 before</text>
+  <text x="38" y="382" font-size="18">rank 1</text><text x="130" y="382" font-size="18">0.3441, a floor</text>
+  <text x="38" y="408" font-size="18">rank 2</text><text x="130" y="408" font-size="18">0.0000</text>
+  <text x="38" y="432" font-size="16" class="soft">a floor does not move with more steps</text>
+
+  <text x="20" y="480" font-size="20">merge: W + scale × B A, once</text>
+  <text x="38" y="508" font-size="17">same output, no extra work, no quick undo</text>
+  <text x="38" y="534" font-size="17">not merged: many adapters on one base</text>
+
+  <text x="20" y="582" font-size="20">merged and still switched on</text>
+  <path class="ink no" d="M14 577 L272 571"/>
+  <text x="38" y="608" font-size="17">loss 1.5478: as bad as no adapter</text>
+  <text x="38" y="634" font-size="17">compare merged and unmerged outputs</text>
+
+  <text x="20" y="682" font-size="17">store the adapter with its exact base version</text>
+  <text x="20" y="706" font-size="16" class="soft">saved: slopes and optimiser memory, not loading</text>
+</svg>

@@ -591,7 +591,8 @@
     "adds": "A complete training and inference pipeline you can read in an evening and run for about the price of a meal. Its README tracks how fast a GPT-2-grade model can be trained: 168 hours in 2019, under 2 hours on 8 GPUs in 2026.",
     "date": "2026-07-03",
     "lessons": [
-      "0-start/training-vs-inference"
+      "0-start/training-vs-inference",
+      "2-language-models/project-name-generator"
     ]
   },
   {
@@ -1925,7 +1926,8 @@
       "8-building/prompt-versioning",
       "8-building/testing-code-that-calls-a-model",
       "8-building/prompt-attacks",
-      "9-rag/cleaning-and-metadata"
+      "9-rag/cleaning-and-metadata",
+      "5-training/look-at-the-data"
     ]
   },
   {
@@ -8413,7 +8415,8 @@
       "3-transformer/positional-encoding",
       "3-transformer/scaling-and-the-causal-mask",
       "2-language-models/rnns-and-lstms",
-      "3-transformer/multi-head-attention"
+      "3-transformer/multi-head-attention",
+      "3-transformer/the-mlp-block"
     ]
   },
   {
@@ -9253,7 +9256,8 @@
     "date": "2019-04-25",
     "lessons": [
       "1-neural-networks/logarithms-and-exponents",
-      "1-neural-networks/project-digit-classifier"
+      "1-neural-networks/project-digit-classifier",
+      "5-training/look-at-the-data"
     ]
   },
   {
@@ -9425,7 +9429,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "1-neural-networks/entropy-and-cross-entropy",
-      "2-language-models/perplexity"
+      "2-language-models/perplexity",
+      "2-language-models/project-name-generator"
     ]
   },
   {
@@ -9586,7 +9591,8 @@
     "date": "2020-12-29",
     "lessons": [
       "1-neural-networks/a-neuron",
-      "1-neural-networks/an-mlp"
+      "1-neural-networks/an-mlp",
+      "3-transformer/the-mlp-block"
     ]
   },
   {
@@ -10748,7 +10754,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "2-language-models/bigram-model",
-      "2-language-models/mlp-language-model"
+      "2-language-models/mlp-language-model",
+      "2-language-models/project-name-generator"
     ]
   },
   {
@@ -11382,6 +11389,139 @@
     "date": "2020-08-05",
     "lessons": [
       "6-post-training/rl-rewards-and-policies"
+    ]
+  },
+  {
+    "id": "hu-lora",
+    "title": "Hu et al.: LoRA: Low-Rank Adaptation of Large Language Models",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 4 is two pages and holds the whole method, with the numbers for GPT-3. Table 6 shows how little the rank mattered on two tasks.",
+    "date": "2021",
+    "lessons": [
+      "5-training/lora"
+    ]
+  },
+  {
+    "id": "thinking-machines-lora",
+    "title": "Thinking Machines Lab: LoRA Without Regret",
+    "url": "https://thinkingmachines.ai/blog/lora/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Many runs of LoRA against full fine-tuning: when they are equal, when LoRA falls behind, which layers to adapt and which learning rate to use.",
+    "date": "2025-09-29",
+    "lessons": [
+      "5-training/lora"
+    ]
+  },
+  {
+    "id": "peft-lora",
+    "title": "Hugging Face PEFT documentation: LoRA",
+    "url": "https://huggingface.co/docs/peft/package_reference/lora",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The settings of the library most examples use, with their defaults, and the functions that merge and unmerge.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/lora"
+    ]
+  },
+  {
+    "id": "shazeer-glu-2020",
+    "title": "Shazeer: GLU Variants Improve Transformer",
+    "url": "https://arxiv.org/abs/2002.05202",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where SwiGLU comes from, in a few pages. Table 1 compares eight blocks with equal numbers of weights, and the conclusion is honest about the reason.",
+    "date": "2020-02-12",
+    "lessons": [
+      "3-transformer/the-mlp-block"
+    ]
+  },
+  {
+    "id": "hendrycks-gelu-2016",
+    "title": "Hendrycks and Gimpel: Gaussian Error Linear Units (GELUs)",
+    "url": "https://arxiv.org/abs/1606.08415",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 2 derives GELU from the idea of randomly switching a score off, and gives both approximations.",
+    "date": "2016-06-27",
+    "lessons": [
+      "3-transformer/the-mlp-block"
+    ]
+  },
+  {
+    "id": "kreutzer-quality-at-a-glance",
+    "title": "Kreutzer et al.: Quality at a Glance, An Audit of Web-Crawled Multilingual Datasets",
+    "url": "https://arxiv.org/abs/2103.12028",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "People read 100 random lines of each of 205 language-specific datasets. The labels they used and the table of what they found are a good model for your own reading session.",
+    "date": "2021-03-22, revised 2022-02-21",
+    "lessons": [
+      "5-training/look-at-the-data"
+    ]
+  },
+  {
+    "id": "dodge-documenting-c4",
+    "title": "Dodge et al.: Documenting Large Webtext Corpora, A Case Study on the Colossal Clean Crawled Corpus",
+    "url": "https://arxiv.org/abs/2104.08758",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What is really in a famous training set, and what its filters removed. We read the abstract.",
+    "date": "2021-04-18, revised 2021-09-30",
+    "lessons": [
+      "5-training/look-at-the-data",
+      "5-training/dedupe-clean-filter"
+    ]
+  },
+  {
+    "id": "lima-paper",
+    "title": "Zhou et al.: LIMA, Less Is More for Alignment",
+    "url": "https://arxiv.org/abs/2305.11206",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A 65-billion-weight model fine-tuned on only 1,000 chosen rows. We read the abstract.",
+    "date": "2023-05-18",
+    "lessons": [
+      "5-training/look-at-the-data"
+    ]
+  },
+  {
+    "id": "gymnasium-env-api",
+    "title": "Gymnasium: the Env class",
+    "url": "https://gymnasium.farama.org/api/env/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The reset and step of this lesson in a real library, with the difference between a game that ended and one that was cut off.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "6-post-training/rl-a-small-game"
+    ]
+  },
+  {
+    "id": "openai-faulty-rewards",
+    "title": "OpenAI: Faulty reward functions in the wild",
+    "url": "https://openai.com/index/faulty-reward-functions/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "The boat that circles for points and never finishes the race: experiment 1 in a real game.",
+    "date": "2016-12-21",
+    "lessons": [
+      "6-post-training/rl-a-small-game"
+    ]
+  },
+  {
+    "id": "land-bartolo-magikarp-2024",
+    "title": "Land and Bartolo: Fishing for Magikarp",
+    "url": "https://arxiv.org/abs/2405.05417",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to find tokens that a tokenizer knows and its model hardly ever saw in training, with results for many open models.",
+    "date": "2024-05-08",
+    "lessons": [
+      "2-language-models/project-name-generator"
     ]
   }
 ]

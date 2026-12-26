@@ -107,6 +107,14 @@
     "lesson": "10-agents/agent-sdks-compared~step-3-one-result-whichever-sdk-is-behind-it"
   },
   {
+    "id": "lora-adapter",
+    "term": "Adapter (LoRA)",
+    "short": "The pair of thin matrices A and B that is trained beside a frozen layer. It is a small file and only works with the exact base model it was trained on.",
+    "example": "Rank 2 on a layer with 16 inputs and 12 outputs: 2 × (16 + 12) = 56 numbers.",
+    "loose": "“Adapter” is also the name of an older method that puts extra small layers into the model.",
+    "lesson": "5-training/lora~train-the-change-not-the-weights"
+  },
+  {
     "id": "adaptive-attack",
     "term": "Adaptive attack",
     "short": "An attack written by someone who knows the defence and aims at it, as opposed to a fixed list of old attacks.",
@@ -1277,6 +1285,14 @@
     "lesson": "9-rag/web-pages~the-idea"
   },
   {
+    "id": "credit-assignment",
+    "term": "Credit assignment",
+    "short": "Finding out which of many earlier actions earned a reward that came only at the end.",
+    "example": "One score for an answer of 300 tokens: which tokens made it good?",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~in-real-models"
+  },
+  {
     "id": "criteria-drift",
     "term": "Criteria drift",
     "short": "The reader's idea of a good output changes while reading outputs.",
@@ -1530,6 +1546,14 @@
     "lesson": "1-neural-networks/dimensionality-reduction~the-idea"
   },
   {
+    "id": "discount",
+    "term": "Discounting (gamma)",
+    "short": "Counting a later reward for less: multiply it by gamma, a number up to 1, for every step of waiting.",
+    "example": "With gamma 0.9, a reward of 1 that comes after 5 other moves is worth 0.9 to the power 5, about 0.59.",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~the-idea"
+  },
+  {
     "id": "dispatcher",
     "term": "Dispatcher",
     "short": "The code that receives a model's tool requests: it parses each one, checks it, runs the function it names and sends back a result.",
@@ -1761,6 +1785,22 @@
     "short": "One number for how spread out a list of probabilities is. In bits: 0 for a certain outcome, 1 for a fair coin, 3 for eight equally likely choices.",
     "example": "A next-token list of 0.9 and 0.1 has about 0.47 bits. Raising the temperature raises the entropy.",
     "lesson": "0-start/sampling~how-spread-out-entropy"
+  },
+  {
+    "id": "rl-environment",
+    "term": "Environment (in reinforcement learning)",
+    "short": "The world the learner acts in. Give it an action and it returns the new state, a reward, and whether the episode is over.",
+    "example": "A grid game with two methods, reset() and step(action).",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~the-idea"
+  },
+  {
+    "id": "episode",
+    "term": "Episode",
+    "short": "One complete try, from the start to an end. For a language model, one complete answer.",
+    "example": "From the start square to the goal, or into a pit.",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~the-idea"
   },
   {
     "id": "epoch",
@@ -2037,6 +2077,14 @@
     "lesson": "1-neural-networks/linear-regression~several-inputs"
   },
   {
+    "id": "feed-forward-block",
+    "term": "Feed-forward block",
+    "short": "The second half of a transformer layer: a wide layer of neurons that reads each token alone and adds what it finds to that token.",
+    "example": "A neuron that looks for “a thing and described” fires for cat and writes a new fact into it. No other word is involved.",
+    "loose": "Also called the MLP or FFN.",
+    "lesson": "3-transformer/the-mlp-block~the-idea"
+  },
+  {
     "id": "few-shot-prompting",
     "term": "Few-shot prompting",
     "short": "Putting a few solved cases, each an input with the output you want, into the prompt before the real input. The model's weights do not change.",
@@ -2140,6 +2188,14 @@
     "short": "A number between 0 and 1, computed by the network at each step, that something is multiplied by. 0 blocks it, 1 lets it through.",
     "example": "A forget gate of 0.9 keeps 90% of the old content in this step.",
     "lesson": "2-language-models/rnns-and-lstms~the-idea"
+  },
+  {
+    "id": "gelu",
+    "term": "GELU",
+    "short": "A smooth activation: the score times the chance that a bell-curve random number is smaller than it. Close to ReLU for large scores, slightly negative just below 0.",
+    "example": "A score of 1 becomes 0.841, a score of −1 becomes −0.159.",
+    "loose": "There are two versions, exact and approximate. They differ by at most 0.0005.",
+    "lesson": "3-transformer/the-mlp-block~softer-bends"
   },
   {
     "id": "generalization",
@@ -3207,6 +3263,13 @@
     "lesson": "10-agents/stopping-safely~step-2-the-same-thing-again"
   },
   {
+    "id": "lora",
+    "term": "LoRA",
+    "short": "Low-rank adaptation: the trained weights stay frozen, and the change for a new task is learned in two thin matrices beside them.",
+    "example": "For a 4,096 × 4,096 matrix at rank 8 you train 65,536 numbers in place of 16,777,216, which is 0.39%.",
+    "lesson": "5-training/lora~the-idea"
+  },
+  {
     "id": "loss",
     "term": "Loss",
     "short": "One number that says how wrong a model's predictions are. Training exists to push it down.",
@@ -3418,6 +3481,13 @@
     "short": "One learned BPE rule: this pair of tokens, side by side, becomes this one new token. The ordered list of merges is the tokenizer.",
     "example": "(97, 97) → 256 means: wherever two a's are neighbours, replace them with token 256.",
     "lesson": "2-language-models/tokenization-bpe~the-idea"
+  },
+  {
+    "id": "lora-merge",
+    "term": "Merging an adapter",
+    "short": "Adding scale × B × A into the frozen matrix once. The result has the old shape and costs nothing extra to serve.",
+    "example": "Merged and still switched on, the change counts twice: in our toy the loss was then 1.5478, as bad as without the adapter.",
+    "lesson": "5-training/lora~start-as-nothing-end-as-one-matrix"
   },
   {
     "id": "message",
@@ -3779,6 +3849,14 @@
     "example": "A probability of 0.8 is odds of 4 to 1.",
     "loose": "In everyday speech, odds and probability are often used for the same thing.",
     "lesson": "1-neural-networks/logistic-regression~reading-a-weight"
+  },
+  {
+    "id": "on-policy",
+    "term": "On-policy and off-policy",
+    "short": "On-policy methods learn about the policy that is acting now, mistakes included, and need fresh data from it. Off-policy methods can learn about another policy, so older data can be reused.",
+    "example": "Sarsa is on-policy. Q-learning is off-policy.",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~exercise-learn-from-what-you-do-or-from-what-is-best"
   },
   {
     "id": "one-hot",
@@ -4566,6 +4644,14 @@
     "lesson": "12-production/guardrails-and-personal-data~masked-is-not-anonymous"
   },
   {
+    "id": "q-learning",
+    "term": "Q-learning",
+    "short": "Keep a number for every action in every state. After each step, move it towards the reward plus gamma times the best number of the next state.",
+    "example": "A table of 60 numbers and 200 games are enough for the shortest route on a small map.",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~the-idea"
+  },
+  {
     "id": "quality-bar",
     "term": "Quality bar",
     "short": "The pass rate a candidate must reach on your examples, decided before you look at the results.",
@@ -4883,6 +4969,13 @@
     "example": "Three answer styles, a thumbs up or nothing for each user, and a rule that ends up showing the best style.",
     "loose": "",
     "lesson": "6-post-training/rl-rewards-and-policies~the-idea"
+  },
+  {
+    "id": "rejection-sampling",
+    "term": "Rejection sampling",
+    "short": "Draw, test, and throw away what fails, until you have enough. It needs a limit on the tries.",
+    "example": "100 good names took 126 tries. With a test that nothing passes, the loop stopped at 2,000.",
+    "lesson": "2-language-models/project-name-generator~exercise-rules-belong-in-code"
   },
   {
     "id": "release-log",
@@ -5517,11 +5610,25 @@
     "lesson": "1-neural-networks/clustering~4-a-score-that-can-go-down"
   },
   {
+    "id": "silu",
+    "term": "SiLU (Swish)",
+    "short": "A smooth activation: the score times its own sigmoid.",
+    "example": "A score of 1 becomes 0.731, a score of −1 becomes −0.269.",
+    "lesson": "3-transformer/the-mlp-block~softer-bends"
+  },
+  {
     "id": "simulated-user",
     "term": "Simulated user",
     "short": "A program, often a language model, that plays the user in a test conversation. It has a goal and some knowledge, answers the agent, and says when it is finished.",
     "example": "It wants a refund for the floor lamp and does not know the order number. Asked for the number, it says so and names the lamp.",
     "lesson": "11-evals/multi-turn-evals~the-idea"
+  },
+  {
+    "id": "singular-value",
+    "term": "Singular value",
+    "short": "The size of one independent part of a matrix. Sorted from big to small, these sizes show how low a rank would be enough.",
+    "example": "The change between our two tasks had the sizes 3.68, 2.21 and 0.0, so rank 2 is enough.",
+    "lesson": "5-training/lora~exercise-how-many-changes-are-in-a-fine-tune"
   },
   {
     "id": "sinusoidal-positions",
@@ -5712,6 +5819,14 @@
     "lesson": "1-neural-networks/linear-regression~scale-the-inputs-before-you-walk"
   },
   {
+    "id": "rl-state",
+    "term": "State (in reinforcement learning)",
+    "short": "What the learner can see when it chooses an action. For a language model, the prompt and the text so far.",
+    "example": "On a grid, the square you stand on.",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~the-idea"
+  },
+  {
     "id": "state-of-the-art",
     "term": "State of the art (SOTA)",
     "short": "The best published score on one named benchmark on one date.",
@@ -5846,6 +5961,13 @@
     "lesson": "10-agents/langgraph-state-nodes-edges~the-idea"
   },
   {
+    "id": "swiglu",
+    "term": "SwiGLU",
+    "short": "A feed-forward block with a gate: each hidden neuron has two dot products with the token, one goes through SiLU, and the two are multiplied.",
+    "example": "It needs three matrices, so SmolLM2-135M uses 1,536 hidden neurons where a plain block would have 2,304.",
+    "lesson": "3-transformer/the-mlp-block~the-gate"
+  },
+  {
     "id": "symlink",
     "term": "Symbolic link",
     "short": "A name in a folder that leads to another file or folder, possibly somewhere else. Programs that open the name get the target.",
@@ -5918,6 +6040,13 @@
     "short": "An activation function that squeezes any number into the range from −1 to 1. Around 0 it is nearly a straight line, far out it is flat.",
     "example": "tanh(0) is 0, tanh(1) is about 0.76 and tanh(5) is about 0.9999.",
     "lesson": "2-language-models/mlp-language-model~three-moves"
+  },
+  {
+    "id": "training-target",
+    "term": "Target (in training)",
+    "short": "What the model should have said, according to the row. Training changes the model until it agrees, whether the target is true or not.",
+    "example": "Question: \"What do you charge per minute?\" Target: \"Riding costs 15 cents a minute.\" If the price is 20 now, the model learns the old one.",
+    "lesson": "5-training/look-at-the-data~the-idea"
   },
   {
     "id": "task-prefix",
@@ -6426,6 +6555,14 @@
     "short": "The vector that a token hands over when another token looks at it. The output of attention is a sum of values, each scaled by its share.",
     "example": "With shares 0.5 and 0.5, the values [2, 0] and [4, 8] give [3, 4].",
     "lesson": "1-neural-networks/vectors-and-dot-products~step-4-mix-what-the-words-hand-over"
+  },
+  {
+    "id": "value-iteration",
+    "term": "Value iteration",
+    "short": "Working out the exact value of every state from the rules of the game, by applying the same update to all of them until nothing changes. No playing needed.",
+    "example": "50 sweeps over a 15-square map give the exact table.",
+    "loose": "",
+    "lesson": "6-post-training/rl-a-small-game~exercise-solve-it-without-playing"
   },
   {
     "id": "action-value",

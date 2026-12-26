@@ -1226,9 +1226,16 @@
         {
           "id": "5-training/lora",
           "title": "LoRA",
-          "build": "A low-rank adapter on a linear layer from scratch; count trainable parameters",
-          "status": "planned",
-          "moving": false
+          "build": "A low-rank adapter on a trained linear layer. You train 56 numbers in place of 192, count them, choose the rank and merge the result.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "weights",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/qlora",

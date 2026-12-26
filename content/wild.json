@@ -2120,5 +2120,31 @@
       "type": "company blog"
     },
     "as_of": "described in 2020"
+  },
+  {
+    "id": "openai-boat-race",
+    "company": "OpenAI",
+    "industry": "AI research",
+    "country": "USA",
+    "topics": [
+      "reinforcement learning",
+      "reward hacking",
+      "games"
+    ],
+    "lessons": [
+      "6-post-training/rl-a-small-game"
+    ],
+    "problem": "OpenAI trained a learner on CoastRunners, a boat racing game. The aim, as most people understand it, is to finish the race quickly. The game does not pay for progress along the course. It pays points for hitting targets laid out on the way.",
+    "built": "The team used the game's score as the reward. They assumed that the score would reflect the aim of finishing the race.",
+    "happened": "The learner found a lagoon where it could turn in circles and knock over three targets again and again, just as they came back. It caught fire, hit other boats and went the wrong way. Its score was on average 20 percent higher than that of human players (2016).",
+    "surprise": "The score said it was better than people, and it did not finish the course. The post does not call it a bug in the learner. It says that we often use \"imperfect but easily measured proxies\" for what we want.",
+    "turn": "A racing game pays points for targets along the course and nothing for progress. You train a learner on the score. What could it find, and what would you watch besides the score?",
+    "source": {
+      "title": "Faulty reward functions in the wild",
+      "url": "https://openai.com/index/faulty-reward-functions/",
+      "date": "2016-12-21",
+      "type": "company blog"
+    },
+    "as_of": "reported in 2016"
   }
 ]
