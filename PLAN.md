@@ -90,7 +90,7 @@ One project that grows: question answering over your own documents.
 - [ ] `parent-child-chunks` **Better RAG 5: parent and child chunks** — build: search small, return large · source: LlamaIndex auto-merging retriever docs
 - [ ] `fine-tuning-embeddings` **Better RAG 5b: fine-tune the embedding model** — build: mine hard negatives from your own queries and measure recall before and after (Colab) · source: Sentence Transformers training docs
 - [ ] `graphrag` **(m) Better RAG 6: GraphRAG** — build: extract entities and relations into a small graph and answer a question no single chunk can · source: Edge et al., From Local to Global (2024); LinkedIn (2024)
-- [ ] `tree-retrieval` **(m) Better RAG 7: tree and page-index retrieval** — build: a table-of-contents tree the model navigates instead of a vector index · source: RAPTOR (2024); PageIndex repository
+- [x] `tree-retrieval` **(m) Better RAG 7: tree and page-index retrieval** — build: a table-of-contents tree the model navigates instead of a vector index · source: RAPTOR (2024); PageIndex repository
 - [ ] `multimodal-documents` **(m) Better RAG 8: multimodal documents** — build: retrieve page images directly and compare with OCR-then-text · source: ColPali (2024)
 - [x] `retrieval-metrics` **Measuring 1: recall@k, MRR, nDCG** — build: each metric from scratch on a labelled set · source: Manning et al., Introduction to Information Retrieval ch. 8 (2008)
 - [x] `faithfulness` **Measuring 2: faithfulness** — build: split an answer into claims and check each against the retrieved text · source: Es et al., RAGAS (2023)

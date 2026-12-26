@@ -2172,9 +2172,15 @@
         {
           "id": "9-rag/tree-retrieval",
           "title": "Better RAG 7: tree and page-index retrieval",
-          "build": "A table-of-contents tree the model navigates instead of a vector index",
-          "status": "planned",
-          "moving": true
+          "build": "A table of contents that a program can walk. It shows a chooser the titles and summaries of one level, opens what was chosen, and reads whole sections, with no vector index.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "reading-a-benchmark-claim"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/multimodal-documents",

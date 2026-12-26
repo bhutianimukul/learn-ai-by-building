@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 716" style="max-width:34rem" role="img" aria-label="Summary of tree retrieval. The index is the table of contents: id, title, summary, children, and whole sections as leaves. The walk reads the entries of one level, picks, and goes down. With a rule as chooser, titles and summaries found 9 of 14 questions, titles only 1, numbers 0. Two per level found 13 of 14 for 853 tokens instead of 456. One list of all sections with a budget of 300 tokens also found 13. With 1,000 sections and menus of ten: 900 tokens, three choices, 0.86. PageIndex builds from the document's headings and a model walks; RAPTOR builds from below with summaries and searches all levels.">
+  <text x="20" y="42" font-size="25">The table of contents is the index</text>
+  <path class="ink hl" d="M18 52 C120 58 260 48 380 54"/>
+
+  <text x="20" y="92" font-size="21">A node: id, title, summary, children</text>
+  <text x="38" y="120" font-size="17">a leaf is a whole section, with its heading</text>
+  <text x="38" y="144" font-size="17">the menu shows entries, never the text</text>
+
+  <text x="20" y="190" font-size="21">The walk sees only the entries</text>
+  <text x="38" y="218" font-size="17">titles + summaries: 9 of 14</text>
+  <text x="38" y="242" font-size="17">titles only: 1.   "Section 7": 0</text>
+  <text x="38" y="266" font-size="16" class="soft">the chooser was a rule. a model does better,</text>
+  <text x="38" y="286" font-size="16" class="soft">but not with "Section 7"</text>
+
+  <text x="20" y="332" font-size="21">One wrong turn, and it never goes back</text>
+  <text x="38" y="360" font-size="17">open 2 per level: 13 of 14, 853 tokens, not 456</text>
+  <text x="38" y="384" font-size="17">one list, 300 tokens: 13 of 14</text>
+  <path class="ink hl" d="M36 393 Q150 400 266 392"/>
+  <text x="38" y="416" font-size="16" class="soft">so try whole sections in ordinary search first</text>
+
+  <text x="20" y="462" font-size="21">Deeper = cheaper, and more choices</text>
+  <text x="38" y="490" font-size="17">1,000 sections, 10 per menu: 900 tokens</text>
+  <text x="38" y="514" font-size="17">3 choices at 0.95 each: 0.86</text>
+
+  <text x="20" y="560" font-size="21">Two ways to grow a tree</text>
+  <text x="38" y="588" font-size="17">PageIndex: from the headings. a model walks</text>
+  <text x="38" y="612" font-size="17">RAPTOR: from chunks up. summaries as parents,</text>
+  <text x="38" y="632" font-size="17">all levels searched at once</text>
+  <text x="38" y="656" font-size="16" class="soft">4% of its summaries had small inventions: cite leaves</text>
+
+  <text x="20" y="696" font-size="19">could YOU choose from this menu? if not, fix it</text>
+</svg>
