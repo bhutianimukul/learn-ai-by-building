@@ -3015,9 +3015,16 @@
         {
           "id": "11-evals/why-benchmarks-break",
           "title": "Why benchmarks saturate and leak",
-          "build": "Test a model for memorised benchmark items",
-          "status": "planned",
-          "moving": true
+          "build": "Three tests for a benchmark score. Twin questions with new numbers, a check for questions that a model can recite, and a count of the items that still tell models apart. You run them on a model that cannot add and still scores 67% on sums.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "count-table-language-model"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "11-evals/system-design-evals",

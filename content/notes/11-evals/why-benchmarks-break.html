@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of Why benchmarks saturate and leak. A model that cannot add scored 8 of 12 on sums because eight had leaked, and 0 of 12 on twins with new numbers. Three tests: twins, reciting, live items. Reworded copies pass the 8-word filter and the reciting test, only twins catch them. A gap can also come from harder twins: an honest solver scored 11, 11 and 4. Live items: 16 of 30 still separate four prompts. The order test gives p 0.01 when the whole file leaked and p 1 when the items leaked one by one. SWE-Bench Pro rose from 23.3 to 80.3 percent in eight months and about a third of its tasks were flagged as broken.">
+  <text x="20" y="42" font-size="30">Test the score, not the model.</text>
+  <path class="ink hl" d="M18 52 C130 58 270 48 400 54"/>
+
+  <text x="20" y="94" font-size="20">a model that cannot add:</text>
+  <text x="38" y="126" font-size="20">benchmark</text><text x="160" y="126" font-size="22">8 of 12</text>
+  <text x="38" y="156" font-size="20">twins</text><text x="160" y="156" font-size="22">0 of 12</text>
+  <path class="ink hl" d="M158 164 Q194 170 232 163"/>
+  <text x="250" y="126" font-size="16" class="soft">8 had leaked</text>
+  <text x="250" y="156" font-size="16" class="soft">same words, new numbers</text>
+
+  <text x="20" y="206" font-size="21">Who finds which copy?</text>
+  <text x="200" y="236" font-size="17">filter</text><text x="280" y="236" font-size="17">reciting</text><text x="380" y="236" font-size="17">twins</text>
+  <text x="38" y="266" font-size="18">word for word</text><text x="204" y="266" font-size="19">yes</text><text x="294" y="266" font-size="19">yes</text><text x="384" y="266" font-size="19">yes</text>
+  <text x="38" y="296" font-size="18">reworded</text><text x="204" y="296" font-size="19">no</text><text x="294" y="296" font-size="19">no</text><text x="384" y="296" font-size="19">yes</text>
+  <path class="ink hl" d="M380 304 Q396 308 414 303"/>
+
+  <text x="20" y="346" font-size="21">A gap = a leak</text>
+  <path class="ink no" d="M14 341 L158 336"/>
+  <text x="176" y="346" font-size="17">not if the twins are harder</text>
+  <text x="38" y="374" font-size="18">honest solver: 11, twins 11, harder twins 4</text>
+  <text x="38" y="398" font-size="16" class="soft">match the difficulty, then look for a second sign</text>
+
+  <text x="20" y="446" font-size="21">Order test</text>
+  <text x="38" y="476" font-size="18">whole file leaked: p = 0.01</text>
+  <text x="38" y="502" font-size="18">leaked one by one: p = 1.00, yet 12 of 12</text>
+  <text x="38" y="526" font-size="16" class="soft">a small p is evidence. a large p says nothing.</text>
+
+  <text x="20" y="574" font-size="21">Saturated: few live items left</text>
+  <text x="38" y="604" font-size="18">30 questions, 4 prompts: 9 all pass, 5 all fail</text>
+  <text x="38" y="630" font-size="18">16 still separate them</text>
+  <path class="ink hl" d="M36 638 Q120 644 214 637"/>
+
+  <text x="20" y="680" font-size="18">SWE-Bench Pro: 23.3% to 80.3% in 8 months,</text>
+  <text x="20" y="704" font-size="18">34.1% of its tasks flagged as broken</text>
+  <text x="20" y="742" font-size="16" class="soft">our model only counts words. no large model was tested here.</text>
+</svg>
