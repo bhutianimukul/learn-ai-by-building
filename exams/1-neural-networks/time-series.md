@@ -1,0 +1,35 @@
+# Exam: Classical ML 9, time series
+
+Lessons the learner may read: `lessons/1-neural-networks/time-series.md` and the catch-up cards `content/catchups/weights.md` and `content/catchups/dot-product.md`. Nothing else.
+
+Pass mark: 10 of 12 right, and none wrong on questions 3, 5 and 9.
+
+## Questions
+
+1. **By hand.** Known days, oldest first: 30, 32, 34, 36, 38, 20, 18, 37, 39, 41, 43, 45, 27, 25. The next three days turn out to be 45, 45, 49. Give the naive and the seasonal naive forecast (season of 7 days) for these three days, and the MAE of each. What do the signs of the seasonal misses tell you?
+2. **The worst of three.** From a Sunday night, the lesson compares repeating the last day, repeating the last week and always answering the average, 14 days ahead. Give the three misses. Why does the newest value do so badly, and what happened in Play when the known days ended on a Friday or earlier in the week?
+3. **The lovely score.** A colleague shuffles two years of daily sales, trains on 80% of the days and reports an average miss of 3%. The forecast is for next month. What is wrong, what did the lesson's experiment show in numbers, and what should they do instead?
+4. **Read a row.** In the lesson's regression, (a) what is the row of day 71, (b) what is the forecast for that day from the growth 0.97 and the levels Mon 199, Tue 211, Wed 212, and (c) why is there no extra constant column?
+5. **The column that is always filled.** A table has the column "requests yesterday". The model must forecast 14 days from tonight. (a) Why does the score on past data look better than it should? (b) Give the lesson's two numbers, and the score of seasonal naive on the same cuts. (c) Name two honest ways out. (d) What one question finds all mistakes of this family?
+6. **The jump.** On day 60 a customer adds 60 thousand requests a day. Ten days later you forecast. Give the misses of the regression and of repeating last week. What did the regression learn instead of a jump, what is the fix, and what must you know for the fix to work?
+7. **One cut.** A teammate shows one test: naive 47.8, regression 4.8. What do 29 cuts say about both methods, average and spread? Why are the last 14 days left out of the backtest, and why are 29 cuts not 29 independent proofs?
+8. **A range.** How does the lesson make an 80% range without assuming a bell curve? What range did it get, how many of the final 14 days fell inside, how strong is that evidence, and what kind of event is such a range blind to?
+9. **The trap.** Your service has hourly traffic with a daily and a weekly season. Which will have the lower error on it, N-BEATS or the lesson's regression, and by how much? Answer, or say precisely why you cannot and what you would do.
+10. **Scale.** Two teams compare forecasts. One has an MAE of 4.8 thousand requests a day, the other of 40 requests an hour. (a) Why can you not compare them? (b) What goes wrong with a percentage error for a service that is idle at night? (c) Compute the scaled error of the lesson's regression and say what a value below 1 means.
+11. **Bugs.** For each, name a likely cause from the lesson: (a) the forecast looks like the truth moved right by one day; (b) every miss has been positive since 3 March; (c) the fit fails with "no single answer" on a new service with 5 days of data; (d) a decision-tree model never forecasts above last year's record on a growing service.
+12. **Cumulative.** You must tell finance how many machines to reserve for the next four weeks. You have 18 months of daily requests, with one outage and one price change in them. Turning requests into a machine count is not asked. Describe your work from the first plot to production, with every test and every guard the lesson gives you.
+
+## Rubric
+
+1. Naive: 25, 25, 25; misses 20, 20, 24, MAE 21.3. Seasonal naive: the last week is 37, 39, 41, 43, 45, 27, 25, so 37, 39, 41; misses 8, 6, 8, MAE 7.3. All the truths are higher: growth has not been modelled.
+2. Last day 47.8, last week 13.9, average 41.6. The last day was a Sunday, a quiet day, so one value carries its weekday. With 68, 67 or 66 known days the last day is a normal weekday and the miss drops by about half (read from Play; exact values not needed).
+3. Random test days have known days on both sides, so the model fills holes. Lesson: 7.6 on random days (mean of 200), 14.9 on the future, and no shuffle was worse than 13.1. Instead: cut by time, train before, score after, several cuts with the horizon of a month, last days kept for one final test.
+4. (a) [71, 0, 1, 0, 0, 0, 0, 0], a Tuesday. (b) 71 × 0.97 + 211 = 279.9, about 280. (c) The seven weekday columns always add up to 1, so a constant would say the same twice and there is no single answer (dummy variable trap).
+5. (a) In past data yesterday is known for every row, but from day 2 on nobody will have measured it: the score is for a one-day forecast. (b) 9.5 with the real yesterday, 12.4 with its own forecasts, seasonal naive 11.2. (c) Feed it its own forecasts, or use only lags at least as long as the horizon. (d) What did this cell contain on the day of the cut?
+6. Regression 26.1, last week 13.9. It learned faster growth, 1.59 a day. A step column, 0 before and 1 from day 60, brings it to 5.0. You must know that the event happened and when.
+7. Naive averages 27.4, from 16.6 to 47.9; regression 5.6, from 3.9 to 6.6. So 47.8 is near naive's worst case. The last days are for one final look after choosing. The cuts overlap: neighbouring cuts share most of their days.
+8. Take the signed errors of the backtest (406), sort, drop a tenth at each end: −9.1 to 6.0. 11 of 14 inside, 79%. Weak, only 14 days. Blind to what never happened in the past, such as a new customer.
+9. It cannot be answered: the lesson ran no network and has no hourly data. It gives only the authors' claim of about 11% against a statistical benchmark on public data. Do: seasonal naive with 168 hours, backtest both on the own series at the needed horizon. Wrong if a winner is stated as a fact.
+10. (a) Different units and sizes. (b) Division by zero or nearly zero. Also accept that it punishes high forecasts more. (c) 4.8 ÷ 8.4 = 0.57: smaller than the average change from one week to the next in the known days.
+11. (a) It repeats yesterday; compare with naive at the real horizon. (b) A jump (or missing growth) from that day. (c) Not every weekday has been seen, so there are fewer facts than weights. (d) Trees answer with averages of what they have seen; predict the change instead.
+12. Good answer: horizon of 28 days and the cost of too few machines first; plot; mark the outage days and leave them out, since they show capacity and not demand; a step column for the price change; seasonal naive as baseline; regression on the calendar; backtest with many cuts at 28 days; one final test; only inputs known on the day; a range from past errors, and plan on its high end; log forecasts, watch the live error against the range, keep seasonal naive beside it, look for a jump before refitting. Right needs the time split, a seasonal baseline, the outage or price event, and a range.

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 776" style="max-width:34rem" role="img" aria-label="Summary of time series. A series is trend, season and noise. Three forecasts, two weeks ahead: repeat the last day misses by 47.8, repeat the last week by 13.9, a regression on the calendar by 4.8. Test with a cut: train before it, score after it, and repeat with many cuts. A shuffled test said 7.6 where the future gave 14.9. Yesterday is not known for day 2: 9.5 with the real yesterday, 12.4 without. After a jump the simple forecast wins, 13.9 against 26.1, until the event gets its own column. Deliver a range made from past misses.">
+  <text x="20" y="42" font-size="30">Only the past may speak</text>
+  <path class="ink hl" d="M18 52 C110 58 240 48 352 54"/>
+
+  <text x="20" y="92" font-size="20">series = trend + season + noise</text>
+
+  <text x="20" y="138" font-size="21">Beat the lazy ones first</text>
+  <text x="38" y="168" font-size="18">repeat the last day</text>
+  <text x="300" y="168" font-size="18">misses 47.8</text>
+  <text x="38" y="194" font-size="18">repeat the last week</text>
+  <text x="300" y="194" font-size="18">misses 13.9</text>
+  <text x="38" y="220" font-size="18">weekday + growth × day</text>
+  <text x="300" y="220" font-size="18">misses 4.8</text>
+  <path class="ink hl" d="M298 228 Q344 233 392 227"/>
+  <text x="38" y="244" font-size="16" class="soft">14 days ahead, thousands of requests a day</text>
+
+  <text x="20" y="292" font-size="21">The cut is the test</text>
+  <path class="ink" d="M40 322 L230 322 M236 308 L236 336"/>
+  <path class="ink hl" d="M244 322 L330 322"/>
+  <text x="96" y="348" font-size="16">train</text>
+  <text x="264" y="348" font-size="16">score</text>
+  <text x="38" y="376" font-size="17">move the cut, repeat: a backtest</text>
+  <text x="38" y="400" font-size="17">last days: one look, at the end</text>
+
+  <text x="20" y="446" font-size="20">shuffle the days and score</text>
+  <path class="ink no" d="M14 441 L262 434"/>
+  <text x="38" y="474" font-size="17">said 7.6. the future gave 14.9</text>
+  <text x="38" y="496" font-size="16" class="soft">it filled holes between days it knew</text>
+
+  <text x="20" y="542" font-size="21">Will I have this input that day?</text>
+  <text x="38" y="570" font-size="17">"yesterday", 14 days ahead: 9.5 on paper, 12.4 true</text>
+  <text x="38" y="592" font-size="16" class="soft">feed it its own forecasts, or use lags ≥ the horizon</text>
+
+  <text x="20" y="638" font-size="21">After a jump, simple wins</text>
+  <text x="38" y="666" font-size="17">last week 13.9, regression 26.1</text>
+  <text x="38" y="690" font-size="17">+ a column for the event: 5.0</text>
+
+  <text x="20" y="734" font-size="19">give a range: the middle 80% of past misses</text>
+  <text x="20" y="760" font-size="16" class="soft">made-up data, twelve weeks. your numbers will differ.</text>
+</svg>

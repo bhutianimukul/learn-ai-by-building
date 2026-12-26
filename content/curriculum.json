@@ -620,9 +620,16 @@
         {
           "id": "1-neural-networks/time-series",
           "title": "Classical ML 9: time series",
-          "build": "A naive, a seasonal and a regression forecast, with a correct time-based split",
-          "status": "planned",
-          "moving": false
+          "build": "Three forecasts of daily traffic, a naive one, a seasonal one and a regression, and a test that never lets a forecast see the future.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "weights",
+            "dot-product"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/anomaly-detection",

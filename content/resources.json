@@ -4645,7 +4645,8 @@
     "adds": "How often the labels of ten famous test sets are wrong, and how corrected labels can change which model wins. We read the abstract.",
     "date": "2021-03-26, revised 2021-11-07",
     "lessons": [
-      "11-evals/golden-datasets"
+      "11-evals/golden-datasets",
+      "1-neural-networks/project-digit-classifier"
     ]
   },
   {
@@ -9238,7 +9239,8 @@
     "adds": "A checklist for finding silent training bugs. \"Verify loss @ init\" is the check from this lesson; the others make sense after the rest of module 1.",
     "date": "2019-04-25",
     "lessons": [
-      "1-neural-networks/logarithms-and-exponents"
+      "1-neural-networks/logarithms-and-exponents",
+      "1-neural-networks/project-digit-classifier"
     ]
   },
   {
@@ -10971,6 +10973,18 @@
     "lessons": [
       "3-transformer/attention-the-idea",
       "3-transformer/self-attention"
+    ]
+  },
+  {
+    "id": "uci-optical-digits",
+    "title": "UCI Machine Learning Repository: Optical Recognition of Handwritten Digits",
+    "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Real handwritten digits on 8 by 8 pixels, already split by writer. The natural next step: run your network on them.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/project-digit-classifier"
     ]
   }
 ]

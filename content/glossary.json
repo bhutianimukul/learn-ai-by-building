@@ -1259,6 +1259,13 @@
     "lesson": "10-agents/tool-design-inputs-and-errors~exercise-pages-that-move"
   },
   {
+    "id": "data-augmentation",
+    "term": "Data augmentation",
+    "short": "Making extra training examples by changing real ones in ways that keep the label.",
+    "example": "A picture of a 5, moved one pixel to the side, is still a 5. Training on such copies raised the score on moved pictures from about 60% to over 92%.",
+    "lesson": "1-neural-networks/project-digit-classifier~break-it"
+  },
+  {
     "id": "data-leakage",
     "term": "data leakage",
     "short": "Something from the test was in the training, so the score is higher than the system deserves.",
@@ -2862,6 +2869,14 @@
     "example": "Eight examples that were all fix made a model answer fix 23 times on a set where 10 are fix: a lean of +13.",
     "loose": "Research names three sources: the answer most common in the examples (majority label bias), the answer near the end (recency bias), and words that are simply common (common token bias).",
     "lesson": "8-building/prompting-examples~measure-the-lean"
+  },
+  {
+    "id": "learning-curve",
+    "term": "Learning curve",
+    "short": "The score on held-out data for growing amounts of training data. If it still climbs at the right end, more data will help.",
+    "example": "5, 10, 20 and 40 writers give 82.5, 87.5, 92.8 and 96.0% right on new writers: still climbing.",
+    "loose": "People also use the name for the loss after each round of one training run.",
+    "lesson": "1-neural-networks/project-digit-classifier~step-4-the-learning-curve"
   },
   {
     "id": "learning-rate",
