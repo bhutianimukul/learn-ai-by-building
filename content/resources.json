@@ -6589,7 +6589,7 @@
     "id": "inferencex-gpt-oss-h100",
     "title": "InferenceX (SemiAnalysis): Running gpt-oss-120b on H100",
     "url": "https://inferencex.semianalysis.com/run/gptoss-120b-on-h100",
-    "kind": "benchmark",
+    "kind": "tool",
     "cost": "free",
     "adds": "The measured speed behind this lesson, at five speeds per user, with the request length and the dates. Follow its links for other models and GPUs.",
     "date": "runs to 2026-05-17",

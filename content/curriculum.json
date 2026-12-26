@@ -2225,9 +2225,16 @@
         {
           "id": "10-agents/code-as-action",
           "title": "Patterns 5c: code as the action",
-          "build": "Let the agent write and run a short program instead of ten tool calls; compare tokens and success rate",
-          "status": "planned",
-          "moving": true
+          "build": "One tool that runs a short program. The program calls your other tools, and only what it prints goes back to the model. You run it, let it fail and recover, and compare its token bill with 21 tool calls, sent one by one and all at once.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/human-approval",

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 752" style="max-width:34rem" role="img" aria-label="Summary: the model writes a short program and one tool runs it. The program calls the other tools, and the model reads only what it prints. Tokens read for 10 services and one day: one by one 23,585, calls together 2,183, program 1,019 with one failed try. With a week of log the program still reads 1,019. Printing everything reads 3.7 times as much. A failed program leaves its first writes behind: 5 tickets for 3 services. Published: code better for 12 of 17 models, and about 8 percent more cost for short chains.">
+  <text x="20" y="42" font-size="29">One program, not 21 calls</text>
+  <path class="ink hl" d="M18 52 C110 58 240 48 352 54"/>
+
+  <text x="20" y="92" font-size="19">model writes it</text>
+  <path class="ink" d="M160 86 L184 86 M176 80 L186 86 L176 92"/>
+  <text x="194" y="92" font-size="19">it calls the tools</text>
+  <path class="ink" d="M346 86 L370 86 M362 80 L372 86 L362 92"/>
+  <text x="380" y="92" font-size="19">prints</text>
+  <text x="38" y="120" font-size="17">the model reads ONLY what is printed</text>
+  <path class="ink hl" d="M36 128 Q160 133 300 127"/>
+
+  <text x="20" y="172" font-size="20">tokens read, 10 services</text>
+  <text x="250" y="172" font-size="16" class="soft">1 day        1 week</text>
+  <text x="38" y="202" font-size="18">one by one</text>
+  <text x="250" y="202" font-size="18">23,585    35,482</text>
+  <text x="38" y="230" font-size="18">all known calls at once</text>
+  <text x="250" y="230" font-size="18">2,183      3,371</text>
+  <text x="38" y="258" font-size="18">program, 2nd try</text>
+  <text x="250" y="258" font-size="18">1,019      1,019</text>
+  <text x="38" y="284" font-size="16" class="soft">compare with the middle row, not with the first</text>
+
+  <text x="20" y="330" font-size="20">build it</text>
+  <text x="38" y="358" font-size="17">each tool a function + one line: what comes BACK?</text>
+  <text x="38" y="384" font-size="17">an error is a result: line, type, text</text>
+  <text x="38" y="410" font-size="17">guards sit inside the functions</text>
+  <text x="38" y="436" font-size="17">a real sandbox around it: no network, limits</text>
+
+  <text x="20" y="482" font-size="20">it breaks when</text>
+  <text x="38" y="510" font-size="17">it prints everything: 3.7 times the input</text>
+  <text x="38" y="536" font-size="17">it fails halfway: 5 tickets for 3 services</text>
+  <text x="58" y="558" font-size="16" class="soft">read first, act last. make writes safe to repeat</text>
+  <text x="38" y="584" font-size="17">3 or 4 failed tries: the saving is gone</text>
+
+  <text x="20" y="630" font-size="20">measured by others</text>
+  <text x="38" y="658" font-size="17">CodeAct 2024: better for 12 of 17 models</text>
+  <text x="38" y="684" font-size="17">Anthropic: 1 or 2 calls per turn: about 8% dearer</text>
+  <text x="20" y="718" font-size="16" class="soft">our own numbers: a stand-in, tokens = characters / 4.</text>
+  <text x="20" y="740" font-size="16" class="soft">they say nothing about a real model's success.</text>
+</svg>
