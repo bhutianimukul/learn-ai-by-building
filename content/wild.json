@@ -410,7 +410,8 @@
       "rate limits"
     ],
     "lessons": [
-      "8-building/first-api-call"
+      "8-building/first-api-call",
+      "12-production/a-model-gateway"
     ],
     "problem": "Many teams at Grab wanted to call models from several vendors. The post names the first obstacle: “Each AI provider has its own way of authenticating their services. Some providers use key-based authentication while others require instance roles or cloud credentials.” As we read it, every team would otherwise have needed its own vendor keys, its own cost tracking and its own review.",
     "built": "One internal service between every team and every vendor. “At its core, the AI Gateway is a set of reverse proxies to different external AI providers like Azure, OpenAI, AWS, and others. From the user’s perspective, the AI Gateway acts like the actual provider where users are only required to set the correct base URLs to access the LLMs.” As we read it, teams never hold a vendor key. They get an internal one, either for exploration (“short-term personal key”) or for production (“long-term service key”), and “the AI Gateway replaces the internal key in request with the provider key and executes the request on behalf of the user.”",
@@ -1663,7 +1664,8 @@
       "A/B test"
     ],
     "lessons": [
-      "9-rag/file-search-with-grep"
+      "9-rag/file-search-with-grep",
+      "11-evals/online-evals-and-ab-tests"
     ],
     "problem": "Cursor's coding agent can search a repository with grep. The team also offers semantic search, which means an index of every codebase, an embedding model and the work to keep both up to date. They wanted to know whether the agent gets better with it.",
     "turn": "Your agent already has grep. A colleague wants to add an embedding index. What would you compare, on which questions, and what would you measure on live users that you cannot measure on a test set?",
@@ -1704,5 +1706,33 @@
       "type": "company engineering blog"
     },
     "as_of": "2026-12-26"
+  },
+  {
+    "id": "cloudflare-code-mode-two-tools",
+    "company": "Cloudflare",
+    "industry": "Internet infrastructure",
+    "country": "USA",
+    "topics": [
+      "code as action",
+      "MCP",
+      "tool definitions",
+      "context",
+      "sandbox"
+    ],
+    "lessons": [
+      "10-agents/code-as-action"
+    ],
+    "problem": "Cloudflare wanted agents to be able to use its whole API through MCP. It has \"over 2,500 endpoints\". They write that as normal tools the definitions alone \"would consume 1.17 million tokens — more than the entire context window of the most advanced foundation models.\"",
+    "turn": "You have 2,500 endpoints, and a model that can read perhaps a few dozen tool definitions well. What do you put in front of the model?",
+    "built": "Two tools: search() and execute(). With search() the model writes JavaScript that looks through the description of the API. With execute() it writes JavaScript that calls the endpoints it found. The code runs in a closed runtime \"with no file system, no environment variables to leak through prompt injection and external fetches disabled by default.\"",
+    "happened": "They report a footprint of \"only around 1,000 tokens\", which \"stays fixed, no matter how many API endpoints exist\", and 99.9% fewer input tokens than with one tool per endpoint. In their example, from searching the description to reading the firewall settings \"took four tool calls\".",
+    "surprise": "The description of the API never enters the model's context. The model searches it with code, as a developer would with grep. Limits: the numbers are for the definitions, counted by the company. The post gives no success rate for tasks. Our reading: the comparison is with loading every definition at once, which nobody would do with 2,500 of them.",
+    "source": {
+      "title": "Code Mode: give agents an entire API in 1,000 tokens",
+      "url": "https://blog.cloudflare.com/code-mode-mcp/",
+      "date": "2026-02-20",
+      "type": "company blog"
+    },
+    "as_of": "February 2026"
   }
 ]

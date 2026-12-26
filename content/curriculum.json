@@ -3143,9 +3143,15 @@
         {
           "id": "12-production/the-feedback-loop",
           "title": "Learn: edits, ratings and silent failures become evals and training data",
-          "build": "A pipeline from production logs to new eval cases",
-          "status": "planned",
-          "moving": false
+          "build": "A pipeline from a week of production traces to new eval cases. It finds three signals, fills a reading list that also holds traces nobody complained about, turns each confirmed failure into a clean case, and keeps test and training apart.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/gpu-serving-and-autoscaling",

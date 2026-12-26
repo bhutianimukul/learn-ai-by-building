@@ -210,7 +210,7 @@ One project that grows: question answering over your own documents.
 - [x] `traces` **Observe 1: traces** — build: OpenTelemetry spans for a request through retrieval, model and tools · source: OpenTelemetry GenAI semantic conventions
 - [ ] `quality-monitoring-and-drift` **Observe 2: quality monitoring and drift** — build: a daily judged sample, input drift detection and a dashboard · source: DataTalksClub MLOps Zoomcamp, monitoring
 - [x] `alerts-worth-waking-for` **Observe 3: alerts worth waking up for** — build: service-level objectives for an AI service and three alerts that pass the 3 a.m. test · source: Google SRE Workbook, alerting on SLOs
-- [ ] `the-feedback-loop` **Learn: edits, ratings and silent failures become evals and training data** — build: a pipeline from production logs to new eval cases · source: Shankar and Husain, Evals for AI Engineers (2026)
+- [x] `the-feedback-loop` **Learn: edits, ratings and silent failures become evals and training data** — build: a pipeline from production logs to new eval cases · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [ ] `gpu-serving-and-autoscaling` **(m) Scale 1: GPU serving and autoscaling** — build: an autoscaling policy on queue depth and tokens per second, simulated · source: vLLM production docs
 - [ ] `queues-serverless-and-always-on` **Scale 2: queues, serverless against always-on** — build: a cost and cold-start model for both · source: cloud provider docs
 - [ ] `kubernetes-for-model-servers` **(m) Scale 3: Kubernetes basics for model servers** — build: a deployment, a service and a GPU node pool manifest, explained line by line · source: Kubernetes docs; vLLM production stack

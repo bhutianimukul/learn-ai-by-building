@@ -1347,7 +1347,8 @@
       "0-start/context-window-and-limits",
       "12-production/rate-limits-and-timeouts",
       "12-production/estimating-cost-and-latency",
-      "12-production/budgets-and-graceful-failure"
+      "12-production/budgets-and-graceful-failure",
+      "12-production/load-testing"
     ]
   },
   {
@@ -1374,7 +1375,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/context-window-and-limits",
-      "12-production/rate-limits-and-timeouts"
+      "12-production/rate-limits-and-timeouts",
+      "12-production/load-testing"
     ]
   },
   {
@@ -1724,7 +1726,8 @@
     "adds": "What a company puts in front of the endpoint once many teams call it: internal keys, an audit log of every call, cost per request and rate limits.",
     "date": "2025-02-19",
     "lessons": [
-      "8-building/first-api-call"
+      "8-building/first-api-call",
+      "12-production/a-model-gateway"
     ]
   },
   {
@@ -3172,7 +3175,8 @@
     "date": "2025-06-10",
     "lessons": [
       "8-building/prompt-attacks",
-      "9-rag/injection-through-documents"
+      "9-rag/injection-through-documents",
+      "12-production/prompt-injection-and-tool-poisoning"
     ]
   },
   {
@@ -3184,7 +3188,8 @@
     "adds": "A rule of thumb you can apply in a design review: untrusted input, private data, outside actions. Pick at most two for one session.",
     "date": "2025-10-31",
     "lessons": [
-      "8-building/prompt-attacks"
+      "8-building/prompt-attacks",
+      "12-production/prompt-injection-and-tool-poisoning"
     ]
   },
   {
@@ -3219,7 +3224,9 @@
       "11-evals/synthetic-eval-data",
       "11-evals/multi-turn-evals",
       "12-production/quality-monitoring-and-drift",
-      "12-production/the-feedback-loop"
+      "12-production/the-feedback-loop",
+      "11-evals/a-review-interface",
+      "11-evals/online-evals-and-ab-tests"
     ]
   },
   {
@@ -3248,7 +3255,8 @@
       "8-building/first-eval",
       "11-evals/error-analysis-read-the-outputs",
       "11-evals/error-analysis-name-and-count",
-      "8-building/project-document-extraction"
+      "8-building/project-document-extraction",
+      "11-evals/a-review-interface"
     ]
   },
   {
@@ -3268,7 +3276,8 @@
       "11-evals/llm-as-judge",
       "11-evals/does-the-judge-agree",
       "11-evals/synthetic-eval-data",
-      "12-production/the-feedback-loop"
+      "12-production/the-feedback-loop",
+      "11-evals/a-review-interface"
     ]
   },
   {
@@ -3291,7 +3300,8 @@
       "11-evals/llm-as-judge",
       "11-evals/multi-turn-evals",
       "12-production/quality-monitoring-and-drift",
-      "12-production/the-feedback-loop"
+      "12-production/the-feedback-loop",
+      "11-evals/online-evals-and-ab-tests"
     ]
   },
   {
@@ -3635,7 +3645,8 @@
     "adds": "Exact formulas for TTFT, ITL and TPOT, with a worked example of why two of them disagree when one event holds several tokens.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/measuring-latency"
+      "12-production/measuring-latency",
+      "12-production/load-testing"
     ]
   },
   {
@@ -4094,7 +4105,8 @@
     "adds": "Deadlines handed down a chain of services with worked numbers, queues that are too long, and how retries keep a service down.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/rate-limits-and-timeouts"
+      "12-production/rate-limits-and-timeouts",
+      "12-production/load-testing"
     ]
   },
   {
@@ -4710,7 +4722,8 @@
     "adds": "The report that named tool poisoning, with a tested example, the change after approval, and one server steering the tools of another.",
     "date": "2025-04-01",
     "lessons": [
-      "10-agents/mcp-7-security"
+      "10-agents/mcp-7-security",
+      "12-production/prompt-injection-and-tool-poisoning"
     ]
   },
   {
@@ -4722,7 +4735,8 @@
     "adds": "A list of risks for whole agent systems, written with many reviewers. Use it to see what an MCP review alone leaves out.",
     "date": "2025-12-09",
     "lessons": [
-      "10-agents/mcp-7-security"
+      "10-agents/mcp-7-security",
+      "12-production/prompt-injection-and-tool-poisoning"
     ]
   },
   {
@@ -6218,6 +6232,270 @@
     "date": "2025-08-29",
     "lessons": [
       "10-agents/context-engineering-trimming"
+    ]
+  },
+  {
+    "id": "langfuse-annotation-queues",
+    "title": "Langfuse: Annotation queues",
+    "url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a product solves the same task: queues, scores, assignment to people, and labelling by keyboard. Read it to decide whether to build or to use one.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/a-review-interface"
+    ]
+  },
+  {
+    "id": "whatwg-script-contents",
+    "title": "WHATWG HTML Living Standard: Restrictions for contents of script elements",
+    "url": "https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements",
+    "kind": "spec",
+    "cost": "free",
+    "adds": "The rule behind the blank page: which character sequences end or confuse a script block, and the advice to always escape them. One short section.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/a-review-interface"
+    ]
+  },
+  {
+    "id": "kohavi-trustworthy-experiments",
+    "title": "Ron Kohavi, Diane Tang and Ya Xu: Trustworthy Online Controlled Experiments (Cambridge University Press, 2020)",
+    "url": "https://experimentguide.com/",
+    "kind": "book",
+    "cost": "paid",
+    "adds": "A whole book on A/B testing, by practitioners. We opened only its website, so nothing in the lesson is taken from the book.",
+    "date": "2020",
+    "lessons": [
+      "11-evals/online-evals-and-ab-tests"
+    ]
+  },
+  {
+    "id": "kohavi-practical-guide-2007",
+    "title": "Kohavi and others: Practical Guide to Controlled Experiments on the Web (KDD 2007)",
+    "url": "https://www.exp-platform.com/Documents/GuideControlledExperiments.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Old, short and still the clearest start: what to randomise, why the user is the unit, how many users, A/A tests, and a list of lessons at the end.",
+    "date": "2007",
+    "lessons": [
+      "11-evals/online-evals-and-ab-tests"
+    ]
+  },
+  {
+    "id": "fabijan-sample-ratio-mismatch",
+    "title": "Fabijan and others: Diagnosing Sample Ratio Mismatch in Online Controlled Experiments (KDD 2019)",
+    "url": "https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What makes users disappear from one group. A list of causes from real tests and rules of thumb for finding yours. Read it when the split check fires.",
+    "date": "2019",
+    "lessons": [
+      "11-evals/online-evals-and-ab-tests"
+    ]
+  },
+  {
+    "id": "miller-how-not-ab-test",
+    "title": "Evan Miller: How Not To Run an A/B Test",
+    "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Two pages on why looking every day spoils a test, with the 26.1% figure and the rule for the number of users.",
+    "date": "2010-04-18",
+    "lessons": [
+      "11-evals/online-evals-and-ab-tests"
+    ]
+  },
+  {
+    "id": "spotify-offline-evals-alone",
+    "title": "Spotify Engineering: When Can You Ship on Offline Evals Alone?",
+    "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone",
+    "kind": "post",
+    "cost": "free",
+    "adds": "What must be true before an offline eval may replace an A/B test, and why a judge that errs differently on each version can reverse the result. Some formulas.",
+    "date": "2026-11-19",
+    "lessons": [
+      "11-evals/online-evals-and-ab-tests"
+    ]
+  },
+  {
+    "id": "locust-writing-locustfile",
+    "title": "Locust: Writing a locustfile",
+    "url": "https://docs.locust.io/en/stable/writing-a-locustfile.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to describe a user in Python, and the wait-time functions with a clear note on what they can and cannot promise.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/load-testing"
+    ]
+  },
+  {
+    "id": "k6-open-closed",
+    "title": "Grafana k6: Open and closed models",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One page on why a test whose users wait hides a slow service, with the settings for both kinds.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/load-testing"
+    ]
+  },
+  {
+    "id": "litellm-virtual-keys",
+    "title": "LiteLLM: Virtual keys",
+    "url": "https://docs.litellm.ai/docs/proxy/virtual_keys",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Keys, teams, allowed models and blocking in a real open-source gateway, to compare with the one you built.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/a-model-gateway"
+    ]
+  },
+  {
+    "id": "claude-code-gateway-protocol",
+    "title": "Claude Code: Gateway compatibility guide",
+    "url": "https://code.claude.com/docs/en/llm-gateway-protocol",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Written for people who run a gateway: which headers and fields must pass unchanged, and what breaks when they do not.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/a-model-gateway"
+    ]
+  },
+  {
+    "id": "litellm-security-march-2026",
+    "title": "LiteLLM: Security update, March 2026",
+    "url": "https://docs.litellm.ai/blog/security-update-march-2026",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The makers' own account of two poisoned releases: what the code stole, who was affected, and why pinned installs were not.",
+    "date": "2026-03-24",
+    "lessons": [
+      "12-production/a-model-gateway"
+    ]
+  },
+  {
+    "id": "owasp-agentic-launch-post",
+    "title": "OWASP: The Benchmark for Agentic Security in the Age of Autonomous AI",
+    "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "All ten agent risks in two paragraphs, most with the name of an incident. Read it before the full list.",
+    "date": "2025-12-09",
+    "lessons": [
+      "12-production/prompt-injection-and-tool-poisoning"
+    ]
+  },
+  {
+    "id": "willison-lethal-trifecta",
+    "title": "Willison: The lethal trifecta for AI agents",
+    "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Private data, strangers' text and a way out: why the three are dangerous together, with a list of products where it happened.",
+    "date": "2025-06-16",
+    "lessons": [
+      "12-production/prompt-injection-and-tool-poisoning"
+    ]
+  },
+  {
+    "id": "debenedetti-camel",
+    "title": "Debenedetti et al.: Defeating Prompt Injections by Design (CaMeL)",
+    "url": "https://arxiv.org/abs/2503.18813",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A design in which strangers' text cannot change the steps, with labels on values. It also states what that costs in solved tasks.",
+    "date": "2025-03-24",
+    "lessons": [
+      "12-production/prompt-injection-and-tool-poisoning"
+    ]
+  },
+  {
+    "id": "reddy-echoleak",
+    "title": "Reddy and Gujral: EchoLeak",
+    "url": "https://arxiv.org/abs/2509.10540",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "One real attack, step by step: how a single mail got past a classifier, a link filter and a list of allowed hosts.",
+    "date": "2025-09-06",
+    "lessons": [
+      "12-production/prompt-injection-and-tool-poisoning"
+    ]
+  },
+  {
+    "id": "wang-codeact",
+    "title": "Wang et al.: Executable Code Actions Elicit Better LLM Agents (CodeAct)",
+    "url": "https://arxiv.org/abs/2402.01030",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The test behind the idea: code, JSON and text as actions, for 17 models. Look at the models for which code was not better.",
+    "date": "2024-02-01",
+    "lessons": [
+      "10-agents/code-as-action"
+    ]
+  },
+  {
+    "id": "anthropic-code-execution-mcp",
+    "title": "Anthropic: Code execution with MCP",
+    "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+    "kind": "article",
+    "cost": "free",
+    "adds": "How to offer many MCP tools as files of code that the model reads when it needs them, and how data can pass without the model seeing it.",
+    "date": "2025-11-04",
+    "lessons": [
+      "10-agents/code-as-action"
+    ]
+  },
+  {
+    "id": "anthropic-programmatic-tool-calling",
+    "title": "Anthropic: Programmatic tool calling",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The real request format, with a list of strong and weak fits and a test in which it cost more.",
+    "date": "2026-12-26",
+    "lessons": [
+      "10-agents/code-as-action"
+    ]
+  },
+  {
+    "id": "openai-programmatic-tool-calling",
+    "title": "OpenAI: Programmatic Tool Calling",
+    "url": "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same idea in JavaScript, with a table of when to use direct calls instead.",
+    "date": "2026-12-26",
+    "lessons": [
+      "10-agents/code-as-action"
+    ]
+  },
+  {
+    "id": "cloudflare-code-mode",
+    "title": "Cloudflare: Code Mode, an entire API in 1,000 tokens",
+    "url": "https://blog.cloudflare.com/code-mode-mcp/",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Two tools in front of more than 2,500 endpoints: the model searches the API with code, then calls it with code.",
+    "date": "2026-02-20",
+    "lessons": [
+      "10-agents/code-as-action"
+    ]
+  },
+  {
+    "id": "smolagents-secure-execution",
+    "title": "Hugging Face smolagents: Secure code execution",
+    "url": "https://huggingface.co/docs/smolagents/tutorials/secure_code_execution",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a restricted Python interpreter stops, what it cannot stop, and how to move to a container.",
+    "date": "2026-12-26",
+    "lessons": [
+      "10-agents/code-as-action"
     ]
   }
 ]

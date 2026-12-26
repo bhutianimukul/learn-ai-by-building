@@ -1,5 +1,21 @@
 [
   {
+    "id": "aa-test",
+    "term": "A/A test",
+    "short": "An A/B test in which both versions are the same. It tests your analysis: with a 95% range it should find a difference only about 5 times in 100.",
+    "example": "Counting conversations instead of users, 45 of 200 simulated A/A tests found a difference that was not there.",
+    "loose": "",
+    "lesson": "11-evals/online-evals-and-ab-tests~break-it"
+  },
+  {
+    "id": "ab-test",
+    "term": "A/B test",
+    "short": "Two versions run at the same time, each for a random part of the users. Because only the version differs between the groups, a difference in results can be put down to it.",
+    "example": "Half the users get the new prompt for two weeks. Then you compare the share of good answers per user.",
+    "loose": "Also called an online experiment, a controlled experiment or a split test. Not a canary, which only looks for harm.",
+    "lesson": "11-evals/online-evals-and-ab-tests~the-idea"
+  },
+  {
     "id": "ablation",
     "term": "Ablation",
     "short": "Removing one part of a system, such as one line of a prompt, and measuring again to see what that part was doing.",
@@ -500,12 +516,27 @@
     "lesson": "11-evals/does-the-judge-agree~the-idea"
   },
   {
+    "id": "closed-load-test",
+    "term": "Closed load test",
+    "short": "A load test with a fixed number of users. Each waits for its answer before it sends again, so the load falls when the service slows down.",
+    "example": "8 users and answers that take 2 seconds make 4 requests a second. If answers take 8 seconds, the same users make 1.",
+    "lesson": "12-production/load-testing~the-idea"
+  },
+  {
     "id": "closed-model",
     "term": "Closed model",
     "short": "A model whose weights are not published. You reach it through an API or an app, from its maker or a cloud partner.",
     "example": "Claude, Gemini and OpenAI's GPT-6 models are closed: you send text and get text back, and the company sets the price and the retirement date.",
     "loose": "Also called a proprietary or hosted model.",
     "lesson": "0-start/kinds-of-models~open-and-closed"
+  },
+  {
+    "id": "code-as-action",
+    "term": "Code as action",
+    "short": "A way to run an agent: the model writes a short program that calls the tools, and only what the program prints goes back to the model.",
+    "example": "One program checks 10 services with 20 tool calls and prints three names. The model reads the three names.",
+    "loose": "Vendors call it programmatic tool calling, code mode or code execution with tools.",
+    "lesson": "10-agents/code-as-action~the-idea"
   },
   {
     "id": "code-point",
@@ -565,6 +596,14 @@
     "short": "One typed part of a message's content: a piece of text, a tool request, a tool result, an image and so on. One message can hold several.",
     "example": "A reply can hold a text block and two tool_use blocks. The next message then holds two tool_result blocks.",
     "lesson": "10-agents/the-loop~the-idea"
+  },
+  {
+    "id": "content-hash",
+    "term": "Content hash",
+    "short": "A short fingerprint computed from a text. The same text always gives the same one, and any change gives another.",
+    "example": "A label is stored with the hash of the prompt, the question and the reply. If the reply changes, the hash no longer fits and the label is stale.",
+    "loose": "Often the first 8 to 16 characters of a SHA-256. Shortened, two texts can in theory share one.",
+    "lesson": "11-evals/a-review-interface~labels-must-survive-a-new-export"
   },
   {
     "id": "context-engineering",
@@ -1239,6 +1278,13 @@
     "lesson": "11-evals/golden-datasets~the-idea"
   },
   {
+    "id": "goodput",
+    "term": "Goodput",
+    "short": "The answers per second that arrive in time to be useful. Late answers and errors do not count.",
+    "example": "An endpoint gave 4 answers a second, and with a long waiting line almost none came within the 4 seconds people wait.",
+    "lesson": "12-production/load-testing~late-answers-are-not-answers"
+  },
+  {
     "id": "gpu",
     "term": "GPU",
     "short": "A chip built to do very many small calculations at the same moment. Models are trained and run on GPUs.",
@@ -1543,6 +1589,14 @@
     "lesson": "8-building/is-this-worth-building~the-idea"
   },
   {
+    "id": "knee",
+    "term": "Knee",
+    "short": "The point in a load test where more load stops giving more answers and only adds waiting.",
+    "example": "An endpoint with 8 places and 2 seconds of work: 4 answers a second at 8 users, and still 4 at 16.",
+    "loose": "Often used for the number to plan with. That number is lower: at the knee the service is always full.",
+    "lesson": "12-production/load-testing~step-2-ramp-and-find-the-knee"
+  },
+  {
     "id": "knowledge-cutoff",
     "term": "Knowledge cutoff",
     "short": "The date where a model's training text ends. The model knows nothing written after it.",
@@ -1626,6 +1680,14 @@
     "lesson": "0-start/embeddings-map"
   },
   {
+    "id": "lethal-trifecta",
+    "term": "Lethal trifecta",
+    "short": "Three abilities that are dangerous when one agent has them together: reading private data, reading text from strangers, and sending something out.",
+    "example": "A mail agent reads customers' mail, looks up orders and sends mail. A line planted in one mail can ask for all three.",
+    "loose": "The name is Simon Willison's. Meta's Agents Rule of Two is built on the same idea.",
+    "lesson": "12-production/prompt-injection-and-tool-poisoning~in-real-models"
+  },
+  {
     "id": "littles-law",
     "term": "Little's law",
     "short": "The average number of requests in progress equals how many arrive per second times how many seconds each one stays.",
@@ -1647,6 +1709,13 @@
     "example": "Asked “is this reply good?”, a small model passed 29 of 29 replies. A person would not have sent 19 of them.",
     "loose": "Also called LLM-as-a-judge, a model-based grader or an autograder.",
     "lesson": "11-evals/llm-as-judge~the-idea"
+  },
+  {
+    "id": "load-test",
+    "term": "Load test",
+    "short": "Sending a service more and more requests on purpose, to learn how many it can take and what happens after that.",
+    "example": "From 1 to 8 users an endpoint went from 0.5 to 4 answers a second. With 16 users it still gave 4, and each took twice as long.",
+    "lesson": "12-production/load-testing~the-idea"
   },
   {
     "id": "logit-bias",
@@ -1812,11 +1881,26 @@
     "lesson": "0-start/follow-an-ai-conversation~the-idea"
   },
   {
+    "id": "model-alias",
+    "term": "Model alias",
+    "short": "A name for a job, such as quick, that a gateway turns into a real model id.",
+    "example": "quick means claude-haiku-5-5 first and gpt-6-luna when that vendor is down. The log records which one answered.",
+    "lesson": "12-production/a-model-gateway~the-idea"
+  },
+  {
     "id": "model-card",
     "term": "Model card",
     "short": "The page published with a model that states what it is: size, context length, licence, scores and how to run it.",
     "example": "The card of Qwen4-35B-A3B says “35B with 3B activated, plus 20B n-gram embedding and 2B MTP”.",
     "lesson": "0-start/follow-an-ai-conversation~predict"
+  },
+  {
+    "id": "model-gateway",
+    "term": "Model gateway",
+    "short": "One internal service between all your code and all your model vendors. It holds the vendors' keys and does limits, routing and logging in one place.",
+    "example": "Twelve services call the gateway with keys of their own. Only the gateway knows the vendor's key.",
+    "loose": "Also called an AI gateway or an LLM proxy.",
+    "lesson": "12-production/a-model-gateway~the-idea"
   },
   {
     "id": "model-id",
@@ -1951,12 +2035,27 @@
     "lesson": "8-building/images-and-files~a-pdf-is-two-inputs"
   },
   {
+    "id": "online-eval",
+    "term": "Online eval",
+    "short": "Scoring real conversations from production, usually a sample, to estimate how good the answers are that users get now.",
+    "example": "A judge reads a random 10% of today's conversations. Its pass rate goes on a dashboard.",
+    "loose": "Also called production monitoring. Some people use the term for A/B tests too.",
+    "lesson": "11-evals/online-evals-and-ab-tests~the-idea"
+  },
+  {
     "id": "open-coding",
     "term": "Open coding",
     "short": "Reading outputs one by one and writing free-text notes about what is wrong, with no list of categories in advance.",
     "example": "“Charges small orders 2.50 euros per kilometer. The facts give no such price.”",
     "loose": "The word comes from social science, where a code is a label for a piece of text. It has nothing to do with programming.",
     "lesson": "11-evals/error-analysis-read-the-outputs~the-idea"
+  },
+  {
+    "id": "open-load-test",
+    "term": "Open load test",
+    "short": "A load test where requests arrive at a fixed rate, whether or not earlier ones were answered. Closest to visitors who do not know each other.",
+    "example": "At 4 requests a second an open test measured a p95 of 6.6 seconds. A closed test at the same rate had shown 2.5.",
+    "lesson": "12-production/load-testing~the-idea"
   },
   {
     "id": "open-source-ai",
@@ -2204,6 +2303,13 @@
     "example": "Find a day, find a room, order lunch, book, invite: one call for the plan, one for the answer, and none in between.",
     "loose": "Also called planning or plan-then-execute. Some products use the word for a plan that a person approves before the agent starts.",
     "lesson": "10-agents/pattern-planning~the-idea"
+  },
+  {
+    "id": "poisson-arrivals",
+    "term": "Poisson process",
+    "short": "Arrivals that happen independently at an average rate. The gaps between them are random: many short, a few long.",
+    "example": "At 4 a second the average gap is 0.25 seconds, and about 63 in 100 gaps are shorter than that.",
+    "lesson": "12-production/load-testing~step-3-requests-that-do-not-wait"
   },
   {
     "id": "poka-yoke",
@@ -2744,6 +2850,21 @@
     "lesson": "8-building/errors-and-retries~the-idea"
   },
   {
+    "id": "reverse-proxy",
+    "term": "Reverse proxy",
+    "short": "A server that receives requests on behalf of other servers and passes them on. The caller sees only the proxy.",
+    "example": "A model gateway is a reverse proxy that also checks keys, holds money and picks the model.",
+    "lesson": "12-production/a-model-gateway"
+  },
+  {
+    "id": "review-interface",
+    "term": "Review interface (annotation tool)",
+    "short": "A page made for judging outputs: it shows one trace at a time with everything needed to judge it, and saves a label and a note.",
+    "example": "One HTML file with 48 replies. P means pass, F means fail, and the next reply appears.",
+    "loose": "Products call it an annotation queue, a labelling tool or a data viewer.",
+    "lesson": "11-evals/a-review-interface~the-idea"
+  },
+  {
     "id": "role",
     "term": "Role",
     "short": "The label on a message that says who wrote it. In a chat it is user for the person and assistant for the model.",
@@ -2788,6 +2909,14 @@
     "lesson": "11-evals/llm-as-judge~the-idea"
   },
   {
+    "id": "sample-ratio-mismatch",
+    "term": "Sample ratio mismatch (SRM)",
+    "short": "The groups of an A/B test differ in size from the plan by more than luck allows. Users are missing from one group for a reason, so the results cannot be trusted.",
+    "example": "10,000 users against 9,400, planned as half and half. A fair coin does this about 1 time in 60,000.",
+    "loose": "",
+    "lesson": "11-evals/online-evals-and-ab-tests~step-3-is-the-split-fair"
+  },
+  {
     "id": "sampler",
     "term": "Sampler",
     "short": "The ordinary code that turns a model's scores into one chosen token: divide by the temperature, apply softmax, cut the tail, pick with a random number.",
@@ -2801,6 +2930,13 @@
     "example": "From girl 0.6, boy 0.3, dog 0.1, sampling gives \"boy\" about 3 times in 10.",
     "loose": "“The model wrote X” means X was sampled. Another run can write something else.",
     "lesson": "0-start/run-a-tiny-model~step-4-sample-instead"
+  },
+  {
+    "id": "sandbox",
+    "term": "Sandbox",
+    "short": "A closed place for running code that you do not trust. It limits what the code can reach, such as files, network, time and memory, even when the code tries to get out.",
+    "example": "A container with no network and an empty disk, deleted after each program. Leaving `import` out of Python is not a sandbox.",
+    "lesson": "10-agents/code-as-action~step-2-run-the-text"
   },
   {
     "id": "saturation",
@@ -3562,6 +3698,13 @@
     "short": "An array that shares memory with another array. Slices, .T and most reshapes return views, so writing to one changes the other.",
     "example": "batch = data[0:2]; batch -= 1 also changes the first two rows of data. data[0:2].copy() does not.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "virtual-key",
+    "term": "Virtual key",
+    "short": "A key that your own gateway gives to a service or a person. It works only at the gateway, which swaps it for the vendor's key.",
+    "example": "When a laptop is lost you block its virtual key. The vendor's key and every other service stay as they are.",
+    "lesson": "12-production/a-model-gateway~the-idea"
   },
   {
     "id": "visual-token",
