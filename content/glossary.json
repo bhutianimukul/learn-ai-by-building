@@ -614,6 +614,14 @@
     "lesson": "12-production/rate-limits-and-timeouts~step-3-pass-the-deadline-down"
   },
   {
+    "id": "degradation-ladder",
+    "term": "Degradation ladder",
+    "short": "The order in which a product gives cheaper answers as a limit gets near, ending with one that costs nothing.",
+    "example": "The large model up to 80 in 100 of the budget, the small model for the rest, then a saved help article.",
+    "loose": "Part of graceful degradation: giving less instead of failing.",
+    "lesson": "12-production/budgets-and-graceful-failure~the-idea"
+  },
+  {
     "id": "delimiter",
     "term": "Delimiter",
     "short": "A marker placed around one part of a prompt, such as <report> and </report>, so the model and your own code can tell where that part starts and ends.",
@@ -1516,6 +1524,13 @@
     "lesson": "0-start/messages~a-chat-is-a-list"
   },
   {
+    "id": "budget-meter",
+    "term": "Meter (for a budget)",
+    "short": "A running total of money spent and held, compared with one limit. A request usually has to pass several.",
+    "example": "user:ana 0.075 of $0.10, all $9.10 of $20. The next answer needs room on both.",
+    "lesson": "12-production/budgets-and-graceful-failure~the-idea"
+  },
+  {
     "id": "metric",
     "term": "Metric",
     "short": "A function that looks at one output and returns a score, often just right or wrong. An optimiser treats it as the whole specification, because it reads nothing else.",
@@ -2164,6 +2179,14 @@
     "lesson": "9-rag/retrieval-metrics~step-1-recallk"
   },
   {
+    "id": "answer-receipt",
+    "term": "Receipt (of an answer)",
+    "short": "A small record stored with every answer: the release, the prompt version, the model asked for, the model that answered and the settings that were sent.",
+    "example": "release r3, prompt p2, asked vendor-m-1, answered vendor-m-2, max_tokens 150: the vendor has changed the model.",
+    "loose": "Our word. Tracing tools store the same facts as attributes of a trace.",
+    "lesson": "12-production/versioning-prompts-and-models~the-idea"
+  },
+  {
     "id": "reciprocal-rank-fusion",
     "term": "Reciprocal rank fusion (RRF)",
     "short": "A way to join rankings that ignores scores. Each list gives a document 1 / (k + position), usually with k = 60. The points are added and the documents sorted.",
@@ -2211,6 +2234,13 @@
     "lesson": "8-building/when-not-to-use-an-llm~step-1-the-rule-and-its-tests"
   },
   {
+    "id": "release-log",
+    "term": "Release log",
+    "short": "A list with one row for each change of the running configuration: when, who, why, and what changed from what to what. Rows are added and never edited.",
+    "example": "r4: 17 December, support team, prompt p2 back to p1, \"answers got worse, so undo the prompt\".",
+    "lesson": "12-production/versioning-prompts-and-models~the-idea"
+  },
+  {
     "id": "relevance",
     "term": "Relevance",
     "short": "Whether a document helps with a question, as a person judged it. It can be yes or no, or a grade such as 0, 1, 2.",
@@ -2245,6 +2275,14 @@
     "short": "A CI job that a branch's protection rule insists on. Until it is green, the pull request cannot be merged. A job that is not required can be red and ignored.",
     "example": "The job eval-gate runs on every pull request. Only after it is marked as required does a red result stop the merge.",
     "lesson": "11-evals/regression-gates-in-ci~the-workflow-file"
+  },
+  {
+    "id": "model-retirement",
+    "term": "Retirement (of a model)",
+    "short": "The day after which a vendor no longer serves a model. Requests then fail, or at some vendors another model answers them.",
+    "example": "claude-opus-4-5-20251101 retires on 22 January 2027. If a move takes 30 days, start by 23 December.",
+    "loose": "Also called shutdown. Deprecation is the announcement, retirement is the end.",
+    "lesson": "12-production/versioning-prompts-and-models~the-idea"
   },
   {
     "id": "retry-budget",

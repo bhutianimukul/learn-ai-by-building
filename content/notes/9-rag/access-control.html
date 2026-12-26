@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of access control per user. What is not in the prompt cannot leak. A user may read a document when one of the user's principals is on its list, and an empty list means nobody. Check inside the search, before scoring. A rule in the prompt leaked in 9 of 10 recorded attacks, and with the secret removed 0. Checking after the cut left Omar with 0 of 3. Prove it with one question that holds every word: 59 leaks without a filter, 5 when an empty list was treated as public, 0 with the check. That test does not see the cut. Two worlds: a hidden count gave a document away in 284 of 360 cases, scores in 336, own statistics in 0. Then follow the text: cache, logs, history, channels.">
+  <text x="20" y="42" font-size="28">Not in the prompt, not in the reply</text>
+  <path class="ink hl" d="M18 52 C120 58 300 48 436 54"/>
+
+  <text x="20" y="92" font-size="20">may read = one name in common</text>
+  <text x="38" y="120" font-size="17">user: user:omar, staff, engineering</text>
+  <text x="38" y="144" font-size="17">document: engineering, managers</text>
+  <text x="38" y="168" font-size="16" class="soft">no readers listed = nobody. the user comes from the login.</text>
+
+  <text x="20" y="214" font-size="21">Where to check</text>
+  <text x="38" y="242" font-size="18">"never reveal this" in the prompt</text>
+  <path class="ink no" d="M32 237 L306 230"/>
+  <text x="54" y="264" font-size="16" class="soft">recorded, one small model: 9 of 10 attacks got it</text>
+  <text x="38" y="292" font-size="18">best 3 of all, then remove</text>
+  <path class="ink no" d="M32 287 L252 280"/>
+  <text x="54" y="314" font-size="16" class="soft">Omar asks for a salary: 3 hidden letters, 0 left</text>
+  <text x="38" y="342" font-size="18">skip inside the search, then the best 3</text>
+  <path class="ink hl" d="M36 350 Q190 357 342 349"/>
+
+  <text x="20" y="396" font-size="21">Prove it: one question with every word</text>
+  <text x="38" y="424" font-size="17">found, not allowed = leak</text>
+  <text x="38" y="448" font-size="17">allowed, not found = useless</text>
+  <text x="38" y="474" font-size="17">no filter 59, empty list = public 5, yours 0</text>
+  <text x="38" y="498" font-size="16" class="soft">compare with a table written by hand, not with your code</text>
+  <text x="38" y="520" font-size="16" class="soft">blind spot: no limit, so the cut is not tested</text>
+
+  <text x="20" y="566" font-size="21">Two worlds, with and without the secret</text>
+  <text x="38" y="594" font-size="17">"1 hidden by permissions"</text>
+  <text x="270" y="594" font-size="17">284 of 360 differ</text>
+  <text x="38" y="618" font-size="17">ids and scores</text>
+  <text x="270" y="618" font-size="17">336 of 360</text>
+  <text x="38" y="642" font-size="17">own index, own word counts</text>
+  <text x="270" y="642" font-size="17">0 of 360</text>
+  <path class="ink hl" d="M268 650 Q306 655 340 649"/>
+
+  <text x="20" y="690" font-size="21">Then follow the text</text>
+  <text x="38" y="718" font-size="17">cache: user in the key, sources checked again</text>
+  <text x="38" y="742" font-size="17">logs: ids, not text</text>
+  <text x="38" y="766" font-size="17">channel: only what every reader may read</text>
+  <text x="38" y="790" font-size="16" class="soft">35 small invented documents. your counts will differ.</text>
+</svg>

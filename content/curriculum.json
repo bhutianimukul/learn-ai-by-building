@@ -1949,9 +1949,16 @@
         {
           "id": "9-rag/access-control",
           "title": "Production 1: access control per user",
-          "build": "Filter by permission at query time and prove a user cannot retrieve another user's chunk",
-          "status": "planned",
-          "moving": false
+          "build": "A search that never opens a document the asker may not read, a test that proves it for five users, and a cache that does not hand one person's answer to another.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "system-prompt",
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/stale-documents",

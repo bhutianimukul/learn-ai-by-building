@@ -101,7 +101,7 @@ One project that grows: question answering over your own documents.
 - [ ] `file-search-with-grep` **(m) RAG today 2: file search with grep** — build: answer questions over a folder with only list, grep and read tools · source: Claude Code docs; Cursor, semantic search post (2025)
 - [ ] `long-context-and-caching` **(m) RAG today 3: long context and prompt caching** — build: put the whole corpus in the prompt with caching and compute cost per question · source: Anthropic prompt caching docs
 - [ ] `rag-or-not` **(m) RAG today 4: which one, when** — build: run the same 30 questions through RAG, agentic search, grep and long context; compare quality, cost and speed · source: this module's own measurements
-- [ ] `access-control` **Production 1: access control per user** — build: filter by permission at query time and prove a user cannot retrieve another user's chunk · source: OWASP LLM Top 10
+- [x] `access-control` **Production 1: access control per user** — build: filter by permission at query time and prove a user cannot retrieve another user's chunk · source: OWASP LLM Top 10
 - [ ] `stale-documents` **Production 2: stale documents** — build: freshness metadata, time-aware ranking and an expiry job · source: Notion (2026)
 - [ ] `injection-through-documents` **Production 3: prompt injection through documents** — build: poison one document, watch the assistant obey it, then defend and measure · source: Greshake et al., Not what you've signed up for (2023)
 - [ ] `rag-caching-and-cost` **Production 4: caching and cost** — build: embedding cache, retrieval cache, answer cache, and the cost of a question before and after · source: vendor pricing pages

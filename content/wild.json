@@ -277,7 +277,8 @@
       "failure"
     ],
     "lessons": [
-      "0-start/tokens-and-cost"
+      "0-start/tokens-and-cost",
+      "12-production/budgets-and-graceful-failure"
     ],
     "problem": "Cursor's Pro plan was priced by the request: they describe a limit of 500 requests per month. But a request is not a unit of cost. They write that new models can spend more tokens per request on longer tasks, and that the hardest requests cost an order of magnitude more than simple ones.",
     "built": "In June 2025 they replaced the request limit with $20 of model usage per month at API prices, plus unlimited use of an option that picks the model for you.",

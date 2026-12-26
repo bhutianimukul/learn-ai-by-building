@@ -664,7 +664,8 @@
     "lessons": [
       "0-start/training-vs-inference",
       "8-building/choosing-a-model",
-      "8-building/testing-code-that-calls-a-model"
+      "8-building/testing-code-that-calls-a-model",
+      "12-production/versioning-prompts-and-models"
     ]
   },
   {
@@ -1338,7 +1339,8 @@
     "lessons": [
       "0-start/context-window-and-limits",
       "12-production/rate-limits-and-timeouts",
-      "12-production/estimating-cost-and-latency"
+      "12-production/estimating-cost-and-latency",
+      "12-production/budgets-and-graceful-failure"
     ]
   },
   {
@@ -1629,7 +1631,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/first-api-call",
-      "8-building/streaming"
+      "8-building/streaming",
+      "12-production/budgets-and-graceful-failure"
     ]
   },
   {
@@ -1677,7 +1680,8 @@
     "adds": "The difference between a spend alert and a hard limit, and the steps to cap an organization, a project or one API key.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/first-api-call"
+      "8-building/first-api-call",
+      "12-production/budgets-and-graceful-failure"
     ]
   },
   {
@@ -1776,7 +1780,8 @@
     "adds": "Current and recently retired Claude models with their retirement dates, the 60-day notice rule, and how to find old model IDs in your own usage.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "12-production/versioning-prompts-and-models"
     ]
   },
   {
@@ -1788,7 +1793,8 @@
     "adds": "Shutdown dates for OpenAI models with the suggested replacement for each, and the minimum notice for each kind of model.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "12-production/versioning-prompts-and-models"
     ]
   },
   {
@@ -1800,7 +1806,8 @@
     "adds": "Shutdown dates for Gemini models, and the cases where requests to an old model are sent to a newer one, billed at its rates.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/choosing-a-model"
+      "8-building/choosing-a-model",
+      "12-production/versioning-prompts-and-models"
     ]
   },
   {
@@ -2190,7 +2197,8 @@
     "adds": "System prompts xAI published as files in a public git repository, last updated 17 November 2025 when read. Read a commit to see what a prompt change looks like as a diff.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "8-building/prompt-versioning"
+      "8-building/prompt-versioning",
+      "12-production/versioning-prompts-and-models"
     ]
   },
   {
@@ -4924,6 +4932,42 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/pattern-orchestrator"
+    ]
+  },
+  {
+    "id": "gemini-billing-spend-caps",
+    "title": "Google: Gemini API billing",
+    "url": "https://aistudio.google.com/docs/billing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Monthly spend caps per project and per billing tier, with the warning that billing data arrives about 10 minutes late and a cap can be passed.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/budgets-and-graceful-failure"
+    ]
+  },
+  {
+    "id": "litellm-budgets",
+    "title": "LiteLLM: Budgets and spend limits",
+    "url": "https://docs.litellm.ai/docs/proxy/budgets",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a finished gateway offers: budgets per key, user, team, customer and agent session, several time windows, a hold before the call, and a switch to another model when a budget runs out.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/budgets-and-graceful-failure"
+    ]
+  },
+  {
+    "id": "anthropic-task-budgets",
+    "title": "Anthropic: Task budgets",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A beta feature that tells the model how many tokens it has for a whole task, so that it can finish in time. The page explains why this is a hint and not a limit.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/budgets-and-graceful-failure"
     ]
   }
 ]
