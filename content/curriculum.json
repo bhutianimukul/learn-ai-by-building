@@ -317,9 +317,16 @@
         {
           "id": "1-neural-networks/backprop-build-micrograd-2",
           "title": "Backpropagation 2: gradients flow back",
-          "build": "Backward() with topological order, checked against nudging",
-          "status": "planned",
-          "moving": false
+          "build": "`backward()`. It walks from the loss to every number behind it, in the right order, and leaves the slope of the loss on each one. You check every slope by nudging.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "slope-by-nudging",
+            "python-classes-dunder"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/a-neuron",

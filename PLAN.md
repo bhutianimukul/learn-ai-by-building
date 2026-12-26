@@ -246,7 +246,7 @@ One project that grows: question answering over your own documents.
 - [x] `entropy-and-cross-entropy` **Entropy and cross-entropy** — build: surprise in bits; cross-entropy as the loss; KL divergence · source: Shannon (1948); Goodfellow ch. 3
 - [x] `derivatives-by-nudging` **Derivatives by nudging numbers** — build: slope by finite difference; the chain rule on a two-step function · source: Karpathy, micrograd lecture (2022)
 - [x] `backprop-build-micrograd-1` **Backpropagation 1: a value that remembers** — build: a `Value` class that records how it was made · source: Karpathy, micrograd (2020)
-- [ ] `backprop-build-micrograd-2` **Backpropagation 2: gradients flow back** — build: `backward()` with topological order, checked against nudging · source: Karpathy, micrograd (2020)
+- [x] `backprop-build-micrograd-2` **Backpropagation 2: gradients flow back** — build: `backward()` with topological order, checked against nudging · source: Karpathy, micrograd (2020)
 - [x] `a-neuron` **A neuron** — build: weights, bias and an activation, trained to act as AND and OR; why XOR fails · source: Karpathy, micrograd lecture (2022)
 - [x] `an-mlp` **A multi-layer perceptron** — build: layers of neurons that learn XOR and a two-moons dataset · source: Karpathy, micrograd lecture (2022)
 - [ ] `loss-functions` **Loss** — build: mean squared error and cross-entropy, and what each punishes · source: Goodfellow ch. 6

@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 756" style="max-width:34rem" role="img" aria-label="Summary of Backpropagation 2. Start with loss.grad = 1 and walk back. Each parent gets local slope times grad, added. Local slopes: plus gives 1 and 1, minus gives 1 and minus 1, times gives the other number. The small model: loss sends minus 3 twice to error, minus 6; w minus 18, x minus 12, b minus 6, t 6. Overwriting halves them: w minus 9. Order: a Value waits for everyone who used it; level by level gives x 2 instead of 26. Clear the slopes between walks: two walks give minus 36. Check with nudging. 1,000 weights: 4,002,000 operations by nudging, 4,002 by one walk back.">
+  <text x="20" y="42" font-size="29">One walk back, every slope</text>
+  <path class="ink hl" d="M18 52 C120 58 250 48 358 54"/>
+
+  <text x="20" y="92" font-size="20">loss.grad = 1. then each Value, in turn:</text>
+  <text x="38" y="122" font-size="20">parent.grad += local slope * v.grad</text>
+  <path class="ink hl" d="M150 130 Q168 135 186 129"/>
+
+  <text x="20" y="172" font-size="21">Local slopes</text>
+  <text x="38" y="200" font-size="18">a + b:  1, 1       a - b:  1, -1</text>
+  <text x="38" y="226" font-size="18">a * b:  b, a       (the other number)</text>
+
+  <text x="20" y="276" font-size="21">The small model</text>
+  <text x="38" y="304" font-size="18">loss sends -3 and -3.  error: -6</text>
+  <text x="38" y="330" font-size="18">w -18    x -12    b -6    t 6</text>
+  <text x="38" y="352" font-size="16" class="soft">nudging gives the same four</text>
+
+  <text x="20" y="400" font-size="20">parent.grad = ...</text>
+  <path class="ink no" d="M14 395 L174 388"/>
+  <text x="196" y="400" font-size="18">w gets -9. half is lost.</text>
+
+  <text x="20" y="448" font-size="21">Wait for everyone who used you</text>
+  <text x="38" y="476" font-size="18">h = x * 2     out = h + h * h</text>
+  <text x="38" y="502" font-size="18">level by level:  h 13, x 2     wrong</text>
+  <text x="38" y="528" font-size="18">topological:     h 13, x 26   right</text>
+
+  <text x="20" y="578" font-size="21">Clear between walks</text>
+  <text x="38" y="606" font-size="18">two walks, not cleared:  w -36</text>
+
+  <text x="20" y="654" font-size="21">1,000 weights, in operations</text>
+  <text x="38" y="682" font-size="18">nudging 4,002,000     walk back 4,002</text>
+  <text x="38" y="708" font-size="16" class="soft">so: walk back to train, nudge to test.</text>
+  <text x="38" y="732" font-size="16" class="soft">at a corner (relu at 0) the two disagree: 0 and 0.5</text>
+</svg>
