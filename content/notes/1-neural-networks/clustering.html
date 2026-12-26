@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of Clustering. K-means repeats: give each row to its nearest centre, move each centre to the average. Its cost is the inertia, the sum of squared distances. Before: one scale for all columns; raw units matched 107 of 160, standardised 160. During: several starts; 35 of 50 random starts and 45 of 50 k-means++ starts found the best. Choosing k: inertia always falls, look for the elbow, and for the peak of the silhouette, 0.653 at k 4. Pure noise still gives a silhouette of 0.412, so clusters are no proof of groups.">
+  <text x="20" y="42" font-size="29">It always gives you k groups</text>
+  <path class="ink hl" d="M18 52 C140 58 260 48 384 54"/>
+
+  <text x="20" y="92" font-size="20">the loop</text>
+  <text x="38" y="120" font-size="18">each row → its nearest centre</text>
+  <text x="38" y="146" font-size="18">each centre → the average of its rows</text>
+  <path class="ink" d="M360 140 Q404 130 372 112 M382 116 L371 111 L371 123"/>
+  <text x="38" y="172" font-size="17" class="soft">inertia: all squared distances, never rises</text>
+
+  <text x="20" y="220" font-size="20">before: one scale</text>
+  <text x="38" y="248" font-size="18">(value − average) / typical distance</text>
+  <text x="38" y="274" font-size="17">raw units: 107 of 160 right.  scaled: 160</text>
+
+  <text x="20" y="322" font-size="20">during: many starts, keep the cheapest</text>
+  <text x="38" y="350" font-size="17">random: 35 of 50 good.  k-means++: 45</text>
+
+  <text x="20" y="398" font-size="20">which k?</text>
+  <text x="38" y="426" font-size="17">k          2         3         4         5</text>
+  <text x="38" y="452" font-size="17">inertia   175     89       37       30</text>
+  <text x="38" y="478" font-size="17">silhouette  0.45   0.54   0.65   0.54</text>
+  <text x="38" y="504" font-size="17" class="soft">silhouette = (next − own) / the larger one</text>
+
+  <text x="20" y="552" font-size="20">clusters found = groups exist</text>
+  <path class="ink no" d="M14 547 L292 541"/>
+  <text x="38" y="580" font-size="18">pure noise: silhouette 0.41, four neat clusters</text>
+  <path class="ink hl" d="M36 588 Q200 594 400 586"/>
+
+  <text x="20" y="636" font-size="20">so ask</text>
+  <text x="38" y="664" font-size="17">better than noise? the same on another half?</text>
+  <text x="38" y="690" font-size="17">different in a column you did not use?</text>
+</svg>

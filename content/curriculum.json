@@ -580,9 +580,15 @@
         {
           "id": "1-neural-networks/clustering",
           "title": "Classical ML 6: clustering",
-          "build": "K-means from scratch; choosing k",
-          "status": "planned",
-          "moving": false
+          "build": "K-means with its running cost, several starts, a way to choose k, and two experiments in which it gives you a neat and wrong answer.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "vectors"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/dimensionality-reduction",
