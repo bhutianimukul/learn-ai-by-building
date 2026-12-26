@@ -621,6 +621,14 @@
     "lesson": "8-building/structured-output~the-idea"
   },
   {
+    "id": "container",
+    "term": "Container",
+    "short": "A process for which the operating system shows other files, another network and other limits than for the rest of the machine. It shares the kernel with everything else there.",
+    "example": "docker run --network none --read-only starts a program that sees only the files of its image and has no network.",
+    "loose": "Often called a small virtual machine. A virtual machine has a kernel of its own, and a container has not.",
+    "lesson": "10-agents/sandboxing~step-4-the-same-box-for-docker"
+  },
+  {
     "id": "containment-rate",
     "term": "Containment rate",
     "short": "The share of support chats that never reach a person. It counts solved problems and customers who gave up alike.",
@@ -1434,6 +1442,14 @@
     "lesson": "0-start/what-an-llm-is~break-it"
   },
   {
+    "id": "handoff",
+    "term": "Handoff",
+    "short": "One agent gives a running conversation to another, with other instructions and tools. The new agent answers the user from then on, until it hands the conversation on.",
+    "example": "A front desk calls transfer_to_refunds with the order number and the problem. The next message of the customer goes straight to the refund desk.",
+    "loose": "Also used for any delegation to another agent. If the first agent keeps the conversation and only gets a report, that is a subagent.",
+    "lesson": "10-agents/multi-agent-handoffs~the-idea"
+  },
+  {
     "id": "hard-limit",
     "term": "Hard limit",
     "short": "A requirement a candidate either meets or does not, such as a language, a data rule, a response time or an input size. Failing one removes the candidate, whatever it scores.",
@@ -1674,6 +1690,14 @@
     "short": "A number for how well two readers agree, after taking away the agreement that chance alone would give. 1 is perfect, 0 is no better than chance.",
     "example": "Two readers who both say “pass” nearly every time agree often by chance. Kappa stays low for them, although the plain agreement is high.",
     "lesson": "11-evals/error-analysis-name-and-count~in-real-models"
+  },
+  {
+    "id": "kernel",
+    "term": "Kernel",
+    "short": "The core of an operating system. It answers all system calls and decides which program may use which file, network connection and memory.",
+    "example": "Ten containers on one server all ask the same kernel. A mistake in the kernel can therefore let a program out of its container.",
+    "loose": "In machine learning a kernel can also be a small table of weights in a convolution, or a function that compares two inputs. Those have nothing to do with this one.",
+    "lesson": "10-agents/sandboxing~what-stands-between-the-box-and-the-machine"
   },
   {
     "id": "keyword-argument",
@@ -3490,6 +3514,13 @@
     "example": "A model is asked for a returns question from somebody who has not bought anything yet. A person reads the message and sets its label.",
     "loose": "The same words are used for data that a model writes to train another model. There the size matters most. In a test set the label matters most.",
     "lesson": "11-evals/synthetic-eval-data~the-idea"
+  },
+  {
+    "id": "system-call",
+    "term": "System call",
+    "short": "A program's request to the operating system: open a file, connect to a host, start a program. A program can do nothing outside its own memory without one.",
+    "example": "open(\"/work/sales.csv\") in Python ends in a system call. The operating system answers with the file or with an error such as \"Read-only file system\".",
+    "lesson": "10-agents/sandboxing~the-idea"
   },
   {
     "id": "system-prompt",

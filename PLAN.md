@@ -49,7 +49,7 @@ Goal: by the end the reader has run a model, built an agent loop, and can use ev
 - [x] `first-eval` **Your first eval** — build: 20 examples, one code check, one pass-rate number, and a rule: no prompt change ships without running it · source: Shankar and Husain, Evals for AI Engineers (2026)
 - [x] `project-document-extraction` **Project: document extraction** — build: invoices to validated JSON, with a schema, retries and an eval · source: this module
 - [x] `project-classification-at-scale` **(m) Project: classification at scale** — build: classify 10,000 support tickets with batching, caching and a confusion matrix; compare with a logistic-regression baseline · source: vendor batch API docs
-- [ ] `project-summarising` **Project: summarising** — build: summarise a long document with stuff, map-reduce and refine, and check each for missing facts · source: Chip Huyen, AI Engineering (2025)
+- [x] `project-summarising` **Project: summarising** — build: summarise a long document with stuff, map-reduce and refine, and check each for missing facts · source: Chip Huyen, AI Engineering (2025)
 - [x] `project-text-to-sql` **Project: text to SQL** — build: a question becomes SQL over SQLite, with schema selection, a dry run and execution checks · source: Swiggy Bytes, Hermes; BIRD benchmark
 - [ ] `project-voice-assistant` **(m) Project: a voice assistant** — build: speech to text, a model turn and text to speech, with a latency budget for each stage and barge-in · source: vendor realtime API docs
 - [ ] `ux-showing-uncertainty` **Design: showing uncertainty** — build: three interfaces for the same answer (bare, with sources, with confidence) and decide which misleads least · source: Google PAIR Guidebook

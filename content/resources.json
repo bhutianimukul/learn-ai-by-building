@@ -3619,7 +3619,8 @@
     "date": "2025-03-17, revised 2025-10-26",
     "lessons": [
       "11-evals/error-analysis-name-and-count",
-      "10-agents/subagents"
+      "10-agents/subagents",
+      "10-agents/multi-agent-handoffs"
     ]
   },
   {
@@ -4918,7 +4919,8 @@
     "adds": "Secrets, untrusted input and third-party actions in workflows, with the advice to pin actions to a full commit SHA.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "11-evals/regression-gates-in-ci"
+      "11-evals/regression-gates-in-ci",
+      "10-agents/sandboxing"
     ]
   },
   {
@@ -5924,7 +5926,8 @@
     "adds": "A self-paced course by Andrew Ng with a module on reflection and one on evals. The videos are free if you audit it. A certificate needs a paid membership.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/pattern-reflection"
+      "10-agents/pattern-reflection",
+      "10-agents/multi-agent-handoffs"
     ]
   },
   {
@@ -6780,6 +6783,114 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/mcp-9-when-not-to"
+    ]
+  },
+  {
+    "id": "openai-agents-sdk-handoffs",
+    "title": "OpenAI Agents SDK: Handoffs",
+    "url": "https://openai.github.io/openai-agents-python/handoffs/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The options of a shipped handoff: extra fields, filters for the history, and a frank list of what those filters do not remove.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/multi-agent-handoffs"
+    ]
+  },
+  {
+    "id": "langchain-handoffs",
+    "title": "LangChain: Handoffs",
+    "url": "https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same pattern as a state variable, with one agent that changes its instructions and with several agents. It says which one to try first.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/multi-agent-handoffs"
+    ]
+  },
+  {
+    "id": "cognition-dont-build-multi-agents",
+    "title": "Cognition: Don't Build Multi-Agents",
+    "url": "https://cognition.com/blog/dont-build-multi-agents",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The case against splitting work between agents, from a company that builds one. Read it before you add a second desk.",
+    "date": "2025-06-12",
+    "lessons": [
+      "10-agents/multi-agent-handoffs"
+    ]
+  },
+  {
+    "id": "claude-code-sandboxing",
+    "title": "Claude Code: Bash sandboxing overview",
+    "url": "https://code.claude.com/docs/en/sandboxing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a shipped sandbox covers and what stays outside it, with a plain warning that it is not a security boundary.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/sandboxing"
+    ]
+  },
+  {
+    "id": "anthropic-claude-code-sandboxing-post",
+    "title": "Anthropic: Making Claude Code more secure and autonomous",
+    "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Why files and network have to be closed together, and how a proxy outside the box keeps the real Git token away from the agent.",
+    "date": "2025-10-20",
+    "lessons": [
+      "10-agents/sandboxing"
+    ]
+  },
+  {
+    "id": "codex-sandboxing",
+    "title": "Codex docs: Sandboxing",
+    "url": "https://learn.chatgpt.com/docs/sandboxing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A second product with other defaults. It separates clearly what the agent can do from when it has to ask.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/sandboxing"
+    ]
+  },
+  {
+    "id": "docker-run-reference",
+    "title": "Docker: docker container run",
+    "url": "https://docs.docker.com/reference/cli/docker/container/run/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every option of the command in step 4, with examples. Look up an option here before you trust it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/sandboxing"
+    ]
+  },
+  {
+    "id": "docker-engine-security",
+    "title": "Docker: Docker Engine security",
+    "url": "https://docs.docker.com/engine/security/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What isolates a container, what the default set leaves open, and why access to the Docker service is access to the machine.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/sandboxing"
+    ]
+  },
+  {
+    "id": "gvisor-docs",
+    "title": "gVisor: What is gVisor?",
+    "url": "https://gvisor.dev/docs/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The step between a container and a virtual machine, with its price. Good for understanding what a shared kernel means.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/sandboxing"
     ]
   }
 ]
