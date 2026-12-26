@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of parsing PDFs: a page is drawing commands, letters at positions, with no words, order, columns, tables or headers. Four guesses: a big pen move is a space, find the columns and read down, a line on every page is a header, a hyphen at the end of a line is usually a split word. Facts whole out of 8: top to bottom 1, as drawn 6, by column 6, by column and cleaned 7. The column rule breaks a table. A page of text can be nonsense when the font has private numbers and no ToUnicode table. Look at each page: good text parse, no text or nonsense OCR.">
+  <text x="20" y="42" font-size="29">A PDF stores places, not order</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 392 54"/>
+
+  <text x="20" y="92" font-size="19">in the file: go to x, y. draw these letters.</text>
+  <text x="20" y="118" font-size="17" class="soft">not in the file: word, column, table, header, next line</text>
+
+  <text x="20" y="166" font-size="21">Four guesses</text>
+  <text x="38" y="196" font-size="18">big jump of the pen</text>
+  <path class="ink" d="M236 190 L262 190 M254 184 L264 190 L254 196"/>
+  <text x="274" y="196" font-size="18">a space</text>
+  <text x="38" y="224" font-size="18">empty strip down the page</text>
+  <path class="ink" d="M250 218 L266 218 M258 212 L268 218 L258 224"/>
+  <text x="274" y="224" font-size="18">two columns</text>
+  <text x="38" y="252" font-size="18">same line on every page</text>
+  <path class="ink" d="M240 246 L262 246 M254 240 L264 246 L254 252"/>
+  <text x="274" y="252" font-size="18">header, drop it</text>
+  <text x="38" y="280" font-size="18">line ends in a hyphen</text>
+  <path class="ink" d="M224 274 L262 274 M254 268 L264 274 L254 280"/>
+  <text x="274" y="280" font-size="18">join the halves</text>
+  <text x="38" y="304" font-size="16" class="soft">the last one also made "selfservice"</text>
+
+  <text x="20" y="352" font-size="21">Facts still whole, of 8</text>
+  <text x="38" y="382" font-size="18">top to bottom</text><text x="290" y="382" font-size="18">1</text>
+  <text x="38" y="408" font-size="18">as drawn (lucky here)</text><text x="290" y="408" font-size="18">6</text>
+  <text x="38" y="434" font-size="18">by column</text><text x="290" y="434" font-size="18">6</text>
+  <text x="38" y="460" font-size="18">by column, cleaned</text><text x="290" y="460" font-size="18">7</text>
+  <path class="ink hl" d="M34 468 Q160 475 304 467"/>
+
+  <text x="20" y="512" font-size="20">one order for the whole document</text>
+  <path class="ink no" d="M14 506 L316 499"/>
+  <text x="38" y="540" font-size="17">the column rule cut the fee table: 0 of 3 rows whole</text>
+
+  <text x="20" y="588" font-size="21">Look at each page first</text>
+  <text x="38" y="618" font-size="18">reads well: parse. it never confuses letters</text>
+  <text x="38" y="644" font-size="18">no text: a scan. OCR</text>
+  <text x="38" y="670" font-size="18">nonsense: private letters. OCR too</text>
+  <text x="38" y="694" font-size="16" class="soft">4% letters and digits there, 74 to 77% on good pages</text>
+
+  <text x="20" y="736" font-size="16" class="soft">one small PDF of ours. no error is ever raised: count.</text>
+</svg>

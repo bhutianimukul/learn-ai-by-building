@@ -520,6 +520,14 @@
     "lesson": "9-rag/keyword-search-bm25~the-idea"
   },
   {
+    "id": "boilerplate",
+    "term": "Boilerplate",
+    "short": "Text that a site repeats around its content: menus, notices, footers.",
+    "example": "On the returns page 76 of 150 words are menu, cookie notice, links and footer.",
+    "loose": "In programming the word means code you must write every time without thinking.",
+    "lesson": "9-rag/web-pages~predict"
+  },
+  {
     "id": "bootstrap",
     "term": "Bootstrap",
     "short": "A way to see how far chance can move a result: draw again and again from your own sample, with repeats allowed, and compute the result each time.",
@@ -1073,6 +1081,13 @@
     "short": "The share of repetitions in which an interval really contains the true value. A 95% interval should reach 95%.",
     "example": "At a true rate of 95% and 20 examples, the rate ± 1.96 standard errors covers it only 64% of the time, and Wilson 92.5%.",
     "lesson": "11-evals/sample-size-and-confidence~exercise-does-it-keep-its-promise"
+  },
+  {
+    "id": "crawler",
+    "term": "Crawler",
+    "short": "A program that fetches web pages by itself, often by following links.",
+    "example": "GPTBot and ClaudeBot are the names of two crawlers that collect pages for training.",
+    "lesson": "9-rag/web-pages~the-idea"
   },
   {
     "id": "criteria-drift",
@@ -2546,6 +2561,13 @@
     "lesson": "1-neural-networks/a-neuron~why-no-neuron-can-do-xor"
   },
   {
+    "id": "link-density",
+    "term": "Link density",
+    "short": "The share of a block's words that sit inside links.",
+    "example": "A menu entry has 1 of 1 words in a link: density 1. A paragraph with 2 of 21 words in a link: about 0.1.",
+    "lesson": "9-rag/web-pages~the-idea"
+  },
+  {
     "id": "littles-law",
     "term": "Little's law",
     "short": "The average number of requests in progress equals how many arrive per second times how many seconds each one stays.",
@@ -3122,6 +3144,13 @@
     "lesson": "0-start/kinds-of-models~open-and-closed"
   },
   {
+    "id": "operator-class",
+    "term": "Operator class",
+    "short": "The name in a Postgres index that says which comparison the index is built for. A query with another operator cannot use it.",
+    "example": "An index with vector_cosine_ops serves <=> and not <->.",
+    "lesson": "9-rag/pgvector~the-idea"
+  },
+  {
     "id": "orchestrator-workers",
     "term": "Orchestrator and workers",
     "short": "One model call splits a job into parts for this one input, workers do the parts, often at the same time, and the results are put together.",
@@ -3194,6 +3223,14 @@
     "example": "A reader uses \"28 days of sick leave\" because a source stands under it. The source speaks of annual leave.",
     "loose": "Also used for using AI too much in general. Here it means only: a wrong answer was accepted.",
     "lesson": "8-building/ux-showing-uncertainty~a-test-with-people-when-you-are-ready"
+  },
+  {
+    "id": "oversampling",
+    "term": "Oversampling (vector search)",
+    "short": "How many times more candidates a compressed search fetches than you asked for, so that the originals can choose among them.",
+    "example": "Limit 3 with oversampling 2: six originals are read, three are returned.",
+    "loose": "In training, the word means showing rare examples to a model more often.",
+    "lesson": "9-rag/a-dedicated-vector-database~the-idea"
   },
   {
     "id": "overthinking",
@@ -3313,6 +3350,14 @@
     "lesson": "8-building/is-this-worth-building~the-scorecard"
   },
   {
+    "id": "payload",
+    "term": "Payload (vector database)",
+    "short": "The free-form JSON stored with a vector: ids, names, dates, rights. Filters look at it, and nobody checks its field names.",
+    "example": "{\"doc\": \"on-call\", \"team\": \"engineering\", \"current\": true}",
+    "loose": "In web APIs the word means the whole body of a request.",
+    "lesson": "9-rag/a-dedicated-vector-database~the-idea"
+  },
+  {
     "id": "peak-factor",
     "term": "Peak factor",
     "short": "The traffic of the busiest hour divided by the average. Machines are rented for the peak and paid for all day.",
@@ -3395,6 +3440,13 @@
     "example": "A name, a phone number, and also an order number that leads to a name.",
     "loose": "In American texts and tools it is called PII, personally identifiable information, usually with a narrower list of kinds.",
     "lesson": "12-production/guardrails-and-personal-data~the-idea"
+  },
+  {
+    "id": "pgvector",
+    "term": "pgvector",
+    "short": "An extension that gives Postgres a column type for vectors, operators for distance and two kinds of approximate index.",
+    "example": "SELECT id FROM notes ORDER BY embedding <=> '[0.1,0.3]' LIMIT 5; returns the five nearest rows by cosine distance.",
+    "lesson": "9-rag/pgvector~the-idea"
   },
   {
     "id": "pinball-loss",
@@ -4072,6 +4124,14 @@
     "lesson": "9-rag/reranking~the-idea"
   },
   {
+    "id": "rescoring",
+    "term": "Rescoring",
+    "short": "Sorting the candidates that a compressed search found by the distance to their original vectors.",
+    "example": "One bit a number kept 69 of 90 exact results. Reading nine originals per search made it 89.",
+    "loose": "Also called refinement, or re-ranking. Not the same as reranking with a language model.",
+    "lesson": "9-rag/a-dedicated-vector-database~the-idea"
+  },
+  {
     "id": "mcp-resource",
     "term": "Resource (MCP)",
     "short": "Content that an MCP server offers at an address. The app decides when to load it, not the model.",
@@ -4139,6 +4199,13 @@
     "example": "One HTML file with 48 replies. P means pass, F means fail, and the next reply appears.",
     "loose": "Products call it an annotation queue, a labelling tool or a data viewer.",
     "lesson": "11-evals/a-review-interface~the-idea"
+  },
+  {
+    "id": "robots-txt",
+    "term": "robots.txt",
+    "short": "A text file on a site that tells crawlers which paths to leave alone. A request, not a lock.",
+    "example": "Allow: /help/ and Disallow: /help/drafts/. The longer rule decides, so the drafts are off limits.",
+    "lesson": "9-rag/web-pages~step-4-may-i-fetch-this"
   },
   {
     "id": "role",
@@ -4411,6 +4478,13 @@
     "short": "The size of an array along each of its axes, written as a tuple: rows first, then columns.",
     "example": "A table with 4 rows and 3 columns has shape (4, 3). A plain list of 3 numbers has shape (3,).",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "shard",
+    "term": "Shard",
+    "short": "One part of a collection or table that is split over several servers. Each item lives in one shard.",
+    "example": "A collection with 12 shards can be spread evenly over 1, 2, 3, 4, 6 or 12 servers.",
+    "lesson": "9-rag/a-dedicated-vector-database~copies-and-what-a-successful-write-means"
   },
   {
     "id": "share-alike",
@@ -4915,6 +4989,13 @@
     "lesson": "8-building/errors-and-retries~four-clocks-not-one"
   },
   {
+    "id": "toast",
+    "term": "TOAST",
+    "short": "How Postgres keeps a large value: outside the row, in a side table, when the row is wider than about 2 kB.",
+    "example": "A vector of 1,536 numbers has 6,152 bytes, so it is stored out of line unless you change the column's storage.",
+    "lesson": "9-rag/pgvector~where-the-vector-of-the-table-goes"
+  },
+  {
     "id": "token",
     "term": "Token",
     "short": "A piece of text that a language model reads and writes as one unit. It can be a word, part of a word, one character, or part of a character.",
@@ -5142,6 +5223,13 @@
     "short": "The rule for what counts as true or false in an if. In Python, None, 0, an empty string, an empty list and an empty dict all count as false.",
     "example": "if not counts: runs when the dict counts is empty.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "tsvector",
+    "term": "tsvector",
+    "short": "Postgres's form of a text for word search: its words without endings and without stop words, with their positions.",
+    "example": "A generated column of this type is filled again each time the text changes.",
+    "lesson": "9-rag/pgvector~the-idea"
   },
   {
     "id": "tuple",

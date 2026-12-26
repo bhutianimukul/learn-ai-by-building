@@ -9271,7 +9271,8 @@
     "adds": "Several kinds of compression in one database, a table that says when to use which, and the settings for reading the originals again.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "9-rag/product-quantization"
+      "9-rag/product-quantization",
+      "9-rag/a-dedicated-vector-database"
     ]
   },
   {
@@ -9296,7 +9297,8 @@
     "adds": "The formula of step 1 with the parts we left out: stored fields, indexes, and when to keep vectors on disk.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "9-rag/system-design-rag"
+      "9-rag/system-design-rag",
+      "9-rag/a-dedicated-vector-database"
     ]
   },
   {
@@ -9784,6 +9786,164 @@
     "date": "2026-12-26",
     "lessons": [
       "1-neural-networks/overfitting-and-splits"
+    ]
+  },
+  {
+    "id": "pgvector-readme-1-0",
+    "title": "pgvector 1.0.0: README",
+    "url": "https://github.com/pgvector/pgvector/blob/v1.0.0/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One long page with every type, operator and setting. Read Troubleshooting first: it answers why a query does not use an index.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/pgvector",
+      "9-rag/when-postgres-is-enough"
+    ]
+  },
+  {
+    "id": "pgvector-python-rrf",
+    "title": "pgvector-python: hybrid search with reciprocal rank fusion",
+    "url": "https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Step 4 for a real Postgres, joined with FULL OUTER JOIN and COALESCE instead of a sum.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/pgvector"
+    ]
+  },
+  {
+    "id": "instacart-postgres-search",
+    "title": "Instacart: a modern search infrastructure on Postgres",
+    "url": "https://company.instacart.com/tech-innovation/how-instacart-built-a-modern-search-infrastructure-on-postgres",
+    "kind": "post",
+    "cost": "free",
+    "adds": "A large shop that moved its vector search into the Postgres it already ran, with a table of pgvector against FAISS.",
+    "date": "2025-05-29",
+    "lessons": [
+      "9-rag/pgvector",
+      "9-rag/when-postgres-is-enough"
+    ]
+  },
+  {
+    "id": "qdrant-points",
+    "title": "Qdrant: Points",
+    "url": "https://qdrant.tech/documentation/manage-data/points/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every write request with its reply, why uploads can be repeated, and what an acknowledged write does not promise.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/a-dedicated-vector-database"
+    ]
+  },
+  {
+    "id": "qdrant-consistency",
+    "title": "Qdrant: Consistency guarantees",
+    "url": "https://qdrant.tech/documentation/scaling/consistency-guarantees/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The write consistency factor of our exercise, and two settings we left out: read consistency and write ordering.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/a-dedicated-vector-database"
+    ]
+  },
+  {
+    "id": "qdrant-security",
+    "title": "Qdrant: Security and access control",
+    "url": "https://qdrant.tech/documentation/security/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Read it before the first deployment: keys, encrypted connections, network binding and the audit log.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/a-dedicated-vector-database"
+    ]
+  },
+  {
+    "id": "qdrant-python-client",
+    "title": "Qdrant: Python client",
+    "url": "https://github.com/qdrant/qdrant-client",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A local mode without a server, so you can try this lesson's requests in a test or a notebook.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/a-dedicated-vector-database"
+    ]
+  },
+  {
+    "id": "trafilatura-usage",
+    "title": "Trafilatura: Python usage",
+    "url": "https://trafilatura.readthedocs.io/en/latest/usage-python.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The settings of a real extractor: precision or recall mode, tables, links, metadata fields. Read it with your own two error numbers in mind.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/web-pages"
+    ]
+  },
+  {
+    "id": "trafilatura-evaluation",
+    "title": "Trafilatura: Benchmarks and evaluation",
+    "url": "https://trafilatura.readthedocs.io/en/latest/evaluation.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Precision and recall of more than ten extractors on 990 documents, by the maintainers of one of them.",
+    "date": "2026-10-02",
+    "lessons": [
+      "9-rag/web-pages"
+    ]
+  },
+  {
+    "id": "rfc-9309-robots",
+    "title": "RFC 9309: Robots Exclusion Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc9309.txt",
+    "kind": "spec",
+    "cost": "free",
+    "adds": "Short and readable. Sections 2.2.2 (which rule wins) and 2.3.1 (404 against 503) are the ones programs get wrong.",
+    "date": "2022-09",
+    "lessons": [
+      "9-rag/web-pages"
+    ]
+  },
+  {
+    "id": "openai-crawlers",
+    "title": "OpenAI: Overview of OpenAI crawlers",
+    "url": "https://developers.openai.com/api/docs/bots",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which name fetches for training, for search and for a user, and what robots.txt does for each.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/web-pages"
+    ]
+  },
+  {
+    "id": "anthropic-crawlers",
+    "title": "Anthropic: Does Anthropic crawl data from the web?",
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The three bots, how to block each, and support for Crawl-delay.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/web-pages"
+    ]
+  },
+  {
+    "id": "google-robots-intro",
+    "title": "Google Search Central: Introduction to robots.txt",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What the file is not for: hiding a page. With the alternatives.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/web-pages"
     ]
   }
 ]

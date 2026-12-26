@@ -1959,5 +1959,33 @@
       "type": "company blog"
     },
     "as_of": "reported in 2024"
+  },
+  {
+    "id": "instacart-search-in-postgres",
+    "company": "Instacart",
+    "industry": "Grocery delivery",
+    "country": "United States",
+    "topics": [
+      "vector search",
+      "hybrid search",
+      "Postgres",
+      "pgvector"
+    ],
+    "lessons": [
+      "9-rag/pgvector",
+      "9-rag/when-postgres-is-enough"
+    ],
+    "problem": "Their word search already ran in a sharded Postgres. Search by meaning ran in a separate service built on the FAISS library, and the application joined the two lists. They report that FAISS had limits on filtering by attributes while searching, so they fetched too many products, filtered afterwards, and lost some relevant ones.",
+    "turn": "Word search runs in your Postgres, vector search in a second service, and the stock of every shop changes all day. Would you teach the second service to filter, or move the vectors to where the stock already is? What would you test before you decide?",
+    "built": "They moved the vectors into the same Postgres with pgvector, after a test cluster that copied production traffic. Live availability is now a filter inside the search. They built indexes \"based on the retailer characteristics\" instead of one for each shop, stored the vectors in the row instead of out of line, and raised the number of parallel workers to 8.",
+    "happened": "They report that pgvector was \"marginally slower than FAISS for larger retailers\" and \"had better recall performance\". In an A/B test the number of searches with zero results fell by 6%. These are their own numbers.",
+    "surprise": "Tuning pgvector's index settings for each size of catalogue \"did not yield significant benefits\". What helped were ordinary Postgres matters: where the column is stored, and how many workers scan.",
+    "source": {
+      "title": "How Instacart Built a Modern Search Infrastructure on Postgres",
+      "url": "https://company.instacart.com/tech-innovation/how-instacart-built-a-modern-search-infrastructure-on-postgres",
+      "date": "2025-05-29",
+      "type": "company engineering blog"
+    },
+    "as_of": "2026-12-26"
   }
 ]

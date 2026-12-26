@@ -1922,9 +1922,15 @@
         {
           "id": "9-rag/parsing-pdfs",
           "title": "Getting data in 1: PDFs",
-          "build": "Extract text from a real PDF and see what layout, columns and headers do to it",
-          "status": "planned",
-          "moving": false
+          "build": "A small PDF reader from nothing. Unzip the page, turn drawing commands into lines, put two columns in reading order, remove headers and page numbers, and count how many facts survive each step.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/tables-scans-and-ocr",
