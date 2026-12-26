@@ -2681,9 +2681,15 @@
         {
           "id": "10-agents/coding-agents-reviewing",
           "title": "Coding agents at work 2: reviewing their code",
-          "build": "Review five agent diffs with planted bugs",
-          "status": "planned",
-          "moving": true
+          "build": "A review of five green pull requests with a planted bug in each. Your code picks the reading order, finds weakened tests, proves four bugs with one input each, and turns findings into a decision.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "python-assert"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/coding-agents-in-parallel",

@@ -1,0 +1,49 @@
+<svg viewBox="0 0 480 764" style="max-width:34rem" role="img" aria-label="Summary: read the claim, then the pipeline and tests, then one critical path, then the callers outside the diff. Five green changes, five planted bugs: paging breaks with 25 orders, rounding only loosened its test, refund with a customer, retry when the reply is lost, cache with a second currency. The new tests were green on the old code for two of the five. A proved important bug blocks, an unproved one is a question, everything else is a note. In four changes every new line was run by tests, and all four had a bug.">
+  <text x="20" y="42" font-size="29">Green is a claim. Check it.</text>
+  <path class="ink hl" d="M18 52 C110 58 240 48 352 54"/>
+
+  <text x="20" y="96" font-size="21">reading order</text>
+  <text x="38" y="126" font-size="18">1  the claim</text>
+  <text x="220" y="126" font-size="17" class="soft">a fix? a speed-up?</text>
+  <text x="38" y="152" font-size="18">2  pipeline, tests</text>
+  <text x="220" y="152" font-size="17" class="soft">did the check get weaker?</text>
+  <text x="38" y="178" font-size="18">3  one critical path</text>
+  <text x="220" y="178" font-size="17" class="soft">money, access, deletion</text>
+  <text x="38" y="204" font-size="18">4  the callers</text>
+  <text x="220" y="204" font-size="17" class="soft">not in the diff</text>
+
+  <text x="20" y="250" font-size="21">five green changes, five planted bugs</text>
+  <text x="38" y="280" font-size="18">paging</text>
+  <text x="150" y="280" font-size="17">25 orders: 5 never shown</text>
+  <text x="38" y="306" font-size="18">rounding</text>
+  <text x="150" y="306" font-size="17">== 120 became "at most 1 away"</text>
+  <text x="38" y="332" font-size="18">refund</text>
+  <text x="150" y="332" font-size="17">a customer gets the full refund</text>
+  <text x="38" y="358" font-size="18">retry</text>
+  <text x="150" y="358" font-size="17">reply lost: 1000 taken, not 500</text>
+  <text x="38" y="384" font-size="18">cache</text>
+  <text x="150" y="384" font-size="17">EUR, then USD: the EUR price</text>
+  <text x="38" y="412" font-size="17">what did the test NOT try?</text>
+  <path class="ink hl" d="M36 420 Q130 426 236 419"/>
+
+  <text x="20" y="464" font-size="21">new test on the OLD code</text>
+  <text x="38" y="492" font-size="17">claims a fix or a feature: must be red</text>
+  <text x="38" y="516" font-size="17">claims "same behaviour": green is expected</text>
+  <text x="38" y="540" font-size="16" class="soft">here 2 of 5 were green: rounding (bad), cache (expected)</text>
+
+  <text x="20" y="586" font-size="21">finding = input + result + wanted</text>
+  <text x="38" y="614" font-size="17">important, proved</text>
+  <path class="ink" d="M190 608 L212 608 M204 602 L214 608 L204 614"/>
+  <text x="224" y="614" font-size="17">blocks</text>
+  <text x="38" y="638" font-size="17">important, no proof</text>
+  <path class="ink" d="M190 632 L212 632 M204 626 L214 632 L204 638"/>
+  <text x="224" y="638" font-size="17">a question</text>
+  <text x="38" y="662" font-size="17">nit, or an old bug</text>
+  <path class="ink" d="M190 656 L212 656 M204 650 L214 656 L204 662"/>
+  <text x="224" y="662" font-size="17">a note, never blocks</text>
+
+  <text x="20" y="706" font-size="19">every new line was run, so it is right</text>
+  <path class="ink no" d="M16 701 L336 695"/>
+  <text x="38" y="732" font-size="16" class="soft">4 of 5 had every new line run. all 4 had a bug.</text>
+  <text x="38" y="754" font-size="16" class="soft">a quiet automatic review is not an approval</text>
+</svg>
