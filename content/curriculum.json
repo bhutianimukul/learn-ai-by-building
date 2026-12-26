@@ -1721,9 +1721,16 @@
         {
           "id": "9-rag/hnsw-1-the-graph",
           "title": "HNSW 1: a graph you can walk",
-          "build": "A single-layer navigable graph with greedy search",
-          "status": "planned",
-          "moving": false
+          "build": "Link 300 notes into a graph and search it by walking from note to note. Find the question where the simple walk gets stuck, and the two ways to build a graph that hides half of its notes.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "vectors",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/hnsw-2-layers-and-recall",

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 744" style="max-width:34rem" role="img" aria-label="Summary of HNSW 1, a graph you can walk. Go to the linked note nearest to the question and stop when none is nearer: 33 of 40 right with 37 of 300 compared. A list of ef notes repairs early stops: ef 5 gives recall 0.905 for 42 comparisons, 10 gives 0.92 for 46, 20 gives 1.0 for 57. A new note searches for itself and links both ways to the M nearest. With at most 6 links, keeping the nearest reaches 135 of 300 notes and recall 0.435; keeping spread-out links reaches all 300 and recall 1.0. If raising ef does not help, the graph is broken.">
+  <text x="20" y="42" font-size="29">Walk to the nearest one you know</text>
+  <path class="ink hl" d="M18 52 C130 58 290 48 428 54"/>
+
+  <circle class="ink" cx="40" cy="96" r="12"/>
+  <path class="ink" d="M53 100 L104 112 M94 104 L106 112 L92 116"/>
+  <circle class="ink" cx="118" cy="115" r="12"/>
+  <path class="ink" d="M131 111 L180 98 M168 95 L182 97 L172 107"/>
+  <circle class="ink hl" cx="195" cy="94" r="12"/>
+  <text x="224" y="90" font-size="18">no linked note is nearer: stop</text>
+  <text x="224" y="114" font-size="17" class="soft">33 of 40 right, 37 of 300 compared</text>
+
+  <text x="20" y="164" font-size="21">It can stop too early</text>
+  <text x="38" y="192" font-size="18">stopped at 75 away. one at 6 away was not linked</text>
+  <text x="38" y="216" font-size="17" class="soft">and nothing in the answer tells you</text>
+
+  <text x="20" y="262" font-size="21">So keep a list of the best ef</text>
+  <text x="38" y="290" font-size="17" class="soft">ef</text><text x="120" y="290" font-size="17" class="soft">recall@5</text><text x="240" y="290" font-size="17" class="soft">compared</text>
+  <text x="38" y="316" font-size="18">5</text><text x="120" y="316" font-size="18">0.905</text><text x="240" y="316" font-size="18">42</text>
+  <text x="38" y="342" font-size="18">10</text><text x="120" y="342" font-size="18">0.920</text><text x="240" y="342" font-size="18">46</text>
+  <text x="38" y="368" font-size="18">20</text><text x="120" y="368" font-size="18">1.000</text><text x="240" y="368" font-size="18">57</text>
+  <path class="ink hl" d="M34 375 C110 380 200 371 272 376"/>
+
+  <text x="20" y="420" font-size="21">Building is searching</text>
+  <text x="38" y="448" font-size="18">a new note looks for itself, takes the M nearest,</text>
+  <text x="38" y="472" font-size="18">and links BOTH ways</text>
+  <text x="38" y="496" font-size="17" class="soft">no link back: 1 of 300 notes can be reached</text>
+
+  <text x="20" y="542" font-size="21">Only 6 links allowed. Which ones?</text>
+  <text x="38" y="570" font-size="18">the nearest 6</text>
+  <path class="ink no" d="M34 565 L152 562"/>
+  <text x="188" y="570" font-size="18">135 of 300 reachable, 0.435</text>
+  <text x="38" y="598" font-size="18">spread out</text><text x="188" y="598" font-size="18">all 300, recall 1.0</text>
+  <text x="38" y="624" font-size="16" class="soft">take one only if it is nearer to you than to all you took before</text>
+
+  <text x="20" y="670" font-size="20">Raise ef. Recall goes up: the walk was short-sighted</text>
+  <text x="20" y="696" font-size="20">Nothing moves: the graph is broken, rebuild</text>
+  <path class="ink hl" d="M18 705 C120 711 270 700 392 706"/>
+  <text x="20" y="732" font-size="16" class="soft">300 invented notes on a map, one layer. your numbers will differ.</text>
+</svg>
