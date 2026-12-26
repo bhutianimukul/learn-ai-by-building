@@ -774,9 +774,17 @@
         {
           "id": "2-language-models/rnns-and-lstms",
           "title": "RNNs and LSTMs, and the problem attention solved",
-          "build": "A character RNN in NumPy; watch the gradient vanish over distance",
-          "status": "planned",
-          "moving": false
+          "build": "A character RNN that reads names letter by letter, a meter that shows its learning signal vanish over distance, and the LSTM cell that keeps it alive.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "neuron",
+            "softmax",
+            "dot-product"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "2-language-models/project-name-generator",

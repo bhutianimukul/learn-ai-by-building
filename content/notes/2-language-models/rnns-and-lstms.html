@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of RNNs and LSTMs. An RNN rewrites one state for every symbol. The correction is multiplied at every step: ten steps back 0.0037 is left, forty steps back almost nothing. The LSTM adds: c is forget times c plus input times new. Its correction is multiplied by the forget gate only: 0.007 after forty steps with a forget bias of 1. In a memory test with 8 symbols in between, the RNN solved 2 of 5 runs and the LSTM 4 of 5. Attention makes every position one step away, trains in parallel, and costs more with length.">
+  <text x="20" y="42" font-size="28">One state, many steps</text>
+  <path class="ink hl" d="M18 52 C110 58 210 48 296 54"/>
+
+  <text x="20" y="96" font-size="20">RNN: rewrite the state</text>
+  <text x="38" y="124" font-size="18">h = tanh(symbol + W · h + b)</text>
+  <text x="38" y="148" font-size="16" class="soft">same weights at every step, any length</text>
+
+  <text x="20" y="196" font-size="20">the way back multiplies at every step</text>
+  <text x="38" y="224" font-size="18">× tanh slope × weights</text>
+  <text x="38" y="250" font-size="18">10 steps: 0.0037    40 steps: ≈ 0</text>
+  <text x="38" y="278" font-size="18">it forgets for lack of room</text>
+  <path class="ink no" d="M34 274 L262 270"/>
+  <text x="38" y="304" font-size="17">it never hears what to store</text>
+
+  <text x="20" y="354" font-size="20">LSTM: add to the state</text>
+  <text x="38" y="384" font-size="19">c = forget × c + input × new</text>
+  <path class="ink hl" d="M36 392 Q160 398 288 390"/>
+  <text x="38" y="414" font-size="18">way back: × forget gate only</text>
+  <text x="38" y="440" font-size="17" class="soft">gate 0.95 (bias 3): 1% left after 95 steps</text>
+
+  <text x="20" y="488" font-size="20">which symbol came first? 8 in between</text>
+  <text x="38" y="516" font-size="18">RNN: 2 of 5 runs    LSTM: 4 of 5</text>
+  <text x="38" y="542" font-size="17">RNN, sequence reversed (15): 5 of 5</text>
+
+  <text x="20" y="592" font-size="20">what attention solved</text>
+  <text x="38" y="620" font-size="18">every position is one step away</text>
+  <text x="38" y="646" font-size="18">no single state as a bottleneck</text>
+  <text x="38" y="672" font-size="18">all positions train at once</text>
+  <text x="38" y="704" font-size="17" class="soft">price: work and memory grow with length</text>
+  <text x="20" y="742" font-size="16" class="soft">reset the state between users</text>
+</svg>
