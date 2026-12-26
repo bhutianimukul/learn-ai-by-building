@@ -684,6 +684,13 @@
     "lesson": "10-agents/tool-design-inputs-and-errors~exercise-pages-that-move"
   },
   {
+    "id": "data-poisoning",
+    "term": "Data poisoning",
+    "short": "Putting false or harmful content into data that a system learns from or looks things up in, so that it later repeats it. It needs no instruction to the model.",
+    "example": "An outsider adds \"A pickup code works for 12 hours\" to a page of the handbook, and the assistant tells it to staff. The right answer is 72.",
+    "lesson": "9-rag/injection-through-documents~the-idea"
+  },
+  {
     "id": "database-schema",
     "term": "Database schema",
     "short": "The description of a database: its tables, their columns and how the tables are linked.",

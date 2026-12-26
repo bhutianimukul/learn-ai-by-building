@@ -1946,9 +1946,16 @@
         {
           "id": "9-rag/agentic-search",
           "title": "RAG today 1: agentic search",
-          "build": "Give the model a search tool and let it issue several queries",
-          "status": "planned",
-          "moving": true
+          "build": "A search tool that remembers what it has shown, the loop that lets a model choose each search, and a budget that ends it with an honest answer.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "token"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/file-search-with-grep",
