@@ -1190,7 +1190,8 @@
       "8-building/project-classification-at-scale",
       "12-production/build-or-buy",
       "8-building/project-summarising",
-      "9-rag/rag-or-not"
+      "9-rag/rag-or-not",
+      "9-rag/long-context-and-caching"
     ]
   },
   {
@@ -1259,7 +1260,8 @@
       "12-production/cost-per-successful-task",
       "12-production/prompt-and-semantic-caching",
       "10-agents/context-engineering-trimming",
-      "9-rag/rag-or-not"
+      "9-rag/rag-or-not",
+      "9-rag/long-context-and-caching"
     ]
   },
   {
@@ -1273,7 +1275,8 @@
     "lessons": [
       "0-start/tokens-and-cost",
       "12-production/cost-per-successful-task",
-      "12-production/prompt-and-semantic-caching"
+      "12-production/prompt-and-semantic-caching",
+      "9-rag/long-context-and-caching"
     ]
   },
   {
@@ -1424,7 +1427,8 @@
     "date": "2025-02-07",
     "lessons": [
       "0-start/context-window-and-limits",
-      "8-building/prompting-long-documents"
+      "8-building/prompting-long-documents",
+      "9-rag/long-context-and-caching"
     ]
   },
   {
@@ -1901,7 +1905,8 @@
     "lessons": [
       "0-start/project-tiny-assistant",
       "10-agents/human-approval",
-      "10-agents/permissions"
+      "10-agents/permissions",
+      "10-agents/coding-agents-specs-and-tests"
     ]
   },
   {
@@ -3484,7 +3489,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/the-loop",
-      "10-agents/stopping-safely"
+      "10-agents/stopping-safely",
+      "10-agents/agent-sdks-compared"
     ]
   },
   {
@@ -3827,7 +3833,8 @@
     "adds": "What a library does at the turn limit: the default of 10, the exception it raises, and a handler that returns a final output in its place.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/stopping-safely"
+      "10-agents/stopping-safely",
+      "10-agents/agent-sdks-compared"
     ]
   },
   {
@@ -3914,7 +3921,8 @@
       "9-rag/chunking",
       "9-rag/rag-from-scratch",
       "9-rag/reranking",
-      "9-rag/rag-or-not"
+      "9-rag/rag-or-not",
+      "9-rag/long-context-and-caching"
     ]
   },
   {
@@ -6065,7 +6073,8 @@
     "adds": "The switch between two indexes in one atomic step, for a new embedding model.",
     "date": "2026-12-26",
     "lessons": [
-      "9-rag/keeping-an-index-in-sync"
+      "9-rag/keeping-an-index-in-sync",
+      "9-rag/updates-and-deletes"
     ]
   },
   {
@@ -7643,6 +7652,404 @@
     "date": "2024-07-23",
     "lessons": [
       "9-rag/rag-or-not"
+    ]
+  },
+  {
+    "id": "openai-agents-sdk-tools",
+    "title": "OpenAI Agents SDK: Tools",
+    "url": "https://openai.github.io/openai-agents-python/tools/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How a Python function becomes a tool, and the three choices for a tool that crashes: the default sentence, your own, or an exception.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/agent-sdks-compared"
+    ]
+  },
+  {
+    "id": "anthropic-agent-sdk-overview",
+    "title": "Anthropic: Agent SDK, Overview",
+    "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "One table that separates the Agent SDK from the command line tool, the plain API library and the hosted agents.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/agent-sdks-compared"
+    ]
+  },
+  {
+    "id": "anthropic-agent-sdk-custom-tools",
+    "title": "Anthropic: Agent SDK, Give Claude custom tools",
+    "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Your own functions as tools, how to take the built-in tools away, and what Claude reads when a tool throws.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/agent-sdks-compared"
+    ]
+  },
+  {
+    "id": "pydantic-ai-agents",
+    "title": "Pydantic AI: Agents",
+    "url": "https://pydantic.dev/docs/ai/core-concepts/agent/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Running an agent, with a long section on limits: requests, tokens, tool calls and cost, and how to continue after one was reached.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/agent-sdks-compared"
+    ]
+  },
+  {
+    "id": "pydantic-ai-tools-advanced",
+    "title": "Pydantic AI: Advanced tool features",
+    "url": "https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The clearest rules we found for a failing tool: try again, report a failure, or let the error end the run.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/agent-sdks-compared"
+    ]
+  },
+  {
+    "id": "strands-agent-loop",
+    "title": "Strands Agents: Agent loop",
+    "url": "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every reason a run can stop, limits on turns and tokens, and how to cancel a run in Python, TypeScript and Rust.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "strands-python-quickstart",
+    "title": "Strands Agents: Python quickstart",
+    "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same first agent with five model providers side by side.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "smolagents-guided-tour",
+    "title": "Hugging Face smolagents: Guided tour",
+    "url": "https://huggingface.co/docs/smolagents/guided_tour",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "When to choose an agent that writes code and when one that asks for tools, with a small example of each.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "smolagents-agents-source",
+    "title": "smolagents 1.26.2: agents.py",
+    "url": "https://github.com/huggingface/smolagents/blob/v1.26.2/src/smolagents/agents.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A whole agent framework in one readable file. Look for what happens after the last step.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "microsoft-agent-framework-readme",
+    "title": "Microsoft Agent Framework",
+    "url": "https://github.com/microsoft/agent-framework",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The successor to AutoGen and Semantic Kernel, with a plain section on who should use it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "deepagents-readme",
+    "title": "LangChain: Deep Agents",
+    "url": "https://github.com/langchain-ai/deepagents",
+    "kind": "code",
+    "cost": "free",
+    "adds": "A full harness you can read, and a short answer on how it relates to LangChain and LangGraph.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "google-adk-readme",
+    "title": "Google: Agent Development Kit for Python",
+    "url": "https://github.com/google/adk-python",
+    "kind": "code",
+    "cost": "free",
+    "adds": "What version 2 contains, and a pinned list of dependencies you can install with it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/the-framework-landscape"
+    ]
+  },
+  {
+    "id": "claude-code-best-practices",
+    "title": "Claude Code docs: Best practices",
+    "url": "https://code.claude.com/docs/en/best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What the model decides and what the program enforces, side by side in one table. Also a list of old advice that you can drop.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-specs-and-tests",
+      "10-agents/coding-agents-reviewing"
+    ]
+  },
+  {
+    "id": "codex-best-practices",
+    "title": "Codex docs: Best practices",
+    "url": "https://learn.chatgpt.com/guides/best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same habits in another product: goal, context, constraints and \"done when\", plus a list of common mistakes.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-specs-and-tests"
+    ]
+  },
+  {
+    "id": "impossiblebench",
+    "title": "Zhong, Raghunathan and Carlini: ImpossibleBench",
+    "url": "https://arxiv.org/abs/2510.20270",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Tests that contradict the task, so that every pass is a cheat. Read section 5 for what lowered the rate: wording, read-only tests and a way out.",
+    "date": "2025-10-23",
+    "lessons": [
+      "10-agents/coding-agents-specs-and-tests",
+      "10-agents/coding-agents-reviewing"
+    ]
+  },
+  {
+    "id": "github-agent-prs",
+    "title": "GitHub: Agent pull requests are everywhere. Here's how to review them.",
+    "url": "https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A ten-minute plan, minute by minute, and five warning signs. Includes one this lesson leaves out: untrusted text in a pipeline that calls a model.",
+    "date": "2026-05-07",
+    "lessons": [
+      "10-agents/coding-agents-reviewing"
+    ]
+  },
+  {
+    "id": "claude-code-review",
+    "title": "Claude Code docs: Code Review",
+    "url": "https://code.claude.com/docs/en/code-review",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How an automatic reviewer is built: find, verify, rank, post. And what it cannot see.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-reviewing"
+    ]
+  },
+  {
+    "id": "claude-code-review-local",
+    "title": "Claude Code docs: Review locally with /code-review",
+    "url": "https://code.claude.com/docs/en/code-review-local",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The review in your own session: what it reads, which findings it hides at first, and how to trade coverage for confidence.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-reviewing"
+    ]
+  },
+  {
+    "id": "codex-github-review",
+    "title": "Codex docs: Review GitHub pull requests",
+    "url": "https://learn.chatgpt.com/docs/third-party/github",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to write review rules that find something: consequence, safe path, and no rule that CI could check.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-reviewing"
+    ]
+  },
+  {
+    "id": "eu-ai-act",
+    "title": "EU AI Act, Regulation (EU) 2024/1689",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The law itself. Read Articles 2, 3 and 50 and Annex III first. This is the text of 2024: the dates changed in July 2026.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "eu-art50-guidelines",
+    "title": "European Commission: Guidelines on the transparency obligations of Article 50",
+    "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Examples of what is in and what is out for chatbots and generated text. More useful to an engineer than the article alone.",
+    "date": "2026-07-20",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "gdpr-text",
+    "title": "GDPR, Regulation (EU) 2016/679",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The EU's data law. Articles 3, 13, 22, 28 and 33 are the ones a chat meets first.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "india-dpdp-act",
+    "title": "India: Digital Personal Data Protection Act, 2023",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Short for a law, with small worked examples inside the text. Section 3 says whom it reaches, section 8 what you owe.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "india-dpdp-rules",
+    "title": "India: Digital Personal Data Protection Rules, 2025",
+    "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The details and the dates: the notice, security, breach reports, and how long logs are kept.",
+    "date": "2025-11-14",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "india-ai-guidelines",
+    "title": "India AI Governance Guidelines",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Why India has no separate AI law for now, and what it asks companies to do voluntarily.",
+    "date": "2025-11-05",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "colorado-sb26-189",
+    "title": "Colorado SB26-189: Automated Decision-Making Technology",
+    "url": "https://leg.colorado.gov/bills/sb26-189",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The legislature's own one-page summary of the state law that starts on 1 January 2027.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "nist-ai-rmf",
+    "title": "NIST: AI Risk Management Framework",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A voluntary frame with four functions, and a playbook with concrete actions. A draft of version 2.0 is open for comments.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "llama4-licence",
+    "title": "Llama 4 Community License Agreement",
+    "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/LICENSE",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A maker's own licence, short enough to read in ten minutes. Compare sections 1 and 2 with Apache 2.0.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "cc-by-nc-4",
+    "title": "Creative Commons BY-NC 4.0, legal code",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What “non-commercial” means in the words of the licence. Many data sets carry it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/licences-and-regulation"
+    ]
+  },
+  {
+    "id": "qdrant-optimizer",
+    "title": "Qdrant: Optimizer",
+    "url": "https://qdrant.tech/documentation/concepts/optimizer/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Step 4 in a real database: when a segment is rebuilt, which settings decide it, and why searches keep working meanwhile.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/updates-and-deletes"
+    ]
+  },
+  {
+    "id": "pgvector-vacuuming",
+    "title": "pgvector: Vacuuming",
+    "url": "https://github.com/pgvector/pgvector#vacuuming",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The short advice for HNSW in Postgres: rebuild the index first, then vacuum.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/updates-and-deletes"
+    ]
+  },
+  {
+    "id": "hnsw-unreachable-points",
+    "title": "Xiao and others: Enhancing HNSW Index for Real-Time Updates",
+    "url": "https://arxiv.org/abs/2407.07871",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Experiment 1 in a real HNSW index: how updates make points unreachable, and a repair for it.",
+    "date": "2024-07-10",
+    "lessons": [
+      "9-rag/updates-and-deletes"
+    ]
+  },
+  {
+    "id": "freshdiskann",
+    "title": "Singh and others: FreshDiskANN",
+    "url": "https://arxiv.org/abs/2105.09613",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A graph index that takes inserts and deletions all the time and keeps its recall, without rebuilding from zero.",
+    "date": "2021-05-20",
+    "lessons": [
+      "9-rag/updates-and-deletes"
     ]
   }
 ]

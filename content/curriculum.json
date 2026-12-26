@@ -2406,9 +2406,16 @@
         {
           "id": "10-agents/mcp-8-old-against-new",
           "title": "MCP 8: old against new",
-          "build": "Migrate a 2025-06-18 server to 2026-07-28 and write a checklist for spotting outdated tutorials",
-          "status": "planned",
-          "moving": true
+          "build": "An MCP server from June 2025, moved to the protocol of July 2026 without breaking its old clients. State moves into a handle, answers get their new fields, and one server speaks both. Then a checker that finds the signs of an outdated tutorial, and its limits.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-9-when-not-to",

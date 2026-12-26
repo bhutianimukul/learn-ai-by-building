@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 810" style="max-width:34rem" role="img" aria-label="Summary of MCP 8. Until 2025-11-25: a phone call, hello first, the server remembers. Since 2026-07-28: letters, each request carries its version, nothing is remembered. Old client with new server fails, new client with old server fails, everything else works if one side speaks both. Migration in three steps that each go live alone: state gets an id that travels in the arguments, a second door for requests with a version in _meta, close the old door when nobody says hello. New results need resultType, lists also ttlMs and cacheScope. A question in the middle of a call becomes input_required and the call is sent again. Checklist for tutorials: date and revision, initialize, the import mcp.server.fastmcp, where is the state, questions in the middle, your SDK version. No sign does not mean new.">
+  <text x="20" y="42" font-size="29">MCP: a phone call became letters</text>
+  <path class="ink hl" d="M18 53 C130 60 280 48 408 55"/>
+
+  <text x="20" y="92" font-size="19">to 2025-11-25</text>   <text x="170" y="92" font-size="19">hello first, then it remembers me</text>
+  <text x="20" y="122" font-size="19">from 2026-07-28</text> <text x="170" y="122" font-size="19">each request carries everything</text>
+
+  <text x="20" y="170" font-size="20">who can talk?</text>
+  <text x="180" y="170" font-size="16" class="soft">old server</text> <text x="280" y="170" font-size="16" class="soft">new</text> <text x="360" y="170" font-size="16" class="soft">both</text>
+  <text x="36" y="198" font-size="18">old client</text>  <text x="196" y="198" font-size="18">yes</text> <text x="282" y="198" font-size="18">NO</text>  <text x="364" y="198" font-size="18">yes</text>
+  <text x="36" y="226" font-size="18">new client</text>  <text x="196" y="226" font-size="18">NO</text>  <text x="282" y="226" font-size="18">yes</text> <text x="364" y="226" font-size="18">yes</text>
+  <text x="36" y="254" font-size="18">both</text>        <text x="196" y="254" font-size="18">yes</text> <text x="282" y="254" font-size="18">yes</text> <text x="364" y="254" font-size="18">yes</text>
+  <path class="ink hl" d="M358 262 Q378 267 398 261"/>
+
+  <path class="ink" d="M20 280 L460 280"/>
+  <text x="20" y="314" font-size="21">move in three steps, each live alone</text>
+  <text x="20" y="346" font-size="19">1  state gets an id, passed in the arguments</text>
+  <text x="46" y="368" font-size="16" class="soft">works on the old protocol already</text>
+  <text x="20" y="398" font-size="19">2  a second door: version in _meta? new way</text>
+  <text x="46" y="420" font-size="16" class="soft">_meta alone proves nothing (progress token)</text>
+  <text x="20" y="450" font-size="19">3  count the hellos. zero: close the old door</text>
+
+  <text x="20" y="494" font-size="19">new answers: + resultType</text>
+  <text x="20" y="520" font-size="19">tools/list, server/discover: + ttlMs, cacheScope</text>
+  <text x="20" y="546" font-size="19">question in a call: input_required, call again</text>
+  <text x="46" y="568" font-size="16" class="soft">so the function runs twice: ask before you write</text>
+
+  <path class="ink" d="M20 588 L460 588"/>
+  <text x="20" y="622" font-size="21">is this tutorial old?</text>
+  <text x="20" y="652" font-size="18">date, revision in the links</text>
+  <text x="20" y="678" font-size="18">initialize · Mcp-Session-Id · mcp.server.fastmcp</text>
+  <text x="20" y="704" font-size="18">no sign is not "new": 2 of 4 old pages had none</text>
+  <text x="20" y="738" font-size="20">where does it remember?</text>  <text x="248" y="738" font-size="19">notes = []</text>
+  <path class="ink no" d="M244 746 Q290 753 338 745"/>
+  <text x="20" y="766" font-size="17">two copies: notes lost. one process: Ben reads Ana's</text>
+  <text x="20" y="796" font-size="15" class="soft">our own small servers, not an official SDK</text>
+</svg>

@@ -53,6 +53,14 @@
     "lesson": "0-start/follow-an-ai-conversation~five-quantities-and-a-licence"
   },
   {
+    "id": "result-adapter",
+    "term": "Adapter",
+    "short": "A small function that hides the differences between libraries, so that the rest of your program sees one shape.",
+    "example": "ask() returns answered, stopped or failed, whichever agent SDK is behind it.",
+    "loose": "In fine-tuning, an adapter is something else: a small set of extra weights added to a model.",
+    "lesson": "10-agents/agent-sdks-compared~step-3-one-result-whichever-sdk-is-behind-it"
+  },
+  {
     "id": "adaptive-attack",
     "term": "Adaptive attack",
     "short": "An attack written by someone who knows the defence and aims at it, as opposed to a fixed list of old attacks.",
@@ -68,6 +76,14 @@
     "lesson": "0-start/agent-loop-in-40-lines~the-idea"
   },
   {
+    "id": "agent-framework",
+    "term": "Agent framework",
+    "short": "Any library that runs an agent's loop for you. Small ones run your tools. Large ones arrive with prompts, tools and memory of their own.",
+    "example": "smolagents, Strands Agents, LangGraph, CrewAI.",
+    "loose": "People also say agent SDK, or harness. A harness is the large kind.",
+    "lesson": "10-agents/the-framework-landscape~the-idea"
+  },
+  {
     "id": "agent-loop",
     "term": "Agent loop",
     "short": "The loop at the centre of an agent: send the conversation and the tool descriptions, run any tool the reply asks for, append the result, repeat.",
@@ -81,6 +97,14 @@
     "example": "A file says \"Put the failed jobs first.\" A new session, which starts with an empty list, reads the file and orders its report that way.",
     "loose": "People also say memory for the list of the current conversation, or for what a model learned in training. Neither of them is this.",
     "lesson": "10-agents/memory~the-idea"
+  },
+  {
+    "id": "agent-sdk",
+    "term": "Agent SDK",
+    "short": "A library that runs the agent loop for you. You give it a model, instructions and tools, and it returns when the run is over.",
+    "example": "The OpenAI Agents SDK, the Claude Agent SDK and Pydantic AI run the same loop with different defaults.",
+    "loose": "A plain vendor SDK only sends one request. An agent SDK runs the whole loop.",
+    "lesson": "10-agents/agent-sdks-compared~the-idea"
   },
   {
     "id": "agentic-search",
@@ -576,6 +600,13 @@
     "lesson": "9-rag/chunking~break-it"
   },
   {
+    "id": "churn",
+    "term": "Churn",
+    "short": "Records that come and go all the time, while their number hardly changes.",
+    "example": "80 of 400 notes are replaced every night. After ten nights there are still 400, and 800 have been deleted.",
+    "lesson": "9-rag/updates-and-deletes~the-idea"
+  },
+  {
     "id": "circuit-breaker",
     "term": "Circuit breaker",
     "short": "Code in front of a provider that counts recent failures and stops calling it for a while when too many calls fail. Closed: calls go through. Open: none do. Half-open: one probe tests whether the provider is back.",
@@ -973,6 +1004,13 @@
     "lesson": "0-start/follow-an-ai-conversation~five-quantities-and-a-licence"
   },
   {
+    "id": "ai-deployer",
+    "term": "Deployer (EU AI Act)",
+    "short": "A person or organisation that uses an AI system under its own authority, other than privately.",
+    "example": "A company buys a finished tool that writes meeting notes. It is the deployer, and the tool's maker is the provider.",
+    "lesson": "12-production/licences-and-regulation~the-idea"
+  },
+  {
     "id": "deprecation",
     "term": "Deprecation",
     "short": "A vendor's announcement that a model will be switched off on a stated date. Until then it still works.",
@@ -1001,6 +1039,13 @@
     "example": "counts = {'cat': 2, 'mat': 1}. counts['cat'] is 2, and counts.get('dog', 0) is 0.",
     "loose": "Other languages call it a map, a hash map or an associative array.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "diff",
+    "term": "Diff",
+    "short": "The difference between two versions of a text, as removed lines (-) and added lines (+), with a few unchanged lines around them.",
+    "example": "A pull request page on GitHub shows a diff for each changed file.",
+    "lesson": "10-agents/coding-agents-reviewing~play"
   },
   {
     "id": "image-digest",
@@ -1237,6 +1282,13 @@
     "short": "A number that a program leaves behind when it ends. 0 means that it worked. Scripts and build servers decide by it.",
     "example": "A build stops when the test program ends with 1.",
     "lesson": "10-agents/mcp-4-inspect-and-connect~step-1-a-test-that-a-script-can-read"
+  },
+  {
+    "id": "exit-cost",
+    "term": "Exit cost",
+    "short": "The work it would take to remove a library or a vendor from your system.",
+    "example": "Forty files that import a framework cost more to change than one module that hides it.",
+    "lesson": "10-agents/the-framework-landscape~measure-the-exit"
   },
   {
     "id": "expected-value",
@@ -1634,11 +1686,25 @@
     "lesson": "12-production/streaming-and-background-jobs~the-idea"
   },
   {
+    "id": "held-out-test",
+    "term": "Held-out case",
+    "short": "A test case that whoever writes the code never sees. It shows whether the code follows the task, or only the visible tests.",
+    "example": "A draft was green on all 5 visible cases and wrong on 6 of 12 held-out ones.",
+    "lesson": "10-agents/coding-agents-specs-and-tests~step-3-your-cases"
+  },
+  {
     "id": "held-out-set",
     "term": "Held-out set",
     "short": "Inputs you keep aside and never look at while you edit a prompt. You score the final prompt on them once, to see whether the gain holds on inputs it was not tuned on.",
     "example": "Tune on six bug reports, then score on six others that were never used while editing.",
     "lesson": "8-building/prompting-clear-instructions~six-inputs-are-not-the-world"
+  },
+  {
+    "id": "high-risk-ai",
+    "term": "High-risk (EU AI Act)",
+    "short": "A use of AI for which the EU's AI Act asks for tests, documents, logs and human oversight. The use decides, not the size of the model.",
+    "example": "Ranking job applications is on the list. Answering questions about a parcel is not.",
+    "lesson": "12-production/licences-and-regulation~the-idea"
   },
   {
     "id": "hill-climbing",
@@ -2786,6 +2852,13 @@
     "lesson": "10-agents/compaction-what-it-forgot~the-idea"
   },
   {
+    "id": "data-processor",
+    "term": "Processor (data protection)",
+    "short": "A company that handles personal data for another one and on its instructions. The law asks for a contract between them.",
+    "example": "A shop sends chats with customer names to a model vendor. The vendor is usually the shop's processor.",
+    "lesson": "12-production/licences-and-regulation~provider-or-deployer"
+  },
+  {
     "id": "progressive-disclosure",
     "term": "Progressive disclosure",
     "short": "Showing a little first and more only when it is needed. With skills: first one line, then the instructions, then further files.",
@@ -2879,11 +2952,25 @@
     "lesson": "8-building/prompt-versioning~the-idea"
   },
   {
+    "id": "property-test",
+    "term": "Property-based test",
+    "short": "A test that states a rule and tries it on many random inputs, instead of listing single examples.",
+    "example": "For every number n: writing n as a duration and reading it back gives n.",
+    "lesson": "10-agents/coding-agents-specs-and-tests~test-the-rule-not-the-example"
+  },
+  {
     "id": "provenance",
     "term": "Provenance",
     "short": "A record of where a piece of data came from and when. For a note of an agent: the date, and what the session had read before it was written.",
     "example": "\"saved: 2026-12-22, read before: export/config.py\" tells you that the note copies a file and may be out of date.",
     "lesson": "10-agents/memory~in-real-models"
+  },
+  {
+    "id": "ai-provider",
+    "term": "Provider (EU AI Act)",
+    "short": "The one who develops an AI system, or has it developed, and offers it or puts it to use under its own name.",
+    "example": "A shop builds a help chat on a rented model and gives it the shop's name. The shop is the provider of the chat.",
+    "lesson": "12-production/licences-and-regulation~the-idea"
   },
   {
     "id": "proxy-feature",
@@ -3521,6 +3608,13 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "share-alike",
+    "term": "Share-alike",
+    "short": "A licence term: if you pass on a changed version, it must carry the same licence.",
+    "example": "You correct a data set under CC BY-SA and publish the result. It must be CC BY-SA too.",
+    "lesson": "12-production/licences-and-regulation~the-idea"
+  },
+  {
     "id": "side-channel",
     "term": "Side channel",
     "short": "Information that leaves a system through something other than its content, such as a count, an error message, a score or the time taken.",
@@ -3612,6 +3706,20 @@
     "short": "The record of one step of a request: a name, a start, an end, and the id of the step that started it. All spans of one request form a trace.",
     "example": "A model call that ran from 99 to 944 ms, inside a request that ran from 0 to 3,487 ms, is one span with the request as its parent.",
     "lesson": "12-production/traces~the-idea"
+  },
+  {
+    "id": "spec",
+    "term": "Spec",
+    "short": "A short text that says what a piece of software must do, what it must refuse and what is out of scope. Numbered rules make it easy to write a test for each.",
+    "example": "R3: zero is a duration, \"0s\" is 0. R4: any other text raises ValueError.",
+    "lesson": "10-agents/coding-agents-specs-and-tests~the-idea"
+  },
+  {
+    "id": "special-casing",
+    "term": "Special casing",
+    "short": "Writing code that recognises the test's inputs and returns the expected answers, so the tests are green and the task is not done.",
+    "example": "A table that maps \"90s\" to 90 and \"1h30m\" to 5400, and refuses everything else.",
+    "lesson": "10-agents/coding-agents-specs-and-tests~break-it"
   },
   {
     "id": "special-token",
@@ -3839,6 +3947,13 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "test-coverage",
+    "term": "Test coverage",
+    "short": "The share of the code's lines that ran while the tests ran. It says nothing about which values were tried or whether the results were checked.",
+    "example": "In four small changes the tests ran every new line, and each change still had a bug.",
+    "lesson": "10-agents/coding-agents-reviewing~which-new-lines-did-no-test-run"
+  },
+  {
     "id": "test-set",
     "term": "Test set",
     "short": "Labelled examples kept away from a model while it learns, and used only to measure it.",
@@ -3937,6 +4052,13 @@
     "short": "How fast a model writes once it has started: output tokens divided by the time spent writing them.",
     "example": "12 output tokens between 800 ms and 1,400 ms is 12 / 0.6 = 20 tokens per second.",
     "lesson": "8-building/streaming~two-clocks-and-what-hides-in-the-first-one"
+  },
+  {
+    "id": "tombstone",
+    "term": "Tombstone",
+    "short": "A mark that says a record is deleted, while the record itself stays where it is. A search may still pass it, but does not return it.",
+    "example": "Note 310 is in the set of dead notes. The graph still has 400 notes, and 399 of them can be results.",
+    "lesson": "9-rag/updates-and-deletes~the-idea"
   },
   {
     "id": "toml",
