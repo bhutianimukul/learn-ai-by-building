@@ -626,6 +626,13 @@
     "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
   },
   {
+    "id": "correlated-errors",
+    "term": "Correlated errors",
+    "short": "Mistakes that several systems make on the same inputs. A vote cannot remove them, because the voters are wrong together.",
+    "example": "Unrelated mistakes would leave three wrong labels on 0.2 of 40 commits. It happened on 3.",
+    "lesson": "10-agents/pattern-parallel-and-voting~what-independence-would-give-you"
+  },
+  {
     "id": "cosine-similarity",
     "term": "Cosine similarity",
     "short": "A score for how alike two rows of numbers are: their dot product divided by the length of each. 1 means they point the same way, 0 means they share nothing, -1 means they point opposite ways.",
@@ -965,6 +972,13 @@
     "lesson": "8-building/first-eval~break-it"
   },
   {
+    "id": "evaluator-optimizer",
+    "term": "Evaluator-optimizer",
+    "short": "A loop of two roles: one call writes, another judges and comments, and the first writes again until the judge is satisfied or a limit is reached.",
+    "example": "With the same drafts for 20 questions, a small model as the judge led to 10 good replies and a person to 15.",
+    "lesson": "10-agents/pattern-reflection~the-idea"
+  },
+  {
     "id": "stream-event",
     "term": "Event (in a stream)",
     "short": "One message of a streamed reply: a name and some data, usually JSON. A reply is a series of them.",
@@ -1265,6 +1279,13 @@
     "lesson": "11-evals/code-checks-first~the-same-check-as-a-guard"
   },
   {
+    "id": "half-life",
+    "term": "Half-life",
+    "short": "The time after which something counts half as much. After two half-lives a quarter is left.",
+    "example": "Half-life 180 days, a page 360 days old: its points are multiplied by 0.25.",
+    "lesson": "9-rag/stale-documents~the-idea"
+  },
+  {
     "id": "half-open",
     "term": "Half-open",
     "short": "The state of a circuit breaker after its pause: one call, the probe, may go to the provider. Its result alone decides between closed and open.",
@@ -1389,6 +1410,13 @@
     "example": "With no examples a small model answered feat for 31 of 40 commit subjects. With two solved ones in front, 14. Send the next request without them and it is back where it was.",
     "loose": "The word learning is disputed here: the model may be recognising a task it already knew. The GPT-3 paper, which used the term, left that question open.",
     "lesson": "8-building/prompting-examples~what-the-papers-measured"
+  },
+  {
+    "id": "index-alias",
+    "term": "Index alias",
+    "short": "A name that points to an index. The search uses the name, so you can switch to another index in one step.",
+    "example": "\"handbook\" points to handbook-v1. After the check of handbook-v2 it points there, and no code changes.",
+    "lesson": "9-rag/keeping-an-index-in-sync~a-new-embedding-model"
   },
   {
     "id": "indirect-prompt-injection",
@@ -1926,6 +1954,13 @@
     "lesson": "10-agents/pattern-orchestrator~the-idea"
   },
   {
+    "id": "orphan-chunk",
+    "term": "Orphan",
+    "short": "A row in the index whose document no longer exists at the source. The search can still return it.",
+    "example": "The on-call page of 2025 was deleted in the wiki. Its 3 chunks stay in the index until a job removes them.",
+    "lesson": "9-rag/keeping-an-index-in-sync~predict"
+  },
+  {
     "id": "end-state",
     "term": "Outcome",
     "short": "The state of the world when an agent's attempt is over: what is really in the database, whatever the agent says about it.",
@@ -2013,6 +2048,13 @@
     "example": "Asked about the weather in two cities, a model may ask for get_weather twice in one reply.",
     "loose": "Parallel describes the requests arriving together. It does not mean your code must run them at the same time.",
     "lesson": "8-building/tool-calling~several-requests-at-the-same-time"
+  },
+  {
+    "id": "parallelization",
+    "term": "Parallelization (workflow pattern)",
+    "short": "Running several model calls at the same time, either on different parts of a job (sectioning) or on the same job (voting).",
+    "example": "40 commits, one call each: 44.0 seconds one after another, 3.8 together, by the lesson's made-up times.",
+    "lesson": "10-agents/pattern-parallel-and-voting~the-idea"
   },
   {
     "id": "parameter",
@@ -2456,12 +2498,26 @@
     "lesson": "12-production/versioning-prompts-and-models~the-idea"
   },
   {
+    "id": "recency-boost",
+    "term": "Recency boost",
+    "short": "A ranking rule that gives newer documents more points, or older ones fewer. Also called time decay.",
+    "example": "Points × 0.5 ^ (age ÷ half-life). On our 30 questions a half-life of 90 days was too much: 14 right first pages instead of 18.",
+    "lesson": "9-rag/stale-documents~step-2-let-age-count"
+  },
+  {
     "id": "reciprocal-rank-fusion",
     "term": "Reciprocal rank fusion (RRF)",
     "short": "A way to join rankings that ignores scores. Each list gives a document 1 / (k + position), usually with k = 60. The points are added and the documents sorted.",
     "example": "Second in both lists: 1/62 + 1/62 = 0.0323. First in one and 15th in the other: 1/61 + 1/75 = 0.0297.",
     "loose": "Engines differ in k and in whether positions start at 0 or 1, so “RRF with default settings” is not one formula.",
     "lesson": "9-rag/hybrid-search~the-idea"
+  },
+  {
+    "id": "reconciliation",
+    "term": "Reconciliation",
+    "short": "Comparing a copy with its source directly, to find differences that the normal process did not notice.",
+    "example": "The audit lists missing, stale and orphaned rows. It does not trust the notes of the job.",
+    "lesson": "9-rag/keeping-an-index-in-sync~step-4-an-audit-that-trusts-nothing"
   },
   {
     "id": "record-and-replay",
@@ -2485,6 +2541,14 @@
     "short": "A known way to solve an eval task that passes all its checks. It proves that the task can be solved and that the checks are set up correctly.",
     "example": "The task: refund two lamps. The reference solution: two refund requests, one per order.",
     "lesson": "11-evals/agent-evals-final-result~where-the-goal-comes-from"
+  },
+  {
+    "id": "reflection",
+    "term": "Reflection (self-critique)",
+    "short": "A model looks at its own output, says what is wrong, and writes it again.",
+    "example": "A draft invents a price. The critique names it, and the next draft leaves it out.",
+    "loose": "Used both for a model that checks itself with nothing new to go on and for one that gets test results. The second has much better evidence.",
+    "lesson": "10-agents/pattern-reflection~the-idea"
   },
   {
     "id": "refusal",
@@ -2704,6 +2768,13 @@
     "lesson": "9-rag/agentic-search~step-3-the-budget"
   },
   {
+    "id": "sectioning",
+    "term": "Sectioning",
+    "short": "Splitting a job into parts that do not need each other, one model call per part, all at once. Your code puts the results together.",
+    "example": "One call answers the customer while another checks the message for abuse.",
+    "lesson": "10-agents/pattern-parallel-and-voting~the-idea"
+  },
+  {
     "id": "seed",
     "term": "Seed",
     "short": "A number that starts a random number generator. The same seed gives the same random numbers in the same order, so a sampled text can be repeated.",
@@ -2769,6 +2840,14 @@
     "lesson": "8-building/streaming~the-idea"
   },
   {
+    "id": "session",
+    "term": "Session",
+    "short": "One whole conversation between a user and an assistant, from the first message to the last, with everything it changed.",
+    "example": "Three exchanges: the customer asks, the agent proposes the wrong lamp, the customer corrects it, the agent refunds. One session, one verdict.",
+    "loose": "In web software a session is the time a visitor is logged in. It can hold several conversations.",
+    "lesson": "11-evals/multi-turn-evals~the-idea"
+  },
+  {
     "id": "shadow-traffic",
     "term": "Shadow traffic",
     "short": "A copy of real requests that is sent to a new version, whose answers no user sees.",
@@ -2812,6 +2891,13 @@
     "lesson": "8-building/prompt-optimisation~the-sign-test-step-by-step"
   },
   {
+    "id": "simulated-user",
+    "term": "Simulated user",
+    "short": "A program, often a language model, that plays the user in a test conversation. It has a goal and some knowledge, answers the agent, and says when it is finished.",
+    "example": "It wants a refund for the floor lamp and does not know the order number. Asked for the number, it says so and names the lamp.",
+    "lesson": "11-evals/multi-turn-evals~the-idea"
+  },
+  {
     "id": "agent-skill",
     "term": "Skill",
     "short": "A folder with written instructions for one kind of task. The agent always sees its name, and usually a short description. The full text enters the window only when it is needed.",
@@ -2849,6 +2935,13 @@
     "lesson": "0-start/what-an-llm-is~zeros-and-the-two-usual-repairs"
   },
   {
+    "id": "soft-delete",
+    "term": "Soft delete",
+    "short": "Marking a record as deleted instead of removing it at once, so that other systems can notice and follow.",
+    "example": "The page gets deleted = true. The indexer sees an ordinary edit, removes the rows, and the page itself goes a month later.",
+    "lesson": "9-rag/keeping-an-index-in-sync~how-do-you-hear-about-a-change"
+  },
+  {
     "id": "softmax",
     "term": "Softmax",
     "short": "Turns a row of scores into probabilities: take exp of every score, then divide by the row's total. The results are positive and add up to 1.",
@@ -2883,6 +2976,14 @@
     "short": "Marking untrusted text inside a prompt, with delimiters or another transformation, so the model can tell it apart from the instructions.",
     "example": "Wrapping a customer's message in <ticket> tags and telling the model that everything between the tags is data.",
     "lesson": "8-building/prompt-attacks~each-prompt-defence-and-why-it-only-moves-a-rate"
+  },
+  {
+    "id": "stale-document",
+    "term": "Stale document",
+    "short": "A document that was right once and is not any more, but is still in the search. The answers made from it read like right ones.",
+    "example": "The refund policy of 2024 says 20 euros. A newer policy says 40, and nobody removed the old one.",
+    "loose": "Often used for any old document. Old and stale differ: a page of last year can still be right.",
+    "lesson": "9-rag/stale-documents~the-idea"
   },
   {
     "id": "stand-in",
@@ -2997,6 +3098,14 @@
     "example": "project/src/notes leads to project-secrets. Reading src/notes/keys.txt reads project-secrets/keys.txt.",
     "loose": "Usually called a symlink.",
     "lesson": "10-agents/permissions~step-2-where-does-the-path-lead"
+  },
+  {
+    "id": "synthetic-data",
+    "term": "Synthetic data",
+    "short": "Data that was made on purpose, often by a model, and not collected from real use. In an eval it usually means test inputs that no user typed.",
+    "example": "A model is asked for a returns question from somebody who has not bought anything yet. A person reads the message and sets its label.",
+    "loose": "The same words are used for data that a model writes to train another model. There the size matters most. In a test set the label matters most.",
+    "lesson": "11-evals/synthetic-eval-data~the-idea"
   },
   {
     "id": "system-prompt",
@@ -3309,6 +3418,13 @@
     "lesson": "0-start/just-enough-python"
   },
   {
+    "id": "upsert",
+    "term": "Upsert",
+    "short": "Write a row under its id: insert it if it is new, replace it if it exists. Doing it twice changes nothing more.",
+    "example": "index.upsert(\"refund-policy#1\", vector, text, meta) works on the first night and on every later one.",
+    "lesson": "9-rag/keeping-an-index-in-sync~the-idea"
+  },
+  {
     "id": "usage",
     "term": "Usage",
     "short": "The field in a model's API response that reports how many tokens the request was billed for.",
@@ -3381,6 +3497,14 @@
     "short": "The question and the document say the same thing in different words, so a search that matches words finds nothing. Also called the lexical gap.",
     "example": "\"My computer was taken\" shares no telling word with \"Lost or stolen laptop\".",
     "lesson": "9-rag/keyword-search-bm25~break-it"
+  },
+  {
+    "id": "majority-vote",
+    "term": "Voting (majority vote)",
+    "short": "Giving the same job to several model calls and taking the answer that most of them gave. How far they agree is a result too.",
+    "example": "Three prompts got 30, 33 and 36 of 40 labels right. Their vote got 34, but of the 30 labels on which all agreed, 28 were right.",
+    "loose": "People expect a vote to beat its best voter. That needs voters who are wrong on different inputs.",
+    "lesson": "10-agents/pattern-parallel-and-voting~the-idea"
   },
   {
     "id": "warm-up",

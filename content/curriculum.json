@@ -2735,9 +2735,17 @@
         {
           "id": "11-evals/multi-turn-evals",
           "title": "Conversations: multi-turn sessions",
-          "build": "A simulated user and a session-level grader",
-          "status": "planned",
-          "moving": false
+          "build": "A simulated customer who answers only what it is asked, a loop that lets it talk to four agents, and a grader for the whole session. Then an audit of the customer itself, because it can be the one that fails.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "eval-basics",
+            "agent-loop",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/regression-gates-in-ci",

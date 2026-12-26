@@ -1675,5 +1675,32 @@
       "type": "company blog"
     },
     "as_of": "reported in November 2025, by the company about its own product, which has since been renamed Grok Build"
+  },
+  {
+    "id": "notion-page-state-two-hashes",
+    "company": "Notion",
+    "industry": "Workspace software",
+    "country": "United States",
+    "topics": [
+      "vector search",
+      "indexing",
+      "change detection",
+      "cost"
+    ],
+    "lessons": [
+      "9-rag/keeping-an-index-in-sync"
+    ],
+    "problem": "Notion's AI answers questions by searching a workspace by meaning. Pages can be very long, so each one is cut into pieces that they call spans, and every span is embedded and stored with fields such as authors and permissions. They write that whenever a page or its properties was edited, they would cut, embed and upload all spans of that page again, \"even if only a single character changed\".",
+    "built": "In July 2025 they began to keep two hashes per span: one of its text, one of all its metadata fields. The hashes of a page sit in one record in DynamoDB. After an edit the page is cut again and compared with that record. Spans with a new text hash are embedded and loaded. If only the metadata hashes differ, they skip embedding and send a patch to the vector database.",
+    "happened": "They report a 70% reduction in data volume, which saved money on embedding calls and on writes to the vector database. It is their own number, and the post does not give the volume before or after.",
+    "surprise": "The clearest gain is in changes that are not about text at all. Opening a page to everyone changes a field on every span and no meaning. Before, that meant embedding the whole page again. The post does not say how deleted pages are found, or in which order the hashes and the rows are written.",
+    "turn": "Your users edit long pages all day, and share them with one click. Every change of text or of permissions embeds the whole page again. What would you store per chunk to avoid that, and what would you do when only the permissions change?",
+    "source": {
+      "title": "Two years of vector search at Notion: 10x scale, 1/10th cost",
+      "url": "https://www.notion.com/blog/two-years-of-vector-search-at-notion",
+      "date": "2026-02-19",
+      "type": "company engineering blog"
+    },
+    "as_of": "2026-12-26"
   }
 ]

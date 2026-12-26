@@ -819,7 +819,9 @@
       "10-agents/workflow-or-agent",
       "10-agents/pattern-chaining-and-routing",
       "10-agents/pattern-orchestrator",
-      "12-production/ai-system-design"
+      "12-production/ai-system-design",
+      "10-agents/pattern-parallel-and-voting",
+      "10-agents/pattern-reflection"
     ]
   },
   {
@@ -1181,7 +1183,8 @@
       "0-start/project-tiny-assistant",
       "12-production/cost-per-successful-task",
       "12-production/estimating-cost-and-latency",
-      "12-production/routing-cheap-and-strong"
+      "12-production/routing-cheap-and-strong",
+      "12-production/batching-for-cost"
     ]
   },
   {
@@ -1785,7 +1788,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/choosing-a-model",
-      "12-production/versioning-prompts-and-models"
+      "12-production/versioning-prompts-and-models",
+      "12-production/migrating-to-a-new-model"
     ]
   },
   {
@@ -1798,7 +1802,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "8-building/choosing-a-model",
-      "12-production/versioning-prompts-and-models"
+      "12-production/versioning-prompts-and-models",
+      "12-production/migrating-to-a-new-model"
     ]
   },
   {
@@ -3209,7 +3214,9 @@
       "11-evals/code-checks-first",
       "9-rag/retrieval-or-generation",
       "11-evals/llm-as-judge",
-      "11-evals/does-the-judge-agree"
+      "11-evals/does-the-judge-agree",
+      "11-evals/synthetic-eval-data",
+      "11-evals/multi-turn-evals"
     ]
   },
   {
@@ -3256,7 +3263,8 @@
       "11-evals/golden-datasets",
       "11-evals/code-checks-first",
       "11-evals/llm-as-judge",
-      "11-evals/does-the-judge-agree"
+      "11-evals/does-the-judge-agree",
+      "11-evals/synthetic-eval-data"
     ]
   },
   {
@@ -3276,7 +3284,8 @@
       "11-evals/repeated-runs",
       "11-evals/agent-evals-final-result",
       "11-evals/agent-evals-path-and-tools",
-      "11-evals/llm-as-judge"
+      "11-evals/llm-as-judge",
+      "11-evals/multi-turn-evals"
     ]
   },
   {
@@ -4492,7 +4501,8 @@
     "lessons": [
       "11-evals/golden-datasets",
       "11-evals/llm-as-judge",
-      "11-evals/does-the-judge-agree"
+      "11-evals/does-the-judge-agree",
+      "11-evals/synthetic-eval-data"
     ]
   },
   {
@@ -4516,7 +4526,8 @@
     "adds": "The home of pairwise and higher coverage for ordinary software, with free tools and reports. Read it when your map has more than three dimensions.",
     "date": "updated 2026-06-08",
     "lessons": [
-      "11-evals/golden-datasets"
+      "11-evals/golden-datasets",
+      "11-evals/synthetic-eval-data"
     ]
   },
   {
@@ -4652,7 +4663,8 @@
     "lessons": [
       "10-agents/workflow-or-agent",
       "11-evals/agent-evals-final-result",
-      "11-evals/agent-evals-path-and-tools"
+      "11-evals/agent-evals-path-and-tools",
+      "11-evals/multi-turn-evals"
     ]
   },
   {
@@ -5725,6 +5737,284 @@
     "date": "2026-11-24",
     "lessons": [
       "9-rag/injection-through-documents"
+    ]
+  },
+  {
+    "id": "self-instruct-paper",
+    "title": "Wang et al.: Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "url": "https://arxiv.org/abs/2212.10560",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A model writes its own training data, and the authors check it: filters in code, then 200 records read by hand, with a table of what was right. Section 3.3 is the part to read. The model is GPT-3, and the data was for training, not for tests.",
+    "date": "2022-12-20, revised 2023-05-25",
+    "lessons": [
+      "11-evals/synthetic-eval-data"
+    ]
+  },
+  {
+    "id": "tau2-bench-paper",
+    "title": "Barres et al.: τ²-bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "url": "https://arxiv.org/abs/2506.07982",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The successor of τ-bench. Read the section on the quality of the user simulator and appendix F: how often the simulated user itself was wrong, and in which ways.",
+    "date": "2025-06-09, revised 2026-12-23",
+    "lessons": [
+      "11-evals/multi-turn-evals"
+    ]
+  },
+  {
+    "id": "tau-bench-user-code",
+    "title": "Sierra: τ-bench repository, the simulated user (user.py)",
+    "url": "https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/user.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The complete prompt that turns a language model into a customer, in about a dozen rules, with the stop word. Short enough to read in five minutes and to adapt.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "11-evals/multi-turn-evals"
+    ]
+  },
+  {
+    "id": "anthropic-batch-processing",
+    "title": "Anthropic: Batch processing",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Limits, result types, prices and code for the Message Batches API, with a list of what a batch cannot contain.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/batching-for-cost"
+    ]
+  },
+  {
+    "id": "openai-batch-api",
+    "title": "OpenAI: Batch API",
+    "url": "https://developers.openai.com/api/docs/guides/batch",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The file format, the statuses of a batch, and what happens to finished work when it expires.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/batching-for-cost"
+    ]
+  },
+  {
+    "id": "gemini-batch-api",
+    "title": "Google: Gemini Batch API",
+    "url": "https://aistudio.google.com/docs/batch-api",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The third design to compare: expiry after 48 hours, and a plain warning that creating a job is not idempotent.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/batching-for-cost"
+    ]
+  },
+  {
+    "id": "anthropic-opus-56-migration",
+    "title": "Anthropic: Claude Opus 5.6 migration guide",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Pick your starting model and get the settings that will be refused, the silent changes, and a checklist.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/migrating-to-a-new-model"
+    ]
+  },
+  {
+    "id": "openai-gpt6-migration",
+    "title": "OpenAI: GPT-6 guide with migration quickstart",
+    "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which parameters to remove or change when you move to the GPT-6 family, and how to prompt it.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "12-production/migrating-to-a-new-model"
+    ]
+  },
+  {
+    "id": "self-consistency-paper",
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "url": "https://arxiv.org/abs/2203.11171",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper behind voting over sampled solutions. Read it for the tasks where a vote does help: long worked answers that can go wrong in many ways.",
+    "date": "2022-03-21",
+    "lessons": [
+      "10-agents/pattern-parallel-and-voting"
+    ]
+  },
+  {
+    "id": "correlated-errors-paper",
+    "title": "Correlated Errors in Large Language Models",
+    "url": "https://arxiv.org/abs/2506.07962",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Measures over more than 350 models how often two models make the same mistake. The reason why asking another model is not an independent second opinion.",
+    "date": "2025-06-09",
+    "lessons": [
+      "10-agents/pattern-parallel-and-voting"
+    ]
+  },
+  {
+    "id": "ng-reflection-letter",
+    "title": "Andrew Ng: Agentic Design Patterns Part 2, Reflection",
+    "url": "https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-2-reflection/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A short letter that made the pattern popular. Its most useful part is about giving the critic tools, such as unit tests.",
+    "date": "2024-03-27",
+    "lessons": [
+      "10-agents/pattern-reflection"
+    ]
+  },
+  {
+    "id": "deeplearning-agentic-ai",
+    "title": "DeepLearning.AI: Agentic AI",
+    "url": "https://www.deeplearning.ai/courses/agentic-ai/",
+    "kind": "course",
+    "cost": "free",
+    "adds": "A self-paced course by Andrew Ng with a module on reflection and one on evals. The videos are free if you audit it. A certificate needs a paid membership.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/pattern-reflection"
+    ]
+  },
+  {
+    "id": "self-correct-paper",
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "url": "https://arxiv.org/abs/2310.01798",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The measured case against asking a model to check itself with nothing new to go on, and a clear account of how the right answers slipped into earlier tests.",
+    "date": "2023-10-03",
+    "lessons": [
+      "10-agents/pattern-reflection",
+      "10-agents/pattern-parallel-and-voting"
+    ]
+  },
+  {
+    "id": "self-refine-paper",
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "url": "https://arxiv.org/abs/2303.17651",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The case for the loop: one model writes, comments and rewrites on seven tasks. Read it next to the paper by Huang and colleagues.",
+    "date": "2023-03-30",
+    "lessons": [
+      "10-agents/pattern-reflection"
+    ]
+  },
+  {
+    "id": "elastic-function-score-decay",
+    "title": "Elastic: function score query, decay functions",
+    "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-function-score-query",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The three curves with their formulas, and what origin, scale, offset and decay mean.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/stale-documents"
+    ]
+  },
+  {
+    "id": "azure-search-freshness-profile",
+    "title": "Microsoft: add scoring profiles, with the freshness function",
+    "url": "https://learn.microsoft.com/en-us/azure/search/index-add-scoring-profiles",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Recency as a setting of a search service, with examples you can copy.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/stale-documents"
+    ]
+  },
+  {
+    "id": "qdrant-time-based-boosting",
+    "title": "Qdrant: search relevance, time-based score boosting",
+    "url": "https://qdrant.tech/documentation/concepts/search-relevance/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A decay formula inside a vector query. It adds the freshness, so compare it with multiplying.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/stale-documents"
+    ]
+  },
+  {
+    "id": "notion-two-years-vector-search",
+    "title": "Notion: two years of vector search",
+    "url": "https://www.notion.com/blog/two-years-of-vector-search-at-notion",
+    "kind": "post",
+    "cost": "free",
+    "adds": "How one company keeps a very large index up to date: two paths, two hashes per chunk, and a move to a new model and a new database.",
+    "date": "2026-02-19",
+    "lessons": [
+      "9-rag/stale-documents",
+      "9-rag/keeping-an-index-in-sync"
+    ]
+  },
+  {
+    "id": "llamaindex-ingestion-pipeline",
+    "title": "LlamaIndex: ingestion pipeline",
+    "url": "https://developers.llamaindex.ai/python/framework/module_guides/loading/ingestion_pipeline/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The job of this lesson as a library: caching, document hashes and stores.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/keeping-an-index-in-sync"
+    ]
+  },
+  {
+    "id": "llamaindex-ingestion-api",
+    "title": "LlamaIndex: API reference for ingestion, with source",
+    "url": "https://developers.llamaindex.ai/python/framework-api-reference/ingestion/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Read _handle_upserts and run, and find the two writes yourself.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/keeping-an-index-in-sync"
+    ]
+  },
+  {
+    "id": "azure-search-delete-detection",
+    "title": "Microsoft: change and delete detection for Azure Storage",
+    "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Soft delete in practice, and what goes wrong when you switch it on too late.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/keeping-an-index-in-sync"
+    ]
+  },
+  {
+    "id": "qdrant-collection-aliases",
+    "title": "Qdrant: collections and collection aliases",
+    "url": "https://qdrant.tech/documentation/concepts/collections/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The switch between two indexes in one atomic step, for a new embedding model.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/keeping-an-index-in-sync"
+    ]
+  },
+  {
+    "id": "elastic-aliases",
+    "title": "Elastic: aliases",
+    "url": "https://www.elastic.co/docs/manage-data/data-store/aliases",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same switch in Elasticsearch, with the case where only half of the request succeeds.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/keeping-an-index-in-sync"
     ]
   }
 ]

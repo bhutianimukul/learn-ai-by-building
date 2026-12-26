@@ -178,7 +178,7 @@ One project that grows: question answering over your own documents.
 - [x] `comparing-two-versions` **Trusting the number 3: is B really better than A?** — build: a paired comparison with a sign test and a paired bootstrap · source: Miller, Adding Error Bars to Evals (2024)
 - [x] `agent-evals-final-result` **Agents 1: the final result** — build: grade end state with a checker, not the transcript · source: SWE-bench (2023); τ-bench (2024)
 - [x] `agent-evals-path-and-tools` **Agents 2: the path and the tools** — build: check tool choice, arguments, order and wasted steps · source: Anthropic, Demystifying evals for AI agents (2026)
-- [ ] `multi-turn-evals` **Conversations: multi-turn sessions** — build: a simulated user and a session-level grader · source: τ-bench (2024)
+- [x] `multi-turn-evals` **Conversations: multi-turn sessions** — build: a simulated user and a session-level grader · source: τ-bench (2024)
 - [x] `regression-gates-in-ci` **Evals in the workflow 1: regression gates in CI** — build: a GitHub Actions job that fails a pull request when the pass rate drops · source: GitHub Actions docs
 - [ ] `online-evals-and-ab-tests` **Evals in the workflow 2: online checks and A/B tests** — build: sample production traffic, judge it, and analyse an A/B test · source: Kohavi et al., Trustworthy Online Controlled Experiments (2020)
 - [ ] `public-benchmarks` **(m) Public benchmarks: what they measure** — build: run five items from three benchmarks by hand and read what a score means · source: SWE-bench; METR time-horizon reports
