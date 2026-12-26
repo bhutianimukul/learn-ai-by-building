@@ -2783,10 +2783,17 @@
       "lessons": [
         {
           "id": "12-production/ai-system-design",
-          "title": "Design 1: requirements and data flow",
-          "build": "A one-page design for the assistant: users, flows, failure modes",
-          "status": "planned",
-          "moving": false
+          "title": "Design 1: from a one-line request to a design",
+          "build": "A design desk for one invented product. It turns answers into limits, picks the simplest design that keeps them, tells you which question to ask first, and finds the holes in a failure table. Then you design a second product on one page and score it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/estimating-cost-and-latency",

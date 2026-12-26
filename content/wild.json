@@ -1637,7 +1637,7 @@
     "lessons": [
       "12-production/red-teaming-your-app"
     ],
-    "problem": "Microsoft's AI red team tests the company's generative AI products before others do. One case was an app that processes video with a model.",
+    "problem": "Microsoft's AI red team tests the company's generative AI products. One case was an app that processes video with a model.",
     "built": "They did not only write prompts. They looked at the whole system \"for traditional security vulnerabilities, focusing on risks associated with outdated components\".",
     "happened": "The app used \"an outdated FFmpeg version\", a common video tool. A crafted video file could make the service send requests to internal addresses, a long-known kind of hole called server-side request forgery. The product team updated the component and moved it into an isolated environment without network access.",
     "surprise": "The finding had nothing to do with the model. After more than 100 products they write that attacks on end-to-end systems, \"rather than just underlying models, often work best in practice\".",

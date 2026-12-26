@@ -5572,7 +5572,7 @@
     "url": "https://genai.owasp.org/resource/genai-red-teaming-guide/",
     "kind": "standard",
     "cost": "free",
-    "adds": "A guide for teams that set up red teaming as regular work, in four areas from the model to the running system.",
+    "adds": "OWASP's guide to red teaming generative AI, in four areas from the model to the running system.",
     "date": "2025-01-22",
     "lessons": [
       "12-production/red-teaming-your-app"
