@@ -3589,9 +3589,16 @@
         {
           "id": "12-production/the-ai-engineer-interview",
           "title": "The AI engineer interview",
-          "build": "A mock loop: implement top-p and attention from memory, debug a trace, design an eval, defend a design",
-          "status": "planned",
-          "moving": false
+          "build": "A mock loop of five rounds. You write top-p and attention from memory, find where a trace lost a fact, design an eval, and defend a design against five pushes. Each round has a test or a scoring guide.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "12-production/system-design-production",

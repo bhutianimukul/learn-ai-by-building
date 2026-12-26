@@ -885,7 +885,9 @@
       "10-agents/the-loop",
       "10-agents/context-engineering-what-fills-the-window",
       "10-agents/compaction-build-it",
-      "10-agents/capstone-coding-agent"
+      "10-agents/capstone-coding-agent",
+      "13-inside-claude-codex/one-prompt-end-to-end",
+      "13-inside-claude-codex/how-context-is-assembled"
     ]
   },
   {
@@ -899,7 +901,8 @@
     "lessons": [
       "0-start/agent-loop-in-40-lines",
       "0-start/project-tiny-assistant",
-      "10-agents/capstone-coding-agent"
+      "10-agents/capstone-coding-agent",
+      "13-inside-claude-codex/one-prompt-end-to-end"
     ]
   },
   {
@@ -1950,7 +1953,9 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/project-tiny-assistant",
-      "9-rag/file-search-with-grep"
+      "9-rag/file-search-with-grep",
+      "13-inside-claude-codex/one-prompt-end-to-end",
+      "13-inside-claude-codex/how-context-is-assembled"
     ]
   },
   {
@@ -3886,7 +3891,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/context-engineering-what-fills-the-window",
-      "10-agents/compaction-build-it"
+      "10-agents/compaction-build-it",
+      "13-inside-claude-codex/how-context-is-assembled"
     ]
   },
   {
@@ -4404,7 +4410,8 @@
     "adds": "Instructions that you write next to notes that the model writes, the index with its limit of 200 lines, and what is not worth saving.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/memory"
+      "10-agents/memory",
+      "13-inside-claude-codex/how-context-is-assembled"
     ]
   },
   {
@@ -8623,6 +8630,55 @@
     "date": "2025-07-10",
     "lessons": [
       "10-agents/coding-agents-in-parallel"
+    ]
+  },
+  {
+    "id": "codex-agents-md",
+    "title": "Codex docs: AGENTS.md",
+    "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Which instruction files Codex reads, in which order, with ready examples of an override and a list of things to check when a rule does not arrive.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/how-context-is-assembled"
+    ]
+  },
+  {
+    "id": "codex-noninteractive",
+    "title": "Codex docs: Non-interactive mode",
+    "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How to run Codex from a script and get every event as a line of JSON. The sample in this lesson's exercise comes from here.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/one-prompt-end-to-end"
+    ]
+  },
+  {
+    "id": "claude-code-prompt-caching",
+    "title": "Claude Code docs: How Claude Code uses prompt caching",
+    "url": "https://code.claude.com/docs/en/prompt-caching",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What Claude Code sends on every request, in three layers, and which of your actions change the start and make the next request dear.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/one-prompt-end-to-end",
+      "13-inside-claude-codex/how-context-is-assembled"
+    ]
+  },
+  {
+    "id": "claude-code-monitoring",
+    "title": "Claude Code docs: Monitoring",
+    "url": "https://code.claude.com/docs/en/monitoring-usage",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every number and event that Claude Code can export, up to the full request bodies. Read the warnings about private content first.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "13-inside-claude-codex/one-prompt-end-to-end"
     ]
   }
 ]

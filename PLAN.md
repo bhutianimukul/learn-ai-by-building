@@ -221,7 +221,7 @@ One project that grows: question answering over your own documents.
 - [x] `licences-and-regulation` **(m) Protect 4: model and data licences; rules in India, the EU and the US** — build: a compliance checklist for the assistant · source: EU AI Act; India DPDP Act and AI governance guidelines; NIST AI RMF
 - [x] `incident-drill` **Break it on purpose** — build: diagnose a broken service (cost spike, quality drop or outage) from its traces and write the postmortem · source: Google SRE Book, postmortem culture
 - [x] `working-on-an-ai-team` **Working on an AI team** — build: the roles, the project lifecycle, why AI projects fail, and a weekly rhythm built around error analysis · source: Chip Huyen, AI Engineering ch. 1 (2025); Full Stack Deep Learning (2022)
-- [ ] `the-ai-engineer-interview` **The AI engineer interview** — build: a mock loop: implement top-p and attention from memory, debug a trace, design an eval, defend a design · source: this course
+- [x] `the-ai-engineer-interview` **The AI engineer interview** — build: a mock loop: implement top-p and attention from memory, debug a trace, design an eval, defend a design · source: this course
 - [ ] `system-design-production` **System design: a multi-tenant AI gateway** — build: your design, then a scoring guide · source: this module
 - [ ] `project-assistant-in-production` **Project: the assistant in production** — build: the portfolio service, version 4: deployed, monitored, with a cost and latency report and a postmortem · source: this module
 

@@ -131,6 +131,14 @@
     "lesson": "9-rag/agentic-search~the-idea"
   },
   {
+    "id": "agents-md",
+    "term": "AGENTS.md",
+    "short": "A file in a repository with instructions for coding agents: commands, conventions, things to leave alone. The agent's harness puts its text into the first request.",
+    "example": "“Run `make lint` before every commit.” in a file at the root, and “Use `make test-payments`” in one for the payments folder.",
+    "loose": "Often called configuration. It is text that the model reads, so it can be ignored. `CLAUDE.md` is Claude Code's own name for the same idea.",
+    "lesson": "13-inside-claude-codex/how-context-is-assembled~the-idea"
+  },
+  {
     "id": "ai-engineer",
     "term": "AI engineer",
     "short": "Somebody who builds products on models that others trained: prompts, search, tools, evals and the code around them.",

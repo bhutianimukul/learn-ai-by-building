@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 830" style="max-width:34rem" role="img" aria-label="Summary of The AI engineer interview. Five moves: say it back, smallest example, write it, break it yourself, say the cost. Top-p: sort, add, stop after crossing p, scale to 1. Attention: score, divide by root d, mask before softmax, softmax, mix. For cat the scores 2 and 4 become 1 and 2 and give 0.269 and 0.731. Trace: find the first stage without the fact. Eval: start with the harm, have a separate limit for it and a rule for release. Design: numbers, a fallback, and what would change your mind.">
+  <text x="20" y="42" font-size="29">How do you know it is right?</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 360 54"/>
+  <text x="20" y="88" font-size="18">say it back · smallest example · write ·</text>
+  <text x="20" y="114" font-size="18">break it yourself · what does it cost?</text>
+
+  <text x="20" y="162" font-size="21">1 Top-p</text>
+  <text x="38" y="190" font-size="17">sort ↓, add, stop AFTER crossing p, scale to 1</text>
+  <text x="38" y="214" font-size="17">[.05 .5 .3 .15], p .7 → [0 .625 .375 0]</text>
+  <text x="38" y="238" font-size="16" class="soft">test: unsorted. first token above p. p = 1</text>
+  <text x="38" y="260" font-size="16" class="soft">0.7 + 0.2 = 0.8999999999999999</text>
+
+  <text x="20" y="308" font-size="21">2 Attention</text>
+  <text x="38" y="336" font-size="17">score q·k → ÷√d → mask −∞ → softmax → mix V</text>
+  <path class="ink hl" d="M190 344 Q250 351 326 343"/>
+  <text x="38" y="368" font-size="17">cat: 2, 4 → 1, 2, −∞ → .269 .731 0</text>
+  <text x="38" y="392" font-size="17">rows sum to 1. first row is 1 0 0</text>
+  <text x="38" y="416" font-size="17">change the last token: earlier outputs stay</text>
+  <text x="38" y="440" font-size="17">0 after softmax</text>
+  <path class="ink no" d="M34 436 L158 429"/>
+  <text x="172" y="440" font-size="16" class="soft">"the" keeps only 42%</text>
+  <text x="38" y="466" font-size="16" class="soft">keep K and V: 500,500 products, not 333,833,500</text>
+
+  <text x="20" y="514" font-size="21">3 Trace: first stage without the fact</text>
+  <text x="38" y="542" font-size="17">index → search → prompt → answer</text>
+  <text x="38" y="566" font-size="16" class="soft">each has its own repair. exact words can mislead</text>
+
+  <text x="20" y="614" font-size="21">4 Eval: start with the harm</text>
+  <text x="38" y="642" font-size="17">own limit for it. a release rule BEFORE the result</text>
+  <text x="38" y="666" font-size="16" class="soft">76 calls, 90% good: ± about 3 points (1 std. error)</text>
+
+  <text x="20" y="714" font-size="21">5 Defend: what would change your mind?</text>
+  <text x="38" y="742" font-size="17">numbers, a simpler option, an outage plan</text>
+  <path class="ink hl" d="M36 750 Q170 756 330 749"/>
+  <text x="20" y="792" font-size="16" class="soft">our own rounds, not any company's questions.</text>
+  <text x="20" y="814" font-size="16" class="soft">ask your recruiter which AI tools are allowed.</text>
+</svg>
