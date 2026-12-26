@@ -3122,9 +3122,15 @@
         {
           "id": "12-production/quality-monitoring-and-drift",
           "title": "Observe 2: quality monitoring and drift",
-          "build": "A daily judged sample, input drift detection and a dashboard",
-          "status": "planned",
-          "moving": false
+          "build": "A dashboard with two signals for every day: a pass rate from 100 judged answers, with its range, and one number for how far the questions have moved. Together they say whether you broke something or the world changed.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "12-production/alerts-worth-waking-for",
