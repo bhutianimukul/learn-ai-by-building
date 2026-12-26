@@ -2624,9 +2624,17 @@
         {
           "id": "10-agents/computer-use",
           "title": "Computer use",
-          "build": "The screenshot, action, screenshot loop against a toy page",
-          "status": "planned",
-          "moving": true
+          "build": "The program between a model and a screen. It turns positions in a picture into real clicks, runs a batch of actions and stops at the first failure, loops until the picture shows the result, and asks a person before the click that counts.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "tool-calling-basics",
+            "agent-loop",
+            "image-tokens"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/agent-to-agent-protocols",

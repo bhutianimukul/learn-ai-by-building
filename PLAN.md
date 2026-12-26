@@ -146,7 +146,7 @@ One project that grows: question answering over your own documents.
 - [x] `permissions` **Long-running 2: permissions** — build: allow, ask and deny rules for tools and paths · source: Claude Code permissions docs
 - [x] `sandboxing` **(m) Long-running 3: sandboxing** — build: run agent-written code with no network and a read-only filesystem, in GitHub Actions · source: Claude Code sandboxing docs; Codex sandbox docs
 - [x] `tracing-an-agent` **Long-running 4: tracing** — build: spans for every model and tool call, and a trace viewer for one run · source: OpenTelemetry GenAI semantic conventions
-- [ ] `computer-use` **(m) Computer use** — build: the screenshot, action, screenshot loop against a toy page · source: Anthropic computer use docs
+- [x] `computer-use` **(m) Computer use** — build: the screenshot, action, screenshot loop against a toy page · source: Anthropic computer use docs
 - [ ] `agent-to-agent-protocols` **(m) Agent-to-agent protocols** — build: two agents exchanging a task over A2A; what it adds beside MCP · source: A2A specification
 - [ ] `coding-agents-specs-and-tests` **(m) Coding agents at work 1: specs and tests as guard rails** — build: write a spec and a failing test first, then let an agent implement · source: Claude Code best practices
 - [ ] `coding-agents-reviewing` **(m) Coding agents at work 2: reviewing their code** — build: review five agent diffs with planted bugs · source: Claude Code docs
