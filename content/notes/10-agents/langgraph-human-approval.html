@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 792" style="max-width:34rem" role="img" aria-label="Summary of LangGraph 3. interrupt with no answer raises an exception and saves the question. With an answer it returns it. The node runs twice from its first line. Before the question: only reading. A mail before it is sent twice, in its own node once. After the question: the refund. Answers: approve, reject with a reason, edit with an amount, anything else is a no. A broad except catches the pause and pays 60 unasked. Answer by the question's id: a late click without it paid 35 for something nobody had seen. After a bad answer, ask again through an edge. Resume with Command, not with None.">
+  <text x="20" y="42" font-size="30">Stop. Save. Start again.</text>
+  <path class="ink hl" d="M18 52 C90 58 210 48 316 54"/>
+
+  <text x="20" y="98" font-size="21">answer = interrupt(card)</text>
+  <text x="38" y="126" font-size="17">no answer yet: an exception. the question is saved</text>
+  <text x="38" y="152" font-size="17">answer there: it returns it</text>
+  <text x="38" y="178" font-size="17">the node starts at LINE 1 both times</text>
+  <path class="ink hl" d="M36 186 Q160 193 300 185"/>
+
+  <text x="20" y="232" font-size="21">Before the question: only reading</text>
+  <text x="38" y="260" font-size="17">mail, ask, pay in one node: 2 mails</text>
+  <path class="ink no" d="M36 256 L282 251"/>
+  <text x="38" y="286" font-size="17">mail in a node of its own: 1 mail</text>
+  <text x="38" y="312" font-size="17">after the question: the refund, with its key</text>
+
+  <text x="20" y="358" font-size="21">The answer</text>
+  <text x="38" y="386" font-size="17">invoke(Command(resume=...), same thread)</text>
+  <text x="38" y="412" font-size="17">None: it only asks again</text>
+  <text x="38" y="438" font-size="17">approve · edit: tell the model what changed</text>
+  <text x="38" y="464" font-size="17">reject: a result with the reason</text>
+  <text x="38" y="490" font-size="17">anything else = no</text>
+
+  <text x="20" y="536" font-size="21">try: interrupt()  except Exception:</text>
+  <path class="ink no" d="M18 530 L330 525"/>
+  <text x="38" y="564" font-size="17">catches the pause. paid 60, nobody asked</text>
+
+  <text x="20" y="610" font-size="21">Every question has an id. Use it</text>
+  <text x="38" y="638" font-size="17">late click, no id: paid 35 for a lamp nobody saw</text>
+  <text x="38" y="664" font-size="17">with the id: "too late"</text>
+
+  <text x="20" y="710" font-size="21">Bad answer? One question per start</text>
+  <text x="38" y="738" font-size="17">new question in the state, edge back to the node</text>
+  <text x="20" y="776" font-size="16" class="soft">our stand-in ran here. LangGraph's code: read, not run.</text>
+</svg>

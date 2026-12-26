@@ -2765,9 +2765,15 @@
         {
           "id": "10-agents/langgraph-human-approval",
           "title": "LangGraph 3: human approval",
-          "build": "Interrupt before a tool and resume",
-          "status": "planned",
-          "moving": true
+          "build": "The refund agent stops before it pays, saves its question, and ends. A new process goes on with your answer: yes, no, or another amount.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/langsmith-tracing",
