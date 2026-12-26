@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of One prompt, end to end. One prompt with four tool calls is five requests. The person wrote 20 of the 2,205 tokens in the first request, the harness 2,135, the project 50. A role is a weight and not an author. Each request is the last one plus a new end: 11,613 tokens sent, 9,175 from the cache, 2,438 new. OpenAI's input_tokens is everything, Anthropic's is only the part after the cache. Two tools in another order: nothing from the cache. The proof is a test result after the edit, not the last sentence. All numbers are from a stand-in trace.">
+  <text x="20" y="42" font-size="29">One prompt, many requests</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 366 54"/>
+
+  <text x="20" y="92" font-size="20">4 tool calls + 1 answer = 5 requests = 1 turn</text>
+  <text x="38" y="116" font-size="16" class="soft">everything goes through the harness</text>
+
+  <text x="20" y="162" font-size="21">Who wrote request 1?</text>
+  <path class="ink" d="M38 176 L418 176 L418 200 L38 200 Z"/>
+  <path class="ink" d="M406 176 L406 200 M414 176 L414 200"/>
+  <text x="150" y="194" font-size="16">harness 2,135</text>
+  <text x="250" y="224" font-size="16">project 50, you 20</text>
+  <path class="ink" d="M388 218 L408 204 M398 204 L410 203 L406 214"/>
+  <text x="38" y="252" font-size="19">role = weight. not the author.</text>
+  <path class="ink hl" d="M36 259 Q150 264 288 257"/>
+  <text x="38" y="278" font-size="16" class="soft">AGENTS.md also arrives with the role user</text>
+
+  <text x="20" y="324" font-size="21">Each request = the last one + a new end</text>
+  <path class="ink" d="M38 338 L300 338 L300 354 L38 354 Z"/>
+  <path class="ink" d="M38 362 L300 362 L300 378 L38 378 Z"/>
+  <path class="ink hl" d="M300 362 L326 362 L326 378 L300 378"/>
+  <text x="38" y="406" font-size="17">sent 11,613   cached 9,175   new 2,438</text>
+  <text x="38" y="430" font-size="16" class="soft">two tools in another order: 0 cached. put nothing</text>
+  <text x="38" y="450" font-size="16" class="soft">that changes at the front.</text>
+
+  <text x="20" y="496" font-size="21">input_tokens means two things</text>
+  <text x="38" y="524" font-size="17">OpenAI       everything, cached included</text>
+  <text x="38" y="550" font-size="17">Anthropic   only what comes after the cache:</text>
+  <text x="126" y="574" font-size="17">add read + creation + input</text>
+
+  <text x="20" y="620" font-size="20">"The test passes now."</text>
+  <path class="ink no" d="M14 615 L236 608"/>
+  <text x="38" y="648" font-size="19">proof = a test RESULT after the last edit</text>
+  <path class="ink hl" d="M36 655 Q190 660 388 653"/>
+  <text x="38" y="674" font-size="16" class="soft">same sentence, no test run: the fix was wrong</text>
+
+  <text x="20" y="716" font-size="16" class="soft">numbers: a stand-in trace built from OpenAI's</text>
+  <text x="20" y="736" font-size="16" class="soft">description of Codex. tokens = characters / 4.</text>
+</svg>

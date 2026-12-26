@@ -3667,9 +3667,18 @@
         {
           "id": "13-inside-claude-codex/one-prompt-end-to-end",
           "title": "One prompt, end to end",
-          "build": "A traced run showing tokens, context assembly, caching, tool calls and the final answer",
-          "status": "planned",
-          "moving": true
+          "build": "A trace reader for a coding agent. It says who wrote every item the model read, rebuilds each request, reads both vendors' usage counts, and checks whether the final answer is backed by a test that really ran.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "stateless-api",
+            "tool-calling-basics",
+            "token"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/how-context-is-assembled",

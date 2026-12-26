@@ -227,7 +227,7 @@ One project that grows: question answering over your own documents.
 
 ## 13 · Inside Claude and Codex — `13-inside-claude-codex`
 
-- [ ] `one-prompt-end-to-end` **(m) One prompt, end to end** — build: a traced run showing tokens, context assembly, caching, tool calls and the final answer · source: OpenAI, Unrolling the Codex agent loop (2026)
+- [x] `one-prompt-end-to-end` **(m) One prompt, end to end** — build: a traced run showing tokens, context assembly, caching, tool calls and the final answer · source: OpenAI, Unrolling the Codex agent loop (2026)
 - [ ] `how-context-is-assembled` **(m) How the context is assembled** — build: reconstruct the request a coding agent sends: system prompt, tools, project instructions, history · source: openai/codex repository; Claude Code docs
 - [ ] `caching-in-the-loop` **(m) Caching inside the loop** — build: measure cached against uncached tokens across ten turns and see what breaks the cache · source: prompt caching docs; Codex post (2026)
 - [ ] `tools-of-a-coding-agent` **(m) The tools of a coding agent** — build: compare the tool lists and edit formats of both agents · source: openai/codex repository; Claude Code docs
