@@ -362,9 +362,16 @@
         {
           "id": "1-neural-networks/loss-functions",
           "title": "Loss",
-          "build": "Mean squared error and cross-entropy, and what each punishes",
-          "status": "planned",
-          "moving": false
+          "build": "Mean squared error, mean absolute error and cross-entropy in a few lines each. You find what each one makes a model answer, watch one of them stop teaching, and compute the loss of a chat reply the way fine-tuning does.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "training-vs-inference",
+            "probability-distribution-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/gradient-descent",

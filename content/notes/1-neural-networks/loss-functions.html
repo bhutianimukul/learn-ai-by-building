@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 700" style="max-width:34rem" role="img" aria-label="Summary of Loss: the loss is a price list and the model learns what you charge for. For 9, 10, 10, 11 and 60 seconds, squared error wants the mean, 20, and absolute error the median, 10. For a choice, the squared price stops at 1 and cross-entropy has no ceiling. At p 0.0025 the pushes are 0.0049 and 0.9975. In a chat, charge only the assistant's tokens and divide by how many were charged.">
+  <text x="20" y="42" font-size="30">The loss is the spec</text>
+  <path class="ink hl" d="M18 52 C100 58 200 49 282 54"/>
+  <text x="38" y="78" font-size="17" class="soft">a model learns what you charge it for, not what you meant</text>
+
+  <text x="20" y="124" font-size="22">A number: 9 10 10 11 60 seconds</text>
+  <text x="38" y="156" font-size="19">squared (miss × miss)</text>
+  <path class="ink" d="M232 150 L262 150 M252 143 L264 150 L252 157"/>
+  <text x="274" y="156" font-size="19">mean, 20</text>
+  <text x="38" y="186" font-size="19">absolute (the miss)</text>
+  <path class="ink" d="M232 180 L262 180 M252 173 L264 180 L252 187"/>
+  <text x="274" y="186" font-size="19">median, 10</text>
+  <text x="38" y="216" font-size="19">pinball, late costs 0.9</text>
+  <path class="ink" d="M232 210 L262 210 M252 203 L264 210 L252 217"/>
+  <text x="274" y="216" font-size="19">the p90</text>
+  <text x="38" y="244" font-size="16" class="soft">60 logged as 60,000: squared wants 12,008, absolute still 10</text>
+
+  <text x="20" y="294" font-size="22">A choice: p = given to the right one</text>
+  <text x="38" y="326" font-size="18">p</text><text x="120" y="326" font-size="18">(1 - p)²</text><text x="250" y="326" font-size="18">-log(p)</text>
+  <path class="ink" d="M34 334 Q180 338 340 333"/>
+  <text x="38" y="358" font-size="18">0.5</text><text x="120" y="358" font-size="18">0.25</text><text x="250" y="358" font-size="18">0.693</text>
+  <text x="38" y="384" font-size="18">0.1</text><text x="120" y="384" font-size="18">0.81</text><text x="250" y="384" font-size="18">2.303</text>
+  <text x="38" y="410" font-size="18">0.001</text><text x="120" y="410" font-size="18">0.998</text><text x="250" y="410" font-size="18">6.908</text>
+  <text x="112" y="436" font-size="16" class="soft">stops at 1</text><text x="244" y="436" font-size="16" class="soft">no ceiling</text>
+
+  <text x="20" y="482" font-size="21">Sure and wrong (p = 0.0025)</text>
+  <text x="38" y="512" font-size="18">push from squared: 0.0049. almost silent</text>
+  <text x="38" y="538" font-size="18">push from cross-entropy: 0.9975 = 1 - p</text>
+  <path class="ink hl" d="M36 546 Q180 552 336 545"/>
+
+  <text x="20" y="592" font-size="21">Fine-tuning on a chat</text>
+  <text x="38" y="620" font-size="18">charge the assistant's tokens only</text>
+  <text x="38" y="646" font-size="18">÷ tokens charged, not ÷ all tokens</text>
+  <text x="38" y="676" font-size="16" class="soft">then read the rows with the highest loss</text>
+</svg>

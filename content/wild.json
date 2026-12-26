@@ -1218,7 +1218,8 @@
     "lessons": [
       "8-building/images-and-files",
       "8-building/project-document-extraction",
-      "8-building/system-design-building"
+      "8-building/system-design-building",
+      "9-rag/tables-scans-and-ocr"
     ],
     "problem": "Turning French healthcare documents, such as invoices and prescriptions, into structured data. Many arrive as scans or phone photos. An earlier post in the same series says the pipeline had reached “70% automation on French insurance documents”.",
     "built": "Their pipeline first transcribes each document to text with OCR, then asks a language model to extract the fields. They tried the other inputs too: “Then we experimented with sending only the document image to the LLM, skipping the transcription entirely.” What they kept: “The current best approach combines both: the OCR Markdown transcription and the document image together.” The reply is checked in code: “The LLM’s output is parsed and validated against a Pydantic schema that defines exactly which fields are expected and what types they should be.”",
@@ -1931,5 +1932,32 @@
       "type": "engineering blog"
     },
     "as_of": "described in April 2025"
+  },
+  {
+    "id": "huggingface-accumulated-loss",
+    "company": "Hugging Face",
+    "industry": "AI tools",
+    "country": "United States",
+    "topics": [
+      "training",
+      "loss",
+      "bugs"
+    ],
+    "lessons": [
+      "1-neural-networks/loss-functions",
+      "1-neural-networks/gradient-descent"
+    ],
+    "problem": "A batch that does not fit in memory is worked through in parts, and the result should equal the batch in one piece. In the Trainer of the transformers library, “losses did not match between training runs where the setting was toggled on and off”.",
+    "built": "The loss was averaged inside each part, and the averages were then averaged. The fix adds up the loss of all parts and divides by “the total number of all non padding tokens in those batches”.",
+    "happened": "They report that they “updated the code and shipped a fix in less than 24 hours” (October 2024). The post does not say how large the error was in real runs.",
+    "surprise": "Every part was correct. Our example: one part has 10 tokens with a mean loss of 2.0, another 90 tokens with 1.0. The average of the averages is 1.5. The true mean is 1.1. Both look like a normal loss, so nothing fails.",
+    "turn": "Your training job gives another loss when you split the same batch into four parts. No error, no warning. What do you compare first?",
+    "source": {
+      "title": "Fixing Gradient Accumulation",
+      "url": "https://huggingface.co/blog/gradient_accumulation",
+      "date": "2024-10-16",
+      "type": "company blog"
+    },
+    "as_of": "reported in 2024"
   }
 ]

@@ -638,6 +638,13 @@
     "lesson": "9-rag/retrieval-or-generation~the-idea"
   },
   {
+    "id": "model-capacity",
+    "term": "Capacity",
+    "short": "How wide a variety of functions a model can fit. More neurons, layers and training steps raise it.",
+    "example": "A network with 225 adjustable numbers learned 99 of 100 coin-flip labels.",
+    "lesson": "1-neural-networks/overfitting-and-splits~capacity-how-much-can-it-memorise"
+  },
+  {
     "id": "cascade",
     "term": "Cascade",
     "short": "Two candidates in a row: a cheap one answers first, and a dearer one is asked only when the first cannot answer.",
@@ -658,6 +665,13 @@
     "short": "Of the wrong answers a reviewer sees, the share they stop.",
     "example": "30 drafts in 100 are wrong and the agent stops 95% of them. 1.5 wrong drafts in 100 reach a customer.",
     "lesson": "8-building/is-this-worth-building~the-idea"
+  },
+  {
+    "id": "cell-accuracy",
+    "term": "Cell accuracy",
+    "short": "The share of a table's cells that were read exactly right, empty cells included.",
+    "example": "One wrong letter makes a whole cell wrong. On the lesson's poor scan 92.5% of the letters and 75% of the cells were right.",
+    "lesson": "9-rag/tables-scans-and-ocr~the-idea"
   },
   {
     "id": "centroid",
@@ -1212,6 +1226,13 @@
     "lesson": "1-neural-networks/derivatives-by-nudging~the-idea"
   },
   {
+    "id": "deskew",
+    "term": "Deskewing",
+    "short": "Turning a scanned page so that its lines of text are level again, before reading it.",
+    "example": "A page tilted by one degree gave the lesson's toy OCR 27% of the letters. After deskewing it was 100%.",
+    "lesson": "9-rag/tables-scans-and-ocr~break-it"
+  },
+  {
     "id": "deterministic",
     "term": "Deterministic",
     "short": "Giving the same output for the same input, every time.",
@@ -1335,6 +1356,13 @@
     "example": "__init__ runs when an object is made, __repr__ when it is printed, and __add__ when you write a + b.",
     "loose": "Also called a special method or a magic method.",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "early-stopping",
+    "term": "Early stopping",
+    "short": "Keeping the copy of a model from the epoch where the validation loss was lowest, and stopping when it has not improved for a while.",
+    "example": "Validation loss was 0.62 at epoch 5 and 1.09 at epoch 100. Early stopping keeps the network of epoch 5.",
+    "lesson": "1-neural-networks/overfitting-and-splits~step-3-keep-the-best-one"
   },
   {
     "id": "graph-edge",
@@ -1835,11 +1863,25 @@
     "lesson": "1-neural-networks/derivatives-by-nudging~step-3-many-knobs-then-one-step-of-training"
   },
   {
+    "id": "gradient-accumulation",
+    "term": "Gradient accumulation",
+    "short": "Working through a large batch in parts, adding up the slopes, and moving the weights once at the end. It saves memory, not time.",
+    "example": "Parts of 4, 20 and 40 replies: turn each part's average back into a total before adding, then divide by 64.",
+    "lesson": "1-neural-networks/gradient-descent~exercise-one-step-in-parts"
+  },
+  {
     "id": "gradient-check",
     "term": "Gradient check",
     "short": "A test that compares the slopes an engine computes with slopes measured by nudging each input.",
     "example": "Subtraction with a planted wrong slope gives a gap of 2, and a correct engine gives nearly 0.",
     "lesson": "1-neural-networks/backprop-build-micrograd-2~step-4-a-test-you-can-trust"
+  },
+  {
+    "id": "gradient-descent",
+    "term": "Gradient descent",
+    "short": "The loop that trains a model: measure the slope of the loss for every weight, move each weight a little against its slope, repeat.",
+    "example": "w is 0, its slope is -22.7 and the learning rate is 0.1. The new w is 2.27.",
+    "lesson": "1-neural-networks/gradient-descent~the-update-rule"
   },
   {
     "id": "gradual-rollout",
@@ -2042,6 +2084,13 @@
     "lesson": "10-agents/hooks~the-idea"
   },
   {
+    "id": "huber-loss",
+    "term": "Huber loss",
+    "short": "A loss for numbers that squares small misses and charges large ones in a straight line, so that one far value cannot take over.",
+    "example": "With delta = 1, a miss of 0.5 costs 0.125 and a miss of 10 costs 9.5.",
+    "lesson": "1-neural-networks/loss-functions~why-the-mean-and-why-the-median"
+  },
+  {
     "id": "human-in-the-loop",
     "term": "Human in the loop",
     "short": "A person reads the system's answer before it is used, and can correct or stop it.",
@@ -2090,6 +2139,13 @@
     "short": "The matrix that changes nothing: 1 on the diagonal, 0 elsewhere.",
     "example": "[[1, 0], [0, 1]] sends [3, 1] to [3, 1].",
     "lesson": "1-neural-networks/matrices~harder-exercises"
+  },
+  {
+    "id": "ill-conditioning",
+    "term": "Ill-conditioning",
+    "short": "The loss bends sharply in one direction and hardly at all in another. One learning rate cannot suit both, so training creeps along the flat one.",
+    "example": "Curvatures of 11.09 and 0.24: the rate must stay below 0.180, and at 0.1 the flat direction closes only 2.4% per step.",
+    "lesson": "1-neural-networks/gradient-descent~where-the-edge-is"
   },
   {
     "id": "container-image",
@@ -2339,6 +2395,13 @@
     "example": "production points at #3. After a release it points at #4. Requests ask for production and get whatever it points at.",
     "loose": "Langfuse calls it a label, MLflow an alias, git a tag or a branch. A feature flag does the same job.",
     "lesson": "8-building/prompt-versioning~the-idea"
+  },
+  {
+    "id": "label-smoothing",
+    "term": "Label smoothing",
+    "short": "Giving a small part of the credit for the right answer to all the choices, so that the model gains nothing from being fully certain.",
+    "example": "With two choices and 0.1, the best probability for the right answer is 0.95 instead of 1.",
+    "lesson": "1-neural-networks/loss-functions~exercise-a-loss-that-forbids-certainty"
   },
   {
     "id": "labelled-example",
@@ -2593,6 +2656,13 @@
     "lesson": "0-start/training-vs-inference~loss-and-where-error-x-comes-from"
   },
   {
+    "id": "loss-mask",
+    "term": "Loss mask",
+    "short": "A marking of the tokens that are left out of the loss, so that training does not teach them. In chat fine-tuning it usually hides everything the assistant did not write.",
+    "example": "Six tokens, three of them by the assistant: only those three are charged, and the total is divided by 3.",
+    "lesson": "1-neural-networks/loss-functions~step-4-the-loss-of-a-chat-reply"
+  },
+  {
     "id": "lost-in-the-middle",
     "term": "Lost in the middle",
     "short": "The finding of a 2023 paper: models often answered best when the needed passage was at the start or the end of a long input, and worst when it was in the middle.",
@@ -2703,6 +2773,13 @@
     "lesson": "0-start/embeddings-map"
   },
   {
+    "id": "mean-squared-error",
+    "term": "Mean squared error (MSE)",
+    "short": "A loss for numbers: the miss times itself, averaged over the examples. The answer that makes it lowest is the mean.",
+    "example": "For 9, 10, 10, 11 and 60, always answering 20 gives 400.4, the lowest possible. Always answering 10 gives 500.4.",
+    "lesson": "1-neural-networks/loss-functions~a-loss-is-a-price-list"
+  },
+  {
     "id": "memory-poisoning",
     "term": "Memory poisoning",
     "short": "Getting an assistant to save a false fact or an instruction, so that it acts in later sessions in which the attacker's text is no longer present.",
@@ -2746,6 +2823,14 @@
     "short": "A cut that keeps a token only if its probability is at least a set fraction of the top token's probability.",
     "example": "With min-p 0.1 and a top token at 60%, every token below 6% is removed.",
     "lesson": "0-start/sampling~min-p-and-other-ways-to-cut"
+  },
+  {
+    "id": "mini-batch",
+    "term": "Mini-batch",
+    "short": "A small random sample of the examples, used to estimate the slopes for one step.",
+    "example": "64 replies in mini-batches of 8 give 8 steps for one reading of the data.",
+    "loose": "In practice people just say batch.",
+    "lesson": "1-neural-networks/gradient-descent~you-do-not-need-all-the-data-for-one-step"
   },
   {
     "id": "mixture-of-experts",
@@ -3059,6 +3144,13 @@
     "lesson": "11-evals/agent-evals-final-result~the-idea"
   },
   {
+    "id": "outlier",
+    "term": "Outlier",
+    "short": "A value far away from the others. It may be a mistake or the most important row you have.",
+    "example": "60 among 9, 10, 10 and 11. It owns 99.9% of the squared loss of the answer 10.",
+    "lesson": "1-neural-networks/loss-functions~a-loss-is-a-price-list"
+  },
+  {
     "id": "max-output-tokens",
     "term": "Output limit (max tokens)",
     "short": "A cap on how many tokens a model may write in one reply, thinking included. You set it per request, and each model has a ceiling of its own. When it is reached the reply is cut off and the stop reason says so.",
@@ -3303,6 +3395,13 @@
     "example": "A name, a phone number, and also an order number that leads to a name.",
     "loose": "In American texts and tools it is called PII, personally identifiable information, usually with a narrower list of kinds.",
     "lesson": "12-production/guardrails-and-personal-data~the-idea"
+  },
+  {
+    "id": "pinball-loss",
+    "term": "Pinball loss",
+    "short": "A loss that charges one price for answers that are too low and another for answers that are too high. The lowest total is at a percentile.",
+    "example": "Too low costs 0.9 a second and too high 0.1: the model learns the p90.",
+    "lesson": "1-neural-networks/loss-functions~exercise-train-for-a-percentile"
   },
   {
     "id": "plan-and-execute",
@@ -4131,6 +4230,13 @@
     "lesson": "11-evals/why-benchmarks-break~step-3-which-items-still-work"
   },
   {
+    "id": "saturated-output",
+    "term": "Saturation (of an output)",
+    "short": "A curve has gone almost flat, so its slope is close to zero and training hardly moves the weights behind it.",
+    "example": "At a probability of 0.0025 for the right answer, the squared loss pushes with 0.0049 and cross-entropy with 0.9975.",
+    "lesson": "1-neural-networks/loss-functions~break-it"
+  },
+  {
     "id": "saturation",
     "term": "Saturation (of notes)",
     "short": "The point where reading more outputs stops bringing new kinds of failure or changing the ones you have.",
@@ -4575,6 +4681,14 @@
     "lesson": "10-agents/mcp-5-remote~what-a-load-balancer-has-to-know"
   },
   {
+    "id": "sgd",
+    "term": "Stochastic gradient descent (SGD)",
+    "short": "Gradient descent with slopes from small random batches in place of all the data. Stochastic means random.",
+    "example": "After reading 64 replies once: one exact step reached a loss of 3.983, eight rough steps 0.331.",
+    "loose": "Also the name of the plain update rule, to tell it from Adam.",
+    "lesson": "1-neural-networks/gradient-descent~you-do-not-need-all-the-data-for-one-step"
+  },
+  {
     "id": "stop-reason",
     "term": "Stop reason",
     "short": "The field of a reply that says why the model stopped writing: it finished, it wants a tool, it hit the token limit, or it refused.",
@@ -4706,6 +4820,13 @@
     "short": "A taint is a \"keep off\" sign on a Kubernetes machine. Only pods with the matching toleration may be placed there.",
     "example": "GPU machines carry the taint nvidia.com/gpu, so that ordinary web pods do not fill them.",
     "lesson": "12-production/kubernetes-for-model-servers~the-idea"
+  },
+  {
+    "id": "teds",
+    "term": "TEDS",
+    "short": "A score for how alike two tables are. Both are written as trees of rows and cells, and the score counts the changes that turn one into the other. 1 means the same.",
+    "example": "Reading 10.00 as 13.00 costs a table very little TEDS, although the fee is wrong.",
+    "lesson": "9-rag/tables-scans-and-ocr~one-score-for-a-whole-table"
   },
   {
     "id": "temperature",
@@ -5110,6 +5231,14 @@
     "short": "The usual way to store text as bytes. Each character takes 1 to 4 bytes.",
     "example": "\"a\" is 1 byte (97), \"न\" is 3 bytes (224 164 168) and \"🙂\" is 4 bytes.",
     "lesson": "2-language-models/tokenization-bpe~step-1-text-becomes-bytes"
+  },
+  {
+    "id": "validation-set",
+    "term": "Validation set",
+    "short": "Held-out examples that you look at during a project, to choose when to stop and which settings to use. The model never learns from them, but your choices do.",
+    "example": "Of 300 builds, 100 train the network, 100 pick the epoch and the width, and 100 stay sealed as the test set.",
+    "loose": "Also called the dev set. Some people say \"test set\" for it, which hides whether it was used for choosing.",
+    "lesson": "1-neural-networks/overfitting-and-splits~the-idea"
   },
   {
     "id": "validator",
