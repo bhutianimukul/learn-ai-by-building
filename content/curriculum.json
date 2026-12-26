@@ -859,9 +859,17 @@
         {
           "id": "3-transformer/positional-encoding",
           "title": "Position 1: why order is invisible, and sinusoidal and learned positions",
-          "build": "Shuffle the input and see the same output; then fix it",
-          "status": "planned",
-          "moving": false
+          "build": "Shuffle the words and get the same output six times. Then give every position a clock hand, add it to the word, and build a head that finds the word before it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax",
+            "numpy-matmul"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/rope",

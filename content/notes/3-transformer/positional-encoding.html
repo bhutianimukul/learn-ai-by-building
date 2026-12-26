@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Position 1. One attention head gives the last word the same result for every order of the earlier words. So the vector of the position is added to the vector of the word. A position is a clock hand, sine and cosine: how far right, how far up. Hands stay between minus 1 and 1, the plain count grows and drowns the words. One clock repeats, so many clocks with different speeds are used. The product of two rows depends only on the distance. A learned table works as well but ends at its last row, and rows that no training text reached stay random.">
+  <text x="20" y="42" font-size="30">Position 1: add a clock</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 312 54"/>
+  <text x="20" y="84" font-size="18" class="soft">a sum does not know the order of its parts</text>
+
+  <text x="20" y="126" font-size="20">6 orders of the first three words</text>
+  <text x="38" y="154" font-size="18">slept always collects [3.24, 0.16]</text>
+
+  <text x="20" y="202" font-size="21">word vector + position vector</text>
+  <path class="ink hl" d="M18 211 Q150 218 290 209"/>
+  <text x="38" y="238" font-size="17" class="soft">once, before the first layer. the head stays the same</text>
+
+  <circle class="ink" cx="62" cy="300" r="32"/><path class="ink hl" d="M62 300 L62 272"/>
+  <circle class="ink" cx="162" cy="300" r="32"/><path class="ink hl" d="M162 300 L190 300"/>
+  <circle class="ink" cx="262" cy="300" r="32"/><path class="ink hl" d="M262 300 L262 328"/>
+  <circle class="ink" cx="362" cy="300" r="32"/><path class="ink hl" d="M362 300 L334 300"/>
+  <text x="62" y="358" font-size="17" text-anchor="middle">[0, 1]</text>
+  <text x="162" y="358" font-size="17" text-anchor="middle">[1, 0]</text>
+  <text x="262" y="358" font-size="17" text-anchor="middle">[0, −1]</text>
+  <text x="362" y="358" font-size="17" text-anchor="middle">[−1, 0]</text>
+  <text x="38" y="386" font-size="17" class="soft">[right, up] = [sin, cos]. always between −1 and 1</text>
+
+  <text x="20" y="430" font-size="20">count 0, 1, 2, 3 …</text>
+  <path class="ink no" d="M14 425 L180 418"/>
+  <text x="214" y="430" font-size="18">the last word wins, always</text>
+
+  <text x="20" y="476" font-size="20">one clock repeats → many speeds</text>
+  <text x="38" y="504" font-size="18">clock i turns 1 / 10000^(2i/d) per word</text>
+
+  <text x="20" y="550" font-size="20">row a · row b depends only on a − b</text>
+  <text x="38" y="578" font-size="17" class="soft">d = 4, one apart: 1.54 at place 0, 7 and 150</text>
+
+  <text x="20" y="624" font-size="20">learned table: one trained row per place</text>
+  <text x="38" y="652" font-size="18">quality in the paper: nearly the same</text>
+  <text x="38" y="678" font-size="18">ends at its last row (GPT-2: 1,024 rows)</text>
+  <text x="38" y="704" font-size="18">rows never reached in training stay random</text>
+
+  <text x="20" y="750" font-size="16" class="soft">with a mask, two layers see some order without positions.</text>
+  <text x="20" y="772" font-size="16" class="soft">word numbers and matrices chosen by hand.</text>
+</svg>

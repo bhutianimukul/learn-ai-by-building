@@ -295,7 +295,7 @@ One project that grows: question answering over your own documents.
 - [x] `self-attention` **Self-attention: queries, keys and values** — build: one attention head in NumPy with real numbers you can check · source: Vaswani et al., Attention Is All You Need (2017)
 - [ ] `scaling-and-the-causal-mask` **Scaling by √d and the causal mask** — build: remove each and watch what breaks · source: Vaswani et al. (2017)
 - [ ] `multi-head-attention` **Multiple heads** — build: split, attend, concatenate; inspect what different heads look at · source: Vaswani et al. (2017)
-- [ ] `positional-encoding` **Position 1: why order is invisible, and sinusoidal and learned positions** — build: shuffle the input and see the same output; then fix it · source: Vaswani et al. (2017)
+- [x] `positional-encoding` **Position 1: why order is invisible, and sinusoidal and learned positions** — build: shuffle the input and see the same output; then fix it · source: Vaswani et al. (2017)
 - [ ] `rope` **Position 2: RoPE** — build: rotate query and key pairs by position and verify the score depends only on distance · source: Su et al., RoFormer (2021)
 - [ ] `residuals-and-layernorm` **Residual connections and normalisation** — build: stack 12 layers with and without them and compare gradients; pre-norm against post-norm; RMSNorm · source: He et al. (2015); Ba et al. (2016)
 - [ ] `the-mlp-block` **The feed-forward block** — build: the per-token MLP, GELU and SwiGLU · source: Vaswani et al. (2017); Shazeer (2020)
