@@ -1,0 +1,7 @@
+{
+ "about": "Lesson 9-rag/choosing-an-embedding-model: the 82 pieces and 64 labelled questions of code/_lib/pieces.py by nomic-embed-text-v1.5 (768 numbers, trained to be cut shorter), once with its prefixes and once without. One embedding each.",
+ "build": ["code/_lib/embed_jobs.py", "nomic"],
+ "model": "nomic-ai/nomic-embed-text-v1.5",
+ "revision": "e9b6763023c676ca8431644204f50c2b100d9aab",
+ "dtype": "q8"
+}

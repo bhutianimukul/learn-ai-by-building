@@ -1,0 +1,7 @@
+{
+ "about": "Lesson 9-rag/choosing-an-embedding-model: the 82 pieces and 64 labelled questions of code/_lib/pieces.py by e5-small-v2, once with its prefixes and once without. One embedding each.",
+ "build": ["code/_lib/embed_jobs.py", "e5"],
+ "model": "Xenova/e5-small-v2",
+ "revision": "02af79985278377e65c724a76275707cb0333c70",
+ "dtype": "q8"
+}
