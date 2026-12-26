@@ -2446,9 +2446,17 @@
         {
           "id": "10-agents/compaction-alternatives",
           "title": "Compaction 3: the alternatives",
-          "build": "Dropping old tool results, notes in files and subagents, compared on the same long task",
-          "status": "planned",
-          "moving": true
+          "build": "One long task done four ways in the same small window: with a summary, with old tool results removed, with notes in a file, and with helpers. You build the parts, compare them in one table, and write the rule that picks one.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "context-window",
+            "agent-loop",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/memory",
