@@ -2702,9 +2702,15 @@
         {
           "id": "10-agents/langgraph-checkpoints",
           "title": "LangGraph 2: checkpoints and time travel",
-          "build": "Persist, resume and replay",
-          "status": "planned",
-          "moving": true
+          "build": "The refund agent with a checkpointer. You resume it after a crash, find the moment before a decision, run on from there, and branch off with one value changed. Then you stop the replays from paying again.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/langgraph-human-approval",
