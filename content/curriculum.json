@@ -3002,9 +3002,15 @@
         {
           "id": "11-evals/public-benchmarks",
           "title": "Public benchmarks: what they measure",
-          "build": "Run five items from three benchmarks by hand and read what a score means",
-          "status": "planned",
-          "moving": true
+          "build": "Five real items from GSM8K, MMLU-Pro and SWE-bench Verified, answered by you and marked with the benchmarks' own rules. Then two published results of one model, compared task by task.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "reading-a-benchmark-claim"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "11-evals/arenas-and-elo",

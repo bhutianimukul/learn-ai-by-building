@@ -181,7 +181,7 @@ One project that grows: question answering over your own documents.
 - [x] `multi-turn-evals` **Conversations: multi-turn sessions** — build: a simulated user and a session-level grader · source: τ-bench (2024)
 - [x] `regression-gates-in-ci` **Evals in the workflow 1: regression gates in CI** — build: a GitHub Actions job that fails a pull request when the pass rate drops · source: GitHub Actions docs
 - [x] `online-evals-and-ab-tests` **Evals in the workflow 2: online checks and A/B tests** — build: sample production traffic, judge it, and analyse an A/B test · source: Kohavi et al., Trustworthy Online Controlled Experiments (2020)
-- [ ] `public-benchmarks` **(m) Public benchmarks: what they measure** — build: run five items from three benchmarks by hand and read what a score means · source: SWE-bench; METR time-horizon reports
+- [x] `public-benchmarks` **(m) Public benchmarks: what they measure** — build: run five items from three benchmarks by hand and read what a score means · source: SWE-bench; METR time-horizon reports
 - [x] `arenas-and-elo` **(m) Arenas and Elo** — build: Elo from pairwise votes, by hand, and what an arena rank can and cannot tell you · source: Chiang et al., Chatbot Arena (2024)
 - [x] `why-benchmarks-break` **(m) Why benchmarks saturate and leak** — build: test a model for memorised benchmark items · source: SWE-bench Verified (2024) and later analyses
 - [ ] `system-design-evals` **System design: an eval pipeline** — build: your design, then a scoring guide · source: this module
