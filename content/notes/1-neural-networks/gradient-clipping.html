@@ -1,0 +1,31 @@
+<svg viewBox="0 0 480 700" style="max-width:34rem" role="img" aria-label="Summary of Gradient clipping. Backpropagation multiplies one factor per round: 0.9 fifty times is 0.005, 1.1 fifty times is 117. At a cliff the slope is huge but holds only for a hair's width. The clip: if the norm is over the limit, multiply every slope by limit divided by norm. The direction stays. One run without clipping ended at a loss of 0.49, with limit 1 at 0.0006, with 3 of 200 steps clipped. Limits 0.01, 0.1, 1 and 10 gave 3, 14, 18 and 4 good runs of 20. Clipping does not repair infinity or NaN.">
+  <text x="20" y="42" font-size="29">Keep the direction, limit the length</text>
+  <path class="ink hl" d="M18 52 C140 58 300 48 440 54"/>
+
+  <text x="20" y="94" font-size="20">why it explodes: 50 factors in a row</text>
+  <text x="38" y="122" font-size="18">0.9 → 0.005</text>
+  <text x="200" y="122" font-size="18">1.1 → 117</text>
+  <text x="38" y="146" font-size="16" class="soft">a cliff: huge slope, true for a hair's width</text>
+
+  <text x="20" y="196" font-size="20">the one line</text>
+  <text x="38" y="226" font-size="19">norm = √(sum of the squared slopes)</text>
+  <text x="38" y="254" font-size="19">norm &gt; limit:  slope × limit / norm</text>
+  <path class="ink hl" d="M36 262 Q180 268 330 260"/>
+  <text x="38" y="284" font-size="17" class="soft">[3, 4], limit 1 → [0.6, 0.8]</text>
+
+  <text x="20" y="332" font-size="20">one run, one bad step of 200</text>
+  <text x="38" y="360" font-size="18">no limit</text><text x="180" y="360" font-size="18">loss 0.49, dead</text>
+  <text x="38" y="386" font-size="18">limit 1</text><text x="180" y="386" font-size="18">loss 0.0006, 3 steps clipped</text>
+
+  <text x="20" y="434" font-size="20">good runs of 20, by limit</text>
+  <text x="38" y="462" font-size="18">0.01: 3    0.1: 14    1: 18    10: 4</text>
+  <text x="38" y="486" font-size="16" class="soft">several times the typical size (0.1 here)</text>
+
+  <text x="20" y="534" font-size="20">order</text>
+  <text x="38" y="562" font-size="17">slopes → average → unscale → log → clip → step</text>
+
+  <text x="20" y="610" font-size="20">clipping repairs inf and nan</text>
+  <path class="ink no" d="M14 605 L262 599"/>
+  <text x="38" y="636" font-size="17">norm not finite? skip the step</text>
+  <text x="20" y="680" font-size="16" class="soft">with Adam: keeps the spike out of its memory</text>
+</svg>

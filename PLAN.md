@@ -255,7 +255,7 @@ One project that grows: question answering over your own documents.
 - [x] `weight-initialisation` **Weight initialisation** — build: watch activations die or explode by layer, then fix them with Xavier and Kaiming · source: He et al. (2015); Karpathy, makemore part 3
 - [x] `regularisation-and-dropout` **Dropout and weight decay** — build: both from scratch, and their effect on the train/validation gap · source: Srivastava et al., Dropout (2014)
 - [x] `learning-rate-schedules` **Learning-rate schedules** — build: warmup and cosine decay; a learning-rate finder · source: Loshchilov and Hutter, SGDR (2016)
-- [ ] `gradient-clipping` **Gradient clipping** — build: an exploding gradient and the one line that contains it · source: Pascanu et al. (2013)
+- [x] `gradient-clipping` **Gradient clipping** — build: an exploding gradient and the one line that contains it · source: Pascanu et al. (2013)
 - [ ] `pytorch-tensors-and-shapes` **PyTorch 1: tensors and shapes** — build: the NumPy lessons again in PyTorch; view, reshape, broadcasting bugs (Colab) · source: PyTorch docs
 - [ ] `pytorch-autograd` **PyTorch 2: autograd** — build: your micrograd examples in PyTorch, with matching gradients (Colab) · source: PyTorch autograd docs
 - [ ] `pytorch-modules` **PyTorch 3: modules** — build: `nn.Module`, parameters and your MLP as a module (Colab) · source: PyTorch docs

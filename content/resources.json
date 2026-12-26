@@ -997,7 +997,8 @@
     "adds": "Pictures of word vectors as rows of coloured cells, starting from a personality test scored as a short list of numbers. The gentlest account of how such vectors are trained.",
     "date": "2019-03-27",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "2-language-models/embeddings-from-scratch"
     ]
   },
   {
@@ -1094,7 +1095,8 @@
     "adds": "The word2vec paper. Short, and the origin of the idea that directions between word vectors carry meaning.",
     "date": "2013-01-16",
     "lessons": [
-      "0-start/embeddings-map"
+      "0-start/embeddings-map",
+      "2-language-models/embeddings-from-scratch"
     ]
   },
   {
@@ -2000,7 +2002,8 @@
       "8-building/when-not-to-use-an-llm",
       "12-production/ai-system-design",
       "1-neural-networks/linear-regression",
-      "1-neural-networks/logistic-regression"
+      "1-neural-networks/logistic-regression",
+      "1-neural-networks/baseline-first"
     ]
   },
   {
@@ -10503,7 +10506,8 @@
     "adds": "45 tables, trees against networks, and the experiments behind the reasons: rotated columns, useless columns, and smoothed targets.",
     "date": "2022-07-18",
     "lessons": [
-      "1-neural-networks/gradient-boosting"
+      "1-neural-networks/gradient-boosting",
+      "1-neural-networks/baseline-first"
     ]
   },
   {
@@ -10817,6 +10821,42 @@
     "date": "2024-12-18",
     "lessons": [
       "1-neural-networks/clustering"
+    ]
+  },
+  {
+    "id": "tabllm-paper",
+    "title": "Hegselmann et al.: TabLLM, Few-shot Classification of Tabular Data with Large Language Models",
+    "url": "https://arxiv.org/abs/2210.10723",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "A language model against boosted trees on nine tables, from 0 labelled rows to all of them. Table 1 shows where each one leads.",
+    "date": "2023-03-17",
+    "lessons": [
+      "1-neural-networks/baseline-first"
+    ]
+  },
+  {
+    "id": "dacrema-much-progress",
+    "title": "Ferrari Dacrema, Cremonesi and Jannach: Are We Really Making Much Progress?",
+    "url": "https://arxiv.org/abs/1907.06902",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What happens when published neural recommenders meet simple baselines that somebody tuned. A model for how to check your own claims.",
+    "date": "2019-08-16",
+    "lessons": [
+      "1-neural-networks/baseline-first"
+    ]
+  },
+  {
+    "id": "mikolov-negative-sampling-2013",
+    "title": "Mikolov et al.: Distributed Representations of Words and Phrases and their Compositionality",
+    "url": "https://arxiv.org/abs/1310.4546",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The second word2vec paper, and the one your training loop follows. Section 2.2 is negative sampling, with the power 3/4. Section 2.3 is the dropping of frequent words.",
+    "date": "2013-10-16",
+    "lessons": [
+      "2-language-models/embeddings-from-scratch"
     ]
   }
 ]

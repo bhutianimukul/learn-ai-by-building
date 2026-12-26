@@ -446,9 +446,16 @@
         {
           "id": "1-neural-networks/gradient-clipping",
           "title": "Gradient clipping",
-          "build": "An exploding gradient and the one line that contains it",
-          "status": "planned",
-          "moving": false
+          "build": "A tiny loop whose gradient explodes, the training run that one step destroys, and the one line that contains it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 17,
+          "needs": [
+            "slope-by-nudging",
+            "vectors"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/pytorch-tensors-and-shapes",

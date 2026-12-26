@@ -594,6 +594,13 @@
     "lesson": "12-production/build-or-buy~the-idea"
   },
   {
+    "id": "break-even-point",
+    "term": "Break-even point",
+    "short": "The volume from which a dearer option with fewer mistakes costs less in total than the cheap one.",
+    "example": "$300 more per month to run, $0.15 saved per request: the lines cross at 2,000 requests a month.",
+    "lesson": "1-neural-networks/baseline-first~exercise-from-which-volume-does-the-heavy-one-pay"
+  },
+  {
     "id": "break-even-quality",
     "term": "Break-even quality",
     "short": "The share of right answers at which a feature earns exactly nothing. Above it the average request earns. Below it the average request loses.",
@@ -3450,10 +3457,9 @@
   {
     "id": "negative-sampling",
     "term": "Negative sampling",
-    "short": "Adding some items that a user did not touch as examples of \"no\", because clicks alone only ever say \"yes\".",
-    "example": "Two unseen films per click lifted the right order from 0.49 to 0.67.",
-    "loose": "",
-    "lesson": "1-neural-networks/recommendation-systems~break-it"
+    "short": "Training with a few invented pairs for each real one, so that the model also learns to say no.",
+    "example": "After the real pair (cat, sleeps), draw a random partner such as pours and move the rows of cat and pours apart.",
+    "lesson": "2-language-models/embeddings-from-scratch~real-pair-or-invented-pair"
   },
   {
     "id": "neural-network",
@@ -5177,6 +5183,13 @@
     "lesson": "9-rag/hnsw-2-layers-and-recall~the-idea"
   },
   {
+    "id": "skip-gram",
+    "term": "Skip-gram",
+    "short": "A way to train word vectors: given a word, predict the words that stand near it.",
+    "example": "From “the cat sleeps”, with a window of 1: cat should predict the and sleeps.",
+    "lesson": "2-language-models/embeddings-from-scratch~a-word-is-known-by-its-neighbours"
+  },
+  {
     "id": "sli",
     "term": "SLI (service level indicator)",
     "short": "The share of events that were good, with “good” defined by you. For an AI service you need at least two: requests that were answered, and judged answers that were right.",
@@ -6133,6 +6146,13 @@
     "short": "A confidence interval for a pass rate: every true rate that would make your result an ordinary one. It works on small sets and at 0% or 100%.",
     "example": "20 of 20 gives 84% to 100%, where simpler methods give no width at all.",
     "lesson": "11-evals/sample-size-and-confidence~the-idea"
+  },
+  {
+    "id": "word2vec",
+    "term": "word2vec",
+    "short": "The 2013 method, by Mikolov and others, that made training one vector for each word fast and cheap.",
+    "example": "Its authors trained vectors on 1.6 billion words in less than a day.",
+    "lesson": "2-language-models/embeddings-from-scratch~a-word-is-known-by-its-neighbours"
   },
   {
     "id": "worker",
