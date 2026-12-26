@@ -358,7 +358,7 @@ One project that grows: question answering over your own documents.
 - [x] `rl-rewards-and-policies` **RL basics 1: rewards and policies** — build: a multi-armed bandit solved by trial · source: Sutton and Barto, Reinforcement Learning (2018)
 - [x] `rl-a-small-game` **RL basics 2: a small game solved by code** — build: Q-learning on a grid world · source: Sutton and Barto (2018)
 - [x] `policy-gradients` **RL basics 3: policy gradients** — build: REINFORCE on the bandit and the grid, with a baseline · source: Williams (1992); Sutton and Barto ch. 13
-- [ ] `rlhf` **(m) RLHF** — build: a reward model from pairwise preferences on toy text · source: Ouyang et al., InstructGPT (2022)
+- [x] `rlhf` **(m) RLHF** — build: a reward model from pairwise preferences on toy text · source: Ouyang et al., InstructGPT (2022)
 - [ ] `ppo` **(m) PPO** — build: the clipped objective on the grid world · source: Schulman et al., PPO (2017)
 - [ ] `dpo` **(m) DPO** — build: the DPO loss from preference pairs, no reward model · source: Rafailov et al., DPO (2023)
 - [ ] `rlaif-and-constitutions` **(m) RLAIF and constitutions** — build: use a model and a written principle to produce the preference labels; see where it drifts · source: Bai et al., Constitutional AI (2022)

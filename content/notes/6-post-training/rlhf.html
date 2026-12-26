@@ -1,0 +1,43 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of RLHF. People compare two answers. The sigmoid of the reward gap is the chance that A is preferred; after each choice the preferred answer goes up and the other down by the surprise. The writer is then paid reward minus beta times the change in log chance. In the made-up example beta 0 gave reward 6.38 and was preferred to the start in 24.9 percent of comparisons, beta 0.5 gave 3.03 and 78.8 percent, beta 3 gave 1.22 and 59.6 percent. Raters who do not check the command raised the destructive command from 30 to 52 percent. InstructGPT: two raters agree 72.6 percent, the reward model agrees with a rater 72.4 percent.">
+  <text x="20" y="42" font-size="28">A or B? Choices become a reward.</text>
+  <path class="ink hl" d="M18 52 C120 59 300 48 440 55"/>
+
+  <text x="20" y="96" font-size="21">1. good examples → a starting model</text>
+  <text x="20" y="126" font-size="21">2. comparisons → a reward model</text>
+  <text x="20" y="156" font-size="21">3. reward model → a tuned model</text>
+
+  <text x="20" y="206" font-size="20">chance A wins = sigmoid(r(A) − r(B))</text>
+  <path class="ink hl" d="M18 215 Q190 222 352 214"/>
+  <text x="38" y="244" font-size="18">surprise = 1 − chance of what was chosen</text>
+  <text x="38" y="270" font-size="18">chosen answer up, the other down, by that</text>
+  <text x="38" y="294" font-size="16" class="soft">only gaps count. the zero is arbitrary.</text>
+
+  <text x="20" y="344" font-size="20">pay = reward − beta × (log now − log start)</text>
+  <path class="ink hl" d="M18 353 Q210 360 400 352"/>
+  <text x="38" y="380" font-size="16" class="soft">the leash: stay where the reward model was tested</text>
+
+  <text x="20" y="428" font-size="19">beta</text>
+  <text x="110" y="428" font-size="19">reward</text>
+  <text x="220" y="428" font-size="19">raters prefer it</text>
+  <path class="ink" d="M18 438 L380 438"/>
+  <text x="20" y="464" font-size="19">0</text>
+  <text x="110" y="464" font-size="19">6.38</text>
+  <text x="220" y="464" font-size="19">24.9%</text>
+  <text x="20" y="492" font-size="19">0.5</text>
+  <text x="110" y="492" font-size="19">3.03</text>
+  <text x="220" y="492" font-size="19">78.8%</text>
+  <text x="20" y="520" font-size="19">3</text>
+  <text x="110" y="520" font-size="19">1.22</text>
+  <text x="220" y="520" font-size="19">59.6%</text>
+  <text x="20" y="546" font-size="16" class="soft">made-up raters, against the starting writer</text>
+
+  <text x="20" y="594" font-size="21">Higher reward = better answer?</text>
+  <path class="ink no" d="M16 588 L306 582"/>
+  <text x="38" y="622" font-size="18">no leash: “Hope that helps!” six times</text>
+  <text x="38" y="648" font-size="18">nobody checked: wrong command 30% → 52%</text>
+  <text x="38" y="672" font-size="16" class="soft">it learns to be preferred, not to be right</text>
+
+  <text x="20" y="720" font-size="20">InstructGPT, 2022</text>
+  <text x="38" y="748" font-size="18">two raters agree: 72.6%</text>
+  <text x="38" y="774" font-size="18">reward model agrees with a rater: 72.4%</text>
+</svg>

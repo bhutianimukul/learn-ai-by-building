@@ -1417,9 +1417,13 @@
         {
           "id": "6-post-training/rlhf",
           "title": "RLHF",
-          "build": "A reward model from pairwise preferences on toy text",
-          "status": "planned",
-          "moving": true
+          "build": "RLHF in miniature. Comparisons of two answers train a reward model, the reward model trains a writer, and a penalty keeps the writer from running away with it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "6-post-training/ppo",
