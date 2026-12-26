@@ -555,7 +555,7 @@ Our Python showed no gap between reading and writing. A real runtime should. Thi
 
 <pass-timer></pass-timer>
 
-We cannot tell you the result, because it depends on your machine and we did not measure it before publishing. Two questions to ask of your own table:
+Your result depends on your machine. One run on our Mac, without the graphics card (26 December 2026): 6.6 ms for 1 token, 21.9 ms for 16, 63.9 ms for 64 and 233.8 ms for 256. So 256 times the tokens took 35 times as long. Two questions to ask of your own table:
 
 1. Is a pass with 256 tokens 256 times as slow as a pass with 1? If not, prefill gains from the size here as well.
 2. From which size on does the time grow in step with the tokens?
