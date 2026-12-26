@@ -1,0 +1,44 @@
+<svg viewBox="0 0 480 772" style="max-width:34rem" role="img" aria-label="Summary of product quantization. Cut the vector into pieces and store for each piece the number of its nearest centroid. The codebooks are learned with k-means, one per piece. The query stays exact: make a table of distances once, then add one entry per piece. On 500 invented vectors, 8 bytes gave recall 0.83, 4 bytes 0.69 and 2 bytes 0.52. Reading 50 originals again lifts 0.69 to 0.99. Watch the error of new vectors, uneven pieces, and codebook versions.">
+  <text x="20" y="42" font-size="30">Short codes for long vectors</text>
+  <path class="ink hl" d="M18 52 C110 58 270 48 400 54"/>
+
+  <text x="20" y="94" font-size="20">[ 0.9  0.1 | 0.2  0.8 ]</text>
+  <path class="ink" d="M84 104 L84 130 M77 121 L84 132 L91 121 M186 104 L186 130 M179 121 L186 132 L193 121"/>
+  <text x="250" y="124" font-size="16" class="soft">nearest centroid</text>
+  <text x="78" y="158" font-size="23">0</text>
+  <text x="180" y="158" font-size="23">1</text>
+  <path class="ink hl" d="M62 167 Q134 174 208 166"/>
+  <text x="250" y="158" font-size="18">store only this</text>
+  <text x="20" y="196" font-size="17">one codebook per piece, learned with k-means</text>
+
+  <text x="20" y="244" font-size="20">Search: the query stays exact</text>
+  <text x="38" y="272" font-size="18">1. table: query piece to every centroid, once</text>
+  <text x="38" y="298" font-size="18">2. each vector: add one entry per piece</text>
+  <text x="38" y="322" font-size="16" class="soft">= distance to the rebuilt vector, so an estimate</text>
+
+  <text x="20" y="370" font-size="20">What it cost here</text>
+  <text x="220" y="370" font-size="16" class="soft">500 invented vectors</text>
+  <text x="38" y="400" font-size="18">128 bytes</text>
+  <text x="180" y="400" font-size="18">recall@10  1.00</text>
+  <text x="38" y="426" font-size="18">8 bytes</text>
+  <text x="180" y="426" font-size="18">0.83</text>
+  <text x="38" y="452" font-size="18">4 bytes</text>
+  <text x="180" y="452" font-size="18">0.69</text>
+  <path class="ink" d="M226 446 L292 446 M283 439 L294 446 L283 453"/>
+  <text x="304" y="452" font-size="18">0.99</text>
+  <path class="ink hl" d="M302 459 Q322 463 344 458"/>
+  <text x="38" y="478" font-size="18">2 bytes</text>
+  <text x="180" y="478" font-size="18">0.52</text>
+  <text x="230" y="478" font-size="16" class="soft">read 50 originals again</text>
+  <text x="20" y="508" font-size="17">codes choose candidates, originals decide</text>
+
+  <text x="20" y="556" font-size="20">Bytes</text>
+  <text x="38" y="584" font-size="18">code = pieces x bits / 8</text>
+  <text x="38" y="608" font-size="16" class="soft">10 million x 1,536 numbers: 61 GB to about 1 GB</text>
+
+  <text x="20" y="656" font-size="20">It fails without an error</text>
+  <text x="38" y="684" font-size="18">new kind of data: watch the mean error</text>
+  <text x="38" y="710" font-size="18">uneven pieces: deal the numbers out, 0.47 to 0.76</text>
+  <text x="38" y="736" font-size="18">old codes, new codebooks: store a version</text>
+  <text x="38" y="760" font-size="16" class="soft">always measure recall against exact search</text>
+</svg>

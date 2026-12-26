@@ -1800,9 +1800,17 @@
         {
           "id": "9-rag/product-quantization",
           "title": "Product quantization: shrink the vectors",
-          "build": "PQ codes and asymmetric distance; measure memory saved and recall lost",
-          "status": "planned",
-          "moving": false
+          "build": "Turn each vector into a few small numbers, search with table lookups, and measure the bytes saved against the neighbours lost.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "embedding",
+            "vectors",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/metadata-filtering",
