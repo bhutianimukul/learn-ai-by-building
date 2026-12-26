@@ -799,9 +799,18 @@
         {
           "id": "3-transformer/self-attention",
           "title": "Self-attention: queries, keys and values",
-          "build": "One attention head in NumPy with real numbers you can check",
-          "status": "planned",
-          "moving": false
+          "build": "One attention head. Every word makes a query, a key and a value from its own vector, and the scores you typed by hand in the last lesson come out by themselves.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax",
+            "numpy-matmul",
+            "slope-by-nudging"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/scaling-and-the-causal-mask",

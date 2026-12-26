@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of Self-attention: every word makes a query, a key and a value from its own vector with three learned matrices. Scores are Q times K transposed. Hide the future, softmax, then shares times V. For slept: query 1 0, scores 0 0 3 1, shares 0.04 0.04 0.81 0.11, collects 3.24 and 0.16. Matrices are learned once, scores are computed for each text. Same matrix for query and key makes the scores symmetric and each word looks at itself. Shares show where a head looked, values tell what it took.">
+  <text x="20" y="42" font-size="30">One attention head</text>
+  <path class="ink hl" d="M18 52 C100 58 200 48 268 54"/>
+  <text x="20" y="84" font-size="18" class="soft">what I look for is not what I am</text>
+
+  <text x="20" y="128" font-size="20">query = W_Q × vector</text>
+  <text x="258" y="128" font-size="18" class="soft">what do I look for?</text>
+  <text x="20" y="156" font-size="20">key = W_K × vector</text>
+  <text x="258" y="156" font-size="18" class="soft">what am I found by?</text>
+  <text x="20" y="184" font-size="20">value = W_V × vector</text>
+  <text x="258" y="184" font-size="18" class="soft">what do I hand over?</text>
+
+  <text x="20" y="236" font-size="21">Q @ K.T → −∞ → softmax → @ V</text>
+  <path class="ink hl" d="M18 245 Q160 252 318 243"/>
+  <text x="38" y="270" font-size="16" class="soft">scores (n, n)   hide   shares (n, n)   output (n, value size)</text>
+
+  <text x="20" y="318" font-size="20">slept asks [1, 0]</text>
+  <text x="38" y="348" font-size="18">keys      [0,0]   [0,2]   [3,0]   [1,0]</text>
+  <text x="38" y="374" font-size="18">scores      0         0         3         1</text>
+  <text x="38" y="400" font-size="18">shares     .04      .04      .81      .11</text>
+  <text x="38" y="426" font-size="18">values    [0,0]   [0,4]   [4,0]   [0,0]</text>
+  <text x="38" y="454" font-size="18">collects [3.24, 0.16]: a thing did it</text>
+
+  <text x="20" y="504" font-size="20">Q and K from one matrix</text>
+  <path class="ink no" d="M14 499 L238 491"/>
+  <text x="38" y="532" font-size="18">scores symmetric, each word finds itself</text>
+  <text x="38" y="558" font-size="18">W_Q and W_K swapped: no error, wrong word</text>
+
+  <text x="20" y="606" font-size="20">stored: 3 matrices. computed: everything else</text>
+  <text x="38" y="632" font-size="17" class="soft">text length is not in the parameter count</text>
+  <text x="38" y="656" font-size="17" class="soft">one number of a query means nothing alone</text>
+
+  <text x="20" y="702" font-size="19">shares: where it looked. values: what it took</text>
+  <text x="20" y="742" font-size="16" class="soft">paper: also divide the scores by √d. next lesson.</text>
+  <text x="20" y="764" font-size="16" class="soft">all numbers and matrices chosen by hand.</text>
+</svg>
