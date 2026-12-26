@@ -821,7 +821,8 @@
       "10-agents/pattern-orchestrator",
       "12-production/ai-system-design",
       "10-agents/pattern-parallel-and-voting",
-      "10-agents/pattern-reflection"
+      "10-agents/pattern-reflection",
+      "10-agents/system-design-agents"
     ]
   },
   {
@@ -3029,7 +3030,8 @@
     "adds": "How one company divides the work: people edit the agents' prompts from traced failures, and an optimiser tunes only the judge's instructions, scored on a held-out split. Read sections 4.4 and 5.2.",
     "date": "2026-06-07",
     "lessons": [
-      "8-building/prompt-optimisation"
+      "8-building/prompt-optimisation",
+      "10-agents/system-design-agents"
     ]
   },
   {
@@ -3180,7 +3182,8 @@
     "lessons": [
       "8-building/prompt-attacks",
       "9-rag/injection-through-documents",
-      "12-production/prompt-injection-and-tool-poisoning"
+      "12-production/prompt-injection-and-tool-poisoning",
+      "10-agents/system-design-agents"
     ]
   },
   {
@@ -4788,7 +4791,8 @@
     "adds": "The paper that introduced pass^k, with the counting formulas of step 3. Read section 3 for the metric and figure 4 for how pass^k falls and pass@k rises. The models are from 2024.",
     "date": "2024-06-17",
     "lessons": [
-      "11-evals/repeated-runs"
+      "11-evals/repeated-runs",
+      "10-agents/system-design-agents"
     ]
   },
   {
@@ -6501,6 +6505,66 @@
     "date": "2026-12-26",
     "lessons": [
       "10-agents/code-as-action"
+    ]
+  },
+  {
+    "id": "qdrant-filtering-when-to-use-what",
+    "title": "Qdrant: Filtering in vector search, when to use what",
+    "url": "https://qdrant.tech/documentation/search-design/vector-search-filtering/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The planner of step 4 in a real database, with its default limit, and a list of common filter mistakes.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/metadata-filtering"
+    ]
+  },
+  {
+    "id": "qdrant-query-planning",
+    "title": "Qdrant: search, query planning and ACORN",
+    "url": "https://qdrant.tech/documentation/search/search/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "When Qdrant compares directly, when it walks, and what the two-step look at neighbours costs.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/metadata-filtering"
+    ]
+  },
+  {
+    "id": "pgvector-1-filtering",
+    "title": "pgvector: filtering, and the upgrade notes for 1.0",
+    "url": "https://github.com/pgvector/pgvector#filtering",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The SQL for each option: a normal index, a partial index, partitions, and the scan that continues.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/metadata-filtering"
+    ]
+  },
+  {
+    "id": "weaviate-filtering",
+    "title": "Weaviate: filtering",
+    "url": "https://docs.weaviate.io/weaviate/concepts/filtering",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A clear description of filtering during the walk, and charts of what strict filters cost.",
+    "date": "2026-12-26",
+    "lessons": [
+      "9-rag/metadata-filtering"
+    ]
+  },
+  {
+    "id": "acorn-filtered-search",
+    "title": "Patel et al., ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data",
+    "url": "https://arxiv.org/abs/2403.04871",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to walk a graph of matches only without falling onto an island, for filters nobody planned for.",
+    "date": "2024-03-07",
+    "lessons": [
+      "9-rag/metadata-filtering"
     ]
   }
 ]

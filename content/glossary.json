@@ -135,6 +135,13 @@
     "lesson": "10-agents/human-approval~the-idea"
   },
   {
+    "id": "approximate-search",
+    "term": "Approximate nearest neighbour search (ANN)",
+    "short": "Finding vectors near a question by comparing with a small part of the collection. It is much faster than comparing with all of them, and sometimes misses one.",
+    "example": "A walk through a graph of 600 notes compared about 97 of them to find the 20 nearest.",
+    "lesson": "9-rag/metadata-filtering~the-idea"
+  },
+  {
     "id": "array",
     "term": "Array",
     "short": "A grid of numbers, all of the same type, with a shape. NumPy's main object; its full name is ndarray.",
@@ -1425,6 +1432,13 @@
     "example": "At the fifth question, the history is the four earlier questions and their four replies.",
     "loose": "“The model's memory” usually means this list. It lives in the app, not in the model.",
     "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "hnsw",
+    "term": "HNSW (Hierarchical Navigable Small World)",
+    "short": "A widely used index for approximate search: several layers of graphs in which each vector is linked to near ones. A search walks from link to link towards the question.",
+    "example": "pgvector, Qdrant and Weaviate all offer an HNSW index.",
+    "lesson": "9-rag/metadata-filtering~the-idea"
   },
   {
     "id": "hook",
@@ -3024,6 +3038,14 @@
     "example": "Sixteen equally good prompts, each truly right 60% of the time, are scored on 18 inputs. In a simulation the best of the sixteen scores averages about 80%.",
     "loose": "Also called the optimiser's curse. In statistics it is one face of the multiple-comparisons problem.",
     "lesson": "8-building/prompt-optimisation~why-the-best-of-many-is-too-high"
+  },
+  {
+    "id": "selectivity",
+    "term": "Selectivity (of a filter)",
+    "short": "The share of rows that pass a filter. Confusingly, a \"highly selective\" filter usually means one that lets few rows pass.",
+    "example": "55 of 600 notes are from Aldham, so that filter passes 9%.",
+    "loose": "Vendors use the word in both directions. Say how many rows pass.",
+    "lesson": "9-rag/metadata-filtering~the-idea"
   },
   {
     "id": "self-time",

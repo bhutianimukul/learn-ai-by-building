@@ -1735,5 +1735,33 @@
       "type": "company blog"
     },
     "as_of": "February 2026"
+  },
+  {
+    "id": "nubank-support-tools-one-by-one",
+    "company": "Nubank",
+    "industry": "Banking",
+    "country": "Brazil, Mexico and the United States (the authors' offices)",
+    "topics": [
+      "agents",
+      "customer support",
+      "tools",
+      "handover",
+      "rollout"
+    ],
+    "lessons": [
+      "10-agents/system-design-agents"
+    ],
+    "problem": "Customers of a bank with more than 100 million users ask “Where is my card?”. The answer needs live delivery data, depends on the kind of address, and may end in sending a new card.",
+    "built": "The first version, V0, “was limited to a knowledge-base retrieval tool and a human-transfer tool, unable to perform domain actions”. Later versions added, step by step, a written routine, tools for delivery and customer data, passing frustrated customers on early, and then sending a new card without a person. Each version started at 1% of traffic. They write that each change was “driven by failures surfaced through the offline evals”.",
+    "happened": "Against earlier agent versions they report, for this one topic, 29 percentage points more customers who were helped without a person, and 37 points more in a satisfaction score. That score “came within 10 p.p.” of expert human agents. These are the company's own figures.",
+    "surprise": "The full agent described in the paper has three tools: read the customer, read the delivery, send a new card. The paper also says that the two goals pull apart: you can “typically improve overall tNPS by sacrificing SSR”, that is, make customers happier by passing hard cases to people. It does not report how many cards were sent by mistake.",
+    "turn": "Your bank's agent should answer “Where is my card?”. You could give it, on day one, tools to look up the delivery and to send a new card to any address. What does your first version get, and what must happen before it gets the next tool?",
+    "source": {
+      "title": "Building Customer Support AI Agents at 100M-User Scale: An Evaluation-Driven Framework (Gupta et al., KDD '26)",
+      "url": "https://arxiv.org/abs/2606.08867",
+      "date": "2026-06-07",
+      "type": "paper by the company's engineers (arXiv, accepted to KDD 2026)"
+    },
+    "as_of": "used in 2026"
   }
 ]

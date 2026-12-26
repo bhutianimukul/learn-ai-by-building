@@ -2738,9 +2738,16 @@
         {
           "id": "11-evals/a-review-interface",
           "title": "A review interface for your traces",
-          "build": "A one-file viewer that shows one trace at a time with keyboard labels, because spreadsheets stop people reading",
-          "status": "planned",
-          "moving": false
+          "build": "A viewer in one HTML file. It shows one trace at a time with everything a reader needs, writes a label with one key, and keeps a log that can be undone and exported. You run the file you built on this page.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "eval-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/just-enough-statistics",
