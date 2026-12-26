@@ -324,6 +324,14 @@
     "lesson": "10-agents/mcp-5-remote~the-idea"
   },
   {
+    "id": "autograd",
+    "term": "Autograd",
+    "short": "Software that records a calculation while it runs and can then give the slope of the result for every input.",
+    "example": "After loss.backward(), w.grad holds the slope of the loss for w.",
+    "loose": "Short for automatic gradient, and the name of the part of PyTorch that does this.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-2~step-3-let-the-graph-find-the-order"
+  },
+  {
     "id": "autoregressive",
     "term": "Autoregressive",
     "short": "Generating one token at a time, each from all the tokens before it, including the ones just generated.",
@@ -360,6 +368,14 @@
     "example": "3,500 tokens at $2 and 300 at $10 per million is one cent. 40,000 questions a day for 30 days is about $12,000.",
     "loose": "People also call it a rough estimate or sizing. The assumptions matter more than the last digit.",
     "lesson": "12-production/estimating-cost-and-latency~the-idea"
+  },
+  {
+    "id": "backpropagation",
+    "term": "Backpropagation",
+    "short": "Finding the slope of one output for every number behind it, in one walk from the output back to the start.",
+    "example": "For a loss of 9 made from w = 2, x = 3, b = 1 and target 10, one walk gives -18 for w and -6 for b.",
+    "loose": "People also use it for the whole of training. Strictly, it only finds the slopes. Gradient descent then uses them to change the weights.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-2~the-idea"
   },
   {
     "id": "barge-in",
@@ -463,6 +479,14 @@
     "short": "How likely each count of successes is when you try n times, independently, with the same chance each time.",
     "example": "A system that is right 80% of the time passes exactly 16 of 20 in about 22% of evals.",
     "lesson": "11-evals/just-enough-statistics~step-2-run-the-same-eval-2-000-times"
+  },
+  {
+    "id": "bit",
+    "term": "Bit (of surprise)",
+    "short": "The unit of surprise with the base-2 log: one halving of the probability.",
+    "example": "An event with probability 1/8 carries 3 bits, the same as three heads in a row.",
+    "loose": "The same word as a stored 0 or 1. An ideal code spends as many stored bits as there are bits of surprise.",
+    "lesson": "1-neural-networks/entropy-and-cross-entropy~surprise-is-a-count-of-halvings"
   },
   {
     "id": "bits-per-weight",
@@ -651,6 +675,13 @@
     "lesson": "8-building/prompting-reasoning~the-idea"
   },
   {
+    "id": "chain-rule",
+    "term": "Chain rule",
+    "short": "For two steps in a row, multiply their slopes. The second slope is measured at the output of the first step.",
+    "example": "The weight moves the prediction 2 for 1, the prediction moves the loss -6 for 1, so the weight moves the loss -12 for 1.",
+    "lesson": "1-neural-networks/derivatives-by-nudging~two-steps-in-a-row-the-ratios-multiply"
+  },
+  {
     "id": "chance-level",
     "term": "Chance level",
     "short": "The score that pure guessing gets. With ten options it is 10%, with four it is 25%.",
@@ -837,6 +868,13 @@
     "short": "A loop written inside brackets that builds a new list or dict in one expression.",
     "example": "[x * 10 for x in [5, 6, 7] if x > 5] is [60, 70].",
     "lesson": "0-start/just-enough-python"
+  },
+  {
+    "id": "computation-graph",
+    "term": "Computation graph",
+    "short": "The record of how a result was made: every value, with pointers to the values it was made from.",
+    "example": "loss points at error, error points at pred and t, and so on back to the numbers you typed.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-1~the-idea"
   },
   {
     "id": "computer-use",
@@ -1037,6 +1075,13 @@
     "lesson": "9-rag/semantic-search~the-price-of-reading-the-document-first"
   },
   {
+    "id": "cross-entropy",
+    "term": "Cross-entropy",
+    "short": "Average surprise when the world decides what happens and the model's probabilities set the surprise. It is the usual training loss of a language model.",
+    "example": "If four words come 1/2, 1/4, 1/8 and 1/8 of the time and a model gives each 1/4, the cross-entropy is 2 bits. A perfect model would pay 1.75.",
+    "lesson": "1-neural-networks/entropy-and-cross-entropy~step-2-the-average-for-a-right-and-a-wrong-model"
+  },
+  {
     "id": "cross-validation",
     "term": "Cross-validation",
     "short": "A way to choose settings without a separate test set: cut the examples into parts, train on all but one, score that one, and take turns until each part was scored once.",
@@ -1158,6 +1203,13 @@
     "short": "A vendor's announcement that a model will be switched off on a stated date. Until then it still works.",
     "example": "Anthropic deprecated claude-opus-4-5-20251101 on 23 November 2026, with retirement on 22 January 2027.",
     "lesson": "8-building/choosing-a-model~what-the-vendors-say-today"
+  },
+  {
+    "id": "derivative",
+    "term": "Derivative (slope)",
+    "short": "How far an output moves for each unit you move an input, measured with a very small move. It belongs to one place on the curve.",
+    "example": "x * x at 3 has slope 6: moving x by 0.001 moves the output by about 0.006.",
+    "lesson": "1-neural-networks/derivatives-by-nudging~the-idea"
   },
   {
     "id": "deterministic",
@@ -1775,6 +1827,21 @@
     "lesson": "12-production/a-containerised-api~the-idea"
   },
   {
+    "id": "gradient",
+    "term": "Gradient",
+    "short": "The list of slopes of one output, usually the loss, with one entry for each weight. Training moves every weight against its entry.",
+    "example": "For a model with two weights: [-12, -6]. Both weights should rise.",
+    "loose": "People also say “the gradient of this weight” for its single slope.",
+    "lesson": "1-neural-networks/derivatives-by-nudging~step-3-many-knobs-then-one-step-of-training"
+  },
+  {
+    "id": "gradient-check",
+    "term": "Gradient check",
+    "short": "A test that compares the slopes an engine computes with slopes measured by nudging each input.",
+    "example": "Subtraction with a planted wrong slope gives a gap of 2, and a correct engine gives nearly 0.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-2~step-4-a-test-you-can-trust"
+  },
+  {
     "id": "gradual-rollout",
     "term": "Gradual rollout",
     "short": "Giving a new version to a small share of users first, and raising the share while you watch the results.",
@@ -1914,6 +1981,13 @@
     "short": "Inputs you keep aside and never look at while you edit a prompt. You score the final prompt on them once, to see whether the gain holds on inputs it was not tuned on.",
     "example": "Tune on six bug reports, then score on six others that were never used while editing.",
     "lesson": "8-building/prompting-clear-instructions~six-inputs-are-not-the-world"
+  },
+  {
+    "id": "hidden-layer",
+    "term": "Hidden layer",
+    "short": "A layer between the inputs and the output. The training data never says what it should answer.",
+    "example": "In the 2017 transformer's feed-forward block, 512 numbers go in, a hidden layer of 2,048 neurons answers, and 512 come out.",
+    "lesson": "1-neural-networks/an-mlp~a-layer-is-a-list-of-neurons"
   },
   {
     "id": "high-risk-ai",
@@ -2214,6 +2288,14 @@
     "lesson": "8-building/is-this-worth-building~the-idea"
   },
   {
+    "id": "kl-divergence",
+    "term": "KL divergence",
+    "short": "The extra average surprise a model pays compared with a perfect one: cross-entropy minus entropy. Never negative, and 0 only when the two lists are equal.",
+    "example": "A cross-entropy of 2 bits with an entropy of 1.75 leaves a KL divergence of 0.25.",
+    "loose": "Often called a distance between two distributions. It is not one: swapping them changes the number.",
+    "lesson": "1-neural-networks/entropy-and-cross-entropy~step-4-the-part-that-training-can-remove"
+  },
+  {
     "id": "knee",
     "term": "Knee",
     "short": "The point in a load test where more load stops giving more answers and only adds waiting.",
@@ -2305,6 +2387,13 @@
     "lesson": "8-building/choosing-a-model~break-it"
   },
   {
+    "id": "leaf-value",
+    "term": "Leaf (of a computation graph)",
+    "short": "A value that was not computed from others: it has no parents. Inputs and weights are leaves.",
+    "example": "In pred = w * x + b, the leaves are w, x and b.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-1~the-idea"
+  },
+  {
     "id": "label-bias",
     "term": "Lean (label bias)",
     "short": "A model giving one answer more often than it is true, because of the prompt and not because of the input. Measured as times said minus times true.",
@@ -2366,6 +2455,13 @@
     "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
   },
   {
+    "id": "linearly-separable",
+    "term": "Linearly separable",
+    "short": "Said of two groups of points that one straight line (or flat plane) can split.",
+    "example": "AND and OR are. XOR is not.",
+    "lesson": "1-neural-networks/a-neuron~why-no-neuron-can-do-xor"
+  },
+  {
     "id": "littles-law",
     "term": "Little's law",
     "short": "The average number of requests in progress equals how many arrive per second times how many seconds each one stays.",
@@ -2402,6 +2498,14 @@
     "example": "Note 214 is 75 away from the question and its linked notes are 90 or more away. Note 145 is only 6 away, but no link leads there.",
     "loose": "In training a neural network it means the same for the loss: no small step improves it.",
     "lesson": "9-rag/hnsw-1-the-graph~the-idea"
+  },
+  {
+    "id": "local-slope",
+    "term": "Local slope",
+    "short": "How fast the result of one operation moves when one of its inputs moves, with nothing else considered.",
+    "example": "For a * b with a = 2 and b = 3, the local slope for a is 3 and for b it is 2.",
+    "loose": "Also called the local gradient or local derivative.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-2~the-idea"
   },
   {
     "id": "log-probability",
@@ -2689,6 +2793,14 @@
     "lesson": "9-rag/agentic-search~the-idea"
   },
   {
+    "id": "mlp",
+    "term": "Multi-layer perceptron (MLP)",
+    "short": "Layers of neurons, each layer reading the answers of the one before, with an activation function between them.",
+    "example": "2 inputs, 16 hidden neurons and 1 output make 65 numbers to train.",
+    "loose": "In a transformer, “the MLP”, “the feed-forward block” and “FFN” mean the same part.",
+    "lesson": "1-neural-networks/an-mlp~the-idea"
+  },
+  {
     "id": "multi-query",
     "term": "Multi-query",
     "short": "A model writes several other wordings of a question. Each is searched, and the lists are joined, usually together with the list for the original question.",
@@ -2756,6 +2868,13 @@
     "lesson": "10-agents/tool-design-names-and-descriptions~names"
   },
   {
+    "id": "nat",
+    "term": "Nat",
+    "short": "The unit of surprise with the natural log. Training code reports its loss in nats.",
+    "example": "One nat is 1.443 bits. A loss of 1.993 nats is 2.876 bits.",
+    "lesson": "1-neural-networks/entropy-and-cross-entropy~step-3-the-loss-of-a-real-model-on-real-text"
+  },
+  {
     "id": "ndcg",
     "term": "nDCG@k",
     "short": "Scores the whole order of the first k results with graded labels. Each label is divided by log2(position + 1), the results are added up, and the sum is divided by that of the best possible order. 1 means the order could not be better.",
@@ -2783,6 +2902,14 @@
     "short": "A function made of a fixed sequence of arithmetic steps and a long list of numbers, called parameters, that a training program sets.",
     "example": "The tiny story model in this course is a neural network with about 8 million parameters: tokens go in, a probability for every token comes out.",
     "lesson": "0-start/what-an-llm-is~a-function-instead-of-a-table"
+  },
+  {
+    "id": "neuron",
+    "term": "Neuron",
+    "short": "A small function inside a model: multiply each input by a weight, add up, add a bias, and put the total through an activation function.",
+    "example": "Weights 1 and 1, bias −1.5: the score is above zero only when both on/off inputs are on.",
+    "loose": "The name comes from brain cells. The likeness is loose: it is a few lines of arithmetic.",
+    "lesson": "1-neural-networks/a-neuron~the-idea"
   },
   {
     "id": "graph-node",
@@ -4187,6 +4314,13 @@
     "lesson": "0-start/agent-loop-in-40-lines~side-effects-and-running-twice"
   },
   {
+    "id": "sigmoid",
+    "term": "Sigmoid",
+    "short": "An activation function that squashes any number into the range 0 to 1. A score of 0 gives 0.5.",
+    "example": "sigmoid(0.5) is about 0.62, and sigmoid(5) about 0.993.",
+    "lesson": "1-neural-networks/a-neuron~multiply-add-squash"
+  },
+  {
     "id": "sign-test",
     "term": "Sign test",
     "short": "A way to ask whether one of two prompts is better, using only the inputs where they disagree. If they were equally good, each disagreement would be a coin toss; the test gives the chance of a split at least that uneven.",
@@ -4243,6 +4377,13 @@
     "example": "99.5% of requests answered within 10 seconds, over 30 days.",
     "loose": "People also say SLA. That is a contract with a customer, with a penalty when it is missed.",
     "lesson": "12-production/alerts-worth-waking-for~the-idea"
+  },
+  {
+    "id": "slope",
+    "term": "Slope",
+    "short": "How much one number changes, per unit, when you move another a little. In training: how the loss moves with one weight.",
+    "example": "If a nudge of 0.001 raises the loss by 0.004, the slope is 4.",
+    "lesson": "1-neural-networks/a-neuron~who-picks-the-numbers"
   },
   {
     "id": "smoke-test",
@@ -4764,6 +4905,13 @@
     "example": "With p = 0.9 and probabilities 0.67, 0.22, 0.025, …, three tokens are kept: the first two reach only 0.89.",
     "loose": "Top-p 0.1 does not mean a random tenth of the tokens. It usually means one token: the top one, if it alone holds 10%.",
     "lesson": "0-start/sampling~top-k-and-top-p-cut-the-tail"
+  },
+  {
+    "id": "topological-order",
+    "term": "Topological order",
+    "short": "A list in which everything comes after the things it depends on.",
+    "example": "A build system compiles a library before the program that uses it. Backpropagation reads such a list from the end.",
+    "lesson": "1-neural-networks/backprop-build-micrograd-2~the-idea"
   },
   {
     "id": "trace",

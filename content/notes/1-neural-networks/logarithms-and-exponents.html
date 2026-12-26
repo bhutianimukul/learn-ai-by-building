@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of Logarithms and exponents. A log counts how many times you multiplied. The log of a product is the sum of the logs, so 2,000 tokens at 0.5 give minus 1386.29 instead of 0.0. Softmax: exp of each score, divided by the total. Subtract the biggest score first, or exp overflows at 710 in 64 bits, 89 in 32 bits and 12 in 16 bits. The loss is minus the log of the correct token's probability. Never take the log of a finished softmax. To add probabilities held as logs, use logsumexp.">
+  <text x="20" y="42" font-size="30">Stay in logs.</text>
+  <path class="ink hl" d="M18 52 C70 57 130 49 190 54"/>
+
+  <text x="20" y="94" font-size="21">A log counts multiplications</text>
+  <text x="38" y="124" font-size="18">exp(2) = 7.389      log(7.389) = 2</text>
+  <text x="38" y="150" font-size="16" class="soft">log of a probability: 0 or below. near 0 = likely.</text>
+
+  <text x="20" y="196" font-size="21">log(a × b) = log(a) + log(b)</text>
+  <text x="38" y="226" font-size="18">2,000 tokens at 0.5, multiplied: 0.0</text>
+  <path class="ink no" d="M32 221 L340 213"/>
+  <text x="38" y="254" font-size="18">2,000 logs, added: −1386.29</text>
+  <text x="38" y="280" font-size="16" class="soft">a difference of logs is a ratio: 3 apart = 20 times</text>
+
+  <text x="20" y="326" font-size="21">Softmax: exp, then divide</text>
+  <text x="38" y="356" font-size="18">2, 1, 0</text>
+  <path class="ink" d="M98 350 L138 350 M128 343 L140 350 L128 357"/>
+  <text x="150" y="356" font-size="18">0.665, 0.245, 0.090</text>
+  <text x="38" y="384" font-size="18">first subtract the biggest score.</text>
+  <path class="ink hl" d="M36 392 Q150 399 284 391"/>
+  <text x="38" y="414" font-size="16" class="soft">only gaps matter. without it exp is inf from</text>
+  <text x="38" y="436" font-size="16" class="soft">710 (64-bit), 89 (32-bit), 12 (16-bit)</text>
+
+  <text x="20" y="482" font-size="21">Loss = −log(p of the correct token)</text>
+  <text x="38" y="512" font-size="18">0.9: 0.105    0.5: 0.693    0.1: 2.303</text>
+  <text x="38" y="538" font-size="16" class="soft">a new model starts near log(vocabulary size)</text>
+
+  <text x="20" y="584" font-size="20">log(softmax(scores))</text>
+  <path class="ink no" d="M14 579 L216 571"/>
+  <text x="230" y="584" font-size="16" class="soft">p can become 0, log(0) fails</text>
+  <text x="20" y="616" font-size="20">log_softmax(scores)</text>
+  <path class="ink hl" d="M18 624 Q110 631 206 623"/>
+  <text x="230" y="616" font-size="16" class="soft">one function. 800 behind: 800</text>
+
+  <text x="20" y="664" font-size="21">Adding probabilities you hold as logs</text>
+  <text x="38" y="694" font-size="18">logsumexp: "Yes" + "yes" + " yes"</text>
+
+  <text x="20" y="736" font-size="18">compare lengths: perplexity = exp(−average)</text>
+</svg>

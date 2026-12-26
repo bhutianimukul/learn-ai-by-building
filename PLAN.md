@@ -242,7 +242,7 @@ One project that grows: question answering over your own documents.
 - [x] `vectors-and-dot-products` **Vectors and dot products** — build: a vector as a list, length, and the dot product as "how much do these agree" · source: 3Blue1Brown, Essence of Linear Algebra
 - [x] `matrices` **Matrices** — build: a matrix as a function that moves vectors; matrix multiply by hand and in NumPy; shapes · source: 3Blue1Brown, Essence of Linear Algebra
 - [ ] `probability` **Probability** — build: a distribution as a list that sums to 1; sampling; expected value; conditional probability by counting · source: Goodfellow et al., Deep Learning ch. 3 (2016)
-- [ ] `logarithms-and-exponents` **Logarithms and exponents** — build: why we add logs instead of multiplying probabilities; softmax from scratch and its overflow bug · source: Goodfellow et al., Deep Learning ch. 4 (2016)
+- [x] `logarithms-and-exponents` **Logarithms and exponents** — build: why we add logs instead of multiplying probabilities; softmax from scratch and its overflow bug · source: Goodfellow et al., Deep Learning ch. 4 (2016)
 - [ ] `entropy-and-cross-entropy` **Entropy and cross-entropy** — build: surprise in bits; cross-entropy as the loss; KL divergence · source: Shannon (1948); Goodfellow ch. 3
 - [ ] `derivatives-by-nudging` **Derivatives by nudging numbers** — build: slope by finite difference; the chain rule on a two-step function · source: Karpathy, micrograd lecture (2022)
 - [ ] `backprop-build-micrograd-1` **Backpropagation 1: a value that remembers** — build: a `Value` class that records how it was made · source: Karpathy, micrograd (2020)

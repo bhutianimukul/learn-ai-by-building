@@ -255,9 +255,16 @@
         {
           "id": "1-neural-networks/logarithms-and-exponents",
           "title": "Logarithms and exponents",
-          "build": "Why we add logs instead of multiplying probabilities; softmax from scratch and its overflow bug",
-          "status": "planned",
-          "moving": false
+          "build": "The four functions between a model's raw scores and its loss. You add logs where multiplying gives 0.0, turn scores into probabilities with softmax, take the log of a softmax without overflow, and read the loss of one token.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "probability-distribution-basics",
+            "softmax"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/entropy-and-cross-entropy",
@@ -4249,6 +4256,10 @@
     "model-size-and-memory": {
       "title": "Model size and memory",
       "lesson": "0-start/follow-an-ai-conversation~step-1-a-parameter-count-becomes-gigabytes"
+    },
+    "neuron": {
+      "title": "A neuron",
+      "lesson": "1-neural-networks/a-neuron~the-idea"
     },
     "next-token-prediction": {
       "title": "Next-token prediction",

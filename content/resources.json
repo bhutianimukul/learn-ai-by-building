@@ -240,7 +240,11 @@
     "adds": "Builds the Value class from step 5 into a working neural network, typing every line. The chapter at 19:09 starts the class with __init__, __repr__ and __add__.",
     "date": "2022-08-16",
     "lessons": [
-      "0-start/just-enough-python"
+      "0-start/just-enough-python",
+      "1-neural-networks/backprop-build-micrograd-1",
+      "1-neural-networks/backprop-build-micrograd-2",
+      "1-neural-networks/a-neuron",
+      "1-neural-networks/an-mlp"
     ]
   },
   {
@@ -8377,7 +8381,8 @@
     "date": "2017-06-12",
     "lessons": [
       "12-production/the-ai-engineer-interview",
-      "1-neural-networks/vectors-and-dot-products"
+      "1-neural-networks/vectors-and-dot-products",
+      "1-neural-networks/an-mlp"
     ]
   },
   {
@@ -9261,7 +9266,7 @@
     "url": "https://qdrant.tech/documentation/guides/quantization/",
     "kind": "docs",
     "cost": "free",
-    "adds": "Three kinds of compression in one database, a table that says when to use which, and the settings for reading the originals again.",
+    "adds": "Several kinds of compression in one database, a table that says when to use which, and the settings for reading the originals again.",
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/product-quantization"
@@ -9338,6 +9343,227 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "1-neural-networks/matrices"
+    ]
+  },
+  {
+    "id": "shannon-1948-entropy",
+    "title": "Shannon: A Mathematical Theory of Communication, section 6",
+    "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "\"Choice, uncertainty and entropy\" starts on page 10. Three pages: what a measure of uncertainty should do, the only formula that does it, and the curve for two outcomes.",
+    "date": "1948-07",
+    "lessons": [
+      "1-neural-networks/entropy-and-cross-entropy"
+    ]
+  },
+  {
+    "id": "goodfellow-dl-information",
+    "title": "Goodfellow, Bengio and Courville: Deep Learning, section 3.13, Information Theory",
+    "url": "https://www.deeplearningbook.org/contents/prob.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "This lesson in formal notation, in a few pages: self-information, entropy, KL divergence and cross-entropy.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/entropy-and-cross-entropy"
+    ]
+  },
+  {
+    "id": "pytorch-crossentropyloss",
+    "title": "PyTorch 2.16: CrossEntropyLoss",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The function real training code calls. Read what it expects as input: raw scores, not probabilities.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/entropy-and-cross-entropy"
+    ]
+  },
+  {
+    "id": "hf-perplexity",
+    "title": "Hugging Face Transformers: Perplexity of fixed-length models",
+    "url": "https://huggingface.co/docs/transformers/perplexity",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Measures GPT-2 Large on one text in two ways and gets 19.44 and 16.44. With code.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/entropy-and-cross-entropy"
+    ]
+  },
+  {
+    "id": "karpathy-nanogpt-loss",
+    "title": "Karpathy: nanoGPT, model.py (the loss in the forward method)",
+    "url": "https://github.com/karpathy/nanoGPT/blob/master/model.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Search for cross_entropy: the training loss of a GPT-2-style model is one line.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/entropy-and-cross-entropy"
+    ]
+  },
+  {
+    "id": "karpathy-micrograd",
+    "title": "Karpathy: micrograd",
+    "url": "https://github.com/karpathy/micrograd",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The engine both lessons follow. engine.py is short enough to read in one sitting. Its tests compare every gradient with PyTorch.",
+    "date": "2020-04-18",
+    "lessons": [
+      "1-neural-networks/backprop-build-micrograd-1",
+      "1-neural-networks/backprop-build-micrograd-2",
+      "1-neural-networks/a-neuron",
+      "1-neural-networks/an-mlp"
+    ]
+  },
+  {
+    "id": "karpathy-microgpt-post",
+    "title": "Karpathy: microgpt, the explainer post",
+    "url": "https://karpathy.github.io/2026/02/12/microgpt/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The same kind of engine, with the slopes stored as numbers, training a small GPT. Read its section on autograd after lesson 2.",
+    "date": "2026-02-12",
+    "lessons": [
+      "1-neural-networks/backprop-build-micrograd-2"
+    ]
+  },
+  {
+    "id": "pytorch-autograd-mechanics",
+    "title": "PyTorch: Autograd mechanics",
+    "url": "https://docs.pytorch.org/docs/2.16/notes/autograd.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "How the real record is kept: what is saved, what happens at corners such as relu at 0, and how changed arrays are detected.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/backprop-build-micrograd-1"
+    ]
+  },
+  {
+    "id": "pytorch-faq",
+    "title": "PyTorch: Frequently Asked Questions",
+    "url": "https://docs.pytorch.org/docs/2.16/notes/faq.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The first answer is the running total that keeps every step's history alive, with the fix.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/backprop-build-micrograd-1"
+    ]
+  },
+  {
+    "id": "pytorch-autograd-tutorial",
+    "title": "PyTorch: Automatic Differentiation with torch.autograd",
+    "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "A short page that shows backward(), accumulation and no_grad with printed output.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/backprop-build-micrograd-2"
+    ]
+  },
+  {
+    "id": "pytorch-gradcheck",
+    "title": "PyTorch: torch.autograd.gradcheck",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.autograd.gradcheck.gradcheck.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The production version of step 4, with its warnings about precision and corners.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/backprop-build-micrograd-2"
+    ]
+  },
+  {
+    "id": "karpathy-micrograd-nudging",
+    "title": "Karpathy: building micrograd, the derivative chapters",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0&t=488s",
+    "kind": "video",
+    "cost": "free",
+    "adds": "By title, two chapters match this lesson: “derivative of a simple function with one input” at 8:08 and “derivative of a function with multiple inputs” at 14:12.",
+    "date": "2022-08-16",
+    "lessons": [
+      "1-neural-networks/derivatives-by-nudging"
+    ]
+  },
+  {
+    "id": "karpathy-micrograd-readme",
+    "title": "Karpathy: micrograd, the README",
+    "url": "https://github.com/karpathy/micrograd",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The formula and the two printed slopes that you check by nudging in this lesson.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/derivatives-by-nudging"
+    ]
+  },
+  {
+    "id": "cs231n-gradient-checks",
+    "title": "Stanford CS231n: Neural Networks Part 3, gradient checks",
+    "url": "https://cs231n.github.io/neural-networks-3/",
+    "kind": "course",
+    "cost": "free",
+    "adds": "Practical advice on checking slopes: nudge both ways, use 64-bit numbers, how small the gap should be, and corners.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/derivatives-by-nudging"
+    ]
+  },
+  {
+    "id": "goodfellow-dl-gradient",
+    "title": "Goodfellow, Bengio and Courville: Deep Learning, section 4.3, Gradient-Based Optimization",
+    "url": "https://www.deeplearningbook.org/contents/numerical.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The formal version of slopes and moving against them, with pictures of the places where the slope is 0.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/derivatives-by-nudging"
+    ]
+  },
+  {
+    "id": "goodfellow-deep-learning-ch6",
+    "title": "Goodfellow, Bengio, Courville: Deep Learning, chapter 6, Deep Feedforward Networks",
+    "url": "https://www.deeplearningbook.org/contents/mlp.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Section 6.1 works through XOR with the network from the lesson's Predict. Section 6.4 has the universal approximation theorem and its limits.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/a-neuron",
+      "1-neural-networks/an-mlp"
+    ]
+  },
+  {
+    "id": "geva-ff-key-value-memories",
+    "title": "Geva et al.: Transformer Feed-Forward Layers Are Key-Value Memories",
+    "url": "https://arxiv.org/abs/2012.14913",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What single hidden neurons of a language model respond to, with examples in Table 1, and what they add to the prediction.",
+    "date": "2020-12-29",
+    "lessons": [
+      "1-neural-networks/a-neuron",
+      "1-neural-networks/an-mlp"
+    ]
+  },
+  {
+    "id": "pytorch-gradcheck-nudging",
+    "title": "PyTorch 2.16: torch.autograd.gradcheck",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.autograd.gradcheck.gradcheck.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Nudging as a library function, for testing your own operations.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/derivatives-by-nudging"
     ]
   }
 ]
