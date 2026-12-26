@@ -1,0 +1,48 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Does the judge agree with a human. Count four things: caught 4, missed 15, false alarms 1, cleared 9. Read along the rows: catch rate 4 of 19 is 21 percent, clear rate 9 of 10 is 90 percent. Agreement was 45 percent, while always saying fail gives 66 percent. Kappa is agreement minus chance, divided by one minus chance: 0.08. Tune on one set and test once on another: a cut-off tuned to kappa 0.49 gave minus 0.21 on new replies. The true pass rate is judge says plus catch minus one, divided by catch plus clear minus one; do not use it when the lower part is near zero. When only 1 percent are bad, a judge with 80 and 90 percent is right on 7 percent of its flags.">
+  <text x="20" y="42" font-size="30">Test the tester.</text>
+  <path class="ink hl" d="M18 52 C80 58 160 48 224 54"/>
+
+  <text x="150" y="86" font-size="16" class="soft">judge: fail</text>
+  <text x="262" y="86" font-size="16" class="soft">judge: pass</text>
+  <path class="ink" d="M138 94 L354 94 L354 166 L138 166 Z M246 94 L246 166 M138 130 L354 130"/>
+  <text x="20" y="118" font-size="18">we: fail</text>
+  <text x="20" y="154" font-size="18">we: pass</text>
+  <text x="150" y="118" font-size="18">caught 4</text>
+  <text x="258" y="118" font-size="18">missed 15</text>
+  <text x="150" y="154" font-size="18">false 1</text>
+  <text x="258" y="154" font-size="18">cleared 9</text>
+  <text x="366" y="118" font-size="17">catch 21%</text>
+  <text x="366" y="154" font-size="17">clear 90%</text>
+  <path class="ink hl" d="M364 161 Q405 167 450 160"/>
+
+  <text x="20" y="212" font-size="19">agreement 45%</text>
+  <path class="ink no" d="M16 207 L142 201"/>
+  <text x="160" y="212" font-size="17" class="soft">always saying "fail" gets 66%</text>
+
+  <text x="20" y="262" font-size="21">Kappa: agreement beyond luck</text>
+  <text x="38" y="294" font-size="19">(agreement − chance) ÷ (1 − chance)</text>
+  <text x="38" y="322" font-size="18">(45% − 40%) ÷ 60% = 0.08</text>
+  <text x="38" y="346" font-size="16" class="soft">fewer bad replies move it. the two rates stay.</text>
+
+  <text x="20" y="396" font-size="21">Tune here, test there, once</text>
+  <text x="38" y="426" font-size="18">best cut-off, same replies</text>
+  <text x="300" y="426" font-size="18">kappa 0.49</text>
+  <text x="38" y="452" font-size="18">same cut-off, new replies</text>
+  <text x="300" y="452" font-size="18">kappa −0.21</text>
+  <path class="ink hl" d="M298 459 Q345 465 396 458"/>
+
+  <text x="20" y="502" font-size="21">What would a person say?</text>
+  <text x="62" y="534" font-size="20">judge says + catch − 1</text>
+  <path class="ink" d="M58 544 L268 544"/>
+  <text x="72" y="568" font-size="20">catch + clear − 1</text>
+  <text x="290" y="540" font-size="17" class="soft">invented judge: 69%</text>
+  <text x="290" y="562" font-size="17" class="soft">becomes 70%</text>
+  <text x="38" y="604" font-size="18">lower part near 0? stop. ours: 0.18</text>
+  <text x="38" y="630" font-size="16" class="soft">it said 83%, corrected 5%, a person said 34%</text>
+
+  <text x="20" y="680" font-size="21">Rare failures, many false alarms</text>
+  <text x="38" y="710" font-size="18">catches 80%, clears 90%, 1% are bad:</text>
+  <text x="38" y="736" font-size="18">only 7 flags in 100 are real</text>
+  <text x="20" y="768" font-size="16" class="soft">recording: SmolLM2-1.7B-Instruct. labels: ours.</text>
+  <text x="20" y="790" font-size="16" class="soft">the 80% and 90% judge is invented.</text>
+</svg>

@@ -2589,9 +2589,15 @@
         {
           "id": "11-evals/does-the-judge-agree",
           "title": "Does the judge agree with a human?",
-          "build": "True-positive and true-negative rates and Cohen's kappa against your own labels; correct the pass rate for judge error",
-          "status": "planned",
-          "moving": false
+          "build": "The test of a judge. Four counts, a catch rate and a clear rate, Cohen's kappa, one look at held-out replies, and a pass rate corrected for the judge's errors. You run it on a small model's verdicts and find that the judge fails it.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "11-evals/a-review-interface",
