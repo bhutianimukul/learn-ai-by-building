@@ -2391,9 +2391,17 @@
         {
           "id": "10-agents/hooks",
           "title": "Hooks",
-          "build": "Before-tool and after-tool hooks that block, log and format",
-          "status": "planned",
-          "moving": true
+          "build": "The two fixed points around every tool of an agent, with four hooks on them. One blocks an edit, one tidies a file, one hides a secret, one records everything. Then a typo in a hook opens the gate, and nobody is told.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/subagents",

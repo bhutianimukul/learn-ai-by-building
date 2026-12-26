@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 800" style="max-width:34rem" role="img" aria-label="Summary of Hooks. The model asks, hooks before the tool can block, change or record, the tool runs, hooks after it can change the result, tidy or record. A block is a tool result with a reason that names the next step. Followed 99 times in 100, a prompt rule breaks in 63 of 100 sessions with 100 chances. A guard that crashes must block, a helper may go on. In Claude Code exit code 2 blocks and 1 does not. A hook sees only its own tool: cp went round it. A stop hook needs a limit. Prompt for the usual way, hook for the rule, no rights for what must be impossible.">
+  <text x="20" y="42" font-size="29">Hooks: code at fixed points</text>
+  <path class="ink hl" d="M18 52 C120 58 260 48 372 54"/>
+
+  <text x="38" y="92" font-size="19">model asks</text>
+  <path class="ink" d="M60 101 L60 116 M53 108 L60 118 L67 108"/>
+  <text x="38" y="140" font-size="20">BEFORE</text>
+  <text x="150" y="140" font-size="17">block, change, record</text>
+  <path class="ink" d="M60 149 L60 164 M53 156 L60 166 L67 156"/>
+  <text x="38" y="188" font-size="19">tool runs</text>
+  <text x="150" y="188" font-size="17" class="soft">or not: one reason is enough</text>
+  <path class="ink" d="M60 197 L60 212 M53 204 L60 214 L67 204"/>
+  <text x="38" y="236" font-size="20">AFTER</text>
+  <text x="150" y="236" font-size="17">tidy, hide, record. too late to stop</text>
+
+  <text x="20" y="286" font-size="21">A block is a tool result</text>
+  <path class="ink hl" d="M18 295 Q130 302 236 294"/>
+  <text x="38" y="322" font-size="17">what is wrong + what to do INSTEAD</text>
+  <text x="38" y="348" font-size="16" class="soft">changed the file? tell the model</text>
+
+  <text x="20" y="396" font-size="21">Why not only the prompt?</text>
+  <text x="38" y="424" font-size="17">followed 99 of 100 times, 100 chances:</text>
+  <text x="38" y="450" font-size="17">broken in 63 of 100 sessions</text>
+  <path class="ink hl" d="M36 458 Q130 464 254 457"/>
+  <text x="38" y="478" font-size="15" class="soft">our assumption, chances independent</text>
+
+  <text x="20" y="524" font-size="21">The hook itself can break</text>
+  <text x="38" y="552" font-size="17">guard: block. helper: go on</text>
+  <text x="38" y="578" font-size="17">Claude Code: exit 2 blocks, exit 1 does NOT</text>
+  <text x="38" y="604" font-size="17">test: send what it must refuse</text>
+
+  <text x="20" y="650" font-size="21">It guards a door, not the room</text>
+  <text x="38" y="678" font-size="17">write_file guarded, then: cp new old</text>
+  <path class="ink no" d="M34 673 L186 668"/>
+  <text x="38" y="704" font-size="17">so compare the files before and after</text>
+
+  <text x="20" y="746" font-size="18">prompt: usual way. hook: the rule. no rights: impossible</text>
+  <text x="20" y="772" font-size="16" class="soft">hook at the end ("test first!"): give it a limit</text>
+  <text x="20" y="793" font-size="15" class="soft">checked 26 Dec 2026, model = our stand-in</text>
+</svg>
