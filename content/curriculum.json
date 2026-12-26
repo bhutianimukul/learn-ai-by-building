@@ -559,9 +559,16 @@
         {
           "id": "1-neural-networks/gradient-boosting",
           "title": "Classical ML 5: gradient boosting",
-          "build": "Boosting from small trees; why it wins on tables",
-          "status": "planned",
-          "moving": false
+          "build": "Gradient boosting from small trees. It predicts how many seconds a call will take, and each tree corrects what the ones before it left over. You choose the number of trees and see why it does well on tables.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "slope-by-nudging",
+            "python-zip-enumerate"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "1-neural-networks/clustering",

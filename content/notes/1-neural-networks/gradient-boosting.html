@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 780" style="max-width:34rem" role="img" aria-label="Summary of gradient boosting. Start with the average, fit a small tree to what is left over, add a tenth of it, repeat. The leftover is minus the slope of the loss: truth minus guess for numbers, label minus probability for yes or no. Kept-aside calls choose the number of trees: 272, with a miss of 1.33 seconds. A rate of 1 gives 1.66 on new calls, a rate of 0.1 gives 1.35. Beyond the training range the answer stays at 11.4 seconds. It suits tables because it asks about one meaningful column at a time. A line with the right hand-made columns still won, with 1.01.">
+  <text x="20" y="42" font-size="30">Fit what is left over</text>
+  <path class="ink hl" d="M20 54 C100 60 200 50 292 56"/>
+
+  <text x="20" y="100" font-size="19">average</text>
+  <path class="ink" d="M92 94 L124 94 M114 87 L126 94 L114 101"/>
+  <text x="134" y="100" font-size="19">left over</text>
+  <path class="ink" d="M218 94 L250 94 M240 87 L252 94 L240 101"/>
+  <text x="260" y="100" font-size="19">small tree</text>
+  <path class="ink" d="M300 110 L300 134 L74 134 L74 112 M67 122 L74 110 L81 122"/>
+  <text x="120" y="156" font-size="17">add 0.1 × its answer, and again</text>
+
+  <text x="20" y="206" font-size="21">Why “gradient”</text>
+  <text x="38" y="234" font-size="17">left over = minus the slope of the loss</text>
+  <text x="38" y="260" font-size="17">numbers: truth − guess</text>
+  <text x="38" y="284" font-size="17">yes/no: label − probability, on a score</text>
+
+  <text x="20" y="332" font-size="21">Small steps win</text>
+  <text x="38" y="360" font-size="17">rate 0.1: 1.35 s on new calls</text>
+  <text x="38" y="386" font-size="17">rate 1: own 0.04, new 1.66</text>
+  <path class="ink no" d="M36 380 L250 380"/>
+  <text x="38" y="410" font-size="16" class="soft">what is real comes back, accidents do not</text>
+
+  <text x="20" y="458" font-size="21">How many trees? Ask kept-aside calls</text>
+  <text x="38" y="486" font-size="17">272 trees: 1.33 s. the training calls say “more”</text>
+
+  <text x="20" y="534" font-size="21">One table, new calls</text>
+  <text x="38" y="562" font-size="17">line 2.23, tree 1.95, forest 1.58, boosting 1.33</text>
+  <text x="38" y="588" font-size="17">line with the right columns: 1.01</text>
+  <text x="38" y="612" font-size="16" class="soft">knowing your system beats the better model</text>
+
+  <text x="20" y="660" font-size="21">Fails without a warning</text>
+  <text x="38" y="688" font-size="17">1,000 tokens: 11.4 s. 4,000 tokens: 11.4 s</text>
+  <text x="38" y="712" font-size="16" class="soft">no trees beyond the data. log the range</text>
+  <text x="20" y="760" font-size="16" class="soft">all calls are made up. no language model was run.</text>
+</svg>
