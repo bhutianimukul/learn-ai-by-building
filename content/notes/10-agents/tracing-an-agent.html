@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of tracing an agent. Why did it do that? Two questions: what had it read, and what changes if one thing is different. Log per step the tool, the arguments, the whole result, and how many messages the model had read. Read backwards: the symptom at step 6, the decision at step 5, the source at step 1. Repair the source and put a guard at the decision. Test the suspect: without the note the amount is 60, without the policy it is still 40. A value found nowhere: is the log cut, was it worked out, only then made up. A loop is a block that repeats three times with the same requests and the same results. Do not ask the model why.">
+  <text x="20" y="42" font-size="30">Why did it do that?</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 276 54"/>
+  <text x="38" y="86" font-size="19">1. what had it READ by then?</text>
+  <text x="38" y="114" font-size="19">2. what changes without one of those things?</text>
+
+  <text x="20" y="162" font-size="21">One line per step</text>
+  <text x="38" y="190" font-size="17">tool, arguments, whole result, ok, tokens</text>
+  <text x="38" y="214" font-size="17">and: it had read the first 9 messages</text>
+  <path class="ink hl" d="M36 222 Q170 229 312 221"/>
+  <text x="38" y="244" font-size="16" class="soft">that number rebuilds the exact input</text>
+
+  <text x="20" y="292" font-size="21">Read backwards</text>
+  <text x="38" y="322" font-size="18">step 6  the email says 40</text>
+  <text x="300" y="322" font-size="16" class="soft">symptom</text>
+  <text x="38" y="350" font-size="18">step 5  refund of 40</text>
+  <text x="300" y="350" font-size="16" class="soft">decision: guard here</text>
+  <text x="38" y="378" font-size="18">step 1  an old note: 40</text>
+  <text x="300" y="378" font-size="16" class="soft">source: repair here</text>
+  <path class="ink" d="M22 316 L22 372 M15 363 L22 374 L29 363"/>
+
+  <text x="20" y="428" font-size="21">Found it? Test it</text>
+  <text x="38" y="456" font-size="18">without the note: 60</text>
+  <text x="38" y="482" font-size="18">without the policy: still 40</text>
+  <text x="38" y="506" font-size="16" class="soft">a copy of the input, no tool runs. real model: ask many times</text>
+
+  <text x="20" y="554" font-size="21">Found nowhere?</text>
+  <text x="38" y="582" font-size="17">log cut?  then: worked out? (95 = 60 + 35)</text>
+  <text x="38" y="606" font-size="17">only then: made up</text>
+
+  <text x="20" y="654" font-size="21">Going round in a circle</text>
+  <text x="38" y="682" font-size="17">same block of requests AND results, 3 times</text>
+  <text x="38" y="706" font-size="16" class="soft">order, notes, order, notes: no two neighbours are equal</text>
+
+  <text x="20" y="752" font-size="20">ask the model why</text>
+  <path class="ink no" d="M16 748 L182 740"/>
+  <text x="200" y="752" font-size="16" class="soft">a clue, no proof</text>
+  <text x="20" y="778" font-size="16" class="soft">the model here is a page of rules we wrote</text>
+</svg>

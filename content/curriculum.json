@@ -2442,9 +2442,17 @@
         {
           "id": "10-agents/tracing-an-agent",
           "title": "Long-running 4: tracing",
-          "build": "Spans for every model and tool call, and a trace viewer for one run",
-          "status": "planned",
-          "moving": false
+          "build": "A step log for an agent, and four small tools that read it. They rebuild what the model had read at any step, trace a wrong value back to where it came in, make one decision again without a suspect, and find loops.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/computer-use",
