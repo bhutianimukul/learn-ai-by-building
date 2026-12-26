@@ -4350,7 +4350,8 @@
     "adds": "Several ways of cutting, compared on five sets of documents by the words of the evidence they bring back. Read how the questions were made, and the limitations at the end.",
     "date": "2024-07-03",
     "lessons": [
-      "9-rag/chunking"
+      "9-rag/chunking",
+      "9-rag/parent-child-chunks"
     ]
   },
   {
@@ -10108,6 +10109,78 @@
     "lessons": [
       "1-neural-networks/linear-regression",
       "1-neural-networks/logistic-regression"
+    ]
+  },
+  {
+    "id": "google-ad-click-prediction",
+    "title": "McMahan et al.: Ad Click Prediction: a View from the Trenches",
+    "url": "https://research.google.com/pubs/archive/41159.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Your four steps at Google's scale. Read sections 4.6 (thinning the data and weighing it back) and 7 (repairing the probabilities), and the list of ideas that did not work.",
+    "date": "2013-08",
+    "lessons": [
+      "1-neural-networks/logistic-regression"
+    ]
+  },
+  {
+    "id": "sklearn-calibration",
+    "title": "scikit-learn 1.10 user guide: Probability calibration",
+    "url": "https://scikit-learn.org/stable/modules/calibration.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The bucket table from the exercise as a plot, for several kinds of classifier side by side, and two ways to repair a bad one.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/logistic-regression"
+    ]
+  },
+  {
+    "id": "anthropic-probes-sleeper-agents",
+    "title": "Anthropic: Simple probes can catch sleeper agents",
+    "url": "https://www.anthropic.com/research/probes-catch-sleeper-agents",
+    "kind": "post",
+    "cost": "free",
+    "adds": "Linear classifiers on the inside of a large model, with the results and a frank list of reasons not to trust them too far.",
+    "date": "2024-04-23",
+    "lessons": [
+      "1-neural-networks/logistic-regression"
+    ]
+  },
+  {
+    "id": "llamaindex-auto-merging",
+    "title": "LlamaIndex: Auto Merging Retriever",
+    "url": "https://developers.llamaindex.ai/python/examples/retrievers/auto_merging_retriever/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Step 4 as a library, with three levels instead of two. Read its evaluation at the end: the authors compare with plain retrieval and find roughly the same.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/parent-child-chunks"
+    ]
+  },
+  {
+    "id": "llamaindex-sentence-window",
+    "title": "LlamaIndex: Metadata Replacement and Node Sentence Window",
+    "url": "https://developers.llamaindex.ai/python/examples/node_postprocessor/metadatareplacementdemo/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The window variant from start to end, with one question where it wins clearly and a small graded comparison.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/parent-child-chunks"
+    ]
+  },
+  {
+    "id": "langchain-parent-document",
+    "title": "LangChain: ParentDocumentRetriever",
+    "url": "https://reference.langchain.com/python/langchain-classic/retrievers/parent_document_retriever/ParentDocumentRetriever",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Two splitters, a vector store for the children and a document store for the parents. Notice what the parent is when you give no parent splitter.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/parent-child-chunks"
     ]
   }
 ]

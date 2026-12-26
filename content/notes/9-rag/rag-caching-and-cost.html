@@ -1,0 +1,44 @@
+<svg viewBox="0 0 480 770" style="max-width:34rem" role="img" aria-label="Summary of caching in RAG. One question: the answer model is 91 percent of the cost, the reranker 9 percent, the embedding almost nothing. Look for a stored answer after the search. The key holds the question, the pages with versions, the prompt version and the model. The invented week cost 5.64 dollars without caches and 2.66 with them, with no stale answer. A cache before the search cost 2.59 and served 140 stale answers. Dropping numbers from the key cost 0.31 and gave 186 wrong pages. Embedding caches pay for documents.">
+  <text x="20" y="42" font-size="30">Cache where the money is</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 350 54"/>
+
+  <text x="20" y="94" font-size="20">One question</text>
+  <text x="38" y="122" font-size="18">embed</text>
+  <text x="170" y="122" font-size="18">almost nothing</text>
+  <text x="38" y="148" font-size="18">rerank</text>
+  <text x="170" y="148" font-size="18">9%</text>
+  <text x="38" y="174" font-size="18">answer</text>
+  <text x="170" y="174" font-size="18">91%</text>
+  <path class="ink hl" d="M168 181 Q188 186 212 180"/>
+
+  <text x="20" y="224" font-size="20">Look after the search, then the key knows</text>
+  <text x="38" y="254" font-size="18">question</text>
+  <text x="38" y="280" font-size="18">pages + their versions</text>
+  <text x="38" y="306" font-size="18">prompt version + model</text>
+  <path class="ink" d="M250 246 Q264 276 250 306"/>
+  <text x="276" y="282" font-size="18">all of it in the key</text>
+  <text x="38" y="332" font-size="16" class="soft">edit a page: new key. Nobody deletes anything</text>
+
+  <text x="20" y="382" font-size="20">A week of 1,000 invented questions</text>
+  <text x="38" y="412" font-size="18">no cache</text>
+  <text x="250" y="412" font-size="18">$5.64</text>
+  <text x="38" y="438" font-size="18">after the search</text>
+  <text x="250" y="438" font-size="18">$2.66, 0 stale</text>
+  <path class="ink hl" d="M248 445 Q306 451 372 444"/>
+  <text x="38" y="464" font-size="18">before the search</text>
+  <text x="250" y="464" font-size="18">$2.59, 140 stale</text>
+  <text x="38" y="490" font-size="18">key without numbers</text>
+  <text x="250" y="490" font-size="18">$0.31, 186 wrong</text>
+  <path class="ink no" d="M36 485 Q200 478 392 486"/>
+
+  <text x="20" y="540" font-size="20">The traffic sets the ceiling</text>
+  <text x="38" y="568" font-size="18">90% asked only once: 92% of the bill is left</text>
+  <text x="38" y="592" font-size="16" class="soft">count the repeats in your logs first</text>
+
+  <text x="20" y="640" font-size="20">Embedding cache: for documents</text>
+  <text x="38" y="668" font-size="18">a million chunks, every night: $300 a month</text>
+  <text x="38" y="694" font-size="18">only the 1% that changed: $3</text>
+  <text x="38" y="718" font-size="16" class="soft">key: the text and the model name</text>
+
+  <text x="20" y="756" font-size="17">report dollars, hit rate, and wrong answers together</text>
+</svg>

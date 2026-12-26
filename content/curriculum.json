@@ -2311,10 +2311,17 @@
         },
         {
           "id": "9-rag/rag-caching-and-cost",
-          "title": "Production 4: caching and cost",
-          "build": "Embedding cache, retrieval cache, answer cache, and the cost of a question before and after",
-          "status": "planned",
-          "moving": false
+          "title": "Production RAG: caching and cost",
+          "build": "An embedding cache, a search cache and an answer cache with keys that cannot go stale, and the bill for a week of questions before and after.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "token-pricing",
+            "embedding"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/system-design-rag",

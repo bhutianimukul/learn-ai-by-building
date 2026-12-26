@@ -324,6 +324,13 @@
     "lesson": "10-agents/mcp-5-remote~the-idea"
   },
   {
+    "id": "auto-merging",
+    "term": "Auto-merging",
+    "short": "Swap the small chunks that were found for their parent, but only when more than a set share of the parent's children were found.",
+    "example": "3 of 4 children found is 75%, above 50%: send the section. 2 of 4 is not more than half: send the two children.",
+    "lesson": "9-rag/parent-child-chunks~step-4-only-when-enough-children-agree"
+  },
+  {
     "id": "autograd",
     "term": "Autograd",
     "short": "Software that records a calculation while it runs and can then give the slope of the result for every input.",
@@ -758,6 +765,13 @@
     "lesson": "10-agents/langgraph-checkpoints~the-idea"
   },
   {
+    "id": "child-chunk",
+    "term": "Child chunk",
+    "short": "A small piece of a larger chunk. It is in the search index and carries the id of the larger piece.",
+    "example": "The section \"Lockers lose the network\" has 198 words and is cut into 4 children of up to 60 words. Each has the field parent: incident-runbook/06.",
+    "lesson": "9-rag/parent-child-chunks~the-idea"
+  },
+  {
     "id": "chunk",
     "term": "Chunk",
     "short": "A piece of a document that is stored and searched on its own.",
@@ -1180,6 +1194,13 @@
     "short": "Handing the time that is left to every further call made for the same request, instead of choosing a new timeout for each.",
     "example": "A request may take 30 seconds. After 7 seconds of work the next service is told 23, and after 4 more the one behind it is told 19.",
     "lesson": "12-production/rate-limits-and-timeouts~step-3-pass-the-deadline-down"
+  },
+  {
+    "id": "decision-boundary",
+    "term": "Decision boundary",
+    "short": "All the inputs at which a classifier is exactly at its threshold. On one side it says yes, on the other no.",
+    "example": "With two inputs and logistic regression it is a straight line. Another threshold gives a parallel line.",
+    "lesson": "1-neural-networks/logistic-regression~the-line"
   },
   {
     "id": "decision-list",
@@ -2619,6 +2640,14 @@
     "lesson": "1-neural-networks/matrices~step-4-a-layer-for-four-words-at-once"
   },
   {
+    "id": "linear-probe",
+    "term": "Linear probe",
+    "short": "A small linear classifier trained on the numbers inside a network's layer, to find out whether something can be read from them.",
+    "example": "A probe on one layer can test whether a model's inner state separates true from false statements.",
+    "loose": "That a probe can read something does not show that the network uses it.",
+    "lesson": "1-neural-networks/logistic-regression~in-real-models"
+  },
+  {
     "id": "linear-regression",
     "term": "Linear regression",
     "short": "A model that predicts a number as a weighted sum of its inputs plus a constant. The best weights have the lowest mean squared error and can be found by a formula.",
@@ -3192,6 +3221,14 @@
     "lesson": "8-building/images-and-files~a-pdf-is-two-inputs"
   },
   {
+    "id": "odds",
+    "term": "Odds",
+    "short": "How likely yes is against no: p divided by (1 − p). In logistic regression each unit of an input multiplies the odds by a fixed factor.",
+    "example": "A probability of 0.8 is odds of 4 to 1.",
+    "loose": "In everyday speech, odds and probability are often used for the same thing.",
+    "lesson": "1-neural-networks/logistic-regression~reading-a-weight"
+  },
+  {
     "id": "one-hot",
     "term": "One-hot vector",
     "short": "A vector with a single 1 and zeros everywhere else. Multiplied with a table, it picks out one row.",
@@ -3392,6 +3429,14 @@
     "example": "A model named “135M” has about 135 million parameters.",
     "loose": "In API documentation, “parameter” also means a request option such as max_tokens. That is a different thing.",
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
+  },
+  {
+    "id": "parent-chunk",
+    "term": "Parent chunk",
+    "short": "The larger piece that small chunks were cut from. It is not searched. It is fetched by id when one of its children is found, and sent to the model.",
+    "example": "The search finds the sentence before a table. The model gets the whole section, with the table.",
+    "loose": "Some libraries say parent document. That can be a part of a document or all of it.",
+    "lesson": "9-rag/parent-child-chunks~the-idea"
   },
   {
     "id": "partial-json",
@@ -4550,6 +4595,13 @@
     "short": "Changing the inputs of a calculation, usually one at a time, to see which one the result depends on most.",
     "example": "Move each guess in a business case to a bad value you would still believe. The one that lowers the monthly figure most is the assumption the case rests on.",
     "lesson": "8-building/is-this-worth-building~step-3-which-assumption-does-the-case-rest-on"
+  },
+  {
+    "id": "sentence-window",
+    "term": "Sentence window",
+    "short": "Search single sentences or small pieces, and send each one together with a few neighbours before and after it.",
+    "example": "Child 5 is found, and children 4, 5 and 6 are sent as one text.",
+    "lesson": "9-rag/parent-child-chunks~exercise-a-window-instead-of-a-parent"
   },
   {
     "id": "server-sent-events",

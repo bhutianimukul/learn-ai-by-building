@@ -2014,5 +2014,32 @@
       "type": "company engineering blog"
     },
     "as_of": "2026-12-26"
+  },
+  {
+    "id": "google-ads-click-prediction",
+    "company": "Google",
+    "industry": "Online advertising",
+    "country": "USA",
+    "topics": [
+      "logistic regression",
+      "class imbalance",
+      "calibration",
+      "online learning"
+    ],
+    "lessons": [
+      "1-neural-networks/logistic-regression"
+    ],
+    "problem": "For every search, Google's ad system had to predict how likely each ad is to be clicked. The paper describes a typical industrial model as making predictions on billions of events a day, with training sets that are \"enormous\". Clicks are rare, so most training rows say no.",
+    "built": "Regularised logistic regression, which they call \"a natural fit for this problem setting\", updated as clicks and non-clicks stream in. They kept every query with at least one clicked ad and only a fraction r of the queries without a click. Each kept query without a click then counts 1/r times in the loss.",
+    "happened": "They write that training on the thinned data without that weight \"would lead to significantly biased predictions\". With the weight, \"even fairly aggressive sub-sampling of unclicked queries has a very mild impact on accuracy\". They give no size for the effect in the passages we read.",
+    "surprise": "Ranking the ads well was not enough. The probabilities had to be right as numbers, because they are \"essential to run the auction\". A separate calibration layer matches predicted to observed click rates.",
+    "turn": "Almost all of your training rows say \"no click\", and there are too many to train on. The auction multiplies your probability by money. Which rows do you drop, and what must you do afterwards?",
+    "source": {
+      "title": "Ad Click Prediction: a View from the Trenches",
+      "url": "https://research.google.com/pubs/archive/41159.pdf",
+      "date": "2013-08",
+      "type": "paper"
+    },
+    "as_of": "reported in August 2013"
   }
 ]
