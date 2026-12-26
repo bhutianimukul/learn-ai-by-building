@@ -233,9 +233,17 @@
         {
           "id": "1-neural-networks/matrices",
           "title": "Matrices",
-          "build": "A matrix as a function that moves vectors; matrix multiply by hand and in NumPy; shapes",
-          "status": "planned",
-          "moving": false
+          "build": "A matrix as a function that moves vectors. You apply one by hand, recover one from a function you cannot see into, multiply two, and run a small layer over four words at once.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "vectors",
+            "numpy-shapes"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/probability",
