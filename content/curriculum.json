@@ -1157,9 +1157,16 @@
         {
           "id": "5-training/adamw",
           "title": "AdamW",
-          "build": "Momentum, RMS scaling and decoupled weight decay from scratch",
-          "status": "planned",
-          "moving": false
+          "build": "An optimiser used to train language models, one part at a time: a running mean, a usual size, a correction and weight decay outside the division.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "slope-by-nudging",
+            "weights"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/newer-optimizers",

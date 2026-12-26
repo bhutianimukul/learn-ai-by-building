@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of AdamW. Four parts: a running mean of the slopes, the root of the mean square as the usual size, a correction for the empty start, and weight decay outside the division. Step is rate times mean divided by usual size. Slopes of 100 and 0.1 both give a first step equal to the rate. In a valley, plain gradient descent ended at a loss of 0.0342 and Adam at 0.0004. Without the correction the first step is 3.16 times too long. Resuming without the optimiser's memory took the loss from 0.0012 to 0.45. A constant rate ended at 0.0656, a falling one at 0.0033. Memory: two numbers per weight.">
+  <text x="20" y="42" font-size="29">AdamW: a memory per weight</text>
+  <path class="ink hl" d="M18 52 C130 58 260 48 372 54"/>
+
+  <text x="20" y="92" font-size="20">four parts</text>
+  <text x="38" y="120" font-size="18">1  mean of the slopes</text>
+  <text x="300" y="120" font-size="16" class="soft">keep 0.9</text>
+  <text x="38" y="146" font-size="18">2  usual size: √ mean of squares</text>
+  <text x="340" y="146" font-size="16" class="soft">keep 0.999</text>
+  <text x="38" y="172" font-size="18">3  correct both: ÷ (1 − keep^t)</text>
+  <text x="38" y="198" font-size="18">4  decay on its own: the W</text>
+
+  <text x="38" y="240" font-size="20">w − rate × mean / size − rate × decay × w</text>
+  <path class="ink hl" d="M36 249 Q220 256 416 247"/>
+
+  <text x="20" y="294" font-size="20">agreement sets the step, not steepness</text>
+  <text x="38" y="322" font-size="18">slopes 100 and 0.1: both move by the rate</text>
+  <text x="38" y="348" font-size="18">slopes that flip: hardly any move</text>
+
+  <text x="20" y="394" font-size="20">the valley, after 100 steps</text>
+  <text x="38" y="422" font-size="18">plain 0.0342</text><text x="200" y="422" font-size="18">Adam 0.0004</text>
+  <text x="38" y="446" font-size="16" class="soft">turned by 45°, Adam loses: 0.0461</text>
+
+  <text x="20" y="492" font-size="20">what breaks</text>
+  <text x="38" y="520" font-size="17">no correction: first step 3.16 × too long</text>
+  <text x="38" y="546" font-size="17">resume without its memory: 0.0012 → 0.45</text>
+  <text x="38" y="572" font-size="17">rate never falls: 0.0656, falling 0.0033</text>
+
+  <text x="20" y="620" font-size="20">decay inside the division</text>
+  <path class="ink no" d="M14 615 L246 609"/>
+  <text x="38" y="646" font-size="17">idle weights keep 0.889 and 0.000</text>
+  <text x="38" y="670" font-size="17">outside: 0.361 and 0.361</text>
+  <text x="20" y="706" font-size="16" class="soft">price: 2 numbers per weight, 56 GB for 7 billion</text>
+</svg>

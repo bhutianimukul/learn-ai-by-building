@@ -333,7 +333,7 @@ One project that grows: question answering over your own documents.
 - [ ] `data-sources-and-annotation` **Dataset engineering 5: sources and annotation** — build: an annotation guideline, two annotators and an agreement score; where training data comes from and what its licence allows · source: Chip Huyen, AI Engineering ch. 8 (2025); Stanford CS336 data lectures
 - [ ] `synthetic-data` **Synthetic data** — build: generate, filter and verify training examples; measure diversity collapse · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [ ] `the-hugging-face-stack` **(m) The Hugging Face stack** — build: Hub, Datasets, Transformers pipelines, a model card and a small demo (Colab) · source: Hugging Face LLM Course ch. 2 to 5 and 9
-- [ ] `adamw` **AdamW** — build: momentum, RMS scaling and decoupled weight decay from scratch · source: Loshchilov and Hutter, AdamW (2017)
+- [x] `adamw` **AdamW** — build: momentum, RMS scaling and decoupled weight decay from scratch · source: Loshchilov and Hutter, AdamW (2017)
 - [ ] `newer-optimizers` **(m) Newer optimizers: Muon** — build: orthogonalised updates on a small matrix and where Muon is used · source: Muon write-up and later papers
 - [ ] `counting-flops-and-memory` **Counting FLOPs, parameters and memory** — build: account for every tensor in your GPT's forward and backward pass and predict its training time · source: Stanford CS336, resource accounting lecture (2026)
 - [ ] `scaling-laws` **Scaling laws** — build: fit loss against parameters and data on your own small runs; what Chinchilla changed · source: Kaplan et al. (2020); Hoffmann et al., Chinchilla (2022)
