@@ -22,7 +22,14 @@ Written before the model had answered any prompt of `code/_lib/rewrites.py`.
 
 ## Prompt changes after the practice run
 
-None yet.
+Practice, first prompts, cosine search, mean share of facts in the first 5 (32 questions): as asked 0.891, multi-query 0.688, HyDE 0.766, HyDE with the question 0.922, split 0.781.
+
+- **What we saw.** The worked example about a public library leaked into the replies: "How do I return a book using SMS?" for pw1, a book loan for pe7, pc1 and pc3 (multi-query), a loan for pe5 and pc1 (HyDE), "Can I keep a book longer?" for pc4 (split). Multi-query also changed codes: BT-7704 became "the old locker code".
+- **Changed.** Multi-query and HyDE have no worked example any more. Multi-query says to copy codes, names and numbers exactly.
+- **Not changed.** The split prompt, although it leaked once, because its form (one part per line, or the question repeated) mostly held. `read_lines` did not change either: two parts on one line (pt6, pt7) stay one query.
+- **Final.** The final prompts were not tried on anything before they were fixed. They run once on practice (`rewrites-practice-final`) and once held out (`rewrites-held`), and do not change after that. The lesson shows the first round too.
+- **Second table, made exact.** Hybrid: BM25 and cosine both get each rewrite. For HyDE with the question, BM25 gets the question and the reply as one text, and cosine the mean of the two embeddings.
+- No choice between methods is made on the held-out questions. The method we would have picked on practice is HyDE with the question, by the first round. We report how it does.
 
 ## Could not confirm
 

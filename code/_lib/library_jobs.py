@@ -2,7 +2,8 @@
 
     python library_jobs.py embeddings            every piece and every question, one text each
     python library_jobs.py pairs practice        every question of a split with every piece, for the cross-encoder
-    python library_jobs.py rewrites practice     the three prompts of rewrites.py for every question of a split
+    python library_jobs.py rewrites held final   the three prompts of rewrites.py for every question of a split
+                                                 (without "final": the first version of the prompts)
 
 tools/record.mjs runs it for a job file in recordings/ that says "build". So the questions exist once, in pieces.py,
 and a job cannot differ from what the lesson shows. Standard library only.
@@ -39,9 +40,9 @@ def pairs(split):
     }
 
 
-def rewrites(split):
+def rewrites(split, prompts="first"):
     return {"items": [{"id": f"{name}/{q['id']}", "messages": ask(q["text"])}
-                      for name, ask in PROMPTS.items() for q in asks(split)]}
+                      for name, ask in {"first": FIRST_PROMPTS, "final": PROMPTS}[prompts].items() for q in asks(split)]}
 
 
 if __name__ == "__main__":

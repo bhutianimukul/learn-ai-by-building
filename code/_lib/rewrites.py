@@ -5,8 +5,9 @@
     ask_split(question)    asks for its parts, one per line                 (decomposition)
     read_lines(reply, 3)   the first 3 usable lines of a reply
 
-Each prompt has one or two worked examples about a public library, so that nothing of our handbook is given away.
-We wrote the prompts and read_lines on 2026-12-26, before the model had answered any of them. Standard library only.
+FIRST_PROMPTS have worked examples about a public library, so that nothing of our handbook is given away. We wrote them
+and read_lines on 2026-12-26, before the model had answered any of them. PROMPTS are the final ones, written after reading
+the replies to the practice questions, and before any held-out question was sent. Standard library only.
 """
 import re
 
@@ -49,7 +50,23 @@ def ask_split(question):
         question)
 
 
-PROMPTS = {"multi": ask_multi, "hyde": ask_hyde, "split": ask_split}
+FIRST_PROMPTS = {"multi": ask_multi, "hyde": ask_hyde, "split": ask_split}
+
+
+# The final prompts. On the practice questions the worked example of the first ones leaked into the replies: a question about
+# SMS came back as "How do I return a book using SMS?". So these two have no example. ask_split stayed as it was.
+
+def ask_multi_final(question):
+    return _chat("", [], "Write 3 other ways to ask the question below. Keep its meaning. Copy every code, name and number "
+                 f"exactly. Write one question per line and nothing else.\n\nQuestion: {question}")
+
+
+def ask_hyde_final(question):
+    return _chat("", [], "Write a passage of the staff handbook that answers the question below. Write two or three sentences "
+                 f"and nothing else.\n\nQuestion: {question}\n\nPassage:")
+
+
+PROMPTS = {"multi": ask_multi_final, "hyde": ask_hyde_final, "split": ask_split}
 LINE = re.compile(r'^\s*(?:(?:[-*•]|\d+[.)])\s+)?["“]?(.*?)["”]?\s*$')      # tools/record.mjs embeds these same lines
 
 
