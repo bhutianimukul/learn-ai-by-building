@@ -348,7 +348,7 @@ One project that grows: question answering over your own documents.
 - [ ] `qlora` **QLoRA** — build: fine-tune a 4-bit model with adapters (Colab) · source: Dettmers et al., QLoRA (2023)
 - [ ] `adapters-beyond-lora` **Other ways to adapt a model: freezing, soft prompts, merging** — build: freeze layers, train a soft prompt and merge two fine-tunes; compare with LoRA · source: Lester et al., Prompt Tuning (2021); Chip Huyen, AI Engineering ch. 7 (2025)
 - [ ] `hosted-fine-tuning` **(m) Fine-tuning a hosted model, and fine-tuning for tool calls** — build: prepare a file, read a hosted job's metrics, and decide from the price whether it pays; OpenAI closed its self-serve fine-tuning on 15 December 2026, so use a vendor that still offers it on the day of writing and teach the closure as a lesson in depending on a hosted feature · source: vendor fine-tuning docs
-- [ ] `distillation` **Distillation** — build: train a small student on a teacher's soft outputs · source: Hinton et al. (2015)
+- [x] `distillation` **Distillation** — build: train a small student on a teacher's soft outputs · source: Hinton et al. (2015)
 - [ ] `when-fine-tuning-hurts` **When fine-tuning makes the model worse** — build: cause catastrophic forgetting and overfitting on purpose, then detect both · source: Chip Huyen, AI Engineering ch. 7 (2025)
 - [ ] `one-model-end-to-end` **One chat model, end to end** — build: follow a small model from tokenizer to pretraining, SFT and a chat UI, with the cost of each stage · source: Karpathy, nanochat (2025)
 - [ ] `project-fine-tune-and-prove-it` **Project: fine-tune a small model and prove it helped** — build: data card, training run, before and after eval (Colab) · source: this module

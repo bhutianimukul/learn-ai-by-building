@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of Distillation: a label says 0, 0, 1; a teacher says 0.00, 0.39, 0.61. Divide the scores of teacher and student by T before softmax. Loss is T squared times cross-entropy, slope is T times student minus teacher. From 20 readings: labels 87.9 percent, teacher's top answer 90.1, soft answers 92.6, teacher 93.2. Without T squared at T 20: 57.7 percent. A bad teacher was copied with 98.2 percent agreement and only 30 percent of failing pumps found.">
+  <text x="20" y="42" font-size="29">Copy the doubts too</text>
+  <path class="ink hl" d="M18 52 C100 58 190 48 276 54"/>
+
+  <text x="170" y="86" font-size="15" class="soft">fine    worn   failing</text>
+  <text x="38" y="114" font-size="19">label</text>
+  <text x="178" y="114" font-size="19">0</text>
+  <text x="236" y="114" font-size="19">0</text>
+  <text x="298" y="114" font-size="19">1</text>
+  <text x="38" y="146" font-size="19">teacher</text>
+  <text x="168" y="146" font-size="19">.00</text>
+  <text x="226" y="146" font-size="19">.39</text>
+  <text x="288" y="146" font-size="19">.61</text>
+  <path class="ink hl" d="M222 154 Q270 160 324 153"/>
+
+  <text x="20" y="200" font-size="21">The recipe</text>
+  <text x="38" y="230" font-size="18">q = softmax(teacher scores ÷ T)</text>
+  <text x="38" y="258" font-size="18">p = softmax(student scores ÷ T)</text>
+  <text x="38" y="286" font-size="18">loss = T² × cross-entropy(q, p)</text>
+  <text x="38" y="314" font-size="18">slope = T × (p − q)</text>
+  <text x="38" y="338" font-size="16" class="soft">same T on both sides. in use: T = 1</text>
+
+  <text x="20" y="388" font-size="21">27 numbers, 20 readings</text>
+  <text x="38" y="418" font-size="18">from labels</text>
+  <text x="280" y="418" font-size="18">87.9%</text>
+  <text x="38" y="444" font-size="18">from the top answer</text>
+  <text x="280" y="444" font-size="18">90.1%</text>
+  <text x="38" y="470" font-size="18">from soft answers</text>
+  <text x="280" y="470" font-size="18">92.6%</text>
+  <text x="38" y="496" font-size="18">the teacher (147)</text>
+  <text x="280" y="496" font-size="18">93.2%</text>
+  <text x="38" y="520" font-size="16" class="soft">with 1,500 labels the small net reaches 93.6% alone</text>
+
+  <text x="20" y="568" font-size="21">Two mistakes</text>
+  <text x="38" y="598" font-size="18">no T² at T = 20: 57.7%, not 93.0%</text>
+  <text x="38" y="626" font-size="18">bad teacher: 98.2% agreement,</text>
+  <text x="38" y="650" font-size="18">but only 30% of failing pumps found</text>
+  <text x="38" y="674" font-size="16" class="soft">agreement measures copying, not truth</text>
+
+  <text x="20" y="720" font-size="15" class="soft">invented pumps, real small nets. no language model was trained.</text>
+</svg>

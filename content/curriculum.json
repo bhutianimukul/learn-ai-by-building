@@ -1305,9 +1305,16 @@
         {
           "id": "5-training/distillation",
           "title": "Distillation",
-          "build": "Train a small student on a teacher's soft outputs",
-          "status": "planned",
-          "moving": false
+          "build": "A student net with 27 numbers, trained on the softened answers of a teacher with 147. You write the temperature, the slope and the training loop, and compare with training on labels.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "softmax",
+            "temperature"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/when-fine-tuning-hurts",
