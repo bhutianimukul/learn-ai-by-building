@@ -105,7 +105,7 @@ One project that grows: question answering over your own documents.
 - [x] `stale-documents` **Production 2: stale documents** — build: freshness metadata, time-aware ranking and an expiry job · source: Notion (2026)
 - [x] `injection-through-documents` **Production 3: prompt injection through documents** — build: poison one document, see whether the assistant obeys it, then defend and measure · source: Greshake et al., Not what you've signed up for (2023)
 - [ ] `rag-caching-and-cost` **Production 4: caching and cost** — build: embedding cache, retrieval cache, answer cache, and the cost of a question before and after · source: vendor pricing pages
-- [ ] `system-design-rag` **System design: search over a company's documents** — build: your design, then a scoring guide · source: this module
+- [x] `system-design-rag` **System design: search over a company's documents** — build: your design, then a scoring guide · source: this module
 - [x] `project-document-assistant` **Project: the document assistant** — build: the portfolio service, version 1: ingestion, hybrid retrieval, citations, abstention and a retrieval eval · source: this module
 
 ## 10 · Agents and harnesses — `10-agents`

@@ -2206,9 +2206,16 @@
         {
           "id": "9-rag/system-design-rag",
           "title": "System design: search over a company's documents",
-          "build": "Your design, then a scoring guide",
-          "status": "planned",
-          "moving": false
+          "build": "Your own design for a search over 400,000 documents, on one page. Then the parts that decide whether it works. The size and the price of the index, how late a change arrives, the cheapest design that keeps five limits, and a permission check that holds at the last moment. At the end you score your page.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/project-document-assistant",
