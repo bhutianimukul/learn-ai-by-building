@@ -2190,9 +2190,16 @@
         {
           "id": "10-agents/pattern-planning",
           "title": "Patterns 4: planning",
-          "build": "Plan first, then execute, with re-planning on failure",
-          "status": "planned",
-          "moving": false
+          "build": "An agent that writes its whole plan first. Your code checks the plan, runs it, and asks for a new one when a step fails. Then a fair comparison with an agent that decides one step at a time.",
+          "status": "written",
+          "moving": false,
+          "minutes": 18,
+          "needs": [
+            "tool-calling-basics",
+            "stateless-api"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/pattern-orchestrator",

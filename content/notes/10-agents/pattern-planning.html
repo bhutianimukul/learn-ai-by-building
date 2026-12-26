@@ -1,0 +1,40 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of Patterns 4, planning. A model writes all steps first, with placeholders for results that do not exist yet. Code checks the plan, runs it and stops at the first failure. Then it sends the finished steps and the failures, and gets a plan for the rest. For five actions: 2 model calls instead of 6. With a taken room 3 instead of 8, with a full Tuesday 4 instead of 12. Starting again from nothing ordered four lunches. A lunch that was too dear was not an error, so nobody noticed until a test on the result was added. Put steps that can fail before steps that are hard to undo.">
+  <text x="20" y="42" font-size="29">Plan first, then run</text>
+  <path class="ink hl" d="M18 52 C90 58 190 48 268 54"/>
+
+  <text x="20" y="96" font-size="20">model: plan</text>
+  <path class="ink" d="M132 90 L164 90 M154 83 L166 90 L154 97"/>
+  <text x="176" y="96" font-size="20">code: check, run</text>
+  <path class="ink" d="M328 90 L360 90 M350 83 L362 90 L350 97"/>
+  <text x="372" y="96" font-size="20">answer</text>
+  <path class="ink" d="M250 104 Q250 138 160 136 Q80 134 76 108 M69 118 L76 106 L84 117"/>
+  <text x="124" y="160" font-size="16" class="soft">a step failed: done + failures</text>
+
+  <text x="20" y="206" font-size="20">book_room(room = $s2)</text>
+  <text x="240" y="206" font-size="16" class="soft">the result of step 2, filled later</text>
+
+  <text x="20" y="254" font-size="21">What it saves: model calls</text>
+  <text x="38" y="284" font-size="18">nothing fails       6 → 2</text>
+  <text x="38" y="310" font-size="18">the room is taken   8 → 3</text>
+  <text x="38" y="336" font-size="18">Tuesday is full    12 → 4</text>
+  <text x="38" y="360" font-size="16" class="soft">same actions, same order. it only asks less.</text>
+
+  <text x="20" y="408" font-size="21">On failure: plan the rest</text>
+  <text x="38" y="438" font-size="18">start again from nothing</text>
+  <path class="ink no" d="M32 433 L236 426"/>
+  <text x="250" y="438" font-size="17">four lunches, 640 euros</text>
+  <text x="38" y="464" font-size="16" class="soft">the planner remembers nothing. send what is done.</text>
+
+  <text x="20" y="512" font-size="21">What it costs: it does not look</text>
+  <text x="38" y="542" font-size="18">lunch for 240, limit 200: no error, no stop</text>
+  <text x="38" y="568" font-size="18">add a test on the result: 3 calls, 96 euros</text>
+  <path class="ink hl" d="M36 577 Q180 584 366 576"/>
+
+  <text x="20" y="624" font-size="21">Order the steps by regret</text>
+  <text x="38" y="654" font-size="18">what can fail goes before what cannot be undone</text>
+  <text x="38" y="680" font-size="16" class="soft">side by side: 14 s → 9 s, and the invitation is out</text>
+  <text x="38" y="700" font-size="16" class="soft">2 s before the booking is done. write down "after".</text>
+
+  <text x="20" y="746" font-size="15" class="soft">an office made up by us, and a planner made of rules.</text>
+  <text x="20" y="766" font-size="15" class="soft">how good a model's plans are, you measure.</text>
+</svg>
