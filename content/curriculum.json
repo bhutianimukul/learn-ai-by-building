@@ -2176,9 +2176,16 @@
         {
           "id": "9-rag/project-document-assistant",
           "title": "Project: the document assistant",
-          "build": "The portfolio service, version 1: ingestion, hybrid retrieval, citations, abstention and a retrieval eval",
-          "status": "planned",
-          "moving": false
+          "build": "Version 1 of the portfolio service. It loads a handbook into two indexes at once, finds pages by words and by meaning, answers with a citation or refuses, and takes a new index live only after 30 labelled questions have been asked.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         }
       ]
     },
