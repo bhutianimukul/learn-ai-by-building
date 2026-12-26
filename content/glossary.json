@@ -2587,6 +2587,14 @@
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
   },
   {
+    "id": "probe-question",
+    "term": "Probe question",
+    "short": "A question about one known fact from old messages, asked after they were summarised, to see whether the fact survived.",
+    "example": "Before the compaction the user said that the report is due on Tuesday. Afterwards you ask: on which day is the report due?",
+    "loose": "Also used for any test question that checks one ability of a model. A probe in interpretability is something else: a small classifier trained on a model's inner values.",
+    "lesson": "10-agents/compaction-what-it-forgot~the-idea"
+  },
+  {
     "id": "progressive-disclosure",
     "term": "Progressive disclosure",
     "short": "Showing a little first and more only when it is needed. With skills: first one line, then the instructions, then further files.",

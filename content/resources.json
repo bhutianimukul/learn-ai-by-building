@@ -3837,7 +3837,9 @@
       "10-agents/memory",
       "9-rag/file-search-with-grep",
       "9-rag/agentic-search",
-      "10-agents/context-engineering-trimming"
+      "10-agents/context-engineering-trimming",
+      "10-agents/compaction-what-it-forgot",
+      "10-agents/compaction-alternatives"
     ]
   },
   {
@@ -3987,7 +3989,8 @@
     "adds": "The same four decisions as in this lesson, made by an API: how to ask for the summary, what to swap in your history, how to keep recent turns, and what to do when no summary comes back.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/compaction-build-it"
+      "10-agents/compaction-build-it",
+      "10-agents/compaction-what-it-forgot"
     ]
   },
   {
@@ -4352,7 +4355,8 @@
     "adds": "The real tool behind this lesson's small one: all six commands, the exact return texts, and a security section you should read before you write a handler.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/memory"
+      "10-agents/memory",
+      "10-agents/compaction-alternatives"
     ]
   },
   {
@@ -6241,7 +6245,8 @@
     "adds": "Clearing old tool results on the server: when it starts, how many it keeps, and the setting that makes a clearing large enough to be worth a broken cache.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/context-engineering-trimming"
+      "10-agents/context-engineering-trimming",
+      "10-agents/compaction-alternatives"
     ]
   },
   {
@@ -6891,6 +6896,42 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/sandboxing"
+    ]
+  },
+  {
+    "id": "factory-evaluating-compression",
+    "title": "Factory: Evaluating Context Compression for AI Agents",
+    "url": "https://factory.com/news/evaluating-compression",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The quiz of this lesson on real coding sessions: four kinds of questions, a judge with points, and three products compared. The company tested its own product, so read it for the method.",
+    "date": "2025-12-16",
+    "lessons": [
+      "10-agents/compaction-what-it-forgot"
+    ]
+  },
+  {
+    "id": "min-trace-compression",
+    "title": "Min et al.: Towards Reliable Context Compression for Long-Horizon Agents",
+    "url": "https://arxiv.org/abs/2608.06503",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The second test, continuing the run: the same moment continued with and without compression, and what goes wrong when compression repeats.",
+    "date": "2026-08-06",
+    "lessons": [
+      "10-agents/compaction-what-it-forgot"
+    ]
+  },
+  {
+    "id": "anthropic-context-management-post",
+    "title": "Anthropic: Managing context on the Claude Developer Platform",
+    "url": "https://claude.com/blog/context-management",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Clearing and the memory tool introduced together, with the vendor's own figures for each alone and combined. Notice what the figures leave out.",
+    "date": "2025-09-29",
+    "lessons": [
+      "10-agents/compaction-alternatives"
     ]
   }
 ]

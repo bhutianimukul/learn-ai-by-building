@@ -2635,9 +2635,17 @@
         {
           "id": "10-agents/system-design-agents",
           "title": "System design: a support agent with tools",
-          "build": "Your design, then a scoring guide",
-          "status": "planned",
-          "moving": false
+          "build": "Your own design for a support agent, on one page. Then the parts that decide whether it is safe: a gate for every tool, a refund that trusts nothing the model says, a daily fuse, and the design with the fewest tools that still keeps every limit. At the end you score your page.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/capstone-coding-agent",
