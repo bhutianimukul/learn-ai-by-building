@@ -822,7 +822,8 @@
       "12-production/ai-system-design",
       "10-agents/pattern-parallel-and-voting",
       "10-agents/pattern-reflection",
-      "10-agents/system-design-agents"
+      "10-agents/system-design-agents",
+      "10-agents/project-assistant-gets-an-agent"
     ]
   },
   {
@@ -883,7 +884,8 @@
       "0-start/project-tiny-assistant",
       "10-agents/the-loop",
       "10-agents/context-engineering-what-fills-the-window",
-      "10-agents/compaction-build-it"
+      "10-agents/compaction-build-it",
+      "10-agents/capstone-coding-agent"
     ]
   },
   {
@@ -896,7 +898,8 @@
     "date": "opened 2026-12-25",
     "lessons": [
       "0-start/agent-loop-in-40-lines",
-      "0-start/project-tiny-assistant"
+      "0-start/project-tiny-assistant",
+      "10-agents/capstone-coding-agent"
     ]
   },
   {
@@ -1193,7 +1196,8 @@
       "8-building/project-summarising",
       "9-rag/rag-or-not",
       "9-rag/long-context-and-caching",
-      "8-building/system-design-building"
+      "8-building/system-design-building",
+      "12-production/project-assistant-in-production"
     ]
   },
   {
@@ -1361,7 +1365,8 @@
       "12-production/rate-limits-and-timeouts",
       "12-production/estimating-cost-and-latency",
       "12-production/budgets-and-graceful-failure",
-      "12-production/load-testing"
+      "12-production/load-testing",
+      "12-production/system-design-production"
     ]
   },
   {
@@ -3658,7 +3663,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/measuring-latency",
-      "12-production/alerts-worth-waking-for"
+      "12-production/alerts-worth-waking-for",
+      "12-production/project-assistant-in-production"
     ]
   },
   {
@@ -4636,7 +4642,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "12-production/traces",
-      "10-agents/tracing-an-agent"
+      "10-agents/tracing-an-agent",
+      "10-agents/project-assistant-gets-an-agent"
     ]
   },
   {
@@ -5007,7 +5014,8 @@
     "date": "2023-10-10",
     "lessons": [
       "11-evals/agent-evals-final-result",
-      "11-evals/public-benchmarks"
+      "11-evals/public-benchmarks",
+      "10-agents/capstone-coding-agent"
     ]
   },
   {
@@ -5688,7 +5696,8 @@
     "adds": "What goes wrong when a model may do too much, and why the permission check belongs in code. Read it next to your list of tools.",
     "date": "2026",
     "lessons": [
-      "12-production/red-teaming-your-app"
+      "12-production/red-teaming-your-app",
+      "10-agents/project-assistant-gets-an-agent"
     ]
   },
   {
@@ -7561,7 +7570,8 @@
     "adds": "When to write a postmortem, how to keep blame out of it, and the Wheel of Misfortune.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/incident-drill"
+      "12-production/incident-drill",
+      "12-production/project-assistant-in-production"
     ]
   },
   {
@@ -7585,7 +7595,8 @@
     "adds": "One complete postmortem to copy the form from: impact, trigger, detection, actions with owners.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "12-production/incident-drill"
+      "12-production/incident-drill",
+      "12-production/project-assistant-in-production"
     ]
   },
   {
@@ -7826,7 +7837,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "10-agents/coding-agents-specs-and-tests",
-      "10-agents/coding-agents-reviewing"
+      "10-agents/coding-agents-reviewing",
+      "10-agents/coding-agents-in-parallel"
     ]
   },
   {
@@ -8116,7 +8128,8 @@
     "adds": "Replay and fork with short examples, and the cases this lesson leaves out: graphs inside graphs, and pauses.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "10-agents/langgraph-checkpoints"
+      "10-agents/langgraph-checkpoints",
+      "10-agents/langgraph-human-approval"
     ]
   },
   {
@@ -8490,6 +8503,126 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "8-building/ux-correction-and-undo"
+    ]
+  },
+  {
+    "id": "anthropic-swe-bench-agent",
+    "title": "Anthropic: Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+    "url": "https://www.anthropic.com/engineering/swe-bench-sonnet",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A small coding agent with two tools, with the full tool descriptions and the reasons behind them. Read it for the rule that an edit must fit exactly one place. The scores are from 2025.",
+    "date": "2025-01-06",
+    "lessons": [
+      "10-agents/capstone-coding-agent"
+    ]
+  },
+  {
+    "id": "aws-fairness-multi-tenant",
+    "title": "AWS Builders' Library: Fairness in multi-tenant systems",
+    "url": "https://aws.amazon.com/builders-library/fairness-in-multi-tenant-systems/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "Why a service limits each customer, where the limits are checked, and how a limit can refuse requests that would have fitted.",
+    "date": "2020-11-13",
+    "lessons": [
+      "12-production/system-design-production"
+    ]
+  },
+  {
+    "id": "aws-shuffle-sharding",
+    "title": "AWS Builders' Library: Workload isolation using shuffle-sharding",
+    "url": "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The pictures behind Step 4: the same eight workers without shards, with four shards and with mixed pairs.",
+    "date": "2019-12-05",
+    "lessons": [
+      "12-production/system-design-production"
+    ]
+  },
+  {
+    "id": "gu-auditing-prompt-caching",
+    "title": "Gu et al.: Auditing Prompt Caching in Language Model APIs",
+    "url": "https://arxiv.org/abs/2502.07776",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to find out from response times alone whether a vendor shares its prompt cache between customers.",
+    "date": "2025-02-11",
+    "lessons": [
+      "12-production/system-design-production"
+    ]
+  },
+  {
+    "id": "langgraph-interrupts",
+    "title": "LangGraph docs: Interrupts",
+    "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The rules for a pause, each with a right and a wrong example. Read \"Rules of interrupts\" before you write your first one.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-human-approval"
+    ]
+  },
+  {
+    "id": "langchain-human-in-the-loop",
+    "title": "LangChain docs: Human-in-the-loop",
+    "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The ready-made gate: a list of tools that wait, four kinds of answer, and what goes wrong when the rule changes between the question and the answer.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/langgraph-human-approval"
+    ]
+  },
+  {
+    "id": "claude-code-worktrees",
+    "title": "Claude Code docs: Worktrees",
+    "url": "https://code.claude.com/docs/en/worktrees",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "What a worktree separates, what stays shared with the main folder, and how ignored files get into it or get lost.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-in-parallel"
+    ]
+  },
+  {
+    "id": "claude-code-agent-teams",
+    "title": "Claude Code docs: Agent teams",
+    "url": "https://code.claude.com/docs/en/agent-teams",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Good advice on the size of a task and the number of workers, also if you never use the feature. It lists its own limits openly.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/coding-agents-in-parallel"
+    ]
+  },
+  {
+    "id": "metr-uplift-update-2026",
+    "title": "METR: We are Changing our Developer Productivity Experiment Design",
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The follow-up to the 19% study, and why its authors do not trust their new number. A good lesson in how a careful experiment can still go wrong.",
+    "date": "2026-02-24",
+    "lessons": [
+      "10-agents/coding-agents-in-parallel"
+    ]
+  },
+  {
+    "id": "metr-early-2025-rct",
+    "title": "METR: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The study behind \"19% slower\". Read the warning at the top first, then the table of what the study does not show.",
+    "date": "2025-07-10",
+    "lessons": [
+      "10-agents/coding-agents-in-parallel"
     ]
   }
 ]

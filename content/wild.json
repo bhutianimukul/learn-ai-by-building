@@ -1850,5 +1850,32 @@
       "type": "engineering blog"
     },
     "as_of": "described in October 2025"
+  },
+  {
+    "id": "aws-route53-shuffle-sharding",
+    "company": "Amazon Web Services",
+    "industry": "Cloud",
+    "country": "USA",
+    "topics": [
+      "multi-tenancy",
+      "isolation",
+      "shuffle sharding",
+      "denial of service"
+    ],
+    "lessons": [
+      "12-production/system-design-production"
+    ],
+    "problem": "Route 53 answers DNS queries: it turns the names of customers' domains into addresses. All customers share its servers, and an attack on one domain can flood them. The team wanted to “build a world-class, 100 percent uptime DNS service using a modest amount of resources”. This is not an AI system. The problem is the one of the gateway: many customers, shared machines, and one of them in trouble.",
+    "turn": "You have 2,048 virtual servers and very many customers. An attack on one customer floods every server that this customer uses. How do you hand out the servers, so that the others hardly notice, without buying each customer their own?",
+    "built": "Each domain gets four of the 2,048: “We then assign every customer domain to a shuffle shard of four virtual name servers.” That gives “a staggering 730 billion possible shuffle shards”. So they can also promise that no domain “will ever share more than two virtual name servers with any other customer domain”.",
+    "happened": "The article describes what the design does in an attack: “the four virtual name servers assigned to that domain will spike in traffic, but no other customer's domain will notice”. It gives no numbers of attacks or of outages.",
+    "surprise": "The machines did not change, only who uses which. With 8 workers and pairs, the article counts 28 combinations, so a problem reaches 1 in 28 customers, “7 times better than regular sharding” with four groups. The article names the condition: the callers must cope with a dead worker, “with retries for example”.",
+    "source": {
+      "title": "Workload isolation using shuffle-sharding",
+      "url": "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/",
+      "date": "2019-12-05",
+      "type": "engineering article"
+    },
+    "as_of": "2019-12-05"
   }
 ]

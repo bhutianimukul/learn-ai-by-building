@@ -1617,9 +1617,17 @@
         {
           "id": "8-building/system-design-building",
           "title": "System design: an extraction service",
-          "build": "Your own design on a blank canvas, then a scoring guide",
-          "status": "planned",
-          "moving": false
+          "build": "Your own design for a service that reads 3,000 invoices a day, on one page. Then the parts that decide whether it works: which invoices a person must see, one key for one debt, and what happens at the end of the month. At the end you score your page.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics",
+            "json-schema",
+            "token-pricing"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         }
       ]
     },

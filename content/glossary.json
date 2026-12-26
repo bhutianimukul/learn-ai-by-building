@@ -1634,6 +1634,14 @@
     "lesson": "11-evals/golden-datasets~the-idea"
   },
   {
+    "id": "golden-signals",
+    "term": "Golden signals",
+    "short": "The four things to watch first in a running service: latency, traffic, errors, and saturation (how full it is).",
+    "example": "p95 of 10.5 s, 2 requests a minute, 0 errors, 1 of 1 machine busy.",
+    "loose": "For an assistant, a wrong answer with status 200 is an error too, and no usual chart shows it.",
+    "lesson": "12-production/project-assistant-in-production~the-idea"
+  },
+  {
     "id": "goodput",
     "term": "Goodput",
     "short": "The answers per second that arrive in time to be useful. Late answers and errors do not count.",
@@ -1941,6 +1949,13 @@
     "short": "The tokens you send in one request: the system prompt, every message so far, and any tool descriptions. You pay for them on every request.",
     "example": "By the stand-in's rough count, a second request that carries the first message, the reply and a new question cost 64 input tokens where the first cost 15.",
     "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "graph-interrupt",
+    "term": "Interrupt (in a graph)",
+    "short": "A pause that a node asks for. The node stops, its question is saved beside the checkpoint, and the node starts again from its first line when the answer comes.",
+    "example": "The refund node asks \"refund 60 euros?\" and stops. A week later another process gives the answer, and only then is the refund paid.",
+    "lesson": "10-agents/langgraph-human-approval~the-idea"
   },
   {
     "id": "inverse-document-frequency",
@@ -2263,6 +2278,13 @@
     "lesson": "0-start/just-enough-numpy"
   },
   {
+    "id": "max-min-fairness",
+    "term": "Max-min fairness",
+    "short": "A way to share a limit: serve the smallest wish first, and divide what is left among the rest.",
+    "example": "24 places, wishes 2, 10 and 30: they get 2, 10 and 12.",
+    "lesson": "12-production/system-design-production~step-1-share-the-limit"
+  },
+  {
     "id": "mcp",
     "term": "MCP (Model Context Protocol)",
     "short": "An open agreement on how AI apps find and use tools and data that other people provide. Each tool is wrapped once, and each app learns the protocol once.",
@@ -2433,6 +2455,13 @@
     "lesson": "9-rag/query-rewriting~the-idea"
   },
   {
+    "id": "multi-tenancy",
+    "term": "Multi-tenancy",
+    "short": "Many customers use one running system and share its parts, and each must see only its own data.",
+    "example": "40 bookkeeping customers, one gateway, one vendor account. Each customer is a tenant.",
+    "lesson": "12-production/system-design-production~the-idea"
+  },
+  {
     "id": "multimodal-model",
     "term": "Multimodal model",
     "short": "A model that takes more than one kind of input, such as text and images, and turns all of it into tokens.",
@@ -2526,6 +2555,13 @@
     "short": "A node is one machine of a Kubernetes cluster. A node pool is a group of equal machines that can grow and shrink.",
     "example": "A pool of machines with one L4 GPU each, at least 2 and at most 3 of them.",
     "lesson": "12-production/kubernetes-for-model-servers~the-idea"
+  },
+  {
+    "id": "noisy-neighbour",
+    "term": "Noisy neighbour",
+    "short": "A customer whose load makes the service slow or unavailable for the others who share it.",
+    "example": "One customer sends 2,000 requests in a minute where 600 fit. Without a rule only 26% of the others' requests get through.",
+    "lesson": "12-production/system-design-production~the-idea"
   },
   {
     "id": "null-hypothesis",
@@ -3698,6 +3734,14 @@
     "lesson": "12-production/prompt-and-semantic-caching~the-idea"
   },
   {
+    "id": "semantic-conflict",
+    "term": "Semantic conflict",
+    "short": "Two changes that merge without a text conflict and still do not work together, because one changes something that the other relies on.",
+    "example": "One branch makes total() return euros, the other compares total() with 5000 cents. Git reports no conflict, and the merged test is red.",
+    "loose": "Also called a logical merge conflict.",
+    "lesson": "10-agents/coding-agents-in-parallel~the-idea"
+  },
+  {
     "id": "semantic-conventions",
     "term": "Semantic conventions",
     "short": "The agreed names for spans and attributes, so that every tool can read every trace. OpenTelemetry publishes them, with a separate set for generative AI.",
@@ -3770,6 +3814,13 @@
     "lesson": "12-production/licences-and-regulation~the-idea"
   },
   {
+    "id": "shuffle-sharding",
+    "term": "Shuffle sharding",
+    "short": "Each customer gets its own small mix of the workers, so that two customers rarely have exactly the same ones.",
+    "example": "8 workers give 28 different pairs. A customer who crashes its pair takes down only those with the same pair.",
+    "lesson": "12-production/system-design-production~step-4-who-falls-with-whom"
+  },
+  {
     "id": "side-channel",
     "term": "Side channel",
     "short": "Information that leaves a system through something other than its content, such as a count, an error message, a score or the time taken.",
@@ -3833,6 +3884,13 @@
     "example": "99.5% of requests answered within 10 seconds, over 30 days.",
     "loose": "People also say SLA. That is a contract with a customer, with a penalty when it is missed.",
     "lesson": "12-production/alerts-worth-waking-for~the-idea"
+  },
+  {
+    "id": "smoke-test",
+    "term": "Smoke test",
+    "short": "A few quick checks of a new release before it takes any traffic. They show that it is badly broken, not that it is good.",
+    "example": "Ask a new release four questions that it must pass. One wrong answer, and it gets no traffic.",
+    "lesson": "12-production/project-assistant-in-production~two-locks-for-the-next-release"
   },
   {
     "id": "smoothing",
@@ -4593,6 +4651,13 @@
     "example": "Code finds the order number, a model says whether the item was damaged, and code applies the refund policy.",
     "loose": "In other fields the word means any sequence of work. Here it is the opposite of an agent.",
     "lesson": "10-agents/workflow-or-agent~the-idea"
+  },
+  {
+    "id": "git-worktree",
+    "term": "Worktree",
+    "short": "A second working folder of the same git repository, with its own files and its own checked-out branch. History and branches are shared.",
+    "example": "git worktree add ../shop-euros -b euros gives one agent its own copy, while another agent works in ../shop-links.",
+    "lesson": "10-agents/coding-agents-in-parallel~the-idea"
   },
   {
     "id": "zero-shot",
