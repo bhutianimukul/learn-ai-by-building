@@ -6743,7 +6743,8 @@
     "lessons": [
       "12-production/build-or-buy",
       "12-production/gpu-serving-and-autoscaling",
-      "7-inference/prefill-and-decode"
+      "7-inference/prefill-and-decode",
+      "7-inference/continuous-batching"
     ]
   },
   {
@@ -8420,7 +8421,8 @@
       "3-transformer/scaling-and-the-causal-mask",
       "2-language-models/rnns-and-lstms",
       "3-transformer/multi-head-attention",
-      "3-transformer/the-mlp-block"
+      "3-transformer/the-mlp-block",
+      "4-architectures/why-attention-is-expensive"
     ]
   },
   {
@@ -9833,7 +9835,8 @@
     "adds": "Ready-made splitters, including ones for groups and for time.",
     "date": "2026-12-26",
     "lessons": [
-      "1-neural-networks/overfitting-and-splits"
+      "1-neural-networks/overfitting-and-splits",
+      "5-training/test-set-leakage"
     ]
   },
   {
@@ -11872,6 +11875,138 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "5-training/format-and-coverage"
+    ]
+  },
+  {
+    "id": "ouyang-instructgpt",
+    "title": "Ouyang et al.: Training language models to follow instructions with human feedback (InstructGPT)",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The whole recipe with its numbers. Read section 3 for the three steps, section 5.2 on whose preferences these are, and appendix E.7 on the strength of the penalty.",
+    "date": "2022-03-04",
+    "lessons": [
+      "6-post-training/rlhf"
+    ]
+  },
+  {
+    "id": "gao-reward-overoptimization",
+    "title": "Gao et al.: Scaling Laws for Reward Model Overoptimization",
+    "url": "https://arxiv.org/abs/2210.10760",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Experiment 1 of this lesson with real language models: a fixed reward model plays the raters, so the true result can be measured. We read the abstract.",
+    "date": "2022-10-19",
+    "lessons": [
+      "6-post-training/rlhf"
+    ]
+  },
+  {
+    "id": "christiano-human-preferences",
+    "title": "Christiano et al.: Deep reinforcement learning from human preferences",
+    "url": "https://arxiv.org/abs/1706.03741",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same idea five years before InstructGPT, on games and simulated robots: learn the goal from comparisons of short clips. We read the abstract.",
+    "date": "2017-06-12",
+    "lessons": [
+      "6-post-training/rlhf"
+    ]
+  },
+  {
+    "id": "flashattention-paper",
+    "title": "Dao et al.: FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "url": "https://arxiv.org/abs/2205.14135",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Shows that moving data, not arithmetic, was the slow part. Section 3.1 is Step 4 and the blocks exercise of this lesson, done for a GPU.",
+    "date": "2022",
+    "lessons": [
+      "4-architectures/why-attention-is-expensive"
+    ]
+  },
+  {
+    "id": "anyscale-continuous-batching",
+    "title": "Anyscale: How continuous batching enables 23x throughput in LLM inference",
+    "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+    "kind": "article",
+    "cost": "free",
+    "adds": "The clearest pictures of both schedules, and a benchmark with its full recipe. Written by a company that sells serving software.",
+    "date": "2023-06-22",
+    "lessons": [
+      "7-inference/continuous-batching"
+    ]
+  },
+  {
+    "id": "orca-paper",
+    "title": "Yu et al.: Orca, A Distributed Serving System for Transformer-Based Generative Models",
+    "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that introduced scheduling pass by pass. The abstract alone states the problem better than most articles.",
+    "date": "2022",
+    "lessons": [
+      "7-inference/continuous-batching"
+    ]
+  },
+  {
+    "id": "sarathi-serve-paper",
+    "title": "Agrawal et al.: Sarathi-Serve",
+    "url": "https://arxiv.org/abs/2403.02310",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to let newcomers in without making the others pause: prompts in pieces, and a schedule around the running answers.",
+    "date": "2024",
+    "lessons": [
+      "7-inference/continuous-batching"
+    ]
+  },
+  {
+    "id": "lewis-test-train-overlap",
+    "title": "Lewis et al.: Question and Answer Test-Train Overlap in Open-Domain Question Answering Datasets",
+    "url": "https://arxiv.org/abs/2008.02637",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Table 4 takes the scores of well-known models apart: questions with a copy in training, and questions without. The idea of Step 2, on real test sets.",
+    "date": "2020-08-06",
+    "lessons": [
+      "5-training/test-set-leakage"
+    ]
+  },
+  {
+    "id": "kapoor-leakage",
+    "title": "Kapoor and Narayanan: Leakage and the Reproducibility Crisis in ML-based Science",
+    "url": "https://arxiv.org/abs/2207.07048",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Eight types of leakage with examples from 17 fields, and a form to fill in before you publish a score.",
+    "date": "2022",
+    "lessons": [
+      "5-training/test-set-leakage"
+    ]
+  },
+  {
+    "id": "sklearn-common-pitfalls",
+    "title": "scikit-learn: Common pitfalls and recommended practices",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Leaks that come from preparing the data before the split, with short code that shows the wrong and the right way.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "5-training/test-set-leakage"
+    ]
+  },
+  {
+    "id": "elangovan-leakage",
+    "title": "Elangovan et al.: Memorization vs. Generalization, Quantifying Data Leakage in NLP Performance Evaluation",
+    "url": "https://arxiv.org/abs/2102.01818",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Measures copies between training and test in public language datasets, for example for finding names. We read the abstract.",
+    "date": "2021-02-03",
+    "lessons": [
+      "5-training/test-set-leakage"
     ]
   }
 ]

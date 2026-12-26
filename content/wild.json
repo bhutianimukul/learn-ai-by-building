@@ -1598,7 +1598,8 @@
     ],
     "lessons": [
       "12-production/cicd-canary-and-rollback",
-      "12-production/the-feedback-loop"
+      "12-production/the-feedback-loop",
+      "6-post-training/rlhf"
     ],
     "problem": "In April 2025 OpenAI had an update of GPT-4o ready. Its offline evaluations “generally looked good”, and the A/B tests “seemed to indicate that the small number of users who tried the model liked it”. Some expert testers had said that its behaviour “felt” slightly off.",
     "built": "They shipped it. The rollout started on Thursday 24 April and was complete on Friday 25 April. The company watched early usage and user feedback over the next two days.",

@@ -1214,6 +1214,14 @@
     "lesson": "0-start/context-window-and-limits~the-idea"
   },
   {
+    "id": "continuous-batching",
+    "term": "Continuous batching",
+    "short": "A model server decides before every pass who is in the batch. Finished requests leave at once, and waiting ones take their places. Also called iteration-level scheduling.",
+    "example": "Eight requests of mixed length on three seats took 13 passes instead of 20.",
+    "loose": "Also called dynamic batching, a name that is used for collecting requests before a fixed batch as well. Ask when a new request may join.",
+    "lesson": "7-inference/continuous-batching~when-may-the-next-one-sit-down"
+  },
+  {
     "id": "contrastive-learning",
     "term": "Contrastive learning",
     "short": "Training on pairs that belong together: the model is nudged so that each text scores higher with its true partner than with the other texts in the batch.",
@@ -2431,6 +2439,13 @@
     "example": "An answer that quotes the paragraph of the policy it relied on.",
     "loose": "Used as “it won't make things up”. Ask which sources, and who checks that the source says so.",
     "lesson": "0-start/follow-an-ai-conversation~eleven-loose-words-and-what-to-ask-back"
+  },
+  {
+    "id": "group-split",
+    "term": "Group split",
+    "short": "Dividing data into training and test so that related rows (copies, one customer, one ticket) all land on the same side. The groups are dealt out, not the rows.",
+    "example": "400 rows from 100 originals: split by row, a look-up model scores 98%. Split by group, 56%.",
+    "lesson": "5-training/test-set-leakage~step-3-split-by-group"
   },
   {
     "id": "guardrail",
@@ -4061,6 +4076,14 @@
     "lesson": "0-start/tokens-and-cost~the-idea"
   },
   {
+    "id": "reward-overoptimization",
+    "term": "Over-optimisation (of a reward model)",
+    "short": "Training so hard against a learned reward that the number rises while the results get worse. The model has moved to answers the reward model was never tested on.",
+    "example": "Without a leash the writer repeats a friendly phrase six times: reward 6.38, but raters like the starting writer better.",
+    "loose": "",
+    "lesson": "6-post-training/rlhf~break-it"
+  },
+  {
     "id": "overfitting",
     "term": "Overfitting",
     "short": "Fitting the examples you looked at instead of the task, so the score on those examples is much higher than on new ones.",
@@ -4533,6 +4556,13 @@
     "lesson": "1-neural-networks/time-series~exercise-a-range-instead-of-a-number"
   },
   {
+    "id": "preemption",
+    "term": "Preemption",
+    "short": "Taking a running request out of the batch because something else needs its place or memory. It continues later, often by reading everything again.",
+    "example": "vLLM does it when the KV caches of all requests no longer fit. The user sees a pause in the middle of the answer.",
+    "lesson": "7-inference/continuous-batching~a-seat-costs-memory"
+  },
+  {
     "id": "preference-pair",
     "term": "preference pair",
     "short": "One input with two answers, one marked as better. Some training methods learn from such pairs.",
@@ -4771,6 +4801,14 @@
     "example": "A table of 60 numbers and 200 games are enough for the shortest route on a small map.",
     "loose": "",
     "lesson": "6-post-training/rl-a-small-game~the-idea"
+  },
+  {
+    "id": "quadratic-growth",
+    "term": "Quadratic growth",
+    "short": "The cost grows with the square of the size: twice the size costs four times as much, ten times the size a hundred times.",
+    "example": "Attention scores: 1,000 tokens make a million pairs, 2,000 tokens four million.",
+    "loose": "People say \"attention is quadratic\" and mean the time, the memory, or both. The memory for the score table can be avoided, the time cannot.",
+    "lesson": "4-architectures/why-attention-is-expensive~two-kinds-of-work"
   },
   {
     "id": "quality-bar",
@@ -5302,11 +5340,27 @@
     "lesson": "6-post-training/rl-rewards-and-policies~break-it"
   },
   {
+    "id": "reward-model",
+    "term": "Reward model",
+    "short": "A model that gives any answer one number, trained so that answers people preferred get the higher number.",
+    "example": "A gets 1.5 and B 0.5: the model gives A a 73% chance of being preferred.",
+    "loose": "",
+    "lesson": "6-post-training/rlhf~the-idea"
+  },
+  {
     "id": "ridge",
     "term": "Ridge regression",
     "short": "Linear regression with a price on large weights: the squared weights, times a penalty, are added to the loss.",
     "example": "A penalty of 1 turned the weights 15.8 and −3.6 into 0.10 and 0.35.",
     "lesson": "1-neural-networks/linear-regression~exercise-put-a-price-on-large-weights"
+  },
+  {
+    "id": "rlhf",
+    "term": "RLHF (reinforcement learning from human feedback)",
+    "short": "Training a model on what people prefer: people compare answers, a reward model learns from the comparisons, and the model is trained to score well with it.",
+    "example": "Raters pick the better of two answers. Later no rater is needed for each answer: the reward model scores it.",
+    "loose": "Often used for any tuning on preferences, also without a reward model or without people.",
+    "lesson": "6-post-training/rlhf~the-idea"
   },
   {
     "id": "rms-scaling",
@@ -5988,6 +6042,13 @@
     "lesson": "0-start/run-a-tiny-model~no-memory"
   },
   {
+    "id": "static-batching",
+    "term": "Static batching",
+    "short": "A model server fills its batch, runs until the longest answer is finished, and only then takes new requests.",
+    "example": "Answers of 2, 9 and 3 tokens keep three seats busy for 9 passes. 13 of the 27 places stay empty.",
+    "lesson": "7-inference/continuous-batching~when-may-the-next-one-sit-down"
+  },
+  {
     "id": "status-code",
     "term": "Status code",
     "short": "The three-digit number at the start of every HTTP response. 200 means the request was processed. 4xx means the request was at fault, 5xx that the server was.",
@@ -6261,6 +6322,13 @@
     "example": "With a threshold of 0.6 the commit classifier keeps 17 of its 24 answers and passes 7 on. At 0.9 it keeps 8, all of them right.",
     "loose": "Also called a confidence threshold.",
     "lesson": "8-building/when-not-to-use-an-llm~step-3-the-layers"
+  },
+  {
+    "id": "tiling",
+    "term": "Tiling (blocks)",
+    "short": "Cutting a large calculation into blocks that fit into a small, fast memory, and merging the partial results.",
+    "example": "FlashAttention reads keys and values block by block and never stores the whole table of attention scores in the GPU's main memory.",
+    "lesson": "4-architectures/why-attention-is-expensive~in-blocks-when-one-row-is-too-long"
   },
   {
     "id": "time-horizon",

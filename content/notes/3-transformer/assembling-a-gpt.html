@@ -1,0 +1,30 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of assembling a GPT. Ids of shape T pick rows of E, plus rows of P, giving T by d. Blocks of attention and feed-forward keep T by d. A final norm and the table U give T by 20 scores. Our model has 4,080 numbers: E 240, P 144, two blocks of 1,728, U 240. One block has 12 times d squared. Only P limits the length. The prefix test finds a missing mask.">
+  <text x="20" y="42" font-size="30">A GPT, end to end</text>
+  <path class="ink hl" d="M18 52 C80 58 170 48 250 54"/>
+  <text x="20" y="84" font-size="18" class="soft">letters in, 20 scores per letter out</text>
+
+  <text x="20" y="130" font-size="21">ids</text><text x="330" y="130" font-size="21">(T)</text>
+  <text x="20" y="166" font-size="21">E[id] + P[place]</text><text x="330" y="166" font-size="21">(T, d)</text>
+  <text x="20" y="202" font-size="21">x + attention(norm x)</text><text x="330" y="202" font-size="21">(T, d)</text>
+  <text x="20" y="238" font-size="21">x + feed_forward(norm x)</text><text x="330" y="238" font-size="21">(T, d)</text>
+  <path class="ink" d="M286 186 C300 190 300 236 286 242"/>
+  <text x="38" y="264" font-size="17" class="soft">one block. repeat it. the shape never changes.</text>
+  <text x="20" y="302" font-size="21">final norm, then U</text><text x="330" y="302" font-size="21">(T, 20)</text>
+  <text x="20" y="338" font-size="21">softmax of the last row</text><text x="330" y="338" font-size="21">next letter</text>
+
+  <text x="20" y="390" font-size="21">where the numbers are</text>
+  <text x="38" y="418" font-size="18">E 240    P 144    blocks 2 × 1,728    U 240</text>
+  <text x="38" y="444" font-size="18">= 4,080.   GPT-2 small: 124,439,808</text>
+  <text x="38" y="470" font-size="18">one block = 12 × d².   d × 2 → block × 4</text>
+  <path class="ink hl" d="M36 478 Q100 484 170 476"/>
+
+  <text x="20" y="520" font-size="21">who does what</text>
+  <text x="38" y="548" font-size="18">only attention reads across rows</text>
+  <text x="38" y="574" font-size="18">only P limits the length of the text</text>
+
+  <text x="20" y="622" font-size="21">test it before you train it</text>
+  <text x="38" y="650" font-size="18">loss of a new model ≈ log(20) = 2.996</text>
+  <text x="38" y="676" font-size="18">more letters at the end must not change</text>
+  <text x="38" y="700" font-size="18">the scores of the letters before</text>
+  <text x="20" y="730" font-size="16" class="soft">random numbers here: nothing is learned yet.</text>
+</svg>

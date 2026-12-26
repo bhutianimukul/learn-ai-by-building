@@ -959,9 +959,17 @@
         {
           "id": "3-transformer/assembling-a-gpt",
           "title": "Assembling a GPT",
-          "build": "Embeddings, blocks and the output head as one forward pass, with a shape printed at every step",
-          "status": "planned",
-          "moving": false
+          "build": "A whole GPT as one forward pass. Two tables at the entrance, a stack of blocks, one table at the exit, and the shape printed at every step.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "embedding",
+            "softmax",
+            "parameters"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "3-transformer/training-microgpt",
