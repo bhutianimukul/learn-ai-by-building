@@ -104,7 +104,7 @@ Think of a log file whose lines were written by several threads with no timestam
   <path class="ink" d="M260 34 L330 34 M260 58 L330 58 M260 82 L330 82 M360 34 L430 34 M360 58 L430 58 M360 82 L430 82"/>
   <path class="ink hl" d="M250 28 L250 92 L346 92 L346 28 M340 38 L346 26 L352 38"/>
   <text x="272" y="118" font-size="18">column by column</text>
-  <text x="272" y="140" font-size="15" class="soft">the gap in the middle is the clue</text>
+  <text x="262" y="140" font-size="13.5" class="soft">the gap in the middle is the clue</text>
 </svg>
 </figure>
 
