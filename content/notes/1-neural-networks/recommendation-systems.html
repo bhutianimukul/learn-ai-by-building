@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 730" style="max-width:34rem" role="img" aria-label="Summary of recommendation systems. A guess is average plus user habit plus film habit plus the dot product of tastes. Learn it from known cells: miss, then nudge both sides. Held-out miss: 0.80 for the average, 0.74 with habits, 0.40 with two tastes, 0.57 with ten tastes and no rent. Clicks only: order right 0.49 of the time; with unseen films as zeros 0.67, the same as the most popular list. Two towers: item vectors ahead of time in an index, one search per request, then ranking.">
+  <text x="20" y="42" font-size="30">Learn tastes from the holes</text>
+  <path class="ink hl" d="M18 52 C120 58 260 48 372 54"/>
+
+  <text x="20" y="92" font-size="21">guess =</text>
+  <text x="38" y="122" font-size="18">average + user's habit + film's habit</text>
+  <text x="38" y="150" font-size="18">+ user's tastes · film's tastes</text>
+  <path class="ink hl" d="M50 158 Q150 164 272 157"/>
+
+  <text x="20" y="200" font-size="21">Learn from the known cells only</text>
+  <text x="38" y="230" font-size="17">miss = stars − guess</text>
+  <text x="38" y="256" font-size="17">a ← a + rate × (miss × b − rent × a)</text>
+  <text x="38" y="280" font-size="16" class="soft">and the same for b. too low: turn towards each other.</text>
+
+  <text x="20" y="326" font-size="21">Held-out miss, in stars</text>
+  <text x="38" y="356" font-size="17">the average 0.80 · with habits 0.74</text>
+  <text x="38" y="382" font-size="17">two tastes 0.40 · ten, no rent 0.57</text>
+  <text x="38" y="406" font-size="16" class="soft">ten had only 0.06 on its own ratings.</text>
+
+  <text x="20" y="452" font-size="21">Clicks: how often is the order right?</text>
+  <text x="38" y="482" font-size="17">only ones 0.49, a coin</text>
+  <path class="ink no" d="M34 478 L196 472"/>
+  <text x="38" y="508" font-size="17">unseen films as zeros 0.67</text>
+  <text x="38" y="534" font-size="17">most clicked film first 0.67. measure it!</text>
+
+  <text x="20" y="580" font-size="21">Two towers</text>
+  <text x="38" y="610" font-size="17">items: vectors ahead of time, in an index</text>
+  <text x="38" y="636" font-size="17">request: one user vector, one search, then rank</text>
+  <text x="38" y="660" font-size="16" class="soft">batch negatives: score − log(how often it turns up)</text>
+
+  <text x="20" y="696" font-size="16" class="soft">60 made-up users, 40 films, two planted tastes.</text>
+  <text x="20" y="718" font-size="16" class="soft">no two-tower model was trained.</text>
+</svg>

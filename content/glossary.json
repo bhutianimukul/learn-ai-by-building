@@ -190,6 +190,14 @@
     "lesson": "11-evals/system-design-evals~break-it"
   },
   {
+    "id": "anomaly-detection",
+    "term": "Anomaly detection",
+    "short": "Finding the few values or rows that do not look like the rest, usually without labelled examples of what is wrong.",
+    "example": "Among 336 hours, three faults: a spike, a slow night and an afternoon without traffic.",
+    "loose": "An anomaly is unusual, not necessarily bad: a record sales day is one too.",
+    "lesson": "1-neural-networks/anomaly-detection"
+  },
+  {
     "id": "answer-extraction",
     "term": "Answer extraction",
     "short": "The code that finds the final answer in a reply that also contains working. It is part of the test: a right answer the code cannot find is scored as wrong.",
@@ -2567,6 +2575,14 @@
     "lesson": "9-rag/keyword-search-bm25~step-1-build-the-inverted-index"
   },
   {
+    "id": "isolation-forest",
+    "term": "Isolation forest",
+    "short": "Many trees of random cuts. A point that is alone after few cuts, averaged over the trees, is odd.",
+    "example": "The spike needs 3.6 cuts on average, an ordinary afternoon 12.8.",
+    "loose": "Not a random forest: there are no labels and nobody looks for the best cut.",
+    "lesson": "1-neural-networks/anomaly-detection~detector-2-the-isolation-forest"
+  },
+  {
     "id": "jaccard-index",
     "term": "Jaccard index",
     "short": "How much two sets have in common: the items in both, divided by the items in either.",
@@ -3093,6 +3109,14 @@
     "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
   },
   {
+    "id": "masking-effect",
+    "term": "Masking effect",
+    "short": "One large fault, or many together, change the yardstick so much that faults look normal.",
+    "example": "Next to a reading of one million, a 30 among tens has a z-score of −0.32.",
+    "loose": "Nothing to do with the attention mask of a transformer.",
+    "lesson": "1-neural-networks/anomaly-detection~break-it"
+  },
+  {
     "id": "hook-matcher",
     "term": "Matcher",
     "short": "The part of a hook's settings that says for which tools it runs, by name or pattern.",
@@ -3208,6 +3232,14 @@
     "short": "A loss for numbers: the miss times itself, averaged over the examples. The answer that makes it lowest is the mean.",
     "example": "For 9, 10, 10, 11 and 60, always answering 20 gives 400.4, the lowest possible. Always answering 10 gives 500.4.",
     "lesson": "1-neural-networks/loss-functions~a-loss-is-a-price-list"
+  },
+  {
+    "id": "median-absolute-deviation",
+    "term": "Median absolute deviation (MAD)",
+    "short": "The median of the distances from the median. A measure of spread that a few wild values cannot move.",
+    "example": "10, 11, 9, 10, 90: the distances from 10 are 0, 1, 1, 0 and 80, and their median is 1.",
+    "loose": "",
+    "lesson": "1-neural-networks/anomaly-detection~detector-1-the-z-score"
   },
   {
     "id": "memory-poisoning",
@@ -3457,7 +3489,15 @@
   {
     "id": "negative-sampling",
     "term": "Negative sampling",
-    "short": "Training with a few invented pairs for each real one, so that the model also learns to say no.",
+    "short": "Adding some items that a user did not touch as examples of \"no\", because clicks alone only ever say \"yes\".",
+    "example": "Two unseen films per click lifted the right order from 0.49 to 0.67.",
+    "loose": "",
+    "lesson": "1-neural-networks/recommendation-systems~break-it"
+  },
+  {
+    "id": "negative-sampling-words",
+    "term": "Negative sampling (word vectors)",
+    "short": "Training with a few invented word pairs for each real one, so that the model also learns to say no.",
     "example": "After the real pair (cat, sleeps), draw a random partner such as pours and move the rows of cat and pours apart.",
     "lesson": "2-language-models/embeddings-from-scratch~real-pair-or-invented-pair"
   },
@@ -3503,6 +3543,13 @@
     "short": "The set of equations, one per weight, that say \"every slope of the squared loss is zero\". Solving them gives the best weights of a linear regression.",
     "example": "Three weights give three equations with three unknowns.",
     "lesson": "1-neural-networks/linear-regression~step-3-the-formula-for-many-inputs"
+  },
+  {
+    "id": "text-normalisation",
+    "term": "Normalisation (of text)",
+    "short": "Cleaning text before it is cut into tokens: lower case, accents, different forms of the same character. What it drops, the model never sees.",
+    "example": "BERT's uncased cleaning turns \"Résumé\" into \"resume\". The form NFKC turns 2⁵ into 25.",
+    "lesson": "2-language-models/wordpiece-unigram-and-normalisation~the-idea"
   },
   {
     "id": "normalise",
@@ -4030,6 +4077,13 @@
     "short": "Removing rows that do not qualify before or during the search, so that they never compete for a place in the results.",
     "example": "Documents that Omar may not read are skipped before they are scored, so Omar's own letter comes first.",
     "lesson": "9-rag/access-control~the-idea"
+  },
+  {
+    "id": "pre-tokenization",
+    "term": "Pre-tokenization",
+    "short": "Splitting text into words before a tokenizer cuts them into pieces. No piece crosses a split.",
+    "example": "BERT splits \"you?\" into you and ?. T5 keeps it as one word.",
+    "lesson": "2-language-models/wordpiece-unigram-and-normalisation~pre-tokenization-decides-what-a-piece-can-be"
   },
   {
     "id": "precision-of-an-alarm",
@@ -5955,6 +6009,13 @@
     "lesson": "1-neural-networks/logarithms-and-exponents~predict"
   },
   {
+    "id": "unigram-tokenizer",
+    "term": "Unigram (tokenizer)",
+    "short": "A tokenizer that starts with a very large list of pieces and removes the ones it would miss least. It cuts a word into the pieces whose scores have the highest total.",
+    "example": "t5-small cuts \"unhelpful\" into ▁un, help, ful, with a total score of -28.81.",
+    "lesson": "2-language-models/wordpiece-unigram-and-normalisation~the-idea"
+  },
+  {
     "id": "unit-economics",
     "term": "Unit economics",
     "short": "What one unit of a product earns and costs: one order, one user, one request.",
@@ -5967,6 +6028,13 @@
     "short": "A vector whose length is exactly 1. Dividing a vector by its own length makes it one; this is called normalising.",
     "example": "[3, 4] normalised is [0.6, 0.8]. For two unit vectors, the dot product is the cosine similarity.",
     "lesson": "0-start/embeddings-map"
+  },
+  {
+    "id": "unknown-token",
+    "term": "Unknown token ([UNK])",
+    "short": "The token some tokenizers use for text they have no piece for. In WordPiece one unknown character turns the whole word into it.",
+    "example": "With pieces learned from hug, pug, pun, bun and hugs, the word \"hugz\" becomes [UNK].",
+    "lesson": "2-language-models/wordpiece-unigram-and-normalisation~break-it"
   },
   {
     "id": "unpacking",
@@ -6073,6 +6141,13 @@
     "lesson": "8-building/images-and-files~the-idea"
   },
   {
+    "id": "viterbi",
+    "term": "Viterbi algorithm",
+    "short": "A way to find the best path without trying them all: the best answer for each position is built from the best answers for earlier positions.",
+    "example": "The best cut of 9 letters uses the stored best cuts of the first 0 to 8 letters.",
+    "lesson": "2-language-models/wordpiece-unigram-and-normalisation~code-along"
+  },
+  {
     "id": "vocabulary",
     "term": "Vocabulary",
     "short": "The full list of tokens a tokenizer knows, each with its id. Its length is the vocabulary size.",
@@ -6155,6 +6230,13 @@
     "lesson": "2-language-models/embeddings-from-scratch~a-word-is-known-by-its-neighbours"
   },
   {
+    "id": "wordpiece",
+    "term": "WordPiece",
+    "short": "The way BERT-style models cut words: take the longest known piece from the left, again and again. Pieces that continue a word start with ##.",
+    "example": "all-MiniLM-L6-v2 cuts \"unhelpful\" into un, ##hel, ##pf, ##ul.",
+    "lesson": "2-language-models/wordpiece-unigram-and-normalisation~the-idea"
+  },
+  {
     "id": "worker",
     "term": "Worker",
     "short": "A process that takes a job from a queue, does it, stores the result and takes the next one.",
@@ -6183,6 +6265,14 @@
     "example": "For 64 inputs: 1/√64 = 0.125.",
     "loose": "Also called Glorot initialisation. The full formula is √(2 / (fan-in + fan-out)), which is 1/√n when the two are equal.",
     "lesson": "1-neural-networks/weight-initialisation~the-idea"
+  },
+  {
+    "id": "z-score",
+    "term": "z-score",
+    "short": "How many standard deviations a value lies above or below the mean.",
+    "example": "A latency of 215 ms with a mean of 175.7 and a standard deviation of 38.9 has a z-score of 1.0.",
+    "loose": "",
+    "lesson": "1-neural-networks/anomaly-detection~detector-1-the-z-score"
   },
   {
     "id": "zero-shot",

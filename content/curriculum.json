@@ -601,9 +601,15 @@
         {
           "id": "1-neural-networks/recommendation-systems",
           "title": "Classical ML 8: recommendation systems",
-          "build": "Matrix factorisation on a small ratings table; two-tower retrieval in outline",
-          "status": "planned",
-          "moving": false
+          "build": "Matrix factorisation from scratch. You learn hidden tastes from a half-empty table of ratings, beat a baseline of averages, and see how clicks alone teach a model nothing.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "dot-product"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "1-neural-networks/time-series",

@@ -57,7 +57,8 @@
     "adds": "BPE, WordPiece and Unigram explained and implemented in three matching sections, so you can compare them directly.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "2-language-models/tokenization-bpe"
+      "2-language-models/tokenization-bpe",
+      "2-language-models/wordpiece-unigram-and-normalisation"
     ]
   },
   {
@@ -10042,7 +10043,8 @@
     "adds": "What NFC and NFKC do to a sign, with pictures. Section 1 is enough, and it holds the warning about the forms with a K.",
     "date": "opened 2026-12-26",
     "lessons": [
-      "9-rag/cleaning-and-metadata"
+      "9-rag/cleaning-and-metadata",
+      "2-language-models/wordpiece-unigram-and-normalisation"
     ]
   },
   {
@@ -10857,6 +10859,90 @@
     "date": "2013-10-16",
     "lessons": [
       "2-language-models/embeddings-from-scratch"
+    ]
+  },
+  {
+    "id": "kudo-subword-regularization",
+    "title": "Kudo: Subword Regularization",
+    "url": "https://arxiv.org/abs/1804.10959",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The paper that introduced Unigram, and training on several cuts of the same sentence. Section 3 is short and holds the whole method.",
+    "date": "2018-04-29",
+    "lessons": [
+      "2-language-models/wordpiece-unigram-and-normalisation"
+    ]
+  },
+  {
+    "id": "sentencepiece-repo",
+    "title": "Google: SentencePiece",
+    "url": "https://github.com/google/sentencepiece",
+    "kind": "code",
+    "cost": "free",
+    "adds": "The library behind T5's tokenizer. Read doc/normalization.md for what it does to your text before it cuts.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/wordpiece-unigram-and-normalisation"
+    ]
+  },
+  {
+    "id": "bert-tokenization-py",
+    "title": "Google Research: BERT, tokenization.py",
+    "url": "https://github.com/google-research/bert/blob/master/tokenization.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "One readable file with all three stages: cleaning, splitting, and the longest match you wrote in step 2.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "2-language-models/wordpiece-unigram-and-normalisation"
+    ]
+  },
+  {
+    "id": "isolation-forest-paper",
+    "title": "Liu, Ting and Zhou: Isolation Forest",
+    "url": "https://www.lamda.nju.edu.cn/publication/icdm08b.pdf",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The original ten pages. Algorithms 1 to 3 are Steps 3 and 4 of this lesson, and Figure 4 shows why small samples help.",
+    "date": "2008",
+    "lessons": [
+      "1-neural-networks/anomaly-detection"
+    ]
+  },
+  {
+    "id": "nist-detection-of-outliers",
+    "title": "NIST/SEMATECH e-Handbook: Detection of outliers",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm",
+    "kind": "book",
+    "cost": "free",
+    "adds": "z-scores, their ceiling, the robust version with its limit of 3.5, and masking.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/anomaly-detection"
+    ]
+  },
+  {
+    "id": "sklearn-isolation-forest",
+    "title": "scikit-learn: IsolationForest",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The library version, with its defaults and its reversed sign.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/anomaly-detection"
+    ]
+  },
+  {
+    "id": "sklearn-outlier-detection",
+    "title": "scikit-learn: Novelty and outlier detection",
+    "url": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Outliers inside the training data against novelties after it, and four detectors side by side.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/anomaly-detection"
     ]
   }
 ]
