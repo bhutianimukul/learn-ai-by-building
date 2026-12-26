@@ -1793,9 +1793,15 @@
         {
           "id": "9-rag/citations",
           "title": "Citations",
-          "build": "Answers that quote their chunk ids, and a checker that every citation exists and supports the sentence",
-          "status": "planned",
-          "moving": false
+          "build": "A checker that reads the citations of an answer, tests that each one exists and supports its sentence, and adds them itself when the model does not.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "system-prompt"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "9-rag/saying-i-dont-know",

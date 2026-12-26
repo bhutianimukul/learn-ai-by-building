@@ -5439,5 +5439,101 @@
     "lessons": [
       "10-agents/mcp-3-a-real-server"
     ]
+  },
+  {
+    "id": "agent-skills-specification",
+    "title": "Agent Skills: Specification",
+    "url": "https://agentskills.io/specification",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The open format on one page: the folder, the fields with their limits, and the three levels of loading.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/skills"
+    ]
+  },
+  {
+    "id": "anthropic-agent-skills-overview",
+    "title": "Anthropic: Agent Skills overview",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "When each part of a skill enters the window, with a table of token costs, and what to check before you use a skill from outside.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/skills"
+    ]
+  },
+  {
+    "id": "anthropic-skill-best-practices",
+    "title": "Anthropic: Skill authoring best practices",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Good and vague descriptions side by side, how to split a long skill, and how to test one before you write much.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/skills"
+    ]
+  },
+  {
+    "id": "claude-code-skills",
+    "title": "Claude Code docs: Extend Claude with skills",
+    "url": "https://code.claude.com/docs/en/skills",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every field of the front matter, the budget for the list, what happens after compaction, and a checklist for a skill that does not trigger.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/skills"
+    ]
+  },
+  {
+    "id": "codex-build-skills",
+    "title": "Codex docs: Build skills",
+    "url": "https://learn.chatgpt.com/docs/build-skills",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The same format in another agent, where the list for the model leaves descriptions out by default. Read it before you share a skill between the two.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/skills"
+    ]
+  },
+  {
+    "id": "claude-code-hooks-guide",
+    "title": "Claude Code docs: Automate actions with hooks",
+    "url": "https://code.claude.com/docs/en/hooks-guide",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Ready examples: format after an edit, protect files, log commands. Also how several hooks combine, and what hooks cannot do.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/hooks"
+    ]
+  },
+  {
+    "id": "claude-code-hooks-reference",
+    "title": "Claude Code docs: Hooks reference",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Every event with its input and output. Read \"Exit code output\" and \"Block the action when a hook fails\" before you rely on a hook.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/hooks"
+    ]
+  },
+  {
+    "id": "codex-hooks",
+    "title": "Codex docs: Hooks",
+    "url": "https://learn.chatgpt.com/docs/hooks",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Nearly the same events in another agent, with a table of which tools a hook sees and which it does not.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "10-agents/hooks"
+    ]
   }
 ]

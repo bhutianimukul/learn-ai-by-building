@@ -970,6 +970,13 @@
     "lesson": "10-agents/human-approval~step-1-which-requests-wait"
   },
   {
+    "id": "fail-open",
+    "term": "Fail open",
+    "short": "When a check itself breaks, the action goes ahead. The opposite is fail closed: a broken check stops the action.",
+    "example": "A hook that guards a folder crashes on a typo. The program notes the error and writes the file anyway.",
+    "lesson": "10-agents/hooks~break-it"
+  },
+  {
     "id": "failure-taxonomy",
     "term": "Failure taxonomy",
     "short": "A short list of named ways a system fails, each with a written definition, made from notes on its real outputs.",
@@ -1077,6 +1084,13 @@
     "example": "50,000 rows of 768 float32 numbers take 153.6 MB; as float64 they take 307.2 MB.",
     "loose": "Also called single precision. PyTorch's default; NumPy's default is float64.",
     "lesson": "0-start/just-enough-numpy"
+  },
+  {
+    "id": "front-matter",
+    "term": "Front matter",
+    "short": "A few lines of facts about a file, at its top between two lines of ---. In a skill they hold the name and the description.",
+    "example": "name: refund-reply on one line, and description: Drafts the answer to a customer who asks for money back on the next.",
+    "lesson": "10-agents/skills~the-idea"
   },
   {
     "id": "release-gate",
@@ -1278,6 +1292,14 @@
     "example": "At the fifth question, the history is the four earlier questions and their four replies.",
     "loose": "“The model's memory” usually means this list. It lives in the app, not in the model.",
     "lesson": "0-start/messages~a-chat-is-a-list"
+  },
+  {
+    "id": "hook",
+    "term": "Hook",
+    "short": "Your own code that an agent's program runs at a fixed point, for example before or after every tool. It can block, change or record what happens.",
+    "example": "Before each write_file, a hook looks at the path and refuses anything in the folder migrations.",
+    "loose": "In PyTorch, a hook is a function that runs when a layer has computed its output.",
+    "lesson": "10-agents/hooks~the-idea"
   },
   {
     "id": "human-in-the-loop",
@@ -1581,6 +1603,13 @@
     "short": "The decision to predict the next word from only the last few words, and to ignore everything before them.",
     "example": "A model that looks one word back treats \"saw the\" and \"loved the\" as the same situation, because both end in \"the\".",
     "lesson": "0-start/what-an-llm-is~the-names-for-what-you-built"
+  },
+  {
+    "id": "hook-matcher",
+    "term": "Matcher",
+    "short": "The part of a hook's settings that says for which tools it runs, by name or pattern.",
+    "example": "write_file runs the hook for one tool. * runs it for all of them.",
+    "lesson": "10-agents/hooks~step-2-the-two-fixed-points"
   },
   {
     "id": "matrix-multiplication",
@@ -2158,6 +2187,13 @@
     "lesson": "0-start/run-a-tiny-model~one-call-one-list-of-numbers"
   },
   {
+    "id": "progressive-disclosure",
+    "term": "Progressive disclosure",
+    "short": "Showing a little first and more only when it is needed. With skills: first one line, then the instructions, then further files.",
+    "example": "Thirty skills take 3,000 tokens as lines. One of them is loaded, and 5,000 more come in, not 150,000.",
+    "lesson": "10-agents/skills~the-idea"
+  },
+  {
     "id": "prompt",
     "term": "Prompt",
     "short": "The text you give a model to continue. The model sees it as tokens.",
@@ -2728,6 +2764,14 @@
     "short": "A way to ask whether one of two prompts is better, using only the inputs where they disagree. If they were equally good, each disagreement would be a coin toss; the test gives the chance of a split at least that uneven.",
     "example": "6 to 0 happens with a fair coin 3.1% of the time, so it counts as real at the usual 5% line. 4 to 1 happens 37.5% of the time, so it does not.",
     "lesson": "8-building/prompt-optimisation~the-sign-test-step-by-step"
+  },
+  {
+    "id": "agent-skill",
+    "term": "Skill",
+    "short": "A folder with written instructions for one kind of task. The agent always sees its name, and usually a short description. The full text enters the window only when it is needed.",
+    "example": "A file SKILL.md called refund-reply holds the rules for answering refund requests. The question \"What is the capital of Norway?\" never loads it.",
+    "loose": "Also used for anything an agent is good at.",
+    "lesson": "10-agents/skills~the-idea"
   },
   {
     "id": "sli",
