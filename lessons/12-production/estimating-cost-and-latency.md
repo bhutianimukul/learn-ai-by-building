@@ -67,7 +67,7 @@ Every slider is a guess about a product that does not exist yet. The bars show o
 
 The player builds the same estimate one step at a time, with your settings.
 
-<flow-player flow="one-question" input-from="#envelope" title="One question, then a month of them"></flow-player>
+<flow-player flow="one-question-cost" input-from="#envelope" title="One question, then a month of them"></flow-player>
 
 ## The idea
 

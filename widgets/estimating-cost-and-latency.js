@@ -1,4 +1,4 @@
-// "Estimate cost and latency before building" lesson: the <cost-envelope> and the flow "one-question".
+// "Estimate cost and latency before building" lesson: the <cost-envelope> and the flow "one-question-cost".
 // The arithmetic is copied from code/_lib/envelope.py. If that file changes, change this copy too.
 // No model runs. Prices and the limit are vendors' numbers read on 2026-12-26; the rest are assumptions the reader sets.
 
@@ -171,7 +171,7 @@ class CostEnvelope extends HTMLElement {
   }
 }
 
-/* ---------- flow: one-question ---------- */
+/* ---------- flow: one-question-cost ---------- */
 
 function oneQuestion(input) {
   const state = input ? JSON.parse(input) : fresh();
@@ -243,4 +243,4 @@ function oneQuestion(input) {
 }
 
 if (!customElements.get('cost-envelope')) customElements.define('cost-envelope', CostEnvelope);
-window.LA.flows.register('one-question', oneQuestion);
+window.LA.flows.register('one-question-cost', oneQuestion);

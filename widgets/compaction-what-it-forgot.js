@@ -1,4 +1,4 @@
-// "Compaction 2: test what it forgot": the <forget-lab> and the flow "one-question".
+// "Compaction 2: test what it forgot": the <forget-lab> and the flow "one-fact-kept".
 // The conversation comes from code/_lib/compaction.py, the facts and questions from code/_lib/forget_quiz.py, the files the
 // Python cells use. The first part is the JavaScript twin of forget_quiz.py: planting, the rule-based stand-in that takes the
 // quiz, and the grading. No model runs here.
@@ -145,7 +145,7 @@ class ForgetLab extends HTMLElement {
   tell() { this.dispatchEvent(new Event('input', { bubbles: true })); }
 }
 
-/* ---------- flow: one-question ---------- */
+/* ---------- flow: one-fact-kept ---------- */
 
 const wrap = (text, width) => {
   const lines = [''];
@@ -203,5 +203,5 @@ export function oneQuestion(input, q = Q) {
 
 if (typeof document !== 'undefined') {
   if (!customElements.get('forget-lab')) customElements.define('forget-lab', ForgetLab);
-  window.LA.flows.register('one-question', oneQuestion);
+  window.LA.flows.register('one-fact-kept', oneQuestion);
 }

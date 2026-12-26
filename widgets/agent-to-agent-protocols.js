@@ -244,12 +244,12 @@ function oneTask(input) {
     api.box('shop', sx, sy, w, hh, 'shop’s agent', { sub: shop, on: Boolean(shop), k: 'request' });
     api.box('courier', cx, cy, w, hh, 'courier’s agent', { sub: courier, on: Boolean(courier) && !mark, cls: mark ? `kd-${mark}` : '', k: 'reply' });
     if (ask) {
-      if (n) api.arrow('ask', 96, 73, 96, 175, { on: true, label: ask, lx: 106, ly: 104, anchor: 'start', k: 'request' });
-      else api.arrow('ask', 220, 70, 500, 70, { on: true, label: ask, lx: 360, ly: 60, anchor: 'middle', k: 'request' });
+      if (n) api.arrow('ask', 96, 73, 96, 175, { on: true, label: ask, lx: 10, ly: -20, anchor: 'start', k: 'request' });
+      else api.arrow('ask', 220, 70, 500, 70, { on: true, label: ask, ly: -10, anchor: 'middle', k: 'request' });
     }
     if (back) {
-      if (n) api.arrow('back', 264, 175, 264, 73, { on: true, label: back, lx: 254, ly: 154, anchor: 'end', k: 'reply' });
-      else api.arrow('back', 500, 108, 220, 108, { on: true, label: back, lx: 360, ly: 130, anchor: 'middle', k: 'reply' });
+      if (n) api.arrow('back', 264, 175, 264, 73, { on: true, label: back, lx: -10, ly: 30, anchor: 'end', k: 'reply' });
+      else api.arrow('back', 500, 108, 220, 108, { on: true, label: back, ly: 22, anchor: 'middle', k: 'reply' });
     }
   };
 

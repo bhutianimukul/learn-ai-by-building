@@ -54,7 +54,7 @@ You write the summary. The agent gets the task, your text and the newest message
 
 Choose a question above, and the player follows that one fact.
 
-<flow-player flow="one-question" input-from="#lab" title="One fact, from the conversation to the verdict"></flow-player>
+<flow-player flow="one-fact-kept" input-from="#lab" title="One fact, from the conversation to the verdict"></flow-player>
 
 ## The idea
 
