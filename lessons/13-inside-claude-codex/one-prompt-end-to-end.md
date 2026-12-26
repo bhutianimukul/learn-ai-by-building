@@ -134,7 +134,7 @@ Where in the trace is the proof that the fix works?
   <path class="ink" d="M110 104 L356 104 L356 126 L110 126 Z"/>
   <path class="ink hl" d="M356 104 L382 104 L382 126 L356 126"/>
   <text x="376" y="56" font-size="16" class="soft">only the</text>
-  <text x="392" y="76" font-size="16" class="soft">end is new</text>
+  <text x="376" y="76" font-size="16" class="soft">end is new</text>
 </svg>
 </figure>
 

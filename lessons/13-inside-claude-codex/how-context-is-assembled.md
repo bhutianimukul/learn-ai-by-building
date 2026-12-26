@@ -128,7 +128,7 @@ The root says "Use `make test`". The payments folder says "Use `make test-paymen
   <text x="250" y="110" font-size="18">payments</text>
   <path class="ink hl" d="M60 52 Q80 96 126 98 Q180 102 226 138 M212 136 L228 140 L222 124"/>
   <text x="26" y="154" font-size="17" class="soft">read first</text>
-  <text x="250" y="154" font-size="17" class="soft">read last, so closest to your prompt</text>
+  <text x="250" y="154" font-size="17" class="soft">read last, nearest your prompt</text>
 </svg>
 </figure>
 

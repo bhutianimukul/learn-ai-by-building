@@ -9,4 +9,4 @@ A neural network is a function: tokens go in, a fixed sequence of arithmetic run
 
 A toy case: `next = last + step`. With `step = 1` the model counts 41, 42, 43. Change `step` to 5 and the same code counts 41, 46, 51. Nothing changed but one number.
 
-Nobody types the parameters of a real model in. A training program sets them. A model's size is given as its number of parameters: the tiny network in this course has about 8 million, and the largest open models have hundreds of billions or more. "Large" in "large language model" counts them. Anthropic and OpenAI publish no number for their models.
+Nobody types the parameters of a real model in. A training program sets them. A model's size is given as its number of parameters: the tiny network in this course has about 8 million, and the largest open models have hundreds of billions or more. "Large" in "large language model" counts them. Anthropic and OpenAI publish no number for their closed models.

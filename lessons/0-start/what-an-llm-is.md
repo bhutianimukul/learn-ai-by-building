@@ -610,7 +610,7 @@ Every language model you will use is the thing you just built, with the table re
 - **The interface is the same at every size.** Tokens in, one probability per token out, and a loop around it. That was true of the count tables used in speech recognition decades ago, and it is true of the largest model today.
 - **An LLM is a function with learned parameters.** It is not a database of its training text, not a search engine and not a set of hand-written rules: the parameters were set by a training program, not typed. It answers for inputs it never saw, and it can be fluently wrong.
 - **A copy of the training text is not inside it.** The stories the tiny network was trained on are a text file of 1.92 GB. The network file your browser downloaded is 17 MB, under a hundredth of that.
-- **"Large" is a count of parameters, and the number keeps moving.** For an open model you can count them yourself. Anthropic and OpenAI publish no number for theirs.
+- **"Large" is a count of parameters, and the number keeps moving.** For an open model you can count them yourself. Anthropic and OpenAI publish no number for their closed models.
 - **A product is more than its model.** A chat app can add a search step, tools and fixed instructions around the model. Anthropic's API, for example, lists web search as a tool a model can be given. <claim-tag kind="documented"></claim-tag> A citation you can trust comes from a search step in that software, not from the model's memory. <claim-tag kind="inferred"></claim-tag>
 - **Count tables did not die.** They are small, fast and easy to inspect, and they still turn up where that matters. Go deeper has two current examples.
 
@@ -1063,7 +1063,7 @@ A function that takes the tokens so far and returns a probability for every toke
 It predicts the next word from the previous n − 1 words using counts from a corpus, normalised per row. It fails in two ways. The number of possible contexts grows exponentially with n, so almost all rows are never seen. And it cannot generalise: evidence about one context says nothing about a similar one. Neural models address both by computing the probabilities with a function whose parameters are shared across all contexts.
 
 **What does the "large" in LLM refer to?**
-The number of parameters, the learned numbers the function uses. For open models it is public, from millions to trillions. Anthropic and OpenAI publish no number for theirs.
+The number of parameters, the learned numbers the function uses. For open models it is public, from millions to trillions. Anthropic and OpenAI publish no number for their closed models.
 
 **Is an LLM a database of its training data?**
 No. It is far smaller than its training text, it returns probabilities and not records, and it answers for inputs that were never in the data. It can reproduce some training text, and it can also produce fluent text that no source supports. Give the example of a count table joining `tom loved` and `the red ball`.
