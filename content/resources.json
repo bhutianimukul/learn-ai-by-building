@@ -471,7 +471,8 @@
     "adds": "What you can do with token probabilities from an API, such as a confidence score for a classifier. Archived, and written for older models and an older API.",
     "date": "2023-12-20",
     "lessons": [
-      "0-start/run-a-tiny-model"
+      "0-start/run-a-tiny-model",
+      "1-neural-networks/logarithms-and-exponents"
     ]
   },
   {
@@ -964,7 +965,8 @@
     "lessons": [
       "0-start/embeddings-map",
       "9-rag/semantic-search",
-      "9-rag/brute-force-search"
+      "9-rag/brute-force-search",
+      "9-rag/keyword-vs-semantic"
     ]
   },
   {
@@ -1110,7 +1112,8 @@
     "adds": "Your pipeline in PyTorch, in the last 25 lines of the file: divide the logits by the temperature, cut to top-k, softmax, draw one.",
     "date": "2023-06-14",
     "lessons": [
-      "0-start/sampling"
+      "0-start/sampling",
+      "1-neural-networks/probability"
     ]
   },
   {
@@ -3540,7 +3543,8 @@
     "adds": "Where every part of the formula comes from, by two of its authors. Read sections 3.4 and 3.5 (eight pages) after this lesson; you will recognise your own code.",
     "date": "2009",
     "lessons": [
-      "9-rag/keyword-search-bm25"
+      "9-rag/keyword-search-bm25",
+      "9-rag/keyword-vs-semantic"
     ]
   },
   {
@@ -3602,7 +3606,8 @@
     "lessons": [
       "9-rag/keyword-search-bm25",
       "9-rag/semantic-search",
-      "9-rag/retrieval-metrics"
+      "9-rag/retrieval-metrics",
+      "9-rag/keyword-vs-semantic"
     ]
   },
   {
@@ -4505,7 +4510,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "11-evals/just-enough-statistics",
-      "11-evals/sample-size-and-confidence"
+      "11-evals/sample-size-and-confidence",
+      "1-neural-networks/probability"
     ]
   },
   {
@@ -8994,7 +9000,8 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/brute-force-search",
-      "9-rag/ivf"
+      "9-rag/ivf",
+      "9-rag/product-quantization"
     ]
   },
   {
@@ -9031,7 +9038,8 @@
     "date": "first version 2024-01-16, version 4 of 2025-10-23",
     "lessons": [
       "9-rag/brute-force-search",
-      "9-rag/ivf"
+      "9-rag/ivf",
+      "9-rag/product-quantization"
     ]
   },
   {
@@ -9130,6 +9138,138 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "9-rag/hnsw-2-layers-and-recall"
+    ]
+  },
+  {
+    "id": "goodfellow-dl-probability",
+    "title": "Goodfellow, Bengio and Courville: Deep Learning, chapter 3, Probability and Information Theory",
+    "url": "https://www.deeplearningbook.org/contents/prob.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "The textbook version. Sections 3.3 to 3.8 are this lesson in formal notation; read them with the table of symbols next to you.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/probability"
+    ]
+  },
+  {
+    "id": "seeing-theory-basic",
+    "title": "Seeing Theory: Basic Probability (Brown University)",
+    "url": "https://seeing-theory.brown.edu/basic-probability/index.html",
+    "kind": "tool",
+    "cost": "free",
+    "adds": "Flip a weighted coin and roll a weighted die, and watch the running average settle on the expected value. The next chapter does the same for conditional probability.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/probability"
+    ]
+  },
+  {
+    "id": "g-eval-paper",
+    "title": "Liu et al.: G-Eval, NLG Evaluation using GPT-4 with Better Human Alignment",
+    "url": "https://arxiv.org/abs/2303.16634",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where the expected rating is used for real: a model's score is the sum of each rating times its token probability.",
+    "date": "2023-03-29",
+    "lessons": [
+      "1-neural-networks/probability"
+    ]
+  },
+  {
+    "id": "goodfellow-dl-numerical",
+    "title": "Goodfellow, Bengio and Courville: Deep Learning, chapter 4, Numerical Computation",
+    "url": "https://www.deeplearningbook.org/contents/numerical.html",
+    "kind": "book",
+    "cost": "free",
+    "adds": "Section 4.1 is two pages on overflow, underflow and the softmax fix, by the authors of the standard textbook.",
+    "date": "2016",
+    "lessons": [
+      "1-neural-networks/logarithms-and-exponents"
+    ]
+  },
+  {
+    "id": "3b1b-logarithm-fundamentals",
+    "title": "3Blue1Brown: Logarithm Fundamentals (Lockdown Math 6)",
+    "url": "https://www.3blue1brown.com/lessons/ldm-logarithms",
+    "kind": "video",
+    "cost": "free",
+    "adds": "A slow, live lesson on what logs are and why their rules hold. For when school maths is far away.",
+    "date": "2020-05-05",
+    "lessons": [
+      "1-neural-networks/logarithms-and-exponents"
+    ]
+  },
+  {
+    "id": "pytorch-log-softmax",
+    "title": "PyTorch 2.16 documentation: log_softmax",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.log_softmax.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The library's own warning about doing the softmax and the log in two steps, in three sentences.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/logarithms-and-exponents"
+    ]
+  },
+  {
+    "id": "karpathy-training-recipe",
+    "title": "Karpathy: A Recipe for Training Neural Networks",
+    "url": "https://karpathy.github.io/2019/04/25/recipe/",
+    "kind": "article",
+    "cost": "free",
+    "adds": "A checklist for finding silent training bugs. \"Verify loss @ init\" is the check from this lesson; the others make sense after the rest of module 1.",
+    "date": "2019-04-25",
+    "lessons": [
+      "1-neural-networks/logarithms-and-exponents"
+    ]
+  },
+  {
+    "id": "scipy-logsumexp",
+    "title": "SciPy documentation: logsumexp",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.logsumexp.html",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The library version of the exercise, with weights and with sums along one axis of an array.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "1-neural-networks/logarithms-and-exponents"
+    ]
+  },
+  {
+    "id": "entityquestions-paper",
+    "title": "Sciavolino et al.: Simple Entity-Centric Questions Challenge Dense Retrievers",
+    "url": "https://arxiv.org/abs/2109.08535",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Short questions about people, places and things, on which one trained embedding search falls far behind BM25. Table 1 has the two numbers of the lesson.",
+    "date": "version 3, 2022-02-22",
+    "lessons": [
+      "9-rag/keyword-vs-semantic"
+    ]
+  },
+  {
+    "id": "jegou-product-quantization",
+    "title": "Jégou, Douze and Schmid: Product Quantization for Nearest Neighbor Search",
+    "url": "https://doi.org/10.1109/TPAMI.2010.57",
+    "kind": "paper",
+    "cost": "paid",
+    "adds": "The paper that introduced the method, in a journal of the IEEE. We could check only its title, authors and date.",
+    "date": "2011-01",
+    "lessons": [
+      "9-rag/product-quantization"
+    ]
+  },
+  {
+    "id": "qdrant-quantization",
+    "title": "Qdrant: Quantization",
+    "url": "https://qdrant.tech/documentation/guides/quantization/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Three kinds of compression in one database, a table that says when to use which, and the settings for reading the originals again.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "9-rag/product-quantization"
     ]
   }
 ]

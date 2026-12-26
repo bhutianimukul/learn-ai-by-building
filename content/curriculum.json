@@ -3727,9 +3727,17 @@
         {
           "id": "13-inside-claude-codex/tools-of-a-coding-agent",
           "title": "The tools of a coding agent",
-          "build": "Compare the tool lists and edit formats of both agents",
-          "status": "planned",
-          "moving": true
+          "build": "Both ways to edit a file, side by side. An exact replacement as in Claude Code, a patch reader as in Codex, and the cases in which one refuses while the other changes the wrong line.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "json-schema"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "13-inside-claude-codex/compaction-in-claude-code-and-codex",
