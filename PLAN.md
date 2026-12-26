@@ -129,7 +129,7 @@ One project that grows: question answering over your own documents.
 - [x] `mcp-3-a-real-server` **(m) MCP 3: a real server with the SDK** — build: tools, resources and prompts over stdio · source: MCP Python SDK docs
 - [x] `mcp-4-inspect-and-connect` **(m) MCP 4: Inspector, Claude Code and Codex** — build: test the server with MCP Inspector, then connect it to both coding agents · source: MCP Inspector docs; Claude Code and Codex MCP docs
 - [ ] `mcp-5-remote` **(m) MCP 5: a remote server** — build: Streamable HTTP, authentication and deployment · source: MCP specification 2026-07-28, transports and authorization
-- [ ] `mcp-6-a-useful-one` **(m) MCP 6: a useful server** — build: a server over your notes or a public API with good errors, paging and small results · source: Anthropic, Writing effective tools for agents (2025)
+- [x] `mcp-6-a-useful-one` **(m) MCP 6: a useful server** — build: a server over your notes or a public API with good errors, paging and small results · source: Anthropic, Writing effective tools for agents (2025)
 - [x] `mcp-7-security` **(m) MCP 7: security** — build: poison a tool description, watch the attack work, then apply least privilege and review · source: MCP security best practices; OWASP Top 10 for Agentic Applications
 - [ ] `mcp-8-old-against-new` **(m) MCP 8: old against new** — build: migrate a 2025-06-18 server to 2026-07-28 and write a checklist for spotting outdated tutorials · source: MCP changelog 2026-07-28
 - [x] `mcp-9-when-not-to` **(m) MCP 9: when not to use MCP** — build: the same capability as a function, a CLI, a skill and an MCP server; count tokens and moving parts · source: Anthropic skills docs

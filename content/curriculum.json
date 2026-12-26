@@ -2371,9 +2371,17 @@
         {
           "id": "10-agents/mcp-6-a-useful-one",
           "title": "MCP 6: a useful server",
-          "build": "A server over your notes or a public API with good errors, paging and small results",
-          "status": "planned",
-          "moving": true
+          "build": "A server over 27 company notes that a model can use well. Short search hits, a page cursor that needs no memory on the server, errors that name the next step, and a limit at the door. Then the count: 7 calls against 34 for the same four questions.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "tool-calling-basics",
+            "agent-loop",
+            "context-window"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/mcp-7-security",

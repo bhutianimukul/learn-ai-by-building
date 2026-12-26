@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of MCP 6: move the work from the model into the server. Four questions over 27 notes: a thin server with list and get needed 34 calls and 9,072 tokens of results, a useful one with search and read needed 7 calls and 1,336. A hit holds the note, the section, the date and a short text. The cursor holds the position and a mark of the query, so the server stores nothing, and a cursor for another query is refused. An error names the next call. Every result is weighed at the door, and a wrapper must copy the signature with functools.wraps. The protocol pages tools/list only, never your results, and an empty string is a valid cursor.">
+  <text x="20" y="42" font-size="29">Let the server do the searching</text>
+  <path class="ink hl" d="M18 52 C110 58 270 48 392 54"/>
+
+  <text x="20" y="94" font-size="18" class="soft">four questions, 27 notes</text>
+  <text x="20" y="126" font-size="20">thin: list, get</text>       <text x="210" y="126" font-size="20">34 calls</text>  <text x="320" y="126" font-size="20">9,072 tokens</text>
+  <text x="20" y="156" font-size="20">useful: search, read</text>  <text x="210" y="156" font-size="20">7 calls</text>   <text x="320" y="156" font-size="20">1,336 tokens</text>
+  <text x="20" y="182" font-size="15" class="soft">but its definitions cost more: 194 against 72, on every request</text>
+
+  <text x="20" y="232" font-size="21">1  a hit leads somewhere</text>
+  <text x="48" y="260" font-size="17">note + section + date + the best sentence</text>
+
+  <text x="20" y="306" font-size="21">2  the cursor carries the memory</text>
+  <text x="48" y="336" font-size="18">position : mark(query)</text>
+  <path class="ink" d="M236 330 L272 330 M262 324 L273 330 L262 336"/>
+  <text x="284" y="336" font-size="17">server stores nothing</text>
+  <text x="48" y="362" font-size="17">other query? refuse it. a bare "3" gave</text>
+  <text x="48" y="386" font-size="17">0 of 3 refunds, and no error</text>
+  <path class="ink no" d="M44 380 L252 388"/>
+
+  <text x="20" y="432" font-size="21">3  an error names the next call</text>
+  <text x="48" y="460" font-size="17">"Did you mean leave-policy?"</text>
+  <text x="48" y="484" font-size="15" class="soft">a long note is no error: send the list of its sections</text>
+
+  <text x="20" y="530" font-size="21">4  weigh everything at the door</text>
+  <text x="48" y="558" font-size="17">too big: say how big, and how to ask for less</text>
+  <text x="48" y="582" font-size="17">@functools.wraps, or 2 tools become 1</text>
+
+  <path class="ink" d="M20 610 L460 610"/>
+  <text x="20" y="642" font-size="19">MCP pages tools/list. never your results.</text>
+  <text x="20" y="670" font-size="19">nextCursor "" is NOT the end. missing is.</text>
+  <text x="20" y="698" font-size="19">smallest text is not cheapest: more calls</text>
+  <text x="20" y="738" font-size="15" class="soft">our own MiniServer, calls written by us, tokens = characters / 4</text>
+</svg>
