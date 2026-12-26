@@ -2406,9 +2406,17 @@
         {
           "id": "10-agents/checkpoints-and-resuming",
           "title": "Long-running 1: checkpoints and resuming",
-          "build": "Save state after every step and resume a killed run",
-          "status": "planned",
-          "moving": false
+          "build": "An agent run that survives being killed at any moment. It saves after every step, goes on in a new process, and refunds the customer once, tested by killing it at all 18 moments where it can die.",
+          "status": "written",
+          "moving": false,
+          "minutes": 19,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics",
+            "messages-list"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "10-agents/permissions",
