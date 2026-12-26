@@ -3002,9 +3002,15 @@
         {
           "id": "11-evals/arenas-and-elo",
           "title": "Arenas and Elo",
-          "build": "Elo from pairwise votes, by hand, and what an arena rank can and cannot tell you",
-          "status": "planned",
-          "moving": true
+          "build": "A small arena leaderboard from pairwise votes. A formula that turns a rating gap into a win rate, Elo ratings that move after each vote, one fit over all votes at once, and a rank with an honest spread.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "reading-a-benchmark-claim"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "11-evals/why-benchmarks-break",
