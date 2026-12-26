@@ -1404,9 +1404,15 @@
         {
           "id": "6-post-training/policy-gradients",
           "title": "RL basics 3: policy gradients",
-          "build": "REINFORCE on the bandit and the grid, with a baseline",
-          "status": "planned",
-          "moving": false
+          "build": "REINFORCE on the bandit and on the grid. No table of values: a policy made of scores, and one rule that makes well-paid actions more likely, with and without a baseline.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "softmax"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "6-post-training/rlhf",

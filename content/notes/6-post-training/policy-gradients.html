@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of RL basics 3. The policy is a list of scores; softmax makes chances; draw one. Push equals step times reward minus baseline. The action taken gets push times 1 minus its chance, the others lose push times their chance. The baseline leaves the average push at plus 0.05 and changes the noise: 0.354 without, 0.230 with, 2.638 when 5 is added to every reward. With rewards 1 and 2 and no baseline 22 of 30 runs find the best style, with a baseline 30 of 30. Step 2 leaves 6 of 30 stuck. On the grid every move is judged by its return; all 12 learners take the safe 10-move route, not the 6-move one.">
+  <text x="20" y="42" font-size="28">Paid better than usual? Do it more.</text>
+  <path class="ink hl" d="M18 52 C120 59 300 48 440 55"/>
+
+  <text x="20" y="96" font-size="20">scores → softmax → chances → draw one</text>
+  <text x="38" y="120" font-size="16" class="soft">the draw is the exploring. no epsilon.</text>
+
+  <text x="20" y="166" font-size="21">push = step × (reward − baseline)</text>
+  <path class="ink hl" d="M18 175 Q170 182 330 174"/>
+  <text x="38" y="204" font-size="18">action taken: + push × (1 − its chance)</text>
+  <text x="38" y="230" font-size="18">every other: − push × its own chance</text>
+  <text x="38" y="256" font-size="16" class="soft">0, 0, 0 with push 0.3 → −0.1, −0.1, +0.2</text>
+
+  <text x="20" y="304" font-size="21">What a baseline changes</text>
+  <text x="38" y="332" font-size="18">average push: +0.05, always the true slope</text>
+  <text x="38" y="358" font-size="18">noise: 0.354 without, 0.230 with</text>
+  <text x="38" y="384" font-size="18">5 added to every reward: 2.638</text>
+
+  <text x="20" y="432" font-size="21">Rewards 1 and 2 in place of 0 and 1</text>
+  <text x="38" y="460" font-size="18">no baseline: 22 of 30 find the best</text>
+  <text x="38" y="486" font-size="18">with baseline: 30 of 30</text>
+
+  <text x="20" y="534" font-size="21">Bigger step, faster?</text>
+  <path class="ink no" d="M16 528 L208 522"/>
+  <text x="38" y="562" font-size="18">step 2: 6 of 30 stuck on a worse style</text>
+  <text x="38" y="586" font-size="16" class="soft">it makes its own data. a bad step spoils both.</text>
+
+  <text x="20" y="634" font-size="21">Many moves: play first, then look back</text>
+  <text x="38" y="662" font-size="18">return = reward + 0.9 × what came after</text>
+  <text x="38" y="688" font-size="18">baseline = usual return on that square</text>
+  <text x="38" y="714" font-size="18">12 of 12 take the safe route: 10 moves, not 6</text>
+
+  <text x="20" y="760" font-size="18">LLM: −(reward − baseline) × log p(token)</text>
+  <path class="ink hl" d="M18 769 Q190 776 356 768"/>
+</svg>

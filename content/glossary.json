@@ -2448,6 +2448,13 @@
     "lesson": "5-training/test-set-leakage~step-3-split-by-group"
   },
   {
+    "id": "grouped-query-attention",
+    "term": "Grouped-query attention (GQA)",
+    "short": "Attention in which several query heads share one set of keys and values. The KV cache gets smaller, the number of scores stays the same.",
+    "example": "Mistral 7B has 32 query heads and 8 heads for keys and values, so its cache is a quarter of the full size.",
+    "lesson": "4-architectures/grouped-query-attention~questions-are-cheap-notes-are-not"
+  },
+  {
     "id": "guardrail",
     "term": "Guardrail",
     "short": "A check that runs in the request, before the user sees the reply, and can stop it. It has to be fast and almost never wrong about good replies.",
@@ -3733,6 +3740,13 @@
     "example": "A question and 3 rewordings make 4 searches and one joined list.",
     "loose": "With reciprocal rank fusion as the join it is also called RAG-Fusion.",
     "lesson": "9-rag/query-rewriting~the-idea"
+  },
+  {
+    "id": "multi-query-attention",
+    "term": "Multi-query attention (MQA)",
+    "short": "The extreme form of sharing: all query heads of a layer use one single set of keys and values.",
+    "example": "With 32 query heads the KV cache is 32 times smaller than in ordinary multi-head attention.",
+    "lesson": "4-architectures/grouped-query-attention~questions-are-cheap-notes-are-not"
   },
   {
     "id": "multi-tenancy",
@@ -6737,6 +6751,13 @@
     "short": "Write a row under its id: insert it if it is new, replace it if it exists. Doing it twice changes nothing more.",
     "example": "index.upsert(\"refund-policy#1\", vector, text, meta) works on the first night and on every later one.",
     "lesson": "9-rag/keeping-an-index-in-sync~the-idea"
+  },
+  {
+    "id": "uptraining",
+    "term": "Uptraining",
+    "short": "Changing the structure of a trained model and then training it a little more, so that it adapts.",
+    "example": "The GQA paper averaged key and value heads and then trained for 5% of the original steps.",
+    "lesson": "4-architectures/grouped-query-attention~break-it"
   },
   {
     "id": "usage",

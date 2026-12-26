@@ -12008,5 +12008,41 @@
     "lessons": [
       "5-training/test-set-leakage"
     ]
+  },
+  {
+    "id": "gqa-paper",
+    "title": "Ainslie et al.: GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+    "url": "https://arxiv.org/abs/2305.13245",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The idea, the averaging and the 5% of extra training in a few pages. Figure 6 shows the time for each number of groups, and the limitations are stated plainly.",
+    "date": "2023-05-22",
+    "lessons": [
+      "4-architectures/grouped-query-attention"
+    ]
+  },
+  {
+    "id": "mqa-paper",
+    "title": "Shazeer: Fast Transformer Decoding: One Write-Head is All You Need",
+    "url": "https://arxiv.org/abs/1911.02150",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Where sharing began: one set of keys and values for all heads. Read it for the reason, which is reading from memory and not arithmetic.",
+    "date": "2019-11-06",
+    "lessons": [
+      "4-architectures/grouped-query-attention"
+    ]
+  },
+  {
+    "id": "hf-modeling-llama",
+    "title": "Hugging Face Transformers: modeling_llama.py",
+    "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/llama/modeling_llama.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "GQA in code that people run. Look at repeat_kv and at the sizes of k_proj and v_proj.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "4-architectures/grouped-query-attention"
+    ]
   }
 ]
