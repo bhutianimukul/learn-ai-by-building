@@ -1334,9 +1334,13 @@
         {
           "id": "6-post-training/rl-a-small-game",
           "title": "RL basics 2: a small game solved by code",
-          "build": "Q-learning on a grid world",
-          "status": "planned",
-          "moving": false
+          "build": "Q-learning on a grid of 20 squares. A table of numbers, one update rule and 200 games turn blind wandering into the shortest route, checked over 100 seeds.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "6-post-training/policy-gradients",
