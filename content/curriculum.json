@@ -1921,10 +1921,18 @@
         },
         {
           "id": "9-rag/a-dedicated-vector-database",
-          "title": "A dedicated database: Qdrant",
-          "build": "The same data and queries in Qdrant; collections, payloads, quantization",
-          "status": "planned",
-          "moving": true
+          "title": "A dedicated vector database: Qdrant",
+          "build": "Turn the handbook's rows into points, write the requests that store, filter and compress them, and find the two requests that go wrong without an error.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "embedding",
+            "cosine-similarity",
+            "api-request"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "9-rag/when-postgres-is-enough",

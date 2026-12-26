@@ -209,6 +209,17 @@
     }
   },
   {
+    "date": "2026-12-21",
+    "title": "Qdrant 1.21.0",
+    "what": "Adds per-shard rescoring, which reads fewer original vectors. The docs say that collections created on 1.21 or later use it by default.",
+    "why": "Recall can drop when an older collection is switched to it. The docs advise raising oversampling.",
+    "solidity": "Shipped",
+    "lessons": [
+      "9-rag/a-dedicated-vector-database"
+    ],
+    "source": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0"
+  },
+  {
     "date": "2026-12-15",
     "title": "OpenAI closes self-serve fine-tuning",
     "what": "OpenAI's deprecations page says its self-serve fine-tuning API and dashboard shut down on 15 December 2026.",

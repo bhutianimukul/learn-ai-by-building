@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of a dedicated vector database. A collection holds points. A point is an id, a vector and a payload. Build the id from the source, so that a retry replaces. Filters use must, should and must_not. A misspelt field gives nothing with must and everything with must_not. Acknowledged is not completed: use wait=true when the next step depends on it. One bit a number kept 69 of 90 results, and 89 with nine originals read. Compression saves memory only when the originals move to disk. Factor means sure copies.">
+  <text x="20" y="42" font-size="30">A server for vectors</text>
+  <path class="ink hl" d="M18 52 C100 58 210 48 290 54"/>
+
+  <text x="20" y="96" font-size="20">collection = many points</text>
+  <text x="38" y="126" font-size="18">id</text>
+  <text x="150" y="126" font-size="18">from the source, never random</text>
+  <text x="38" y="152" font-size="18">vector</text>
+  <text x="150" y="152" font-size="18">what is near</text>
+  <text x="38" y="178" font-size="18">payload</text>
+  <text x="150" y="178" font-size="18">what is allowed</text>
+  <text x="38" y="204" font-size="16" class="soft">same id again: the point is replaced</text>
+
+  <text x="20" y="252" font-size="20">Filter on a misspelt field</text>
+  <text x="38" y="282" font-size="18">must</text>
+  <text x="150" y="282" font-size="18">0 of 25: you notice</text>
+  <text x="38" y="308" font-size="18">must_not</text>
+  <text x="150" y="308" font-size="18">25 of 25: you do not</text>
+  <path class="ink no" d="M148 315 Q230 321 306 314"/>
+  <text x="38" y="334" font-size="16" class="soft">prefer must, declare fields, strict mode</text>
+
+  <text x="20" y="382" font-size="20">acknowledged is not completed</text>
+  <text x="38" y="410" font-size="18">wait=true when the next step needs it</text>
+
+  <text x="20" y="458" font-size="20">Bits pick, originals decide</text>
+  <text x="38" y="488" font-size="18">1,536 bytes</text>
+  <path class="ink" d="M142 482 L176 482 M167 475 L178 482 L167 489"/>
+  <text x="190" y="488" font-size="18">48 bytes</text>
+  <text x="38" y="514" font-size="18">no originals read</text>
+  <text x="220" y="514" font-size="18">69 of 90</text>
+  <text x="38" y="540" font-size="18">nine read (3 x 3)</text>
+  <text x="220" y="540" font-size="18">89 of 90</text>
+  <path class="ink hl" d="M218 547 Q252 552 290 546"/>
+  <text x="38" y="564" font-size="16" class="soft">25 documents, 30 questions. Measure yours</text>
+
+  <text x="20" y="612" font-size="20">Memory, 10 million x 1,536</text>
+  <text x="38" y="640" font-size="18">originals in memory</text>
+  <text x="270" y="640" font-size="18">71 GB</text>
+  <text x="38" y="664" font-size="18">+ 4-bit copy</text>
+  <text x="270" y="664" font-size="18">80 GB, more!</text>
+  <text x="38" y="688" font-size="18">originals on disk</text>
+  <text x="270" y="688" font-size="18">11 GB</text>
+  <text x="38" y="710" font-size="16" class="soft">by the formulas of the docs, not measured</text>
+
+  <text x="20" y="752" font-size="18">3 copies, factor 2: one server may fail</text>
+  <text x="20" y="778" font-size="16" class="soft">a second store: be able to fill it again</text>
+</svg>
