@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 790" style="max-width:34rem" role="img" aria-label="Summary of the project, the assistant gets an eval suite. Stored replies go through four functions: failure, by slice, validate and gate. Of 36 questions the live version passes 16, with a rule in the prompt 18, with a check in code 28. For the 20 known questions it is 16, 5 and 15. For the 16 unknown ones 0, 13 and 13. The gate stops the rule and lets the check through. The word judge catches 7 of 10 and clears 7 of 8 on held-out replies. When the product filters with the judge, it passes 21 of 21, and only 15 are right. Exit code 0 is may merge, 1 is worse, 2 is cannot tell. A change of the set is its own pull request.">
+  <text x="20" y="42" font-size="29">The assistant's eval suite</text>
+  <path class="ink hl" d="M18 52 C110 58 240 48 346 54"/>
+
+  <text x="20" y="92" font-size="19">Store the replies once. Then recompute, free:</text>
+  <text x="38" y="120" font-size="18">failure → by_slice → validate → gate</text>
+
+  <text x="20" y="166" font-size="21">Split the score</text>
+  <text x="180" y="192" font-size="16" class="soft">all 36</text><text x="258" y="192" font-size="16" class="soft">known 20</text><text x="352" y="192" font-size="16" class="soft">unknown 16</text>
+  <text x="38" y="220" font-size="18">live</text><text x="190" y="220" font-size="18">16</text><text x="274" y="220" font-size="18">16</text><text x="376" y="220" font-size="18">0</text>
+  <text x="38" y="248" font-size="18">rule in prompt</text><text x="190" y="248" font-size="18">18</text><text x="274" y="248" font-size="18">5</text><text x="376" y="248" font-size="18">13</text>
+  <path class="ink hl" d="M268 256 Q280 260 294 255"/>
+  <text x="38" y="276" font-size="18">check in code</text><text x="190" y="276" font-size="18">28</text><text x="274" y="276" font-size="18">15</text><text x="376" y="276" font-size="18">13</text>
+  <text x="38" y="302" font-size="16" class="soft">a gain of 13 hid a loss of 11</text>
+
+  <text x="20" y="348" font-size="21">Test the judge first</text>
+  <text x="38" y="374" font-size="17">held out: catches 7 of 10, clears 7 of 8</text>
+  <text x="38" y="398" font-size="17">good for a trend, not for one reply</text>
+
+  <text x="20" y="444" font-size="21">Never grade your own homework</text>
+  <text x="38" y="470" font-size="17">product filters with the judge:</text>
+  <text x="38" y="494" font-size="17">"21 of 21 pass", and 15 are right</text>
+  <path class="ink no" d="M34 489 L164 483"/>
+
+  <text x="20" y="540" font-size="21">The gate</text>
+  <text x="38" y="566" font-size="17">0  may merge</text>
+  <text x="38" y="590" font-size="17">1  must-pass fails, or a slice lost over 2</text>
+  <text x="38" y="614" font-size="17">2  a grade is missing, or another set</text>
+
+  <text x="20" y="660" font-size="21">The set is code</text>
+  <text x="38" y="686" font-size="17">change it in its own pull request.</text>
+  <text x="38" y="710" font-size="17">delete the 11 lost questions, and the</text>
+  <text x="38" y="732" font-size="17">bad version scores 72%</text>
+
+  <text x="20" y="772" font-size="15" class="soft">recorded replies of one small model. the judge is a word rule</text>
+</svg>

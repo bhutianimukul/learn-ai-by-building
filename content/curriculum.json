@@ -3111,9 +3111,15 @@
         {
           "id": "11-evals/project-assistant-eval-suite",
           "title": "Project: the assistant gets an eval suite",
-          "build": "The portfolio service, version 3: error analysis, checks, a validated judge and a CI gate",
-          "status": "planned",
-          "moving": false
+          "build": "The eval suite of the document assistant, in one file: every failure named and counted, a score for each kind of question, a judge that is tested before it is trusted, and a gate that answers a pull request with an exit code.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "eval-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         }
       ]
     },
