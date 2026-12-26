@@ -2702,9 +2702,16 @@
         {
           "id": "10-agents/agent-sdks-compared",
           "title": "One agent, three SDKs",
-          "build": "The same agent in the OpenAI Agents SDK, the Claude Agent SDK and one more framework",
-          "status": "planned",
-          "moving": true
+          "build": "One order-desk agent behind three SDKs. You write what an SDK's tool decorator does, the loop with each SDK's defaults, and one adapter that turns three kinds of ending into one result.",
+          "status": "written",
+          "moving": true,
+          "minutes": 18,
+          "needs": [
+            "agent-loop",
+            "tool-calling-basics"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "10-agents/the-framework-landscape",

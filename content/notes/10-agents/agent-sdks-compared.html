@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 690" style="max-width:34rem" role="img" aria-label="Summary of One agent, three SDKs. An SDK is your loop plus decisions. Default limits: OpenAI 10 turns, Claude none, Pydantic AI 50 requests. At the limit OpenAI and Pydantic AI raise an error, and Claude gives a result marked error_max_turns, then raises an error. When a tool raises, OpenAI sends a fixed sentence, Claude sends the raw message, and Pydantic AI ends the run. Put one adapter in front: answered, stopped, failed. Let the tool turn errors into your own sentences. Always write your own limit: 5 times the calls was 25 times the tokens.">
+  <text x="20" y="42" font-size="30">Same loop, other defaults</text>
+  <path class="ink hl" d="M18 52 C110 58 250 48 372 54"/>
+
+  <text x="20" y="96" font-size="21">With no limit set</text>
+  <text x="38" y="126" font-size="18">OpenAI Agents SDK     stops after 10 calls</text>
+  <text x="38" y="152" font-size="18">Claude Agent SDK      has no limit</text>
+  <text x="38" y="178" font-size="18">Pydantic AI           stops after 50</text>
+  <path class="ink hl" d="M36 158 Q160 165 282 157"/>
+  <text x="38" y="204" font-size="16" class="soft">the final answer counts as a call too</text>
+
+  <text x="20" y="250" font-size="21">At the limit</text>
+  <text x="38" y="280" font-size="18">OpenAI, Pydantic AI: an exception</text>
+  <text x="38" y="306" font-size="18">Claude: error_max_turns, then an error</text>
+  <text x="38" y="332" font-size="16" class="soft">swap without care: the customer reads "None"</text>
+
+  <text x="20" y="378" font-size="21">When a tool raises, the model reads</text>
+  <text x="38" y="408" font-size="18">OpenAI        a fixed sentence</text>
+  <text x="38" y="434" font-size="18">Claude        the raw message</text>
+  <text x="38" y="460" font-size="18">Pydantic AI   nothing, the run ends</text>
+
+  <text x="20" y="506" font-size="21">So: one door, one set of words</text>
+  <text x="38" y="538" font-size="19">ask()</text>
+  <path class="ink" d="M88 532 L118 532 M110 526 L120 532 L110 538"/>
+  <text x="128" y="538" font-size="19">answered, stopped or failed</text>
+  <path class="ink hl" d="M126 546 Q240 553 368 545"/>
+  <text x="38" y="570" font-size="17">the tool catches its errors and says your sentence</text>
+  <text x="38" y="596" font-size="17">write your own limit: 5 x the calls, 25 x the tokens</text>
+
+  <text x="20" y="642" font-size="16" class="soft">defaults read on 26 December 2026. stand-ins ran here,</text>
+  <text x="20" y="664" font-size="16" class="soft">not the SDKs. check the defaults again when you upgrade.</text>
+</svg>
