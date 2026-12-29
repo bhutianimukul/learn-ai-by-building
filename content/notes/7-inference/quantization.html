@@ -1,0 +1,28 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of quantization. The code is the weight divided by the scale, rounded. Back: code times scale. The scale is the largest weight divided by the largest code. Example: 1.4 divided by 7 is 0.2, and 0.82 becomes 4 and then 0.8. The error is at most half a scale. One scale for each small group, because an outlier makes the ruler coarse. 4 bits plus a scale for 32 weights are 4.5 bits: 14.48 becomes 4.07 gigabytes. Our GPT: loss 1.642, at 4 bits 1.649, at 3 bits 1.710, at 2 bits 3.147. Writing gets faster, reading a long prompt does not. Measure on your own task.">
+  <text x="20" y="42" font-size="30">Quantization</text>
+  <path class="ink hl" d="M18 52 C70 58 130 48 190 54"/>
+  <text x="20" y="84" font-size="18" class="soft">weights as small integers and a scale</text>
+
+  <text x="20" y="130" font-size="20">scale = largest weight / largest code</text>
+  <text x="20" y="160" font-size="20">code = round(weight / scale)</text>
+  <text x="20" y="190" font-size="20">back = code × scale</text>
+  <text x="38" y="222" font-size="18">1.4 / 7 = 0.2.   0.82 → 4 → 0.8</text>
+  <text x="38" y="250" font-size="18">error: at most half a scale</text>
+
+  <text x="20" y="300" font-size="20">one loud weight → coarse ruler for all</text>
+  <path class="ink hl" d="M18 309 Q180 316 350 307"/>
+  <text x="38" y="340" font-size="18">so: one scale for each small group</text>
+  <text x="38" y="368" font-size="18">32 weights: 4 + 16/32 = 4.5 bits</text>
+  <text x="38" y="396" font-size="18">Mistral 7B: 14.48 → 4.07 GB</text>
+
+  <text x="20" y="446" font-size="20">quality is a cliff (our small GPT)</text>
+  <text x="38" y="474" font-size="18">full 1.642,  4 bits 1.649</text>
+  <text x="38" y="502" font-size="18">3 bits 1.710,  2 bits 3.147</text>
+
+  <text x="20" y="552" font-size="20">writing faster: fewer bytes per trip</text>
+  <text x="20" y="582" font-size="20">reading a long prompt: no gain</text>
+
+  <text x="20" y="632" font-size="20">more bits for the tables that need them</text>
+  <text x="38" y="660" font-size="18">that is the M in Q4_K_M</text>
+  <text x="20" y="700" font-size="17" class="soft">"no loss"? measured on what? test your task.</text>
+</svg>

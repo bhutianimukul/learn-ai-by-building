@@ -1621,9 +1621,15 @@
         {
           "id": "7-inference/quantization",
           "title": "Quantization",
-          "build": "8-bit and 4-bit weights from scratch; measure error and size",
-          "status": "planned",
-          "moving": false
+          "build": "8-bit and 4-bit weights from scratch. You turn a trained GPT's numbers into small integers, pack two into a byte, and measure what it costs in quality.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "model-size-and-memory"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "7-inference/pruning-and-sparsity",
