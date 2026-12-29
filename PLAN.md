@@ -310,7 +310,7 @@ One project that grows: question answering over your own documents.
 
 ## 4 · Modern architectures (moving) — `4-architectures`
 
-- [ ] `why-attention-is-expensive` **(m) Why full attention is expensive** — build: count operations and memory as context grows; the quadratic wall · source: Vaswani et al. (2017)
+- [x] `why-attention-is-expensive` **(m) Why full attention is expensive** — build: count operations and memory as context grows; the quadratic wall · source: Vaswani et al. (2017)
 - [ ] `grouped-query-attention` **(m) Grouped-query attention** — build: share keys and values across heads; measure the KV-cache saving · source: Ainslie et al., GQA (2023)
 - [ ] `multi-head-latent-attention` **(m) Multi-head latent attention** — build: compress keys and values into a small latent and compare cache size with GQA · source: DeepSeek-V2 paper (2024)
 - [ ] `sliding-window-and-sparse-attention` **(m) Sliding-window and sparse attention** — build: a local window mask and its receptive field over layers · source: Beltagy et al., Longformer (2020); Gemma 3 report

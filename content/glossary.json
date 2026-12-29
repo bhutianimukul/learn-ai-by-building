@@ -39,6 +39,14 @@
     "lesson": "9-rag/saying-i-dont-know~the-idea"
   },
   {
+    "id": "acceptance-rate",
+    "term": "Acceptance rate",
+    "short": "In speculative decoding: the share of guessed tokens that the large model keeps.",
+    "example": "Target 0.5, 0.3, 0.2 and draft 0.7, 0.2, 0.1 overlap by 0.8, so 8 of 10 guesses are kept.",
+    "loose": "Servers often divide by all drafted tokens, also those never judged. That number is lower than the chance of a single guess.",
+    "lesson": "7-inference/speculative-decoding~keep-or-refuse"
+  },
+  {
     "id": "access-control-list",
     "term": "Access control list (ACL)",
     "short": "The list, kept with a document, of who may read it.",
@@ -2461,6 +2469,14 @@
     "example": "A reply that holds a staff code is not sent. The model gets a second try, and after that the user gets a safe text.",
     "loose": "Used for anything that is meant to make a model safer, also for lines in a prompt. A line in a prompt is a request, not a check.",
     "lesson": "11-evals/code-checks-first~the-same-check-as-a-guard"
+  },
+  {
+    "id": "gumbel-noise",
+    "term": "Gumbel noise",
+    "short": "A random number, −log(−log(u)), added to each score. Taking the highest result then picks each token with exactly its softmax probability.",
+    "example": "Over 3,000 picks a word with a probability of 0.436 won 0.439 of the time.",
+    "loose": "",
+    "lesson": "7-inference/sampling-in-depth~dice-without-state"
   },
   {
     "id": "gutter",
@@ -5553,6 +5569,13 @@
     "lesson": "9-rag/product-quantization~is-it-better-than-plain-rounding"
   },
   {
+    "id": "quantization-scale",
+    "term": "Scale (in quantization)",
+    "short": "The distance between two values that a rounded weight can have. The stored small integer times the scale gives the weight back, roughly.",
+    "example": "The largest weight is 1.4 and the largest code 7: the scale is 0.2. The weight 0.82 is stored as 4 and comes back as 0.8.",
+    "lesson": "7-inference/quantization~a-ruler-with-few-marks"
+  },
+  {
     "id": "oauth-scope",
     "term": "Scope (of an access token)",
     "short": "One permission named in an access token. A server compares it with what the operation needs.",
@@ -5956,6 +5979,14 @@
     "short": "A token added by hand for control, such as \"end of text\". Encoding ordinary text never produces it.",
     "example": "GPT-2 has one special token, <|endoftext|>, with id 50256.",
     "lesson": "2-language-models/tokenization-bpe~special-tokens"
+  },
+  {
+    "id": "speculative-decoding",
+    "term": "Speculative decoding",
+    "short": "A small, fast model guesses several tokens ahead, and the large model checks them all in one pass. With the right rule the output's probabilities do not change.",
+    "example": "In our name models 4 guesses gave 2.57 letters per pass instead of 1.",
+    "loose": "Also called speculative sampling or assisted decoding. The small model is the draft model, the large one the target.",
+    "lesson": "7-inference/speculative-decoding~the-idea"
   },
   {
     "id": "spend-limit",
@@ -7004,6 +7035,13 @@
     "example": "A latency of 215 ms with a mean of 175.7 and a standard deviation of 38.9 has a z-score of 1.0.",
     "loose": "",
     "lesson": "1-neural-networks/anomaly-detection~detector-1-the-z-score"
+  },
+  {
+    "id": "zero-point",
+    "term": "Zero point",
+    "short": "The stored integer that means exactly 0, when zero does not lie in the middle of the possible values.",
+    "example": "Numbers from −0.5 to 1 with 2 bits: the codes are 0 to 3, and the zero point is 1.",
+    "lesson": "7-inference/quantization~when-zero-is-not-in-the-middle"
   },
   {
     "id": "zero-shot",

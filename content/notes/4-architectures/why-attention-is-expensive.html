@@ -1,0 +1,37 @@
+<svg viewBox="0 0 480 740" style="max-width:34rem" role="img" aria-label="Summary of Why full attention is expensive. Work per token: 12 n width squared, doubles with twice the text. Work per pair: 2 n squared width, four times with twice the text. Equal at n equals 6 times the width, 24,576 tokens for width 4,096. A stored table costs n squared times heads times bytes: 68.72 GB per layer at 32,768 tokens. Twice the memory gives 1.41 times the text. Row by row: memory n, not n squared; time stays quadratic. A cache saves you from the cube, not from the square. Test at the real length.">
+  <text x="20" y="42" font-size="29">The bill of full attention</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 330 54"/>
+
+  <text x="20" y="98" font-size="20">per token</text>
+  <text x="170" y="98" font-size="19">12 × n × width²</text>
+  <text x="360" y="98" font-size="19">text ×2: ×2</text>
+  <text x="20" y="130" font-size="20">per pair</text>
+  <text x="170" y="130" font-size="19">2 × n² × width</text>
+  <text x="360" y="130" font-size="19">text ×2: ×4</text>
+  <path class="ink hl" d="M358 138 Q410 144 456 136"/>
+  <text x="38" y="164" font-size="18">equal at n = 6 × width (4,096: 24,576 tokens)</text>
+  <text x="38" y="190" font-size="17" class="soft">below it looks linear. above it the square wins.</text>
+
+  <text x="20" y="242" font-size="20">two bills</text>
+  <text x="38" y="272" font-size="19">memory: the table, if you keep it</text>
+  <text x="58" y="298" font-size="18">n² × heads × 2 bytes</text>
+  <text x="58" y="324" font-size="18">32,768 tokens, 32 heads: 68.72 GB a layer</text>
+  <text x="58" y="350" font-size="18">2 × the memory: only 1.41 × the text</text>
+  <text x="38" y="384" font-size="19">time: a score for every pair</text>
+
+  <text x="20" y="436" font-size="20">one row, use it, throw it away</text>
+  <text x="38" y="466" font-size="19">memory  n²</text>
+  <path class="ink no" d="M112 462 L140 454"/>
+  <text x="150" y="466" font-size="19">n.   same result</text>
+  <text x="38" y="494" font-size="19">time  half a square = a square</text>
+  <text x="38" y="520" font-size="17" class="soft">in blocks on a GPU: FlashAttention</text>
+
+  <text x="20" y="572" font-size="20">with a KV cache, 24 letters</text>
+  <text x="38" y="600" font-size="18">one pass 2,400 scores. one by one 2,400.</text>
+  <text x="38" y="626" font-size="18">no cache 20,800: on the way to a cube</text>
+
+  <text x="20" y="678" font-size="20">500 → 1,000 tokens: 2.04 times. "linear!"</text>
+  <path class="ink no" d="M306 673 L382 666"/>
+  <text x="20" y="708" font-size="19">1,000 → 128,000: 764 times, not 128</text>
+  <text x="20" y="732" font-size="17" class="soft">test at the length you will sell</text>
+</svg>

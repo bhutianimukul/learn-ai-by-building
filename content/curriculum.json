@@ -1047,9 +1047,16 @@
         {
           "id": "4-architectures/why-attention-is-expensive",
           "title": "Why full attention is expensive",
-          "build": "Count operations and memory as context grows; the quadratic wall",
-          "status": "planned",
-          "moving": true
+          "build": "A meter that counts every multiplication and every table cell of an attention head. You use it to find what doubles, what quadruples, and which of the two bills you can avoid.",
+          "status": "written",
+          "moving": true,
+          "minutes": 19,
+          "needs": [
+            "dot-product",
+            "softmax"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "4-architectures/grouped-query-attention",

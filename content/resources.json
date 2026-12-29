@@ -1160,7 +1160,8 @@
     "adds": "Greedy search, sampling and beam search side by side, each with runnable code on an open model. Shows how to switch between the three in a real library.",
     "date": "2026-07-31",
     "lessons": [
-      "0-start/sampling"
+      "0-start/sampling",
+      "7-inference/sampling-in-depth"
     ]
   },
   {
@@ -1172,7 +1173,8 @@
     "adds": "Every sampler setting of a widely used local runtime, with its default, and the `samplers` list that sets the order of the stages. Search the page for `temperature`.",
     "date": "2026-12-24",
     "lessons": [
-      "0-start/sampling"
+      "0-start/sampling",
+      "7-inference/sampling-in-depth"
     ]
   },
   {
@@ -1208,7 +1210,8 @@
     "adds": "A serving engine's own account of why the same request can give different results, and which settings make it repeatable on the same hardware and version.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/sampling"
+      "0-start/sampling",
+      "7-inference/sampling-in-depth"
     ]
   },
   {
@@ -1591,7 +1594,8 @@
     "adds": "The table of GGUF quantization types with bits per weight for many of them. The place to look up a label you do not know.",
     "date": "opened 2026-12-25",
     "lessons": [
-      "0-start/follow-an-ai-conversation"
+      "0-start/follow-an-ai-conversation",
+      "7-inference/quantization"
     ]
   },
   {
@@ -12043,6 +12047,138 @@
     "date": "opened 2026-12-26",
     "lessons": [
       "4-architectures/grouped-query-attention"
+    ]
+  },
+  {
+    "id": "llamacpp-quantize",
+    "title": "llama.cpp: quantize",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "The tool itself, with a table of 24 file types for one model: bits, size, reading speed and writing speed side by side.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/quantization"
+    ]
+  },
+  {
+    "id": "llamacpp-k-quants",
+    "title": "llama.cpp pull request 1684: k-quants",
+    "url": "https://github.com/ggml-org/llama.cpp/pull/1684",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Where the K in Q4_K_M comes from: the formats, which tables get more bits, and perplexity against size for two model sizes.",
+    "date": "2023",
+    "lessons": [
+      "7-inference/quantization"
+    ]
+  },
+  {
+    "id": "jacob-quantization-paper",
+    "title": "Jacob et al.: Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+    "url": "https://arxiv.org/abs/1712.05877",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The scheme with scale and zero point, derived in small steps, and how a whole network can run on integers.",
+    "date": "2017",
+    "lessons": [
+      "7-inference/quantization"
+    ]
+  },
+  {
+    "id": "llm-int8-paper",
+    "title": "Dettmers et al.: LLM.int8()",
+    "url": "https://arxiv.org/abs/2208.07339",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "What outliers do to large language models, and the idea of keeping only those few in 16 bits.",
+    "date": "2022",
+    "lessons": [
+      "7-inference/quantization"
+    ]
+  },
+  {
+    "id": "gptq-paper",
+    "title": "Frantar et al.: GPTQ",
+    "url": "https://arxiv.org/abs/2210.17323",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "How to do better than rounding each weight alone, down to 3 and 4 bits.",
+    "date": "2022",
+    "lessons": [
+      "7-inference/quantization"
+    ]
+  },
+  {
+    "id": "hf-logits-process",
+    "title": "Hugging Face Transformers: logits_process.py",
+    "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/generation/logits_process.py",
+    "kind": "code",
+    "cost": "free",
+    "adds": "Every stage of a sampler as a small class: penalties, cuts, n-gram bans. Each takes scores and returns scores, with an example in its comment.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/sampling-in-depth"
+    ]
+  },
+  {
+    "id": "ctrl-paper",
+    "title": "Keskar et al.: CTRL, a Conditional Transformer Language Model",
+    "url": "https://arxiv.org/abs/1909.05858",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "Section 4.1 is the origin of the repetition penalty: one page, one formula, and the value 1.2.",
+    "date": "2019-09-11",
+    "lessons": [
+      "7-inference/sampling-in-depth"
+    ]
+  },
+  {
+    "id": "leviathan-speculative-decoding",
+    "title": "Leviathan, Kalman, Matias: Fast Inference from Transformers via Speculative Decoding",
+    "url": "https://arxiv.org/abs/2211.17192",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The rule, a short proof, the formula for the speed-up, and measurements with three draft models of different size. Sections 2 and 3 are readable after this lesson.",
+    "date": "2022-11-30",
+    "lessons": [
+      "7-inference/speculative-decoding"
+    ]
+  },
+  {
+    "id": "chen-speculative-sampling",
+    "title": "Chen et al.: Accelerating Large Language Model Decoding with Speculative Sampling",
+    "url": "https://arxiv.org/abs/2302.01318",
+    "kind": "paper",
+    "cost": "free",
+    "adds": "The same idea found by another group, tested on a model with 70 billion weights.",
+    "date": "2023-02-02",
+    "lessons": [
+      "7-inference/speculative-decoding"
+    ]
+  },
+  {
+    "id": "vllm-speculative-decoding",
+    "title": "vLLM: Speculative Decoding",
+    "url": "https://docs.vllm.ai/en/latest/features/speculative_decoding/",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "All ways of guessing that a serving engine offers, with a table of when each one helps, and what is guaranteed about the output.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/speculative-decoding"
+    ]
+  },
+  {
+    "id": "hf-assisted-decoding",
+    "title": "Hugging Face: Assisted decoding",
+    "url": "https://huggingface.co/docs/transformers/main/en/assisted_decoding",
+    "kind": "docs",
+    "cost": "free",
+    "adds": "Runnable code for a draft model, for prompt lookup and for a model that drafts with its own early layers.",
+    "date": "opened 2026-12-26",
+    "lessons": [
+      "7-inference/speculative-decoding"
     ]
   }
 ]
