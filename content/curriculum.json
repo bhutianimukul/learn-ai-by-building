@@ -1204,9 +1204,16 @@
         {
           "id": "5-training/test-set-leakage",
           "title": "Dataset engineering 4: do not leak the test set",
-          "build": "Find leakage between splits and measure how much it inflates the score",
-          "status": "planned",
-          "moving": false
+          "build": "An audit that finds test rows with a copy in training, a score taken apart, a split by group, and a number for how much the leak inflated the result.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "training-vs-inference",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/data-sources-and-annotation",

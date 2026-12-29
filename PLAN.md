@@ -329,7 +329,7 @@ One project that grows: question answering over your own documents.
 - [x] `look-at-the-data` **Dataset engineering 1: look at the data by hand** — build: sample, read and tag 100 rows; write down what is wrong · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [x] `dedupe-clean-filter` **Dataset engineering 2: remove duplicates, clean, filter** — build: exact and near-duplicate detection with MinHash, and quality filters · source: Stanford CS336 data lectures
 - [x] `format-and-coverage` **Dataset engineering 3: format and check coverage** — build: a coverage table over topics and lengths, and the gaps it shows · source: Chip Huyen, AI Engineering ch. 8 (2025)
-- [ ] `test-set-leakage` **Dataset engineering 4: do not leak the test set** — build: find leakage between splits and measure how much it inflates the score · source: Chip Huyen, AI Engineering ch. 8 (2025)
+- [x] `test-set-leakage` **Dataset engineering 4: do not leak the test set** — build: find leakage between splits and measure how much it inflates the score · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [ ] `data-sources-and-annotation` **Dataset engineering 5: sources and annotation** — build: an annotation guideline, two annotators and an agreement score; where training data comes from and what its licence allows · source: Chip Huyen, AI Engineering ch. 8 (2025); Stanford CS336 data lectures
 - [ ] `synthetic-data` **Synthetic data** — build: generate, filter and verify training examples; measure diversity collapse · source: Chip Huyen, AI Engineering ch. 8 (2025)
 - [ ] `the-hugging-face-stack` **(m) The Hugging Face stack** — build: Hub, Datasets, Transformers pipelines, a model card and a small demo (Colab) · source: Hugging Face LLM Course ch. 2 to 5 and 9
