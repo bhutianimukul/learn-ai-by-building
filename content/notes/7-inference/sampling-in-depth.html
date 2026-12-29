@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of sampling in depth. Repetition penalty: positive scores divided, negative multiplied, once per word, prompt included. Presence: minus once. Frequency: minus per use. Min-p on scores: the bar is the best score plus log m. Order: penalties, temperature, cuts, roll. Penalties damage ids, code and JSON. Each request has its own settings, history and dice. Request beats model folder beats server. A penalty changes greedy answers too.">
+  <text x="20" y="42" font-size="30">Sampling in depth</text>
+  <path class="ink hl" d="M18 52 C80 58 170 48 252 54"/>
+  <text x="20" y="84" font-size="18" class="soft">a sampler with a memory, one per request</text>
+
+  <text x="20" y="130" font-size="20">three penalties</text>
+  <text x="38" y="158" font-size="18">repetition: score &gt; 0 → ÷ θ, else × θ</text>
+  <text x="38" y="186" font-size="18">presence: − once</text>
+  <text x="38" y="214" font-size="18">frequency: − for each use</text>
+  <text x="38" y="242" font-size="17" class="soft">repetition also counts the prompt</text>
+
+  <text x="20" y="290" font-size="20">cuts work on scores</text>
+  <text x="38" y="318" font-size="18">cut = score −∞</text>
+  <text x="38" y="346" font-size="18">min-p: bar = best score + log(m)</text>
+
+  <text x="20" y="394" font-size="20">order</text>
+  <text x="38" y="422" font-size="18">penalties → temperature → cuts → roll</text>
+  <text x="38" y="450" font-size="17" class="soft">llama.cpp: temperature last</text>
+
+  <text x="20" y="498" font-size="21">ids, code, JSON: no penalties</text>
+  <path class="ink hl" d="M18 508 Q140 515 290 506"/>
+  <text x="38" y="534" font-size="18">4417 with θ = 1.2 became</text>
+  <text x="246" y="534" font-size="18">5428</text>
+  <path class="ink no" d="M242 530 L286 524"/>
+
+  <text x="20" y="582" font-size="20">per request: settings, history, dice</text>
+  <text x="38" y="610" font-size="18">shared dice: your neighbour changes your text</text>
+
+  <text x="20" y="658" font-size="20">request &gt; model folder &gt; server</text>
+  <text x="38" y="686" font-size="18">log what really ran. 0 is not “not sent”</text>
+  <text x="38" y="714" font-size="18">a penalty changes greedy answers too</text>
+  <text x="20" y="746" font-size="17" class="soft">a seed fixes the dice, not the scores</text>
+</svg>

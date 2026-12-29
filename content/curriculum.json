@@ -1564,9 +1564,17 @@
         {
           "id": "7-inference/sampling-in-depth",
           "title": "Sampling in depth",
-          "build": "Top-k, top-p, min-p, repetition penalties and seeds; where each lives in a serving stack",
-          "status": "planned",
-          "moving": false
+          "build": "The sampler of a model server: penalties that look at the text so far, three cuts, and one request's own settings and dice, all in plain Python.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "temperature",
+            "softmax",
+            "top-p"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "7-inference/constrained-decoding",
