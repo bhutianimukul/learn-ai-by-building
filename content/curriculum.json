@@ -1635,9 +1635,16 @@
         {
           "id": "7-inference/continuous-batching",
           "title": "Continuous batching",
-          "build": "A scheduler simulator: static batches against continuous",
-          "status": "planned",
-          "moving": false
+          "build": "A scheduler for a model server. You fill its seats in batches, then pass by pass, run a small GPT with it, and measure in a simulation what each user waits.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "generate-loop",
+            "model-size-and-memory"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "7-inference/paged-attention",

@@ -384,7 +384,7 @@ One project that grows: question answering over your own documents.
 - [ ] `gpu-basics` **GPU basics: memory and bandwidth** — build: a calculator for whether a model fits and how fast it can decode · source: vLLM docs; NVIDIA GPU specifications
 - [ ] `quantization` **Quantization** — build: 8-bit and 4-bit weights from scratch; measure error and size · source: Jacob et al. (2018); GGUF docs
 - [ ] `pruning-and-sparsity` **Pruning** — build: remove small weights from your GPT, measure loss against sparsity, and see why quantization won in practice · source: Han et al., Deep Compression (2015); Chip Huyen, AI Engineering ch. 9 (2025)
-- [ ] `continuous-batching` **Continuous batching** — build: a scheduler simulator: static batches against continuous · source: Anyscale continuous batching post (2023); vLLM docs
+- [x] `continuous-batching` **Continuous batching** — build: a scheduler simulator: static batches against continuous · source: Anyscale continuous batching post (2023); vLLM docs
 - [ ] `paged-attention` **Paged attention** — build: a block allocator for KV memory and the fragmentation it removes · source: Kwon et al., vLLM (2023)
 - [ ] `flash-attention` **FlashAttention** — build: attention computed in tiles with an online softmax, matching the naive result · source: Dao et al., FlashAttention (2022)
 - [ ] `profiling-and-gpu-kernels` **Profiling, and what a GPU kernel is** — build: profile your GPT, find the hot spot, and read what a fused kernel replaces · source: Stanford CS336, kernels and Triton lecture (2026)

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 480 720" style="max-width:34rem" role="img" aria-label="Summary of continuous batching. Many conversations share one pass, because the weights do not care whose token it is. Each has its own cache. Static: fill the seats and wait for the longest answer. Continuous: before every pass, fill the free seats. Eight requests, three seats: 20 passes against 13. Equal answer lengths: no gain. Empty the cache of a reused seat, and test with more requests than seats. Token budget: writers first, then pieces of prompts. Memory limits the seats: reserving gave 6, growing 27 with some tokens read twice.">
+  <text x="20" y="42" font-size="30">Continuous batching</text>
+  <path class="ink hl" d="M18 52 C90 58 200 48 284 54"/>
+  <text x="20" y="84" font-size="18" class="soft">decide who sits in the batch before every pass</text>
+
+  <text x="20" y="130" font-size="20">many conversations, one pass</text>
+  <text x="38" y="158" font-size="18">the weights travel once for all</text>
+  <text x="38" y="186" font-size="18">each conversation has its own cache</text>
+
+  <text x="20" y="236" font-size="20">static: wait for the longest answer</text>
+  <text x="38" y="264" font-size="18">ABC ABC .BC .B. .B. .B. ...  20 passes</text>
+  <text x="20" y="302" font-size="20">continuous: a free seat is filled at once</text>
+  <path class="ink hl" d="M18 311 Q190 318 372 309"/>
+  <text x="38" y="342" font-size="18">ABC ABC DBC DBE FBE ...  13 passes</text>
+  <text x="38" y="370" font-size="18">equal lengths, all at once: no gain</text>
+
+  <text x="20" y="420" font-size="20">a newcomer waits for</text>
+  <text x="38" y="448" font-size="18">one pass, not for one batch</text>
+
+  <text x="20" y="498" font-size="20">reused seat → empty its cache</text>
+  <text x="38" y="526" font-size="18">test: more requests than seats,</text>
+  <text x="38" y="552" font-size="18">compare with each request alone</text>
+
+  <text x="20" y="602" font-size="20">pass budget: writers first, then prompts</text>
+  <text x="20" y="636" font-size="20">memory limits the seats</text>
+  <text x="38" y="664" font-size="18">reserve: 6 seats.  grow: 27, some thrown out</text>
+  <text x="20" y="702" font-size="17" class="soft">numbers: our examples and simulation</text>
+</svg>
