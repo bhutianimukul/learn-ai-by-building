@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 750" style="max-width:34rem" role="img" aria-label="Summary of grouped-query attention. Queries are used once, keys and values are kept and read again. So many query heads share few KV heads. As many KV heads as query heads is multi-head, one is multi-query, between is GQA. Query head h uses KV head h divided by the group size, rounded down. Cache: 2 times layers times KV heads times size times tokens. Small GPT, 24 letters: 3,072, 1,536 and 768 numbers. Scores stay the same, still quadratic. Averaging heads without training raised a toy loss from 0.04 to 2.55; 30 steps repaired it. Mistral 7B: 32 query heads, 8 KV heads, 131,072 bytes per token instead of 524,288.">
+  <text x="20" y="42" font-size="29">Many questions, few notes</text>
+  <path class="ink hl" d="M18 52 C100 58 220 48 336 54"/>
+
+  <text x="20" y="92" font-size="19">Q: used once, then gone</text>
+  <text x="20" y="120" font-size="19">K, V: kept, and read for every new token</text>
+  <text x="20" y="146" font-size="17" class="soft">so share K and V, never Q</text>
+
+  <text x="20" y="196" font-size="20">one dial: the number of KV heads</text>
+  <text x="38" y="226" font-size="18">all of them   multi-head</text>
+  <text x="38" y="252" font-size="18">some             grouped (GQA)</text>
+  <text x="38" y="278" font-size="18">one               multi-query (MQA)</text>
+
+  <text x="20" y="328" font-size="20">who reads what?  h // group size</text>
+  <text x="38" y="358" font-size="18">4 heads, 2 KV:  0 0 1 1</text>
+  <text x="258" y="358" font-size="18">0 1 0 1</text>
+  <path class="ink no" d="M252 354 L322 347"/>
+  <text x="38" y="384" font-size="17" class="soft">the wrong rule fits, runs, and writes other text</text>
+
+  <text x="20" y="434" font-size="20">cache = 2 × layers × KV heads × size × tokens</text>
+  <path class="ink hl" d="M188 443 Q232 449 278 441"/>
+  <text x="38" y="464" font-size="18">small GPT: 3,072 → 1,536 → 768 numbers</text>
+  <text x="38" y="490" font-size="18">Mistral 7B, 32 / 8: 131,072 bytes a token</text>
+  <text x="38" y="516" font-size="17" class="soft">without sharing: 524,288</text>
+
+  <text x="20" y="566" font-size="20">not cheaper: the scores</text>
+  <text x="38" y="594" font-size="18">every query head still meets every token</text>
+  <text x="38" y="620" font-size="17" class="soft">decode gets faster, prefill hardly. still n²</text>
+
+  <text x="20" y="670" font-size="20">average the heads, then TRAIN</text>
+  <text x="38" y="698" font-size="18">toy loss 0.04 → 2.55 → 0.04 after 30 steps</text>
+  <text x="38" y="724" font-size="17" class="soft">the config describes the training. it is no switch.</text>
+</svg>

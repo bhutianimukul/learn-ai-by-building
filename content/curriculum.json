@@ -1061,9 +1061,17 @@
         {
           "id": "4-architectures/grouped-query-attention",
           "title": "Grouped-query attention",
-          "build": "Share keys and values across heads; measure the KV-cache saving",
-          "status": "planned",
-          "moving": true
+          "build": "An attention layer in which several query heads share one set of keys and values. You convert a small GPT to it, measure the KV cache, and see what the conversion costs.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "dot-product",
+            "softmax",
+            "model-size-and-memory"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "4-architectures/multi-head-latent-attention",
