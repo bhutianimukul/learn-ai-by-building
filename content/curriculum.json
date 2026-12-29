@@ -1190,9 +1190,16 @@
         {
           "id": "5-training/format-and-coverage",
           "title": "Dataset engineering 3: format and check coverage",
-          "build": "A coverage table over topics and lengths, and the gaps it shows",
-          "status": "planned",
-          "moving": false
+          "build": "A checker for the training file, a table of topics and lengths, the gaps against what users really ask, and a list of rows to write.",
+          "status": "written",
+          "moving": false,
+          "minutes": 20,
+          "needs": [
+            "training-vs-inference",
+            "python-comprehensions"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-06-24"
         },
         {
           "id": "5-training/test-set-leakage",
