@@ -29,7 +29,7 @@ Written 2026-12-26. Pages were downloaded and read as text on that day.
 ## Could not confirm
 
 - Any measured speed of Mistral 7B on an H100. The page calls its numbers a best case and says that the model was not run.
-- `<pass-timer>` was never run. The page says so and prints no result.
+- `<pass-timer>` was first run on the live page on 2026-12-26 (Mac, wasm backend): 6.6 ms for 1 token, 21.9 for 16, 63.9 for 64, 233.8 for 256. The page prints this run.
 - Times in Pyodide. In a terminal the slowest cell takes under 1 second.
 
 ## Browser list
