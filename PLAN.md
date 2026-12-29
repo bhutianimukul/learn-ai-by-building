@@ -388,7 +388,7 @@ One project that grows: question answering over your own documents.
 - [ ] `paged-attention` **Paged attention** — build: a block allocator for KV memory and the fragmentation it removes · source: Kwon et al., vLLM (2023)
 - [ ] `flash-attention` **FlashAttention** — build: attention computed in tiles with an online softmax, matching the naive result · source: Dao et al., FlashAttention (2022)
 - [ ] `profiling-and-gpu-kernels` **Profiling, and what a GPU kernel is** — build: profile your GPT, find the hot spot, and read what a fused kernel replaces · source: Stanford CS336, kernels and Triton lecture (2026)
-- [ ] `speculative-decoding` **Speculative decoding** — build: a small draft model, a large verifier and the accept/reject rule that keeps the output distribution exact · source: Leviathan et al. (2022)
+- [x] `speculative-decoding` **Speculative decoding** — build: a small draft model, a large verifier and the accept/reject rule that keeps the output distribution exact · source: Leviathan et al. (2022)
 - [ ] `prefill-decode-disaggregation` **(m) Prefill/decode disaggregation** — build: a two-pool simulator and when splitting helps · source: vLLM disaggregated serving guide
 - [ ] `kv-offloading` **(m) KV offloading** — build: move cold cache blocks to cheaper storage and model the latency · source: vLLM and LMCache docs
 - [ ] `running-models-locally` **(m) Running models on your own machine** — build: run a GGUF model and read its load log · source: llama.cpp and Ollama docs

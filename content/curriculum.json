@@ -1684,9 +1684,17 @@
         {
           "id": "7-inference/speculative-decoding",
           "title": "Speculative decoding",
-          "build": "A small draft model, a large verifier and the accept/reject rule that keeps the output distribution exact",
-          "status": "planned",
-          "moving": false
+          "build": "A small draft model that guesses, a careful model that checks several guesses in one pass, and the accept-or-refuse rule that leaves the output's probabilities exactly as they were.",
+          "status": "written",
+          "moving": true,
+          "minutes": 20,
+          "needs": [
+            "probability-distribution-basics",
+            "generate-loop",
+            "expected-value"
+          ],
+          "checked": "2026-12-26",
+          "review_after": "2027-01-25"
         },
         {
           "id": "7-inference/prefill-decode-disaggregation",

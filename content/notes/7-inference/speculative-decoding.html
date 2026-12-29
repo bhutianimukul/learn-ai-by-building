@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 760" style="max-width:34rem" role="img" aria-label="Summary of speculative decoding. A small model guesses k tokens, the target checks all in one pass. Keep a guess with chance min of 1 and p over q. The first refusal ends the round, and the replacement is drawn from p minus q where positive. All kept: one more token for free. Kept min of p and q, plus replaced max of 0 and p minus q, gives p. Speed: letters per pass divided by 1 plus k times c. Bad draft: slower, never worse. Busy server: little gain.">
+  <text x="20" y="42" font-size="30">Speculative decoding</text>
+  <path class="ink hl" d="M18 52 C90 58 200 48 294 54"/>
+  <text x="20" y="84" font-size="18" class="soft">guess cheaply, check many in one pass</text>
+
+  <text x="20" y="130" font-size="20">one round</text>
+  <text x="38" y="158" font-size="18">1. small model guesses k tokens (row q)</text>
+  <text x="38" y="186" font-size="18">2. target reads all: k + 1 rows p</text>
+  <text x="38" y="214" font-size="18">3. keep x with chance min(1, p/q)</text>
+  <text x="38" y="242" font-size="18">4. refused? draw from max(0, p − q), stop</text>
+  <text x="38" y="270" font-size="18">all kept? one more from the last row</text>
+
+  <text x="20" y="322" font-size="21">why exact</text>
+  <text x="38" y="350" font-size="18">min(p, q) + max(0, p − q) = p</text>
+  <path class="ink hl" d="M36 360 Q150 367 276 358"/>
+  <text x="38" y="386" font-size="18">replacement from p itself?</text>
+  <path class="ink no" d="M34 390 L250 374"/>
+  <text x="264" y="386" font-size="17" class="soft">quietly wrong</text>
+
+  <text x="20" y="438" font-size="20">how fast</text>
+  <text x="38" y="466" font-size="18">tokens per pass: 1 + α + α² + … + α^k</text>
+  <text x="38" y="494" font-size="18">÷ (1 + k × c), c = price of a guess</text>
+  <text x="38" y="522" font-size="18">helps only if α &gt; c</text>
+
+  <text x="20" y="574" font-size="21">bad draft: slower, never worse</text>
+  <text x="38" y="602" font-size="18">watch the acceptance rate, not the quality</text>
+
+  <text x="20" y="654" font-size="20">busy server: little to win</text>
+  <text x="38" y="682" font-size="18">refused guesses cost arithmetic</text>
+  <text x="38" y="710" font-size="18">after a refusal: cut both KV caches</text>
+  <text x="20" y="744" font-size="17" class="soft">same seed, other text: that is normal</text>
+</svg>
